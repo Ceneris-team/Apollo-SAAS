@@ -1,0 +1,637 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 32,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 32,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798061045973,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r5\\qa_hu56_r5_subida.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "Re-testing DEF-181 · CP-574: campo adicional"
+          ],
+          "duration": 225,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Re-testing DEF-181 · CP-574: campo adicional POST /firmas con «rol» de más: 400 en español y no guarda",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "POST /firmas con «rol» de más: 400 en español y no guarda",
+          "startAt": 1798061047418
+        },
+        {
+          "ancestorTitles": [
+            "Re-testing DEF-181 · CP-574: campo adicional"
+          ],
+          "duration": 156,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Re-testing DEF-181 · CP-574: campo adicional PATCH /firmas/:id con «rol» de más: 400 en español y no guarda",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH /firmas/:id con «rol» de más: 400 en español y no guarda",
+          "startAt": 1798061047644
+        },
+        {
+          "ancestorTitles": [
+            "Re-testing DEF-181 · CP-574: campo adicional"
+          ],
+          "duration": 38,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Re-testing DEF-181 · CP-574: campo adicional PATCH rechazado no cambia el nombre ni el cargo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH rechazado no cambia el nombre ni el cargo",
+          "startAt": 1798061047801
+        },
+        {
+          "ancestorTitles": [
+            "Re-testing DEF-181 · CP-574: campo adicional"
+          ],
+          "duration": 423,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Re-testing DEF-181 · CP-574: campo adicional Como Superadministrador también responde en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Como Superadministrador también responde en español",
+          "startAt": 1798061047839
+        },
+        {
+          "ancestorTitles": [
+            "CP-945: demás errores de subida en español"
+          ],
+          "duration": 94,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-945: demás errores de subida en español POST /firmas con dos archivos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "POST /firmas con dos archivos",
+          "startAt": 1798061048263
+        },
+        {
+          "ancestorTitles": [
+            "CP-945: demás errores de subida en español"
+          ],
+          "duration": 135,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-945: demás errores de subida en español POST /firmas con el archivo en otro campo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "POST /firmas con el archivo en otro campo",
+          "startAt": 1798061048358
+        },
+        {
+          "ancestorTitles": [
+            "CP-945: demás errores de subida en español"
+          ],
+          "duration": 162,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-945: demás errores de subida en español POST /firmas con imagen de más de 2 MB",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "POST /firmas con imagen de más de 2 MB",
+          "startAt": 1798061048493
+        },
+        {
+          "ancestorTitles": [
+            "CP-945: demás errores de subida en español"
+          ],
+          "duration": 155,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-945: demás errores de subida en español PATCH /firmas/:id con dos archivos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH /firmas/:id con dos archivos",
+          "startAt": 1798061048655
+        },
+        {
+          "ancestorTitles": [
+            "CP-945: demás errores de subida en español"
+          ],
+          "duration": 200,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-945: demás errores de subida en español PATCH /firmas/:id con el archivo en otro campo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH /firmas/:id con el archivo en otro campo",
+          "startAt": 1798061048810
+        },
+        {
+          "ancestorTitles": [
+            "CP-945: demás errores de subida en español"
+          ],
+          "duration": 179,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-945: demás errores de subida en español PATCH /firmas/:id con imagen de más de 2 MB",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH /firmas/:id con imagen de más de 2 MB",
+          "startAt": 1798061049011
+        },
+        {
+          "ancestorTitles": [
+            "CP-945: demás errores de subida en español"
+          ],
+          "duration": 201,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-945: demás errores de subida en español formulario cortado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "formulario cortado",
+          "startAt": 1798061049190
+        },
+        {
+          "ancestorTitles": [
+            "CP-945: demás errores de subida en español"
+          ],
+          "duration": 180,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-945: demás errores de subida en español sin separador (boundary)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin separador (boundary)",
+          "startAt": 1798061049391
+        },
+        {
+          "ancestorTitles": [
+            "CP-945: demás errores de subida en español"
+          ],
+          "duration": 125,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-945: demás errores de subida en español cabecera de parte mal formada",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "cabecera de parte mal formada",
+          "startAt": 1798061049572
+        },
+        {
+          "ancestorTitles": [
+            "CP-945: demás errores de subida en español"
+          ],
+          "duration": 99,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-945: demás errores de subida en español campo sin nombre",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "campo sin nombre",
+          "startAt": 1798061049697
+        },
+        {
+          "ancestorTitles": [
+            "CP-946: valor de más de 1 MB en español"
+          ],
+          "duration": 128,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-946: valor de más de 1 MB en español POST /firmas con «nombre» de más de 1 MB",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "POST /firmas con «nombre» de más de 1 MB",
+          "startAt": 1798061049796
+        },
+        {
+          "ancestorTitles": [
+            "CP-946: valor de más de 1 MB en español"
+          ],
+          "duration": 104,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-946: valor de más de 1 MB en español POST /firmas con «cargo» de más de 1 MB",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "POST /firmas con «cargo» de más de 1 MB",
+          "startAt": 1798061049924
+        },
+        {
+          "ancestorTitles": [
+            "CP-946: valor de más de 1 MB en español"
+          ],
+          "duration": 113,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-946: valor de más de 1 MB en español PATCH /firmas/:id con «nombre» de más de 1 MB",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH /firmas/:id con «nombre» de más de 1 MB",
+          "startAt": 1798061050029
+        },
+        {
+          "ancestorTitles": [
+            "CP-946: valor de más de 1 MB en español"
+          ],
+          "duration": 103,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-946: valor de más de 1 MB en español PATCH /firmas/:id con «cargo» de más de 1 MB",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH /firmas/:id con «cargo» de más de 1 MB",
+          "startAt": 1798061050143
+        },
+        {
+          "ancestorTitles": [
+            "CP-947: la otra subida de firmas y los mensajes propios no cambian"
+          ],
+          "duration": 118,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-947: la otra subida de firmas y los mensajes propios no cambian otra subida: imagen válida",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "otra subida: imagen válida",
+          "startAt": 1798061050247
+        },
+        {
+          "ancestorTitles": [
+            "CP-947: la otra subida de firmas y los mensajes propios no cambian"
+          ],
+          "duration": 89,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-947: la otra subida de firmas y los mensajes propios no cambian otra subida: dos archivos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "otra subida: dos archivos",
+          "startAt": 1798061050365
+        },
+        {
+          "ancestorTitles": [
+            "CP-947: la otra subida de firmas y los mensajes propios no cambian"
+          ],
+          "duration": 86,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-947: la otra subida de firmas y los mensajes propios no cambian otra subida: sin archivo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "otra subida: sin archivo",
+          "startAt": 1798061050454
+        },
+        {
+          "ancestorTitles": [
+            "CP-947: la otra subida de firmas y los mensajes propios no cambian"
+          ],
+          "duration": 101,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-947: la otra subida de firmas y los mensajes propios no cambian sin cargo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin cargo",
+          "startAt": 1798061050541
+        },
+        {
+          "ancestorTitles": [
+            "CP-947: la otra subida de firmas y los mensajes propios no cambian"
+          ],
+          "duration": 86,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-947: la otra subida de firmas y los mensajes propios no cambian sin imagen",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin imagen",
+          "startAt": 1798061050642
+        },
+        {
+          "ancestorTitles": [
+            "CP-947: la otra subida de firmas y los mensajes propios no cambian"
+          ],
+          "duration": 88,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-947: la otra subida de firmas y los mensajes propios no cambian archivo que no es imagen",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "archivo que no es imagen",
+          "startAt": 1798061050728
+        },
+        {
+          "ancestorTitles": [
+            "CP-947: la otra subida de firmas y los mensajes propios no cambian"
+          ],
+          "duration": 150,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-947: la otra subida de firmas y los mensajes propios no cambian tras los rechazos se puede registrar y editar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "tras los rechazos se puede registrar y editar",
+          "startAt": 1798061050816
+        },
+        {
+          "ancestorTitles": [
+            "CP-948: permisos con un campo adicional"
+          ],
+          "duration": 52,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-948: permisos con un campo adicional POST /firmas · sin sesión: 401",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "POST /firmas · sin sesión: 401",
+          "startAt": 1798061050966
+        },
+        {
+          "ancestorTitles": [
+            "CP-948: permisos con un campo adicional"
+          ],
+          "duration": 63,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-948: permisos con un campo adicional PATCH /firmas/:id · sin sesión: 401",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH /firmas/:id · sin sesión: 401",
+          "startAt": 1798061051018
+        },
+        {
+          "ancestorTitles": [
+            "CP-948: permisos con un campo adicional"
+          ],
+          "duration": 297,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-948: permisos con un campo adicional POST /firmas · sup.lima: 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "POST /firmas · sup.lima: 403",
+          "startAt": 1798061051081
+        },
+        {
+          "ancestorTitles": [
+            "CP-948: permisos con un campo adicional"
+          ],
+          "duration": 138,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-948: permisos con un campo adicional PATCH /firmas/:id · sup.lima: 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH /firmas/:id · sup.lima: 403",
+          "startAt": 1798061051378
+        },
+        {
+          "ancestorTitles": [
+            "CP-948: permisos con un campo adicional"
+          ],
+          "duration": 1402,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-948: permisos con un campo adicional POST /firmas · t001: 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "POST /firmas · t001: 403",
+          "startAt": 1798061051517
+        },
+        {
+          "ancestorTitles": [
+            "CP-948: permisos con un campo adicional"
+          ],
+          "duration": 344,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-948: permisos con un campo adicional PATCH /firmas/:id · t001: 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH /firmas/:id · t001: 403",
+          "startAt": 1798061052920
+        },
+        {
+          "ancestorTitles": [
+            "CP-948: permisos con un campo adicional"
+          ],
+          "duration": 656,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-948: permisos con un campo adicional admin de otra empresa no edita la firma",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "admin de otra empresa no edita la firma",
+          "startAt": 1798061053264
+        }
+      ],
+      "numPassingTests": 32,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798061046147,
+        "end": 1798061053926
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

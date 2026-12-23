@@ -1,0 +1,523 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/hu56-r5/r5.ui.config.cjs",
+      "--project",
+      "iPhone 15"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r5\\r5.ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/hu56-r5",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu56-r5/pw6",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop",
+        "name": "Laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/hu56-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "/qa_hu56_r5_(ui|hallazgos)\\.spec\\.cjs$/"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu56-r5/pw6",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15",
+        "name": "iPhone 15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/hu56-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "/qa_hu56_r5_(ui|hallazgos)\\.spec\\.cjs$/"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu56-r5/pw6",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7",
+        "name": "Pixel 7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/hu56-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "/qa_hu56_r5_(ui|hallazgos)\\.spec\\.cjs$/"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r5\\pw6",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r5",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r5",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 45000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "baseURL": "http://localhost:5262",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iPhone 15"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU56/R5-1f3365c/playwright-html-iphone",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU56/R5-1f3365c/playwright-iphone.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu56_r5_hallazgos.spec.cjs",
+      "file": "qa_hu56_r5_hallazgos.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "DEF-198 · «Certificado» y el curso rechazan la firma en blanco previa; al reemplazar la imagen se asigna",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16777,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T21:32:31.635Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "353b9087d5f67555b1cf-9f5d0a4fcc0315df8d1a",
+          "file": "qa_hu56_r5_hallazgos.spec.cjs",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "DEF-199 · «Firmas» rechaza nombre y cargo sin caracteres visibles y conserva lo escrito",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8795,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T21:32:48.717Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "353b9087d5f67555b1cf-af69c8d1f498c59f204c",
+          "file": "qa_hu56_r5_hallazgos.spec.cjs",
+          "line": 18,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "qa_hu56_r5_ui.spec.cjs",
+      "file": "qa_hu56_r5_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-725 CP-726 CP-732 CP-733 · catálogo único, curso y empresa",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10955,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T21:32:57.544Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e28ba851fec5efac8ab3-910f1f47b7bbf5fe7cb3",
+          "file": "qa_hu56_r5_ui.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "CP-728 · campos obligatorios",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T21:33:08.509Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e28ba851fec5efac8ab3-46a28b12c200bec639b5",
+          "file": "qa_hu56_r5_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-742 · guardados simultáneos y mensaje en pantalla",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5221,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T21:33:15.003Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e28ba851fec5efac8ab3-f167b1a946ecdeabc0b3",
+          "file": "qa_hu56_r5_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-723 · Smoke: entra y abre «Firmas» desde el menú",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12486,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T21:33:20.230Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e28ba851fec5efac8ab3-5e27e0c1727a6a4a9639",
+          "file": "qa_hu56_r5_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-724, CP-730 y CP-731 · Registra, recarga, edita conservando la imagen y elimina con confirmación",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T21:33:32.723Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e28ba851fec5efac8ab3-cd485c05a5ba4311aa89",
+          "file": "qa_hu56_r5_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-739 · Superadministrador elige la empresa, registra y asigna en el curso",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4790,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T21:33:47.477Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e28ba851fec5efac8ab3-b23122efc1824d81c8f7",
+          "file": "qa_hu56_r5_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-742 · Teclado: abre el formulario, recorre los campos, cierra con Esc y el foco vuelve",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2689,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "orden de foco: Nombre del firmante → Cargo → Seleccionar imagen → Cancelar → Guardar firma → Cerrar → Nombre del firmante → Cargo\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T21:33:52.272Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e28ba851fec5efac8ab3-249d2ec7248fcbf6729c",
+          "file": "qa_hu56_r5_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-729 DEF-139 · la pantalla rechaza la imagen blanca, conserva los datos y permite subir otra",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5255,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T21:33:54.966Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e28ba851fec5efac8ab3-26e9aaf5db6d4e0104f0",
+          "file": "qa_hu56_r5_ui.spec.cjs",
+          "line": 31,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T21:32:29.486Z",
+    "duration": 98454.435,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

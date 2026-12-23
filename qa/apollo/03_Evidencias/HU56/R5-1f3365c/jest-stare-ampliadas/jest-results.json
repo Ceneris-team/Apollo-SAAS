@@ -1,0 +1,475 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 23,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 23,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798061018126,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r5\\qa_hu56_r5_ampliadas.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "CP-727 · DEF-200: el PDF emitido lleva las dos firmas"
+          ],
+          "duration": 13300,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-727 · DEF-200: el PDF emitido lleva las dos firmas firmantes del curso: dos imágenes, nombre, cargo y QR en una página",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 9,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "firmantes del curso: dos imágenes, nombre, cargo y QR en una página",
+          "startAt": 1798061019433
+        },
+        {
+          "ancestorTitles": [
+            "CP-727 · DEF-200: el PDF emitido lleva las dos firmas"
+          ],
+          "duration": 6216,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-727 · DEF-200: el PDF emitido lleva las dos firmas firmantes del predeterminados de la empresa: dos imágenes, nombre, cargo y QR en una página",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 9,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "firmantes del predeterminados de la empresa: dos imágenes, nombre, cargo y QR en una página",
+          "startAt": 1798061032735
+        },
+        {
+          "ancestorTitles": [
+            "CP-727 · DEF-198: firma en blanco guardada antes del arreglo"
+          ],
+          "duration": 1885,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-727 · DEF-198: firma en blanco guardada antes del arreglo se rechaza en empresa y curso, conserva la selección y se asigna al reemplazar la imagen",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 12,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "se rechaza en empresa y curso, conserva la selección y se asigna al reemplazar la imagen",
+          "startAt": 1798061038952
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 926,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible U+200B: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "U+200B: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061040838
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 1266,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible U+3164: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "U+3164: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061041765
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 759,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible U+2800: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "U+2800: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061043032
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 673,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible U+00AD: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "U+00AD: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061043791
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 616,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible U+2060: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "U+2060: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061044465
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 613,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible U+FEFF: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "U+FEFF: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061045082
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 612,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible U+202E: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "U+202E: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061045695
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 658,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible U+00A0: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "U+00A0: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061046307
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 1023,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible U+E000 uso privado: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "U+E000 uso privado: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061046966
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 760,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible marca suelta U+0301: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "marca suelta U+0301: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061047989
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 991,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible mezcla: 400 en español al crear y al editar, sin guardar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "mezcla: 400 en español al crear y al editar, sin guardar",
+          "startAt": 1798061048749
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 383,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible válidos: Lucía Ñáñez / Dirección se guardan al crear y al editar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "válidos: Lucía Ñáñez / Dirección se guardan al crear y al editar",
+          "startAt": 1798061049740
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 330,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible válidos: María D'Ángelo-Peña / Jefa de Área N.º 2 se guardan al crear y al editar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "válidos: María D'Ángelo-Peña / Jefa de Área N.º 2 se guardan al crear y al editar",
+          "startAt": 1798061050124
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · DEF-199: nombre o cargo invisible"
+          ],
+          "duration": 303,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · DEF-199: nombre o cargo invisible válidos: Zoë Müller / R&D se guardan al crear y al editar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "válidos: Zoë Müller / R&D se guardan al crear y al editar",
+          "startAt": 1798061050455
+        },
+        {
+          "ancestorTitles": [
+            "CP-987 · firma no válida que YA estaba asignada antes del arreglo"
+          ],
+          "duration": 3676,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-987 · firma no válida que YA estaba asignada antes del arreglo en blanco asignada a curso: el certificado nuevo no sale con esa firma",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "en blanco asignada a curso: el certificado nuevo no sale con esa firma",
+          "startAt": 1798061050758
+        },
+        {
+          "ancestorTitles": [
+            "CP-987 · firma no válida que YA estaba asignada antes del arreglo"
+          ],
+          "duration": 4038,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-987 · firma no válida que YA estaba asignada antes del arreglo en blanco asignada a empresa: el certificado nuevo no sale con esa firma",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "en blanco asignada a empresa: el certificado nuevo no sale con esa firma",
+          "startAt": 1798061054435
+        },
+        {
+          "ancestorTitles": [
+            "CP-987 · firma no válida que YA estaba asignada antes del arreglo"
+          ],
+          "duration": 5153,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-987 · firma no válida que YA estaba asignada antes del arreglo con nombre invisible asignada a curso: el certificado nuevo no sale con esa firma",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "con nombre invisible asignada a curso: el certificado nuevo no sale con esa firma",
+          "startAt": 1798061058473
+        },
+        {
+          "ancestorTitles": [
+            "CP-987 · firma no válida que YA estaba asignada antes del arreglo"
+          ],
+          "duration": 5263,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-987 · firma no válida que YA estaba asignada antes del arreglo con nombre invisible asignada a empresa: el certificado nuevo no sale con esa firma",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "con nombre invisible asignada a empresa: el certificado nuevo no sale con esa firma",
+          "startAt": 1798061063626
+        },
+        {
+          "ancestorTitles": [
+            "CP-727 · límites de texto en el pie del PDF"
+          ],
+          "duration": 4703,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-727 · límites de texto en el pie del PDF dos firmantes con nombre y cargo de 150 caracteres: una página y todo el texto",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "dos firmantes con nombre y cargo de 150 caracteres: una página y todo el texto",
+          "startAt": 1798061068890
+        },
+        {
+          "ancestorTitles": [
+            "CP-727 · límites de texto en el pie del PDF"
+          ],
+          "duration": 5696,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-727 · límites de texto en el pie del PDF dos firmantes con nombres y cargos largos pero reales: una página",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "dos firmantes con nombres y cargos largos pero reales: una página",
+          "startAt": 1798061073593
+        }
+      ],
+      "numPassingTests": 23,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798061018451,
+        "end": 1798061079294
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

@@ -1,0 +1,484 @@
+{
+  "numFailedTestSuites": 1,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 22,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 1,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 2,
+  "numTotalTests": 22,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798061270150,
+  "success": false,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\documentos-pdf\\documentos-pdf.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "plantillas de documentos oficiales"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "plantillas de documentos oficiales construye el enlace público del QR y escapa datos dinámicos del certificado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "construye el enlace público del QR y escapa datos dinámicos del certificado",
+          "startAt": 1798061271695
+        },
+        {
+          "ancestorTitles": [
+            "plantillas de documentos oficiales"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "plantillas de documentos oficiales incluye sede, área, resultado y progreso en el reporte HTML",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 7,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "incluye sede, área, resultado y progreso en el reporte HTML",
+          "startAt": 1798061271701
+        },
+        {
+          "ancestorTitles": [
+            "plantillas de documentos oficiales"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "plantillas de documentos oficiales identifica las capacitaciones vencidas sin empezar y con avance en el PDF",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 7,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "identifica las capacitaciones vencidas sin empezar y con avance en el PDF",
+          "startAt": 1798061271703
+        },
+        {
+          "ancestorTitles": [
+            "DocumentosPdfService con Chromium real"
+          ],
+          "duration": 1207,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "DocumentosPdfService con Chromium real genera un PDF A4 horizontal con QR en menos de diez segundos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "genera un PDF A4 horizontal con QR en menos de diez segundos",
+          "startAt": 1798061271982
+        },
+        {
+          "ancestorTitles": [
+            "DocumentosPdfService con Chromium real"
+          ],
+          "duration": 797,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "DocumentosPdfService con Chromium real genera un PDF legible para un reporte vacío",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "genera un PDF legible para un reporte vacío",
+          "startAt": 1798061273190
+        },
+        {
+          "ancestorTitles": [
+            "DocumentosPdfService con Chromium real"
+          ],
+          "duration": 903,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "DocumentosPdfService con Chromium real HT-22: incluye QR con enlace público de verificación del reporte",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HT-22: incluye QR con enlace público de verificación del reporte",
+          "startAt": 1798061273987
+        }
+      ],
+      "numPassingTests": 6,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "\n\n  ● Test suite failed to run\n\n    thrown: \"Exceeded timeout of 30000 ms for a hook.\n    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout.\"\n\n      at _getError (../../../node_modules/.pnpm/jest-circus@30.5.2_supports-color@8.1.1/node_modules/jest-circus/build/jestAdapterInit.js:1985:12)\n          at Array.map (<anonymous>)\n\n    Cause:\n     \n\n        \u001b[0m \u001b[90m 105 |\u001b[39m   }\u001b[33m,\u001b[39m \u001b[35m60\u001b[39m_000)\u001b[33m;\u001b[39m\n         \u001b[90m 106 |\u001b[39m\n        \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 107 |\u001b[39m   afterAll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n         \u001b[90m     |\u001b[39m   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n         \u001b[90m 108 |\u001b[39m     \u001b[36mawait\u001b[39m servicio\u001b[33m.\u001b[39monModuleDestroy()\u001b[33m;\u001b[39m\n         \u001b[90m 109 |\u001b[39m     \u001b[36mif\u001b[39m (claveAnterior \u001b[33m===\u001b[39m undefined) \u001b[36mdelete\u001b[39m process\u001b[33m.\u001b[39menv\u001b[33m.\u001b[39m\u001b[33mPUBLIC_APP_URL\u001b[39m\u001b[33m;\u001b[39m\n         \u001b[90m 110 |\u001b[39m     \u001b[36melse\u001b[39m process\u001b[33m.\u001b[39menv\u001b[33m.\u001b[39m\u001b[33mPUBLIC_APP_URL\u001b[39m \u001b[33m=\u001b[39m claveAnterior\u001b[33m;\u001b[39m\u001b[0m\n\n          at documentos-pdf/documentos-pdf.service.spec.ts:107:3\n          at Object.<anonymous> (documentos-pdf/documentos-pdf.service.spec.ts:98:1)\n",
+      "perfStats": {
+        "start": 1798061349902,
+        "end": 1798061349902
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\certificados\\generador.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 7,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) deja el PDF pendiente sin consumir intentos si el único origen es localhost",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "deja el PDF pendiente sin consumir intentos si el único origen es localhost",
+          "startAt": 1798061309024
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) revisa la cola con margen de sobra para la meta de 1 minuto (CA1)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "revisa la cola con margen de sobra para la meta de 1 minuto (CA1)",
+          "startAt": 1798061309031
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 264,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) toma el pendiente, guarda el PDF sin sobrescribir y lo marca GENERADO con su hash",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "toma el pendiente, guarda el PDF sin sobrescribir y lo marca GENERADO con su hash",
+          "startAt": 1798061309033
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 86,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) si falla deja el certificado pendiente con espera creciente y el motivo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "si falla deja el certificado pendiente con espera creciente y el motivo",
+          "startAt": 1798061309297
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 17419,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) el PDF emitido contiene el QR y dos firmas con textos de 20 caracteres",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el PDF emitido contiene el QR y dos firmas con textos de 20 caracteres",
+          "startAt": 1798061309383
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 22582,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) el PDF emitido contiene el QR y dos firmas con textos de 150 caracteres",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el PDF emitido contiene el QR y dos firmas con textos de 150 caracteres",
+          "startAt": 1798061326802
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 163,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) tras el último intento queda en ERROR con una espera para reintentarlo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "tras el último intento queda en ERROR con una espera para reintentarlo",
+          "startAt": 1798061349384
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 203,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) DEF-92: toma los ERROR vencidos y reintenta con un ciclo nuevo de intentos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 8,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-92: toma los ERROR vencidos y reintenta con un ciclo nuevo de intentos",
+          "startAt": 1798061349547
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 24,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) DEF-94: si el logo de la empresa no se puede cargar, no genera el PDF sin logo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-94: si el logo de la empresa no se puede cargar, no genera el PDF sin logo",
+          "startAt": 1798061349751
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) si el proceso murió a mitad varias veces, lo deja en ERROR sin generarlo otra vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "si el proceso murió a mitad varias veces, lo deja en ERROR sin generarlo otra vez",
+          "startAt": 1798061349775
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) si otro proceso lo tomó primero, no lo genera",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "si otro proceso lo tomó primero, no lo genera",
+          "startAt": 1798061349783
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 descarga del PDF (APO-261)"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 descarga del PDF (APO-261) entrega el PDF al titular si coincide con el hash registrado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "entrega el PDF al titular si coincide con el hash registrado",
+          "startAt": 1798061349788
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 descarga del PDF (APO-261)"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 descarga del PDF (APO-261) no entrega un PDF alterado (CA2)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "no entrega un PDF alterado (CA2)",
+          "startAt": 1798061349792
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 descarga del PDF (APO-261)"
+          ],
+          "duration": 18,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 descarga del PDF (APO-261) mientras se genera responde el estado, y 404 si no es suyo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "mientras se genera responde el estado, y 404 si no es suyo",
+          "startAt": 1798061349802
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 aviso de certificado sin documento (D3)"
+          ],
+          "duration": 12,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 aviso de certificado sin documento (D3) avisa a los administradores activos de la empresa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "avisa a los administradores activos de la empresa",
+          "startAt": 1798061349821
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 aviso de certificado sin documento (D3)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 aviso de certificado sin documento (D3) con documento no avisa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "con documento no avisa",
+          "startAt": 1798061349834
+        }
+      ],
+      "numPassingTests": 16,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798061307421,
+        "end": 1798061349839
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

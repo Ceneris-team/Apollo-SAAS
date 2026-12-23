@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict'); const L=require('./qa_hu56_lib.cjs');
+(async()=>{const web=await fetch('http://localhost:5256/');const api=await fetch('http://localhost:3156/api/');const cat=await L.pedir('admin.a','GET','/firmas');console.log('Web',web.status,'API',api.status,'Catálogo',cat.status,'firmantes',cat.cuerpo.length);assert.equal(web.status,200);assert.equal(api.status,200);assert.equal(cat.status,200)})().catch(e=>{console.error(e);process.exit(1)})
