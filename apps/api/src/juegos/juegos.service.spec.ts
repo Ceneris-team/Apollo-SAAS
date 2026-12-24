@@ -37,6 +37,7 @@ function servicio(ai?: { completar: jest.Mock }) {
   let intento: { id: string; resultado: unknown } | undefined;
   const intentoJuego = {
     findFirst: jest.fn(),
+    findMany: jest.fn().mockResolvedValue([]),
     findUnique: jest.fn().mockResolvedValue(null),
     createMany: jest.fn(async ({ data }: { data: { resultado: unknown } }) => {
       if (intento) return { count: 0 };
@@ -60,6 +61,8 @@ function servicio(ai?: { completar: jest.Mock }) {
         titulo: 'Seguridad',
         descripcion: 'Control de riesgos',
         categoria: 'SST',
+        capsulas: [{ id: 'capsula', tipo: 'JUEGO' }],
+        avances: [],
       }),
     },
     usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
@@ -104,6 +107,28 @@ function servicio(ai?: { completar: jest.Mock }) {
     intentoJuego,
   };
 }
+
+test('DEF-5004: impide abrir y calificar un juego mientras el anterior esté pendiente', async () => {
+  const { servicio: juegos, db, intentoJuego } = servicio();
+  db.capacitacion.findFirst.mockResolvedValue({
+    id: 'curso',
+    titulo: 'Seguridad',
+    descripcion: 'Control de riesgos',
+    categoria: 'SST',
+    capsulas: [
+      { id: 'anterior', tipo: 'JUEGO' },
+      { id: 'capsula', tipo: 'JUEGO' },
+    ],
+    avances: [],
+  });
+  await expect(juegos.jugar(sesion, 'curso', 'capsula')).rejects.toMatchObject({ status: 409 });
+  await expect(
+    juegos.terminar(sesion, 'curso', 'capsula', { revisionId, clave, answer: ['a', 'b', 'c'] }),
+  ).rejects.toMatchObject({ status: 409 });
+  expect(intentoJuego.createMany).not.toHaveBeenCalled();
+  intentoJuego.findMany.mockResolvedValue([{ revision: { capsulaId: 'anterior' } }]);
+  await expect(juegos.jugar(sesion, 'curso', 'capsula')).resolves.toMatchObject({ revisionId });
+});
 
 const contenidoTemporizado = {
   templateId: 'true_false',
@@ -420,6 +445,21 @@ test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
       },
     }),
   );
+});
+
+test('el contexto de autor conserva el estado del curso aunque no haya una revisión de juego', async () => {
+  const { servicio: juegos, db } = servicio();
+  db.capsula.findFirst.mockResolvedValue({
+    empresaId: 'empresa',
+    titulo: 'Juego',
+    capacitacion: { estado: 'IN_REVIEW', permitirRepetirJuegos: false },
+  } as never);
+  db.juegoRevision.findFirst.mockResolvedValue(null);
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+  await expect(juegos.contextoAutor(autor, 'curso', 'capsula')).resolves.toEqual({
+    estadoCurso: 'IN_REVIEW',
+    revision: null,
+  });
 });
 
 test('DEF-187: convierte una salida inválida o fallo del proveedor en error controlado', async () => {

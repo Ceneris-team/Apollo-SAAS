@@ -1,10 +1,34 @@
 import type { ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { BarChart3, CircleHelp, Eye, FileUp, Image, Layers, Percent, Settings } from 'lucide-react'
+import {
+  BarChart3,
+  CircleHelp,
+  Eye,
+  FileUp,
+  Image,
+  Layers,
+  Lock,
+  Percent,
+  Settings,
+} from 'lucide-react'
 import { TituloPagina } from '../../../shared/components/layout/TituloPagina'
 import { cn } from '../../../shared/lib/cn'
 import { abrirEnAplicacion } from '../../../shared/lib/navegacion'
 import { resultadosCursoConsulta, revisionCursoConsulta } from './revisionCursoConsultas'
+import {
+  ESTADO_CAPACITACION,
+  EstadoCapacitacionBadge,
+  type EstadoCapacitacion,
+} from '../../../shared/components/ui/DataDisplay'
+
+export function motivoEdicionCurso(estado: string, rol: string) {
+  const nombre = ESTADO_CAPACITACION[estado as EstadoCapacitacion]?.etiqueta ?? estado
+  const accion =
+    rol === 'SUPERVISOR'
+      ? 'Solicita al administrador que devuelva la capacitación a Borrador.'
+      : 'Desde Configuración, devuelve la capacitación a Borrador para modificar su contenido.'
+  return `Modo lectura: la capacitación está en estado ${nombre}. ${accion}`
+}
 
 export type SeccionCapacitacion =
   | 'materiales'
@@ -41,6 +65,8 @@ export function CabeceraCapacitacion({
   titulo,
   descripcion,
   acciones,
+  estado,
+  editable,
 }: {
   rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'
   cursoId: string
@@ -48,6 +74,8 @@ export function CabeceraCapacitacion({
   titulo: string
   descripcion: ReactNode
   acciones?: ReactNode
+  estado?: string
+  editable?: boolean
 }) {
   const listado = rol === 'SUPERVISOR' ? '/supervisor/capacitaciones' : '/admin/capacitaciones'
   const administrador = rol === 'ADMINISTRADOR_EMPRESA'
@@ -99,6 +127,19 @@ export function CabeceraCapacitacion({
         {acciones && <div className="flex flex-wrap items-center gap-2.5">{acciones}</div>}
       </div>
       <p className="max-w-3xl text-[14px] text-ds-text-secondary">{descripcion}</p>
+      {estado && ESTADO_CAPACITACION[estado as EstadoCapacitacion] && (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-ds-text-secondary">Estado de la capacitación</span>
+          <EstadoCapacitacionBadge estado={estado as EstadoCapacitacion} />
+          {editable === true && <span className="text-ds-text-secondary">Edición habilitada</span>}
+        </div>
+      )}
+      {estado && editable === false && (
+        <p className="flex items-center gap-2 rounded-ds-control bg-ds-secondary px-4 py-3 text-sm text-ds-text-secondary">
+          <Lock className="size-4 shrink-0" aria-hidden />
+          {motivoEdicionCurso(estado, rol)}
+        </p>
+      )}
     </header>
   )
 }

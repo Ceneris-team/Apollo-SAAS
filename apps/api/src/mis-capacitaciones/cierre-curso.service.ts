@@ -784,6 +784,9 @@ export class CierreCursoService {
         contexto,
       );
       const vistos = new Set(entrada.data.secciones);
+      const guardadas = new Set(
+        puntoVigente(anterior?.puntoGuardado, version, entrada.data.intento)?.completadas,
+      );
       const aportes: (
         | { intentoJuegoId: string; capsulaId: string; aciertos: boolean[] }
         | { preguntaId: string; opcionesElegidas: string[]; aciertos: boolean[]; eventoId?: string }
@@ -797,7 +800,10 @@ export class CierreCursoService {
       const registro: unknown[] = [entrada.data.version];
       for (const capsula of curso.capsulas) {
         if (capsula.tipo !== 'JUEGO') {
-          if (!vistos.has(capsula.id))
+          if (
+            !vistos.has(capsula.id) ||
+            (capsula.tipo === 'DIAPOSITIVAS' && !guardadas.has(capsula.id))
+          )
             throw new ConflictException('Aún faltan secciones por completar.');
           continue;
         }

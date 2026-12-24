@@ -280,10 +280,11 @@ export const seleccionGame = {
       data: {
         ...(data.segundos === undefined ? {} : { segundos: data.segundos }),
         opciones: mezclar(
-          data.opciones.map(({ id, texto, icono, consecuencia }) => ({
+          data.opciones.map(({ id, texto, icono, imagenUrl, consecuencia }) => ({
             id,
             texto,
             ...(icono && { icono }),
+            ...(imagenUrl && { imagenUrl }),
             ...(consecuencia && { consecuencia }),
           })),
         ),

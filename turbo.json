@@ -4,6 +4,8 @@
     "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
     "dev": { "dependsOn": ["^build"], "cache": false, "persistent": true },
     "lint": { "dependsOn": ["^lint"] },
-    "test": { "dependsOn": ["^build"], "outputs": [] }
+    "test": { "dependsOn": ["^build"], "outputs": [] },
+    "@apollo/schemas#test": { "dependsOn": ["^build", "build"], "outputs": [] },
+    "@apollo/game-templates#test": { "dependsOn": ["^build", "build"], "outputs": [] }
   }
 }

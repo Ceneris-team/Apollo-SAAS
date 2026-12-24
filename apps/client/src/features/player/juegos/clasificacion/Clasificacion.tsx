@@ -130,7 +130,7 @@ export function Clasificacion({
             onVerify(juego.tarjetas.map(({ id }) => ({ itemId: id, opcionId: ubicaciones[id]! })))
           }
         >
-          Comprobar clasificación
+          Terminar
         </button>
       )}
     </ZonaJuego>

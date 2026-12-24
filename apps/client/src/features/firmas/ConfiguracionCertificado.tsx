@@ -9,6 +9,7 @@ import type {
 import { Button } from '../../shared/components/ui/Button'
 import { Alerta, Select } from '../../shared/components/ui/Field'
 import { abrirEnAplicacion } from '../../shared/lib/navegacion'
+import { notify } from '../../shared/lib/toast'
 import { ErrorCargaFirmas } from './ErrorCargaFirmas'
 import { firmaConfigurable } from './firmas.types'
 import {
@@ -99,8 +100,12 @@ function Formulario({
       setFechaEditada(null)
       setFirmasEditadas(null)
       setMensaje('Configuración guardada.')
+      notify.success('Configuración del certificado guardada correctamente')
     } catch (fallo) {
-      setError(fallo instanceof Error ? fallo.message : 'No se pudo guardar la configuración.')
+      const detalle =
+        fallo instanceof Error ? fallo.message : 'No se pudo guardar la configuración.'
+      setError(detalle)
+      notify.error('No se pudo guardar la configuración del certificado', { message: detalle })
     } finally {
       setGuardando(false)
     }

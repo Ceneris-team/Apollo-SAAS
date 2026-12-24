@@ -55,6 +55,38 @@ test('HU-30: valida identificadores únicos y descripciones de las fotos pendien
   assert.equal(gameContractSchema.safeParse(conFoto).success, true)
 })
 
+test('DEF-5016: conserva las imágenes a ambos lados al mezclar y publicar las parejas', () => {
+  const opciones = [
+    { id: 'a', texto: 'Casco', imagenUrl: '/favicon.svg' },
+    { id: 'b', texto: 'Guantes' },
+    { id: 'c', texto: 'Gafas' },
+  ]
+  const juego = validarJuegoAutor({
+    templateId: 'match_pairs',
+    version: '1.0',
+    config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+    data: {
+      opciones,
+      items: opciones.map(({ id }, i) => ({
+        id: 'pieza-' + id,
+        texto: ['Cabeza', 'Manos', 'Ojos'][i],
+        ...(i === 0 && { imagenUrl: '/apollo-logo.webp' }),
+        opcionesIds: opciones.map((o) => o.id),
+        correctaId: id,
+        explanation: 'Protección adecuada',
+      })),
+    },
+  })
+  const publico = seleccionPublicaSchema.parse(publicEvaluationContent(juego)).data
+  assert.equal(publico.items.find((p) => p.id === 'pieza-a')?.imagenUrl, '/apollo-logo.webp')
+  for (const opcion of opciones)
+    assert.deepEqual(
+      publico.opciones.find((p) => p.id === opcion.id),
+      opcion,
+    )
+  assert.ok(publico.items.every((p) => !('correctaId' in p) && !('explanation' in p)))
+})
+
 test('HU-36, HU-38 y HU-39: la autoría exige las cantidades y el reloj definidos en Jira', () => {
   const base = {
     version: '1.0',

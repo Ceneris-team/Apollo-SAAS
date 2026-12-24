@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { notify } from '../../../shared/lib/toast'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ConfiguracionCertificado } from '../../firmas/ConfiguracionCertificado'
 import type { FormEvent } from 'react'
@@ -61,8 +62,11 @@ export default function RevisionCursoPage({
       consultas.setQueryData(consulta.queryKey, actualizado)
       setObservaciones('')
       setModo(null)
+      notify.success('Estado de la capacitación actualizado')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'No se pudo cambiar el estado.')
+      const detalle = err instanceof Error ? err.message : 'No se pudo cambiar el estado.'
+      setError(detalle)
+      notify.error('No se pudo cambiar el estado', { message: detalle })
     } finally {
       setOcupado(false)
     }
@@ -378,8 +382,12 @@ function OpcionesDelCurso({
         (actual) => actual && { ...actual, opcionesReproductor: guardadas },
       )
       setEstado('Opciones guardadas.')
+      notify.success('Opciones del reproductor guardadas correctamente')
     } catch (fallo) {
-      setError(fallo instanceof Error ? fallo.message : 'No se pudieron guardar las opciones.')
+      const detalle =
+        fallo instanceof Error ? fallo.message : 'No se pudieron guardar las opciones.'
+      setError(detalle)
+      notify.error('No se pudieron guardar las opciones', { message: detalle })
     } finally {
       setGuardando(false)
     }
@@ -477,9 +485,14 @@ function TrabajadoresCurso({ cursoId, onCambio }: { cursoId: string; onCambio: (
         agregar ? 'PUT' : 'DELETE',
       )
       setPersonas((anterior) => ({ ...anterior, asignados: siguiente.asignados }))
+      notify.success(
+        agregar ? 'Trabajador asignado correctamente' : 'Asignación retirada correctamente',
+      )
       onCambio()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'No se pudo cambiar la asignación.')
+      const detalle = err instanceof Error ? err.message : 'No se pudo cambiar la asignación.'
+      setError(detalle)
+      notify.error('No se pudo cambiar la asignación', { message: detalle })
     } finally {
       setOcupado(false)
     }

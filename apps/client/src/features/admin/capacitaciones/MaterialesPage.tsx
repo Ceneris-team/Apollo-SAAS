@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { notify } from '../../../shared/lib/toast'
 import {
   CheckCircle2,
   FileText,
@@ -198,6 +199,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
       )
       if (montado.current) {
         setAviso('Archivo recibido. El resultado de la verificación aparecerá en la lista.')
+        notify.success('Archivo recibido', 'El resultado de la verificación aparecerá en la lista.')
         setSeleccionado(null)
         setReanudar(null)
         clienteId.current = crypto.randomUUID()
@@ -206,7 +208,11 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
       if (montado.current) {
         if (abort.signal.aborted)
           setAviso('Subida pausada. Las partes confirmadas se conservan; puedes reanudarla.')
-        else setError(e instanceof Error ? e.message : 'No se pudo subir el archivo.')
+        else {
+          const detalle = e instanceof Error ? e.message : 'No se pudo subir el archivo.'
+          setError(detalle)
+          notify.error('No se pudo subir el archivo', { message: detalle })
+        }
       }
     } finally {
       control.current = null
@@ -229,8 +235,11 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
     try {
       await materialApi(`${base}/${m.id}/${accion}`, 'POST')
       await refrescar()
+      notify.success(accion === 'cancelar' ? 'Carga cancelada' : 'Procesamiento solicitado')
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudo completar la acción.')
+      const detalle = e instanceof Error ? e.message : 'No se pudo completar la acción.'
+      setError(detalle)
+      notify.error('No se pudo actualizar el material', { message: detalle })
     }
   }
   if (!permitido)
@@ -249,6 +258,8 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
         rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
         cursoId={cursoId}
         actual="materiales"
+        estado={data?.capacitacion.estado}
+        editable={data ? Boolean(editable) : undefined}
         titulo={data?.capacitacion.titulo ?? 'Material de capacitación'}
         descripcion="Carga el material que servirá de base para tu capacitación. Un archivo listo no implica que el curso esté aprobado."
       />
@@ -278,7 +289,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
               <h2 className="text-lg font-semibold text-ds-text">Material de capacitación</h2>
               {!editable ? (
                 <p className="mt-4 text-sm text-ds-text-secondary">
-                  El material está bloqueado mientras la capacitación está en revisión o aprobada.
+                  Puedes consultar los archivos existentes.
                 </p>
               ) : (
                 <>

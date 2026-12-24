@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { notify } from '../../shared/lib/toast'
 import { Archive, Clapperboard, Plus, Trash2 } from 'lucide-react'
 import type { PreguntaDto, PreguntasDto, TipoPregunta } from '@apollo/shared/src/dtos/pregunta.dto'
 import { Button, IconButton } from '../../shared/components/ui/Button'
@@ -101,6 +102,7 @@ export function EditorPregunta({
     ).find((c) => errores[c])
     if (primero) {
       document.getElementById(`pregunta-${primero}`)?.focus()
+      notify.error('Revisa los campos de la pregunta', { message: errores[primero] })
       return
     }
     setGuardando(true)
@@ -111,7 +113,11 @@ export function EditorPregunta({
       onGuardado(r)
     } catch (e) {
       if (e instanceof ErrorApi && e.status === 409) onConflicto(e)
-      else setError(e instanceof Error ? e.message : 'No se pudo guardar la pregunta.')
+      else {
+        const detalle = e instanceof Error ? e.message : 'No se pudo guardar la pregunta.'
+        setError(detalle)
+        notify.error('No se pudo guardar la pregunta', { message: detalle })
+      }
     } finally {
       setGuardando(false)
     }

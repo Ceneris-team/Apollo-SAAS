@@ -11,6 +11,7 @@ import {
   filtroCapacitacionTrabajador,
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
+import { exigirCapsulaDesbloqueada } from '../mis-capacitaciones/orden-capsulas';
 import { AlmacenMaterial } from '../materiales/almacen';
 import {
   ANCHO_DENSO,
@@ -112,6 +113,7 @@ export class DiapositivasService {
       },
     });
     if (!capsula) throw new NotFoundException('Cápsula no encontrada.');
+    await exigirCapsulaDesbloqueada(this.db, s, cursoId, capsulaId);
     if (capsula.tipo !== 'DIAPOSITIVAS' || !capsula.material)
       throw new BadRequestException('Esta cápsula no es de diapositivas.');
 
