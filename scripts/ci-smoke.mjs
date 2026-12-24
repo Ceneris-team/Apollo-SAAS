@@ -98,12 +98,16 @@ async function main() {
     console.error(`--- Registro de la API ---\n${log}`)
     throw error
   } finally {
-    api.kill()
+    // SIGKILL: Playwright captura SIGTERM (la API abre Chromium al arrancar) y el proceso no termina.
+    api.kill('SIGKILL')
     await exited
   }
 }
 
-main().catch((error) => {
-  console.error(`FALLO  ${error instanceof Error ? error.message : error}`)
-  process.exit(1)
-})
+main().then(
+  () => process.exit(0),
+  (error) => {
+    console.error(`FALLO  ${error instanceof Error ? error.message : error}`)
+    process.exit(1)
+  },
+)
