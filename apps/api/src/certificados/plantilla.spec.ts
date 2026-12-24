@@ -1,10 +1,19 @@
-import { PDFDocument, StandardFonts } from 'pdf-lib';
+import {
+  PDFDocument,
+  PDFName,
+  PDFRawStream,
+  StandardFonts,
+  decodePDFRawStream,
+  type PDFArray,
+} from 'pdf-lib';
 import sharp from 'sharp';
 import {
+  GEOMETRIA_FIRMA,
   documentoCertificado,
   fechaCertificado,
   lineas,
   notaCertificado,
+  repartirFirma,
   repartirNombre,
   renderCertificadoPdf,
   textoImprimible,
@@ -126,5 +135,108 @@ describe('HU-57 plantilla del certificado (APO-262)', () => {
     const corto = repartirNombre(serif, 'Maria Jose Nunez Pena', anchoUtil);
     expect(corto.filas).toHaveLength(1);
     expect(corto.size).toBeGreaterThanOrEqual(22);
+  });
+});
+
+describe('DEF-215: el pie de la firma no invade el pie de página', () => {
+  // El ancho de columna real: una sola firma (190) y tres firmas (la más estrecha).
+  const ANCHOS = [190, (841.89 - 2 * 28 - 60 - 74 - 40) / 3 - 20];
+  const texto = (largo: number, semilla: string) => `${semilla} `.repeat(40).slice(0, largo).trim();
+
+  const fuentes = async () => {
+    const pdf = await PDFDocument.create();
+    return {
+      negrita: await pdf.embedFont(StandardFonts.HelveticaBold),
+      sans: await pdf.embedFont(StandardFonts.Helvetica),
+    };
+  };
+
+  // El tercer valor es la letra más pequeña que se considera legible en ese caso.
+  it.each([
+    [48, 75, 8],
+    [100, 100, 7],
+    [110, 110, 7],
+    [150, 150, 5],
+  ])(
+    'reparte un nombre de %i y un cargo de %i caracteres sin tocar el filete',
+    async (largoNombre, largoCargo, sizeMinimo) => {
+      const { negrita, sans } = await fuentes();
+      const nombre = texto(largoNombre, 'Maria Jose Nunez Pena');
+      const cargo = texto(largoCargo, 'Gerente de seguridad y salud ocupacional');
+
+      for (const ancho of ANCHOS) {
+        const bloque = repartirFirma(negrita, sans, nombre, cargo, ancho, GEOMETRIA_FIRMA.alto);
+
+        // Nada se recorta: el texto completo está en el certificado.
+        expect(bloque.filas.map((f) => f.texto).join('')).not.toContain('…');
+        const sinEspacios = (valor: string) => valor.replace(/\s+/g, '');
+        expect(sinEspacios(bloque.nombre.filas.join(''))).toBe(sinEspacios(nombre));
+        expect(sinEspacios(bloque.cargo!.filas.join(''))).toBe(sinEspacios(cargo));
+
+        // Cada línea cabe a lo ancho de su columna.
+        for (const fila of bloque.filas) {
+          const font = fila.esCargo ? sans : negrita;
+          expect(font.widthOfTextAtSize(fila.texto, fila.size)).toBeLessThanOrEqual(ancho);
+        }
+
+        // Y la última línea queda por encima del filete del pie, con aire.
+        const masBaja = Math.min(...bloque.filas.map((f) => f.y));
+        expect(masBaja).toBeGreaterThanOrEqual(GEOMETRIA_FIRMA.filetePie + GEOMETRIA_FIRMA.airePie);
+        expect(bloque.alto).toBeLessThanOrEqual(GEOMETRIA_FIRMA.alto);
+        // La letra sigue siendo legible.
+        expect(Math.min(...bloque.filas.map((f) => f.size))).toBeGreaterThanOrEqual(sizeMinimo);
+      }
+    },
+  );
+
+  it('respeta el alto aunque la columna sea absurdamente estrecha, recortando con «…»', async () => {
+    const { negrita, sans } = await fuentes();
+    const bloque = repartirFirma(negrita, sans, 'W'.repeat(150), 'M'.repeat(150), 40, 20);
+    expect(bloque.alto).toBeLessThanOrEqual(20);
+    expect(Math.min(...bloque.filas.map((f) => f.y))).toBeGreaterThanOrEqual(
+      GEOMETRIA_FIRMA.filetePie + GEOMETRIA_FIRMA.airePie,
+    );
+  });
+
+  it('sin cargo solo dibuja el nombre', async () => {
+    const { negrita, sans } = await fuentes();
+    const bloque = repartirFirma(negrita, sans, 'Lucía Fernández', null, 190, GEOMETRIA_FIRMA.alto);
+    expect(bloque.cargo).toBeNull();
+    expect(bloque.filas.every((f) => !f.esCargo)).toBe(true);
+  });
+
+  it('el PDF emitido no escribe nada bajo el filete salvo el código y la URL', async () => {
+    const bytes = await renderCertificadoPdf({
+      ...base,
+      firmas: [
+        {
+          nombre: texto(110, 'Maria Jose Nunez Pena de la Torre'),
+          cargo: texto(110, 'Gerente de seguridad y salud ocupacional'),
+        },
+        {
+          nombre: texto(150, 'Juan Carlos Ramirez Soto del Castillo'),
+          cargo: texto(150, 'Jefe de prevencion de riesgos laborales'),
+        },
+      ],
+      vistaPrevia: true,
+    });
+    const pdf = await PDFDocument.load(bytes);
+    const contenido = pdf.getPage(0).node.get(PDFName.of('Contents')) as PDFArray;
+    const flujo = pdf.context.lookup(contenido.get(0)) as PDFRawStream;
+    const ops = Buffer.from(decodePDFRawStream(flujo).decode()).toString('latin1');
+
+    const textos = [...ops.matchAll(/1 0 0 1 [-\d.]+ ([-\d.]+) Tm\s+<([0-9A-Fa-f]*)> Tj/g)].map(
+      (m) => ({
+        y: Number(m[1]),
+        texto: Buffer.from(m[2], 'hex').toString('latin1'),
+      }),
+    );
+    expect(textos.length).toBeGreaterThan(10);
+
+    const bajoElFilete = textos.filter((t) => t.y < GEOMETRIA_FIRMA.filetePie);
+    expect(bajoElFilete.map((t) => t.texto).sort()).toEqual([
+      `Código: ${base.codigo}`,
+      base.urlVerificacion,
+    ]);
   });
 });
