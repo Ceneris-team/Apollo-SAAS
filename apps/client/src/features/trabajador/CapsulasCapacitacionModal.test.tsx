@@ -546,6 +546,7 @@ test.each([
           contenido: { texto: 'Contenido breve.' },
           preguntas: [],
         })
+      if (path.endsWith('/avance')) return Response.json({ guardado: true })
       if (path.endsWith('/finalizar'))
         return Response.json({
           nota: 18,
@@ -563,6 +564,11 @@ test.each([
     await waitFor(() => expect(dentro.getByRole('progressbar')).toHaveProperty('value', 1))
     fireEvent.click(dentro.getByRole('button', { name: 'Finalizar curso' }))
     expect(await dentro.findByText('¡Felicitaciones!')).toBeTruthy()
+    const rutas = vi.mocked(apiFetch).mock.calls.map(([ruta]) => ruta)
+    expect(rutas.filter((ruta) => /\/(avance|finalizar)$/.test(ruta))).toEqual([
+      '/api/mis-capacitaciones/demo/avance',
+      '/api/mis-capacitaciones/demo/finalizar',
+    ])
     expect(
       dentro.getByText(
         'Aprobaste la capacitación. Tu certificado queda retenido hasta que se verifique tu identidad.',

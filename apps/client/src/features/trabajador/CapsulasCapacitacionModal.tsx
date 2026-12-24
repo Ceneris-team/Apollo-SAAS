@@ -577,6 +577,12 @@ function Reproductor({
     setGuardandoCierre(true)
     setErrorCierre('')
     try {
+      if (!porVencimiento && recorrido?.versionRecorrido && paso?.tipo === 'DIAPOSITIVAS') {
+        sucio.current = true
+        await guardarAvance(true)
+        if (sucio.current || sinGuardar.current)
+          throw new Error('No se pudo guardar la última cápsula. Vuelve a intentar.')
+      }
       while (!porVencimiento && eventosPendientes.current.length > EVENTOS_POR_ENVIO) {
         const pendientes = eventosPendientes.current.length
         await guardarAvance(true)

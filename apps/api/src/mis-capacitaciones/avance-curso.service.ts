@@ -24,7 +24,8 @@ import {
 } from './punto-guardado';
 import { completadasVerificadas, MSJ_CAPSULA_BLOQUEADA, prefijoCompletado } from './orden-capsulas';
 import { examenVencido, examenVigente } from './examen-final';
-import { registrarEventosRecorrido } from './eventos-recorrido';
+import { opcionesPregunta, registrarEventosRecorrido } from './eventos-recorrido';
+import { eleccionValida } from './preguntas-video';
 
 @Injectable()
 export class AvanceCursoService {
@@ -121,8 +122,28 @@ export class AvanceCursoService {
       const limite = prefijoCompletado(curso.capsulas, completas);
       const actual = curso.capsulas[limite];
       // Una pantalla/diapositiva puede completarse únicamente cuando es la siguiente disponible.
-      if (actual?.tipo === 'DIAPOSITIVAS' && punto.completadas.includes(actual.id))
+      if (actual?.tipo === 'DIAPOSITIVAS' && punto.completadas.includes(actual.id)) {
+        const preguntas = await tx.pregunta.findMany({
+          where: { capacitacionId: cursoId, capsulaId: actual.id },
+          select: { id: true, tipo: true, opciones: true },
+        });
+        for (const pregunta of preguntas) {
+          const respuesta =
+            punto.respuestas[actual.id]?.[pregunta.id] ??
+            previo?.respuestas[actual.id]?.[pregunta.id];
+          if (
+            !eleccionValida(
+              pregunta.tipo,
+              opcionesPregunta.parse(pregunta.opciones),
+              respuesta?.ids ?? [],
+            )
+          )
+            throw new ConflictException(
+              'Responde las preguntas de esta pantalla antes de continuar.',
+            );
+        }
         completas.add(actual.id);
+      }
       const siguiente = prefijoCompletado(curso.capsulas, completas);
       const permitidas = new Set(curso.capsulas.slice(0, siguiente + 1).map(({ id }) => id));
       const finalHabilitado = siguiente === curso.capsulas.length;

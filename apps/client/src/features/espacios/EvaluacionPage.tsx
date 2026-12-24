@@ -187,6 +187,9 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
       {!editable && (
         <p className="text-sm text-ds-text-secondary">
           {motivoEdicionCurso(curso.estado, 'ADMINISTRADOR_EMPRESA')}
+          <span className="block">
+            Se puede cambiar en borradores, capacitaciones observadas y en revisión.
+          </span>
         </p>
       )}
     </form>

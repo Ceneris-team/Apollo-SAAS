@@ -366,9 +366,22 @@ describe('HU47: guardar y retomar el avance del curso', () => {
     ).rejects.toThrow(ConflictException);
 
     // Pregunta respondida bien: ahora sí cuenta.
+    tx.pregunta.findMany.mockResolvedValueOnce([{ id: 'p1', capsulaId: v }]).mockResolvedValue([]);
     tx.eventoAprendizaje.findMany.mockResolvedValue([{ preguntaId: 'p1' }]);
     await servicio.guardar(sesion, 'epp', completadas, new Date(ahora.getTime() + 2000));
     expect(contador()).toBe(2);
+  });
+
+  it('HU-48: una pantalla con preguntas pendientes no desbloquea la siguiente cápsula', async () => {
+    tx.pregunta.findMany
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([
+        { id: 'p', tipo: 'OPCION_UNICA', opciones: [{ id: 'a', correcta: true }] },
+      ]);
+    await expect(
+      servicio.guardar(sesion, 'epp', { ...punto, completadas: [v, d] }, ahora),
+    ).rejects.toThrow('Responde las preguntas');
+    expect(tx.avanceCapacitacion.upsert).not.toHaveBeenCalled();
   });
 
   it('DEF-166: conserva el estado del minijuego (índice y respuestas) para retomarlo', async () => {

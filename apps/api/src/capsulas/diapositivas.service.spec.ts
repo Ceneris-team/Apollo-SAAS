@@ -65,7 +65,10 @@ describe('HU20: diapositivas de una cápsula', () => {
       db.usuario.findFirst.mockResolvedValue({ puestoId: 'puesto' });
       db.capacitacion.findFirst.mockResolvedValue({
         id: 'c',
-        capsulas: [{ id: 'anterior', tipo: 'DIAPOSITIVAS' }, { id: 'k', tipo: 'DIAPOSITIVAS' }],
+        capsulas: [
+          { id: 'anterior', tipo: 'DIAPOSITIVAS' },
+          { id: 'k', tipo: 'DIAPOSITIVAS' },
+        ],
         avances: [],
       });
       await expect(servicio.listar(trabajador, 'c', 'k')).rejects.toMatchObject({ status: 409 });
