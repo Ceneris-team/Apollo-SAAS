@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">39 passed, 46 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU24\\R3-1dd323e\\jest-stare-hu24-r3&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-116 · HU-24 · Ronda 3 · Jest&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-116 · HU-24 · Ronda 3 · Jest&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 7,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 39,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 46,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798127687283,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción&quot;
+          ],
+          &quot;duration&quot;: 203,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción generar: la IA propone un corte en mitad de una frase (250 s) y se rechaza o se corrige&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;generar: la IA propone un corte en mitad de una frase (250 s) y se rechaza o se corrige&quot;,
+          &quot;startAt&quot;: 1798127687811
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción&quot;
+          ],
+          &quot;duration&quot;: 167,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción editar: un corte en mitad de una frase se rechaza con 400 y no cambia nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar: un corte en mitad de una frase se rechaza con 400 y no cambia nada&quot;,
+          &quot;startAt&quot;: 1798127688015
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción&quot;
+          ],
+          &quot;duration&quot;: 181,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción editar: un corte en el borde de una frase se guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar: un corte en el borde de una frase se guarda&quot;,
+          &quot;startAt&quot;: 1798127688182
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción&quot;
+          ],
+          &quot;duration&quot;: 100,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción generar: si la IA corrige el corte en el reintento, se guarda la propuesta corregida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;generar: si la IA corrige el corte en el reintento, se guarda la propuesta corregida&quot;,
+          &quot;startAt&quot;: 1798127688363
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción&quot;
+          ],
+          &quot;duration&quot;: 106,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción generar: si la IA insiste, 502 claro, no se guarda nada y se devuelven los créditos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;generar: si la IA insiste, 502 claro, no se guarda nada y se devuelven los créditos&quot;,
+          &quot;startAt&quot;: 1798127688463
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción&quot;
+          ],
+          &quot;duration&quot;: 191,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: {
+                  &quot;estado&quot;: 400,
+                  &quot;msg&quot;: &quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.&quot;
+                },
+                &quot;expected&quot;: {
+                  &quot;estado&quot;: 200,
+                  &quot;msg&quot;: &quot;&quot;
+                },
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;estado\&quot;: 200,\n-   \&quot;msg\&quot;: \&quot;\&quot;,\n+   \&quot;estado\&quot;: 400,\n+   \&quot;msg\&quot;: \&quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.\&quot;,\n  }&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;estado\&quot;: 200,\n-   \&quot;msg\&quot;: \&quot;\&quot;,\n+   \&quot;estado\&quot;: 400,\n+   \&quot;msg\&quot;: \&quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.\&quot;,\n  }\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_api.test.cjs:29:238)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción una cápsula generada antes del arreglo (corte en 4:30, mitad de frase) se puede editar en su otro borde&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;una cápsula generada antes del arreglo (corte en 4:30, mitad de frase) se puede editar en su otro borde&quot;,
+          &quot;startAt&quot;: 1798127688569
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción&quot;
+          ],
+          &quot;duration&quot;: 185,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: {
+                  &quot;estado&quot;: 400,
+                  &quot;msg&quot;: &quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.&quot;
+                },
+                &quot;expected&quot;: {
+                  &quot;estado&quot;: 200,
+                  &quot;msg&quot;: &quot;&quot;
+                },
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;estado\&quot;: 200,\n-   \&quot;msg\&quot;: \&quot;\&quot;,\n+   \&quot;estado\&quot;: 400,\n+   \&quot;msg\&quot;: \&quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.\&quot;,\n  }&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;estado\&quot;: 200,\n-   \&quot;msg\&quot;: \&quot;\&quot;,\n+   \&quot;estado\&quot;: 400,\n+   \&quot;msg\&quot;: \&quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.\&quot;,\n  }\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_api.test.cjs:30:279)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción a esa misma cápsula se le puede cambiar el título desde el editor (envía el inicio y el fin sin cambios)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;a esa misma cápsula se le puede cambiar el título desde el editor (envía el inicio y el fin sin cambios)&quot;,
+          &quot;startAt&quot;: 1798127688770
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción&quot;
+          ],
+          &quot;duration&quot;: 190,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción a esa misma cápsula se le puede corregir el corte malo llevándolo al borde de una frase&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;a esa misma cápsula se le puede corregir el corte malo llevándolo al borde de una frase&quot;,
+          &quot;startAt&quot;: 1798127688955
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción&quot;
+          ],
+          &quot;duration&quot;: 526,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: {
+                  &quot;tramos&quot;: [
+                    [
+                      0,
+                      270
+                    ],
+                    [
+                      270,
+                      540
+                    ]
+                  ],
+                  &quot;estado&quot;: 400,
+                  &quot;msg&quot;: &quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.&quot;
+                },
+                &quot;expected&quot;: {
+                  &quot;tramos&quot;: [
+                    [
+                      0,
+                      270
+                    ],
+                    [
+                      270,
+                      540
+                    ]
+                  ],
+                  &quot;estado&quot;: 200,
+                  &quot;msg&quot;: &quot;&quot;
+                },
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n@@ -1,8 +1,8 @@\n  Object {\n-   \&quot;estado\&quot;: 200,\n-   \&quot;msg\&quot;: \&quot;\&quot;,\n+   \&quot;estado\&quot;: 400,\n+   \&quot;msg\&quot;: \&quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.\&quot;,\n    \&quot;tramos\&quot;: Array [\n      Array [\n        0,\n        270,\n      ],&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n@@ -1,8 +1,8 @@\n  Object {\n-   \&quot;estado\&quot;: 200,\n-   \&quot;msg\&quot;: \&quot;\&quot;,\n+   \&quot;estado\&quot;: 400,\n+   \&quot;msg\&quot;: \&quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.\&quot;,\n    \&quot;tramos\&quot;: Array [\n      Array [\n        0,\n        270,\n      ],\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_api.test.cjs:32:249)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción CP-1018 · una cápsula del paquete de IA (HU-23) se puede editar en el editor de cortes&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-1018 · una cápsula del paquete de IA (HU-23) se puede editar en el editor de cortes&quot;,
+          &quot;startAt&quot;: 1798127689145
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción&quot;
+          ],
+          &quot;duration&quot;: 456,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  270
+                ],
+                &quot;expected&quot;: [],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   270,\n+ ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   270,\n+ ]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_api.test.cjs:33:192)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción CP-1018 · el paquete de IA (HU-23) no guarda cortes a mitad de frase&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-1018 · el paquete de IA (HU-23) no guarda cortes a mitad de frase&quot;,
+          &quot;startAt&quot;: 1798127689671
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 186,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina acortar el fin de la primera (4:40 → 4:00): la segunda empieza en 4:00&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acortar el fin de la primera (4:40 → 4:00): la segunda empieza en 4:00&quot;,
+          &quot;startAt&quot;: 1798127690127
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 208,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina alargar el fin de la primera (4:40 → 5:00): la segunda empieza en 5:00, sin solape&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;alargar el fin de la primera (4:40 → 5:00): la segunda empieza en 5:00, sin solape&quot;,
+          &quot;startAt&quot;: 1798127690313
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 139,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina mover el inicio de la segunda (4:40 → 4:00): la primera termina en 4:00&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mover el inicio de la segunda (4:40 → 4:00): la primera termina en 4:00&quot;,
+          &quot;startAt&quot;: 1798127690522
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 133,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina mover un corte del medio en 3 cápsulas ajusta solo la vecina&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mover un corte del medio en 3 cápsulas ajusta solo la vecina&quot;,
+          &quot;startAt&quot;: 1798127690661
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 140,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina si la vecina quedaría con más de 5 min: 409 claro y no cambia nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si la vecina quedaría con más de 5 min: 409 claro y no cambia nada&quot;,
+          &quot;startAt&quot;: 1798127690795
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 178,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina si la vecina quedaría con menos de 3 min: 409 y no cambia nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si la vecina quedaría con menos de 3 min: 409 y no cambia nada&quot;,
+          &quot;startAt&quot;: 1798127690936
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 278,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina con una cápsula de juego intercalada en el recorrido, la vecina de video igual se ajusta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con una cápsula de juego intercalada en el recorrido, la vecina de video igual se ajusta&quot;,
+          &quot;startAt&quot;: 1798127691114
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 462,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina CP-632 · DEF-194 · la otra salida del mensaje: mover la pregunta permite guardar el corte&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-632 · DEF-194 · la otra salida del mensaje: mover la pregunta permite guardar el corte&quot;,
+          &quot;startAt&quot;: 1798127691392
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 201,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: {
+                  &quot;estado&quot;: 200,
+                  &quot;capsulas&quot;: [
+                    {
+                      &quot;tramo&quot;: [
+                        0,
+                        240
+                      ],
+                      &quot;pregunta&quot;: 260,
+                      &quot;dentro&quot;: false
+                    },
+                    {
+                      &quot;tramo&quot;: [
+                        240,
+                        540
+                      ],
+                      &quot;pregunta&quot;: 480,
+                      &quot;dentro&quot;: true
+                    }
+                  ]
+                },
+                &quot;expected&quot;: {
+                  &quot;estado&quot;: 200,
+                  &quot;capsulas&quot;: [
+                    {
+                      &quot;tramo&quot;: [
+                        0,
+                        240
+                      ],
+                      &quot;pregunta&quot;: 260,
+                      &quot;dentro&quot;: true
+                    },
+                    {
+                      &quot;tramo&quot;: [
+                        240,
+                        540
+                      ],
+                      &quot;pregunta&quot;: 480,
+                      &quot;dentro&quot;: true
+                    }
+                  ]
+                },
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n@@ -1,9 +1,9 @@\n  Object {\n    \&quot;capsulas\&quot;: Array [\n      Object {\n-       \&quot;dentro\&quot;: true,\n+       \&quot;dentro\&quot;: false,\n        \&quot;pregunta\&quot;: 260,\n        \&quot;tramo\&quot;: Array [\n          0,\n          240,\n        ],&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n@@ -1,9 +1,9 @@\n  Object {\n    \&quot;capsulas\&quot;: Array [\n      Object {\n-       \&quot;dentro\&quot;: true,\n+       \&quot;dentro\&quot;: false,\n        \&quot;pregunta\&quot;: 260,\n        \&quot;tramo\&quot;: Array [\n          0,\n          240,\n        ],\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_api.test.cjs:50:313)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina CP-941 · adelantar el inicio de la segunda (4:40 → 4:00): la pregunta de la primera (4:20) sigue dentro de su cápsula&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-941 · adelantar el inicio de la segunda (4:40 → 4:00): la pregunta de la primera (4:20) sigue dentro de su cápsula&quot;,
+          &quot;startAt&quot;: 1798127691854
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 157,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: {
+                  &quot;estado&quot;: 200,
+                  &quot;capsulas&quot;: [
+                    {
+                      &quot;tramo&quot;: [
+                        0,
+                        300
+                      ],
+                      &quot;pregunta&quot;: 200,
+                      &quot;dentro&quot;: true
+                    },
+                    {
+                      &quot;tramo&quot;: [
+                        300,
+                        540
+                      ],
+                      &quot;pregunta&quot;: 290,
+                      &quot;dentro&quot;: false
+                    }
+                  ]
+                },
+                &quot;expected&quot;: {
+                  &quot;estado&quot;: 200,
+                  &quot;capsulas&quot;: [
+                    {
+                      &quot;tramo&quot;: [
+                        0,
+                        300
+                      ],
+                      &quot;pregunta&quot;: 200,
+                      &quot;dentro&quot;: true
+                    },
+                    {
+                      &quot;tramo&quot;: [
+                        300,
+                        540
+                      ],
+                      &quot;pregunta&quot;: 290,
+                      &quot;dentro&quot;: true
+                    }
+                  ]
+                },
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n@@ -7,11 +7,11 @@\n          0,\n          300,\n        ],\n      },\n      Object {\n-       \&quot;dentro\&quot;: true,\n+       \&quot;dentro\&quot;: false,\n        \&quot;pregunta\&quot;: 290,\n        \&quot;tramo\&quot;: Array [\n          300,\n          540,\n        ],&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n@@ -7,11 +7,11 @@\n          0,\n          300,\n        ],\n      },\n      Object {\n-       \&quot;dentro\&quot;: true,\n+       \&quot;dentro\&quot;: false,\n        \&quot;pregunta\&quot;: 290,\n        \&quot;tramo\&quot;: Array [\n          300,\n          540,\n        ],\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_api.test.cjs:51:305)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina CP-941 · alargar el fin de la primera (4:40 → 5:00): la pregunta de la segunda (4:50) sigue dentro de su cápsula&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-941 · alargar el fin de la primera (4:40 → 5:00): la pregunta de la segunda (4:50) sigue dentro de su cápsula&quot;,
+          &quot;startAt&quot;: 1798127692055
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 147,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina CP-941 · control: si la pregunta de la vecina queda dentro, el ajuste se guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-941 · control: si la pregunta de la vecina queda dentro, el ajuste se guarda&quot;,
+          &quot;startAt&quot;: 1798127692212
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 428,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toMatchObject(expected)\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;primeraCompleta\&quot;: true,\n+   \&quot;primeraCompleta\&quot;: false,\n    \&quot;publicar\&quot;: \&quot;PUBLISHED\&quot;,\n-   \&quot;segundaCapsula\&quot;: 200,\n+   \&quot;segundaCapsula\&quot;: 409,\n  }&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toMatchObject(expected)\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;primeraCompleta\&quot;: true,\n+   \&quot;primeraCompleta\&quot;: false,\n    \&quot;publicar\&quot;: \&quot;PUBLISHED\&quot;,\n-   \&quot;segundaCapsula\&quot;: 200,\n+   \&quot;segundaCapsula\&quot;: 409,\n  }\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_api.test.cjs:57:205)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina CP-1017 · el trabajador completa la primera cápsula y pasa a la segunda después del ajuste (pregunta en 4:20)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-1017 · el trabajador completa la primera cápsula y pasa a la segunda después del ajuste (pregunta en 4:20)&quot;,
+          &quot;startAt&quot;: 1798127692359
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&quot;
+          ],
+          &quot;duration&quot;: 488,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina CP-1017 · control: con la pregunta dentro (3:20), responde, completa y pasa a la segunda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-1017 · control: con la pregunta dentro (3:20), responde, completa y pasa a la segunda&quot;,
+          &quot;startAt&quot;: 1798127692788
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen&quot;
+          ],
+          &quot;duration&quot;: 204,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen un corte que deja fuera su propia pregunta avisa con 409 PREGUNTAS_ANCLADAS y no cambia nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un corte que deja fuera su propia pregunta avisa con 409 PREGUNTAS_ANCLADAS y no cambia nada&quot;,
+          &quot;startAt&quot;: 1798127693276
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen&quot;
+          ],
+          &quot;duration&quot;: 146,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen «Desanclar y guardar» se rechaza: la cápsula conserva su pregunta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«Desanclar y guardar» se rechaza: la cápsula conserva su pregunta&quot;,
+          &quot;startAt&quot;: 1798127693480
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen&quot;
+          ],
+          &quot;duration&quot;: 140,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen no se puede eliminar una cápsula generada (se perdería su pregunta)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no se puede eliminar una cápsula generada (se perdería su pregunta)&quot;,
+          &quot;startAt&quot;: 1798127693627
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen&quot;
+          ],
+          &quot;duration&quot;: 129,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen resumen vacío: 400 y el resumen no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;resumen vacío: 400 y el resumen no cambia&quot;,
+          &quot;startAt&quot;: 1798127693767
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen&quot;
+          ],
+          &quot;duration&quot;: 145,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen resumen solo espacios: 400 y el resumen no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;resumen solo espacios: 400 y el resumen no cambia&quot;,
+          &quot;startAt&quot;: 1798127693896
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen&quot;
+          ],
+          &quot;duration&quot;: 139,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen título vacío: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;título vacío: 400&quot;,
+          &quot;startAt&quot;: 1798127694042
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen&quot;
+          ],
+          &quot;duration&quot;: 245,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-112 y DEF-113 · CP-632 · La cápsula generada conserva su pregunta y su resumen borrar la única pregunta desde el módulo de preguntas: el curso no se puede enviar ni publicar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;borrar la única pregunta desde el módulo de preguntas: el curso no se puede enviar ni publicar&quot;,
+          &quot;startAt&quot;: 1798127694181
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales&quot;
+          ],
+          &quot;duration&quot;: 185,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales editar a 200.1–380.1 (3:00 o 5:00 exactos) se acepta y la vecina se ajusta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar a 200.1–380.1 (3:00 o 5:00 exactos) se acepta y la vecina se ajusta&quot;,
+          &quot;startAt&quot;: 1798127694426
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales&quot;
+          ],
+          &quot;duration&quot;: 151,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales editar a 130.3–310.3 (3:00 o 5:00 exactos) se acepta y la vecina se ajusta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar a 130.3–310.3 (3:00 o 5:00 exactos) se acepta y la vecina se ajusta&quot;,
+          &quot;startAt&quot;: 1798127694611
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales&quot;
+          ],
+          &quot;duration&quot;: 160,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales editar a 33.3–333.3 (3:00 o 5:00 exactos) se acepta y la vecina se ajusta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar a 33.3–333.3 (3:00 o 5:00 exactos) se acepta y la vecina se ajusta&quot;,
+          &quot;startAt&quot;: 1798127694762
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales&quot;
+          ],
+          &quot;duration&quot;: 204,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales editar a 64.1–364.1 (3:00 o 5:00 exactos) se acepta y la vecina se ajusta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar a 64.1–364.1 (3:00 o 5:00 exactos) se acepta y la vecina se ajusta&quot;,
+          &quot;startAt&quot;: 1798127694922
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales&quot;
+          ],
+          &quot;duration&quot;: 182,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales editar a 100.9–400.9 (3:00 o 5:00 exactos) se acepta y la vecina se ajusta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar a 100.9–400.9 (3:00 o 5:00 exactos) se acepta y la vecina se ajusta&quot;,
+          &quot;startAt&quot;: 1798127695126
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales&quot;
+          ],
+          &quot;duration&quot;: 141,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales editar a 64.1–364.2 (5:00.1 o 2:59.9) se rechaza&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar a 64.1–364.2 (5:00.1 o 2:59.9) se rechaza&quot;,
+          &quot;startAt&quot;: 1798127695308
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales&quot;
+          ],
+          &quot;duration&quot;: 117,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-115 · CP-633 · Duración exacta de 3 y 5 min con cortes decimales editar a 130.3–310.2 (5:00.1 o 2:59.9) se rechaza&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar a 130.3–310.2 (5:00.1 o 2:59.9) se rechaza&quot;,
+          &quot;startAt&quot;: 1798127695449
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase)&quot;
+          ],
+          &quot;duration&quot;: 128,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase) CP-629 · mover el fin de la última cápsula se guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-629 · mover el fin de la última cápsula se guarda&quot;,
+          &quot;startAt&quot;: 1798127695566
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase)&quot;
+          ],
+          &quot;duration&quot;: 152,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase) CP-629 · mover el inicio conserva título, resumen, video y orden&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-629 · mover el inicio conserva título, resumen, video y orden&quot;,
+          &quot;startAt&quot;: 1798127695695
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase)&quot;
+          ],
+          &quot;duration&quot;: 205,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase) CP-630 · 2:59: 400 y no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-630 · 2:59: 400 y no cambia&quot;,
+          &quot;startAt&quot;: 1798127695847
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase)&quot;
+          ],
+          &quot;duration&quot;: 189,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase) CP-630 · 5:01: 400 y no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-630 · 5:01: 400 y no cambia&quot;,
+          &quot;startAt&quot;: 1798127696052
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase)&quot;
+          ],
+          &quot;duration&quot;: 148,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase) CP-630 · inicio mayor que el fin: 400 y no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-630 · inicio mayor que el fin: 400 y no cambia&quot;,
+          &quot;startAt&quot;: 1798127696241
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase)&quot;
+          ],
+          &quot;duration&quot;: 153,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase) CP-630 · fin pasado el video: 400 y no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-630 · fin pasado el video: 400 y no cambia&quot;,
+          &quot;startAt&quot;: 1798127696389
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase)&quot;
+          ],
+          &quot;duration&quot;: 150,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase) CP-630 · versión vieja: 409 y el corte no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-630 · versión vieja: 409 y el corte no cambia&quot;,
+          &quot;startAt&quot;: 1798127696543
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase)&quot;
+          ],
+          &quot;duration&quot;: 226,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase) CP-634 · supervisor: genera y edita en su propio curso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-634 · supervisor: genera y edita en su propio curso&quot;,
+          &quot;startAt&quot;: 1798127696693
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase)&quot;
+          ],
+          &quot;duration&quot;: 210,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Regresión de casos aprobados en R1 (datos con cortes en borde de frase) CP-634 · administrador de otra empresa no edita: 403&#x2F;404 y no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-634 · administrador de otra empresa no edita: 403&#x2F;404 y no cambia&quot;,
+          &quot;startAt&quot;: 1798127696919
+        }
+      ],
+      &quot;numPassingTests&quot;: 39,
+      &quot;numFailingTests&quot;: 7,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción › una cápsula generada antes del arreglo (corte en 4:30, mitad de frase) se puede editar en su otro borde\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Object {\n    -   \&quot;estado\&quot;: 200,\n    -   \&quot;msg\&quot;: \&quot;\&quot;,\n    +   \&quot;estado\&quot;: 400,\n    +   \&quot;msg\&quot;: \&quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.\&quot;,\n      }\n\n    \u001b[0m \u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;generar: si la IA corrige el corte en el reintento, se guarda la propuesta corregida&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ dur\u001b[33m:\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m segs })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guion({ capsulas\u001b[33m:\u001b[39m cortes(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m) }\u001b[33m,\u001b[39m { capsulas\u001b[33m:\u001b[39m cortes(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m205\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m generar(a\u001b[33m,\u001b[39m x)\u001b[33m,\u001b[39m l \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m llamadas()\u001b[33m;\u001b[39m expect([r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mmsg])\u001b[33m.\u001b[39mtoEqual([\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#39;&#39;\u001b[39m])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m205\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m205\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m]])\u001b[33m;\u001b[39m expect(l)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m expect(l[\u001b[35m1\u001b[39m]\u001b[33m.\u001b[39mtextos\u001b[33m.\u001b[39mjoin(\u001b[32m&#39; &#39;\u001b[39m))\u001b[33m.\u001b[39mtoMatch(\u001b[35m&#x2F;inicio o fin de una frase&#x2F;\u001b[39m) })\n     \u001b[90m 28 |\u001b[39m   test(\u001b[32m&#39;generar: si la IA insiste, 502 claro, no se guarda nada y se devuelven los créditos&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ dur\u001b[33m:\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m segs })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guion({ capsulas\u001b[33m:\u001b[39m cortes(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m) }\u001b[33m,\u001b[39m { capsulas\u001b[33m:\u001b[39m cortes(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m generar(a\u001b[33m,\u001b[39m x)\u001b[33m;\u001b[39m expect([r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mmsg])\u001b[33m.\u001b[39mtoEqual([\u001b[35m502\u001b[39m\u001b[33m,\u001b[39m expect\u001b[33m.\u001b[39mstringMatching(\u001b[35m&#x2F;Vuelve a intentarlo&#x2F;\u001b[39m)])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m creditos(x\u001b[33m.\u001b[39mm))\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   test(\u001b[32m&#39;una cápsula generada antes del arreglo (corte en 4:30, mitad de frase) se puede editar en su otro borde&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m antigua()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { finSeg\u001b[33m:\u001b[39m \u001b[35m520\u001b[39m })\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 30 |\u001b[39m   test(\u001b[32m&#39;a esa misma cápsula se le puede cambiar el título desde el editor (envía el inicio y el fin sin cambios)&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m antigua()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { titulo\u001b[33m:\u001b[39m \u001b[32m&#39;Título nuevo&#39;\u001b[39m\u001b[33m,\u001b[39m inicioSeg\u001b[33m:\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m finSeg\u001b[33m:\u001b[39m \u001b[35m540\u001b[39m })\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n     \u001b[90m 31 |\u001b[39m   test(\u001b[32m&#39;a esa misma cápsula se le puede corregir el corte malo llevándolo al borde de una frase&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m antigua()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m \u001b[35m260\u001b[39m })\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n     \u001b[90m 32 |\u001b[39m   test(\u001b[32m&#39;CP-1018 · una cápsula del paquete de IA (HU-23) se puede editar en el editor de cortes&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m paquete(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { finSeg\u001b[33m:\u001b[39m \u001b[35m520\u001b[39m })\u001b[33m;\u001b[39m expect({ tramos\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mantes\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ tramos\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mantes\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu24_r3_api.test.cjs:29:238)\n\n  ● Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción › a esa misma cápsula se le puede cambiar el título desde el editor (envía el inicio y el fin sin cambios)\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Object {\n    -   \&quot;estado\&quot;: 200,\n    -   \&quot;msg\&quot;: \&quot;\&quot;,\n    +   \&quot;estado\&quot;: 400,\n    +   \&quot;msg\&quot;: \&quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.\&quot;,\n      }\n\n    \u001b[0m \u001b[90m 28 |\u001b[39m   test(\u001b[32m&#39;generar: si la IA insiste, 502 claro, no se guarda nada y se devuelven los créditos&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ dur\u001b[33m:\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m segs })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guion({ capsulas\u001b[33m:\u001b[39m cortes(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m) }\u001b[33m,\u001b[39m { capsulas\u001b[33m:\u001b[39m cortes(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m generar(a\u001b[33m,\u001b[39m x)\u001b[33m;\u001b[39m expect([r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mmsg])\u001b[33m.\u001b[39mtoEqual([\u001b[35m502\u001b[39m\u001b[33m,\u001b[39m expect\u001b[33m.\u001b[39mstringMatching(\u001b[35m&#x2F;Vuelve a intentarlo&#x2F;\u001b[39m)])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m creditos(x\u001b[33m.\u001b[39mm))\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m) })\n     \u001b[90m 29 |\u001b[39m   test(\u001b[32m&#39;una cápsula generada antes del arreglo (corte en 4:30, mitad de frase) se puede editar en su otro borde&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m antigua()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { finSeg\u001b[33m:\u001b[39m \u001b[35m520\u001b[39m })\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 30 |\u001b[39m   test(\u001b[32m&#39;a esa misma cápsula se le puede cambiar el título desde el editor (envía el inicio y el fin sin cambios)&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m antigua()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { titulo\u001b[33m:\u001b[39m \u001b[32m&#39;Título nuevo&#39;\u001b[39m\u001b[33m,\u001b[39m inicioSeg\u001b[33m:\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m finSeg\u001b[33m:\u001b[39m \u001b[35m540\u001b[39m })\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 31 |\u001b[39m   test(\u001b[32m&#39;a esa misma cápsula se le puede corregir el corte malo llevándolo al borde de una frase&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m antigua()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m \u001b[35m260\u001b[39m })\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n     \u001b[90m 32 |\u001b[39m   test(\u001b[32m&#39;CP-1018 · una cápsula del paquete de IA (HU-23) se puede editar en el editor de cortes&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m paquete(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { finSeg\u001b[33m:\u001b[39m \u001b[35m520\u001b[39m })\u001b[33m;\u001b[39m expect({ tramos\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mantes\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ tramos\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mantes\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n     \u001b[90m 33 |\u001b[39m   test(\u001b[32m&#39;CP-1018 · el paquete de IA (HU-23) no guarda cortes a mitad de frase&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m paquete(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m expect(x\u001b[33m.\u001b[39mantes\u001b[33m.\u001b[39mslice(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mmap(y \u001b[33m&#x3D;&gt;\u001b[39m y[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mfilter(y \u001b[33m&#x3D;&gt;\u001b[39m y \u001b[33m%\u001b[39m \u001b[35m20\u001b[39m))\u001b[33m.\u001b[39mtoEqual([]) })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu24_r3_api.test.cjs:30:279)\n\n  ● Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción › CP-1018 · una cápsula del paquete de IA (HU-23) se puede editar en el editor de cortes\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n    @@ -1,8 +1,8 @@\n      Object {\n    -   \&quot;estado\&quot;: 200,\n    -   \&quot;msg\&quot;: \&quot;\&quot;,\n    +   \&quot;estado\&quot;: 400,\n    +   \&quot;msg\&quot;: \&quot;Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.\&quot;,\n        \&quot;tramos\&quot;: Array [\n          Array [\n            0,\n            270,\n          ],\n\n    \u001b[0m \u001b[90m 30 |\u001b[39m   test(\u001b[32m&#39;a esa misma cápsula se le puede cambiar el título desde el editor (envía el inicio y el fin sin cambios)&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m antigua()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { titulo\u001b[33m:\u001b[39m \u001b[32m&#39;Título nuevo&#39;\u001b[39m\u001b[33m,\u001b[39m inicioSeg\u001b[33m:\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m finSeg\u001b[33m:\u001b[39m \u001b[35m540\u001b[39m })\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n     \u001b[90m 31 |\u001b[39m   test(\u001b[32m&#39;a esa misma cápsula se le puede corregir el corte malo llevándolo al borde de una frase&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m antigua()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m \u001b[35m260\u001b[39m })\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m   test(\u001b[32m&#39;CP-1018 · una cápsula del paquete de IA (HU-23) se puede editar en el editor de cortes&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m paquete(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { finSeg\u001b[33m:\u001b[39m \u001b[35m520\u001b[39m })\u001b[33m;\u001b[39m expect({ tramos\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mantes\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ tramos\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mantes\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 33 |\u001b[39m   test(\u001b[32m&#39;CP-1018 · el paquete de IA (HU-23) no guarda cortes a mitad de frase&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m paquete(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m expect(x\u001b[33m.\u001b[39mantes\u001b[33m.\u001b[39mslice(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mmap(y \u001b[33m&#x3D;&gt;\u001b[39m y[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mfilter(y \u001b[33m&#x3D;&gt;\u001b[39m y \u001b[33m%\u001b[39m \u001b[35m20\u001b[39m))\u001b[33m.\u001b[39mtoEqual([]) })\n     \u001b[90m 34 |\u001b[39m })\n     \u001b[90m 35 |\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu24_r3_api.test.cjs:32:249)\n\n  ● Re-testing DEF-114 · CP-625 · Los cortes caen en pausas de la transcripción › CP-1018 · el paquete de IA (HU-23) no guarda cortes a mitad de frase\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 1\n    + Received  + 3\n\n    - Array []\n    + Array [\n    +   270,\n    + ]\n\n    \u001b[0m \u001b[90m 31 |\u001b[39m   test(\u001b[32m&#39;a esa misma cápsula se le puede corregir el corte malo llevándolo al borde de una frase&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m antigua()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m \u001b[35m260\u001b[39m })\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n     \u001b[90m 32 |\u001b[39m   test(\u001b[32m&#39;CP-1018 · una cápsula del paquete de IA (HU-23) se puede editar en el editor de cortes&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m paquete(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { finSeg\u001b[33m:\u001b[39m \u001b[35m520\u001b[39m })\u001b[33m;\u001b[39m expect({ tramos\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mantes\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mmsg })\u001b[33m.\u001b[39mtoEqual({ tramos\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mantes\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m:\u001b[39m \u001b[32m&#39;&#39;\u001b[39m }) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m   test(\u001b[32m&#39;CP-1018 · el paquete de IA (HU-23) no guarda cortes a mitad de frase&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m paquete(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m expect(x\u001b[33m.\u001b[39mantes\u001b[33m.\u001b[39mslice(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mmap(y \u001b[33m&#x3D;&gt;\u001b[39m y[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mfilter(y \u001b[33m&#x3D;&gt;\u001b[39m y \u001b[33m%\u001b[39m \u001b[35m20\u001b[39m))\u001b[33m.\u001b[39mtoEqual([]) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 34 |\u001b[39m })\n     \u001b[90m 35 |\u001b[39m\n     \u001b[90m 36 |\u001b[39m describe(\u001b[32m&#39;Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina&#39;\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu24_r3_api.test.cjs:33:192)\n\n  ● Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina › CP-941 · adelantar el inicio de la segunda (4:40 → 4:00): la pregunta de la primera (4:20) sigue dentro de su cápsula\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 1\n    + Received  + 1\n\n    @@ -1,9 +1,9 @@\n      Object {\n        \&quot;capsulas\&quot;: Array [\n          Object {\n    -       \&quot;dentro\&quot;: true,\n    +       \&quot;dentro\&quot;: false,\n            \&quot;pregunta\&quot;: 260,\n            \&quot;tramo\&quot;: Array [\n              0,\n              240,\n            ],\n\n    \u001b[0m \u001b[90m 48 |\u001b[39m   \u001b[36mconst\u001b[39m conPreguntas \u001b[33m&#x3D;\u001b[39m (q1\u001b[33m,\u001b[39m q2) \u001b[33m&#x3D;&gt;\u001b[39m cortes(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m.\u001b[39mmap((c\u001b[33m,\u001b[39m i) \u001b[33m&#x3D;&gt;\u001b[39m ({ \u001b[33m...\u001b[39mc\u001b[33m,\u001b[39m questions\u001b[33m:\u001b[39m [{ \u001b[33m...\u001b[39mc\u001b[33m.\u001b[39mquestions[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m videoSecond\u001b[33m:\u001b[39m [q1\u001b[33m,\u001b[39m q2][i] }] }))\n     \u001b[90m 49 |\u001b[39m   \u001b[36mconst\u001b[39m dentro \u001b[33m&#x3D;\u001b[39m \u001b[36masync\u001b[39m c \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m cs \u001b[33m&#x3D;\u001b[39m (\u001b[36mawait\u001b[39m capsulas(c))\u001b[33m.\u001b[39mfilter(y \u001b[33m&#x3D;&gt;\u001b[39m y\u001b[33m.\u001b[39mia)\u001b[33m,\u001b[39m p \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m preguntas(c)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m cs\u001b[33m.\u001b[39mmap(y \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m q \u001b[33m&#x3D;\u001b[39m p\u001b[33m.\u001b[39mfind(z \u001b[33m&#x3D;&gt;\u001b[39m z\u001b[33m.\u001b[39mcapsula_id \u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m y\u001b[33m.\u001b[39mid)\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m i\u001b[33m,\u001b[39m finSeg\u001b[33m:\u001b[39m f } \u001b[33m&#x3D;\u001b[39m y\u001b[33m.\u001b[39mcontenido\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m { tramo\u001b[33m:\u001b[39m [i\u001b[33m,\u001b[39m f]\u001b[33m,\u001b[39m pregunta\u001b[33m:\u001b[39m q\u001b[33m?\u001b[39m\u001b[33m.\u001b[39msegundo\u001b[33m,\u001b[39m dentro\u001b[33m:\u001b[39m \u001b[33m!\u001b[39m\u001b[33m!\u001b[39mq \u001b[33m&amp;&amp;\u001b[39m q\u001b[33m.\u001b[39msegundo \u001b[33m&gt;&#x3D;\u001b[39m i \u001b[33m&amp;&amp;\u001b[39m q\u001b[33m.\u001b[39msegundo \u001b[33m&lt;&#x3D;\u001b[39m f \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m } }) }\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 50 |\u001b[39m   test(\u001b[32m&#39;CP-941 · adelantar el inicio de la segunda (4:40 → 4:00): la pregunta de la primera (4:20) sigue dentro de su cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m aceptada(\u001b[35m540\u001b[39m\u001b[33m,\u001b[39m conPreguntas(\u001b[35m260\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m \u001b[35m240\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m dentro(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m capsulas\u001b[33m:\u001b[39m d })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m capsulas\u001b[33m:\u001b[39m d\u001b[33m.\u001b[39mmap(y \u001b[33m&#x3D;&gt;\u001b[39m ({ \u001b[33m...\u001b[39my\u001b[33m,\u001b[39m dentro\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })) }) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 51 |\u001b[39m   test(\u001b[32m&#39;CP-941 · alargar el fin de la primera (4:40 → 5:00): la pregunta de la segunda (4:50) sigue dentro de su cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m aceptada(\u001b[35m540\u001b[39m\u001b[33m,\u001b[39m conPreguntas(\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m \u001b[35m290\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m { finSeg\u001b[33m:\u001b[39m \u001b[35m300\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m dentro(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m capsulas\u001b[33m:\u001b[39m d })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m capsulas\u001b[33m:\u001b[39m d\u001b[33m.\u001b[39mmap(y \u001b[33m&#x3D;&gt;\u001b[39m ({ \u001b[33m...\u001b[39my\u001b[33m,\u001b[39m dentro\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })) }) })\n     \u001b[90m 52 |\u001b[39m   test(\u001b[32m&#39;CP-941 · control: si la pregunta de la vecina queda dentro, el ajuste se guarda&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m aceptada(\u001b[35m540\u001b[39m\u001b[33m,\u001b[39m conPreguntas(\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m \u001b[35m240\u001b[39m })\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m dentro(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mevery(y \u001b[33m&#x3D;&gt;\u001b[39m y\u001b[33m.\u001b[39mdentro))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m) })\n     \u001b[90m 53 |\u001b[39m   \u001b[90m&#x2F;&#x2F; El trabajador ve la cápsula 1 completa. visto() deja el avance a 5 s del final, como si ya hubiera visto lo anterior.\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu24_r3_api.test.cjs:50:313)\n\n  ● Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina › CP-941 · alargar el fin de la primera (4:40 → 5:00): la pregunta de la segunda (4:50) sigue dentro de su cápsula\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 1\n    + Received  + 1\n\n    @@ -7,11 +7,11 @@\n              0,\n              300,\n            ],\n          },\n          Object {\n    -       \&quot;dentro\&quot;: true,\n    +       \&quot;dentro\&quot;: false,\n            \&quot;pregunta\&quot;: 290,\n            \&quot;tramo\&quot;: Array [\n              300,\n              540,\n            ],\n\n    \u001b[0m \u001b[90m 49 |\u001b[39m   \u001b[36mconst\u001b[39m dentro \u001b[33m&#x3D;\u001b[39m \u001b[36masync\u001b[39m c \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m cs \u001b[33m&#x3D;\u001b[39m (\u001b[36mawait\u001b[39m capsulas(c))\u001b[33m.\u001b[39mfilter(y \u001b[33m&#x3D;&gt;\u001b[39m y\u001b[33m.\u001b[39mia)\u001b[33m,\u001b[39m p \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m preguntas(c)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m cs\u001b[33m.\u001b[39mmap(y \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m q \u001b[33m&#x3D;\u001b[39m p\u001b[33m.\u001b[39mfind(z \u001b[33m&#x3D;&gt;\u001b[39m z\u001b[33m.\u001b[39mcapsula_id \u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m y\u001b[33m.\u001b[39mid)\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m i\u001b[33m,\u001b[39m finSeg\u001b[33m:\u001b[39m f } \u001b[33m&#x3D;\u001b[39m y\u001b[33m.\u001b[39mcontenido\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m { tramo\u001b[33m:\u001b[39m [i\u001b[33m,\u001b[39m f]\u001b[33m,\u001b[39m pregunta\u001b[33m:\u001b[39m q\u001b[33m?\u001b[39m\u001b[33m.\u001b[39msegundo\u001b[33m,\u001b[39m dentro\u001b[33m:\u001b[39m \u001b[33m!\u001b[39m\u001b[33m!\u001b[39mq \u001b[33m&amp;&amp;\u001b[39m q\u001b[33m.\u001b[39msegundo \u001b[33m&gt;&#x3D;\u001b[39m i \u001b[33m&amp;&amp;\u001b[39m q\u001b[33m.\u001b[39msegundo \u001b[33m&lt;&#x3D;\u001b[39m f \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m } }) }\n     \u001b[90m 50 |\u001b[39m   test(\u001b[32m&#39;CP-941 · adelantar el inicio de la segunda (4:40 → 4:00): la pregunta de la primera (4:20) sigue dentro de su cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m aceptada(\u001b[35m540\u001b[39m\u001b[33m,\u001b[39m conPreguntas(\u001b[35m260\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m \u001b[35m240\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m dentro(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m capsulas\u001b[33m:\u001b[39m d })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m capsulas\u001b[33m:\u001b[39m d\u001b[33m.\u001b[39mmap(y \u001b[33m&#x3D;&gt;\u001b[39m ({ \u001b[33m...\u001b[39my\u001b[33m,\u001b[39m dentro\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })) }) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 51 |\u001b[39m   test(\u001b[32m&#39;CP-941 · alargar el fin de la primera (4:40 → 5:00): la pregunta de la segunda (4:50) sigue dentro de su cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m aceptada(\u001b[35m540\u001b[39m\u001b[33m,\u001b[39m conPreguntas(\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m \u001b[35m290\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m { finSeg\u001b[33m:\u001b[39m \u001b[35m300\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m dentro(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m capsulas\u001b[33m:\u001b[39m d })\u001b[33m.\u001b[39mtoEqual({ estado\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m capsulas\u001b[33m:\u001b[39m d\u001b[33m.\u001b[39mmap(y \u001b[33m&#x3D;&gt;\u001b[39m ({ \u001b[33m...\u001b[39my\u001b[33m,\u001b[39m dentro\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })) }) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 52 |\u001b[39m   test(\u001b[32m&#39;CP-941 · control: si la pregunta de la vecina queda dentro, el ajuste se guarda&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m aceptada(\u001b[35m540\u001b[39m\u001b[33m,\u001b[39m conPreguntas(\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m \u001b[35m240\u001b[39m })\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m dentro(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mevery(y \u001b[33m&#x3D;&gt;\u001b[39m y\u001b[33m.\u001b[39mdentro))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m) })\n     \u001b[90m 53 |\u001b[39m   \u001b[90m&#x2F;&#x2F; El trabajador ve la cápsula 1 completa. visto() deja el avance a 5 s del final, como si ya hubiera visto lo anterior.\u001b[39m\n     \u001b[90m 54 |\u001b[39m   \u001b[36mconst\u001b[39m recorre \u001b[33m&#x3D;\u001b[39m \u001b[36masync\u001b[39m q1 \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m aceptada(\u001b[35m540\u001b[39m\u001b[33m,\u001b[39m conPreguntas(q1\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m edita(x\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m { inicioSeg\u001b[33m:\u001b[39m \u001b[35m240\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m pub \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m publicarCurso(a\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m t \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m sesion(\u001b[32m&#39;trab.a&#39;\u001b[39m)\u001b[33m,\u001b[39m cs \u001b[33m&#x3D;\u001b[39m (\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mfilter(y \u001b[33m&#x3D;&gt;\u001b[39m y\u001b[33m.\u001b[39mia)\u001b[33m,\u001b[39m [q] \u001b[33m&#x3D;\u001b[39m (\u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mfilter(y \u001b[33m&#x3D;&gt;\u001b[39m y\u001b[33m.\u001b[39mcapsula_id \u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m cs[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m visto(x\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39m cs[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m \u001b[35m235\u001b[39m)\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu24_r3_api.test.cjs:51:305)\n\n  ● Re-testing DEF-111 · CP-631 · Mover un corte compartido ajusta la cápsula vecina › CP-1017 · el trabajador completa la primera cápsula y pasa a la segunda después del ajuste (pregunta en 4:20)\n\n    expect(received).toMatchObject(expected)\n\n    - Expected  - 2\n    + Received  + 2\n\n      Object {\n    -   \&quot;primeraCompleta\&quot;: true,\n    +   \&quot;primeraCompleta\&quot;: false,\n        \&quot;publicar\&quot;: \&quot;PUBLISHED\&quot;,\n    -   \&quot;segundaCapsula\&quot;: 200,\n    +   \&quot;segundaCapsula\&quot;: 409,\n      }\n\n    \u001b[0m \u001b[90m 55 |\u001b[39m     \u001b[36mconst\u001b[39m correcta \u001b[33m&#x3D;\u001b[39m q\u001b[33m.\u001b[39mopciones\u001b[33m.\u001b[39mfind(o \u001b[33m&#x3D;&gt;\u001b[39m o\u001b[33m.\u001b[39mcorrecta)\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m resp \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m mis(t\u001b[33m,\u001b[39m \u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#x60;${x.c}&#x2F;capsulas&#x2F;${cs[0].id}&#x2F;preguntas&#x2F;${q.id}&#x2F;respuesta&#x60;\u001b[39m\u001b[33m,\u001b[39m { clave\u001b[33m:\u001b[39m require(\u001b[32m&#39;crypto&#39;\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m,\u001b[39m opciones\u001b[33m:\u001b[39m [correcta] })\u001b[33m,\u001b[39m fin \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m mis(t\u001b[33m,\u001b[39m \u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#x60;${x.c}&#x2F;capsulas&#x2F;${cs[0].id}&#x2F;avance&#x60;\u001b[39m\u001b[33m,\u001b[39m { segundo\u001b[33m:\u001b[39m \u001b[35m240\u001b[39m })\u001b[33m,\u001b[39m sig \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m mis(t\u001b[33m,\u001b[39m \u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#x60;${x.c}&#x2F;capsulas&#x2F;${cs[1].id}&#x2F;avance&#x60;\u001b[39m)\n     \u001b[90m 56 |\u001b[39m     \u001b[36mreturn\u001b[39m { editar\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m publicar\u001b[33m:\u001b[39m pub\u001b[33m,\u001b[39m responder\u001b[33m:\u001b[39m resp\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m primeraCompleta\u001b[33m:\u001b[39m fin\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mcompletada\u001b[33m,\u001b[39m segundaCapsula\u001b[33m:\u001b[39m sig\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m _\u001b[33m:\u001b[39m [resp\u001b[33m.\u001b[39mmsg\u001b[33m,\u001b[39m fin\u001b[33m.\u001b[39mmsg\u001b[33m,\u001b[39m sig\u001b[33m.\u001b[39mmsg] } }\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m   test(\u001b[32m&#39;CP-1017 · el trabajador completa la primera cápsula y pasa a la segunda después del ajuste (pregunta en 4:20)&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m { _\u001b[33m,\u001b[39m \u001b[33m...\u001b[39mr } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m recorre(\u001b[35m260\u001b[39m)\u001b[33m;\u001b[39m expect({ \u001b[33m...\u001b[39mr\u001b[33m,\u001b[39m mensajes\u001b[33m:\u001b[39m _ })\u001b[33m.\u001b[39mtoMatchObject({ publicar\u001b[33m:\u001b[39m \u001b[32m&#39;PUBLISHED&#39;\u001b[39m\u001b[33m,\u001b[39m primeraCompleta\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m segundaCapsula\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m }) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 58 |\u001b[39m   test(\u001b[32m&#39;CP-1017 · control: con la pregunta dentro (3:20), responde, completa y pasa a la segunda&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m { _\u001b[33m,\u001b[39m \u001b[33m...\u001b[39mr } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m recorre(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m expect(r)\u001b[33m.\u001b[39mtoEqual({ editar\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m publicar\u001b[33m:\u001b[39m \u001b[32m&#39;PUBLISHED&#39;\u001b[39m\u001b[33m,\u001b[39m responder\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m\u001b[33m,\u001b[39m primeraCompleta\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m segundaCapsula\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m }) })\n     \u001b[90m 59 |\u001b[39m })\n     \u001b[90m 60 |\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu24_r3_api.test.cjs:57:205)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798127687410,
+        &quot;end&quot;: 1798127697196
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

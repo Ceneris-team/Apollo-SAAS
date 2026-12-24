@@ -1,0 +1,1252 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa_hu24_ui.config.cjs",
+      "--project=Pixel 7 · Edge"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/426080282338/scratchpad/pw-pixel",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r3_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/426080282338/scratchpad/pw-pixel",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7 · Edge",
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r3_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/426080282338/scratchpad/pw-pixel",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r3_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3",
+        "testIgnore": [],
+        "testMatch": "qa_hu24_r3_ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "baseURL": "http://localhost:8642",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Pixel 7 · Edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU24/R3-1dd323e/playwright-html-pixel",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU24/R3-1dd323e/playwright-resultados-pixel.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu24_r3_ui.spec.cjs",
+      "file": "qa_hu24_r3_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-620 · generar desde la pantalla muestra las cápsulas en orden",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4732,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:00.862Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp620-generando",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-620-·-gen-c25f9-estra-las-cápsulas-en-orden-Pixel-7-·-Edge\\attachments\\cp620-generando-70d6d4174c6011e7b8fa5f92936326243a6ebe59.png"
+                    },
+                    {
+                      "name": "cp620-generadas",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-620-·-gen-c25f9-estra-las-cápsulas-en-orden-Pixel-7-·-Edge\\attachments\\cp620-generadas-7911c3d330147de0f8ec926fabf762e647076b2f.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-b9023c9060b48d012b65",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-629 · mover el fin, guardar y recargar conserva el corte",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4051,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:06.088Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp629-guardado",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-629-·-mov-b45d8--recargar-conserva-el-corte-Pixel-7-·-Edge\\attachments\\cp629-guardado-044cd2b3370255f2ca8d0d511362ee82d9043bf5.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-ae25d182edea370e985d",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-630 · los cortes inválidos se avisan junto al campo y no se guardan",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2411,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:10.142Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-cda5f606c0f85150aa49",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-631 · acortar la primera cápsula ajusta la vecina (DEF-111)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3997,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:12.556Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-ajustada",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-631-·-aco-bc930-a-ajusta-la-vecina-DEF-111--Pixel-7-·-Edge\\attachments\\cp631-vecina-ajustada-64d965f67a565e93bfe3c2913733c79ae6e0bee8.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-9bd14ce0312e67cbb3b5",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3183,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:16.557Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-invalida",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-631-·-si--2f1c8-min-se-avisa-y-no-se-guarda-Pixel-7-·-Edge\\attachments\\cp631-vecina-invalida-07c381d990a30f83d8876528b2a35dee8a4f944a.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-a7f01a878a74259938ab",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3203,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:19.742Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-mitad-frase",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-625-·-un--486ae-n-un-mensaje-claro-DEF-114--Pixel-7-·-Edge\\attachments\\cp625-mitad-frase-c5f6925f37930ade9c0fd8b0f6d2f628cf4a8223.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-8a4883fe9b160f86929d",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2399,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:22.948Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-generar-rechazado",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-625-·-si--8ad73--y-pide-reintentar-DEF-114--Pixel-7-·-Edge\\attachments\\cp625-generar-rechazado-1229f602b54327d5d790d5e3aa02c6f5ce85a7f9.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-8507b5e14d511e93bfa0",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5870,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:22:359",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                      "column": 359,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m \u001b[36mconst\u001b[39m antigua \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m p \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(p\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m\"update capsulas set contenido=jsonb_set(contenido,'{finSeg}','270') where capacitacion_id=$1 and orden=1\"\u001b[39m\u001b[33m,\u001b[39m [x\u001b[33m.\u001b[39mc])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m\"update capsulas set contenido=jsonb_set(contenido,'{inicioSeg}','270') where capacitacion_id=$1 and orden=2\"\u001b[39m\u001b[33m,\u001b[39m [x\u001b[33m.\u001b[39mc])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/^Cápsulas/\u001b[39m })\u001b[33m.\u001b[39mwaitFor()\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m x }\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m curso({ dur\u001b[33m:\u001b[39m \u001b[35m540\u001b[39m })\u001b[33m,\u001b[39m malo \u001b[33m=\u001b[39m { capsulas\u001b[33m:\u001b[39m [capsula(\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m)\u001b[33m,\u001b[39m capsula(\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)] }\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guion(malo\u001b[33m,\u001b[39m malo)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Vuelve a intentarlo/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-generar-rechazado'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([]) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m antigua(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'8:40'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-editar-otro-borde'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m])\u001b[33m.\u001b[39mtoEqual([\u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m520\u001b[39m]) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m antigua(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'input'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mfill(\u001b[32m'Título nuevo'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-editar-titulo'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m]\u001b[33m.\u001b[39mtitulo)\u001b[33m.\u001b[39mtoBe(\u001b[32m'Título nuevo'\u001b[39m) })\n \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m antes \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m av \u001b[33m=\u001b[39m d\u001b[33m.\u001b[39mgetByText(\u001b[35m/debe conservar su pregunta de control/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(av)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m av\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'mensaje'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m av\u001b[33m.\u001b[39minnerText())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-aviso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Desanclar/\u001b[39m }))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m]])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual(antes) })\n \u001b[90m 25 |\u001b[39m test(\u001b[32m'CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'4:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cápsula actualizada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m q \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect(c\u001b[33m.\u001b[39mmap(y \u001b[33m=>\u001b[39m q\u001b[33m.\u001b[39mfilter(z \u001b[33m=>\u001b[39m z\u001b[33m.\u001b[39mcapsula_id \u001b[33m===\u001b[39m y\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mlength))\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m]) })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                        "column": 359,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  20 | const antigua = async p => { const x = await generada(p, 540, 0, 280, 540); await sql(\"update capsulas set contenido=jsonb_set(contenido,'{finSeg}','270') where capacitacion_id=$1 and orden=1\", [x.c]); await sql(\"update capsulas set contenido=jsonb_set(contenido,'{inicioSeg}','270') where capacitacion_id=$1 and orden=2\", [x.c]); await p.reload(); await p.getByRole('heading', { name: /^Cápsulas/ }).waitFor(); return x }\n  21 | test('CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)', async ({ page }, t) => { const x = await curso({ dur: 540 }), malo = { capsulas: [capsula(1, 0, 270), capsula(2, 270, 540)] }; await guion(malo, malo); await abrir(page, x); await boton(page).click(); await expect(page.getByText(/Vuelve a intentarlo/).first()).toBeVisible(); await foto(page, t, 'cp625-generar-rechazado'); expect(await capsulas(x.c)).toEqual([]) })\n> 22 | test('CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)', async ({ page }, t) => { const x = await antigua(page); const d = await editar(page, 2); await d.getByLabel('Fin').fill('8:40'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-editar-otro-borde'); expect((await tramos(x.c))[1]).toEqual([270, 520]) })\n     |                                                                                                                                                                                                                                                                                                                                                                       ^\n  23 | test('CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)', async ({ page }, t) => { const x = await antigua(page); const d = await editar(page, 2); await d.locator('input').first().fill('Título nuevo'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-editar-titulo'); expect((await capsulas(x.c))[1].titulo).toBe('Título nuevo') })\n  24 | test('CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)', async ({ page }, t) => { const x = await generada(page, 480, 0, 240, 480); const antes = await preguntas(x.c), d = await editar(page, 1); await d.getByLabel('Fin').fill('3:00'); await guardar(d); const av = d.getByText(/debe conservar su pregunta de control/).first(); await expect(av).toBeVisible(); await av.scrollIntoViewIfNeeded(); await nota(t, 'mensaje', await av.innerText()); await foto(page, t, 'cp632-aviso'); await expect(d.getByRole('button', { name: /Desanclar/ })).toHaveCount(0); expect(await tramos(x.c)).toEqual([[0, 240], [240, 480]]); expect(await preguntas(x.c)).toEqual(antes) })\n  25 | test('CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); await d.getByLabel('Fin').fill('4:00'); await guardar(d); await expect(page.getByText('Cápsula actualizada')).toBeVisible(); const c = await capsulas(x.c), q = await preguntas(x.c); expect(c.map(y => q.filter(z => z.capsula_id === y.id).length)).toEqual([1, 1]) })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:22:359"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:25.352Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-editar-otro-borde",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-625-·-una-7ce99-r-en-su-otro-borde-DEF-114--Pixel-7-·-Edge\\attachments\\cp625-editar-otro-borde-869ef0b70aff5a0b323a8871a7c8dae7c0488f2e.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-625-·-una-7ce99-r-en-su-otro-borde-DEF-114--Pixel-7-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                    "column": 359,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-68fa641f51ee1a1652e5",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6020,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Título nuevo\"\u001b[39m\nReceived: \u001b[31m\"Parte 2: trabajo en altura\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Título nuevo\"\u001b[39m\nReceived: \u001b[31m\"Parte 2: trabajo en altura\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:23:383",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                      "column": 383,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m curso({ dur\u001b[33m:\u001b[39m \u001b[35m540\u001b[39m })\u001b[33m,\u001b[39m malo \u001b[33m=\u001b[39m { capsulas\u001b[33m:\u001b[39m [capsula(\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m)\u001b[33m,\u001b[39m capsula(\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)] }\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guion(malo\u001b[33m,\u001b[39m malo)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Vuelve a intentarlo/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-generar-rechazado'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([]) })\n \u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m antigua(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'8:40'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-editar-otro-borde'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m])\u001b[33m.\u001b[39mtoEqual([\u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m520\u001b[39m]) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m antigua(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'input'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mfill(\u001b[32m'Título nuevo'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-editar-titulo'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m]\u001b[33m.\u001b[39mtitulo)\u001b[33m.\u001b[39mtoBe(\u001b[32m'Título nuevo'\u001b[39m) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m antes \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m av \u001b[33m=\u001b[39m d\u001b[33m.\u001b[39mgetByText(\u001b[35m/debe conservar su pregunta de control/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(av)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m av\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'mensaje'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m av\u001b[33m.\u001b[39minnerText())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-aviso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Desanclar/\u001b[39m }))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m]])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual(antes) })\n \u001b[90m 25 |\u001b[39m test(\u001b[32m'CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'4:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cápsula actualizada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m q \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect(c\u001b[33m.\u001b[39mmap(y \u001b[33m=>\u001b[39m q\u001b[33m.\u001b[39mfilter(z \u001b[33m=>\u001b[39m z\u001b[33m.\u001b[39mcapsula_id \u001b[33m===\u001b[39m y\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mlength))\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m]) })\n \u001b[90m 26 |\u001b[39m test(\u001b[32m'CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m rot \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'label'\u001b[39m)\u001b[33m.\u001b[39mallInnerTexts()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'rótulos'\u001b[39m\u001b[33m,\u001b[39m rot)\u001b[33m;\u001b[39m expect(rot\u001b[33m.\u001b[39msome(y \u001b[33m=>\u001b[39m \u001b[35m/^Resumen/\u001b[39m\u001b[33m.\u001b[39mtest(y\u001b[33m.\u001b[39mtrim())))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m expect(rot\u001b[33m.\u001b[39msome(y \u001b[33m=>\u001b[39m \u001b[35m/opcional/i\u001b[39m\u001b[33m.\u001b[39mtest(y)))\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'#capsula-descripcion'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[35m/Escribe un resumen/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-resumen'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBeTruthy() })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                        "column": 383,
+                        "line": 23
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Título nuevo\"\u001b[39m\nReceived: \u001b[31m\"Parte 2: trabajo en altura\"\u001b[39m\n\n  21 | test('CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)', async ({ page }, t) => { const x = await curso({ dur: 540 }), malo = { capsulas: [capsula(1, 0, 270), capsula(2, 270, 540)] }; await guion(malo, malo); await abrir(page, x); await boton(page).click(); await expect(page.getByText(/Vuelve a intentarlo/).first()).toBeVisible(); await foto(page, t, 'cp625-generar-rechazado'); expect(await capsulas(x.c)).toEqual([]) })\n  22 | test('CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)', async ({ page }, t) => { const x = await antigua(page); const d = await editar(page, 2); await d.getByLabel('Fin').fill('8:40'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-editar-otro-borde'); expect((await tramos(x.c))[1]).toEqual([270, 520]) })\n> 23 | test('CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)', async ({ page }, t) => { const x = await antigua(page); const d = await editar(page, 2); await d.locator('input').first().fill('Título nuevo'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-editar-titulo'); expect((await capsulas(x.c))[1].titulo).toBe('Título nuevo') })\n     |                                                                                                                                                                                                                                                                                                                                                                                               ^\n  24 | test('CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)', async ({ page }, t) => { const x = await generada(page, 480, 0, 240, 480); const antes = await preguntas(x.c), d = await editar(page, 1); await d.getByLabel('Fin').fill('3:00'); await guardar(d); const av = d.getByText(/debe conservar su pregunta de control/).first(); await expect(av).toBeVisible(); await av.scrollIntoViewIfNeeded(); await nota(t, 'mensaje', await av.innerText()); await foto(page, t, 'cp632-aviso'); await expect(d.getByRole('button', { name: /Desanclar/ })).toHaveCount(0); expect(await tramos(x.c)).toEqual([[0, 240], [240, 480]]); expect(await preguntas(x.c)).toEqual(antes) })\n  25 | test('CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); await d.getByLabel('Fin').fill('4:00'); await guardar(d); await expect(page.getByText('Cápsula actualizada')).toBeVisible(); const c = await capsulas(x.c), q = await preguntas(x.c); expect(c.map(y => q.filter(z => z.capsula_id === y.id).length)).toEqual([1, 1]) })\n  26 | test('CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); const rot = await d.locator('label').allInnerTexts(); await nota(t, 'rótulos', rot); expect(rot.some(y => /^Resumen/.test(y.trim()))).toBe(true); expect(rot.some(y => /opcional/i.test(y))).toBe(false); await d.locator('#capsula-descripcion').fill(''); await guardar(d); await expect(d.getByText(/Escribe un resumen/)).toBeVisible(); await foto(page, t, 'cp632-resumen'); expect((await capsulas(x.c))[0].descripcion).toBeTruthy() })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:23:383"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:32.115Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-editar-titulo",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-625-·-a-u-2136b-iar-solo-el-título-DEF-114--Pixel-7-·-Edge\\attachments\\cp625-editar-titulo-0c9bddd619e9764019de8ad0f9869e7b732b762b.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-625-·-a-u-2136b-iar-solo-el-título-DEF-114--Pixel-7-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                    "column": 383,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-20bdc113f8dbce61c7a8",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4077,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:39.781Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mensaje",
+                      "contentType": "text/plain",
+                      "body": "RXN0YSBjw6Fwc3VsYSBmdWUgZ2VuZXJhZGEgeSBkZWJlIGNvbnNlcnZhciBzdSBwcmVndW50YSBkZSBjb250cm9sLiBBanVzdGEgZWwgY29ydGUgbyBtdWV2ZSBsYSBwcmVndW50YSBzaW4gZGVzYW5jbGFybGEu"
+                    },
+                    {
+                      "name": "cp632-aviso",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-632-·-si--7793e-y-dice-cómo-seguir-DEF-194--Pixel-7-·-Edge\\attachments\\cp632-aviso-1d22dc8b382d5e6d2fed51d5d10ede69d3ae618e.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-96b8b103da489bee1dc1",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2739,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:44.347Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-5269ac47860852c69347",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3144,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:47.090Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rótulos",
+                      "contentType": "text/plain",
+                      "body": "WwogIlTDrXR1bG8iLAogIlJlc3VtZW4iLAogIk1hdGVyaWFsIiwKICJJbmljaW8iLAogIkZpbiIKXQ=="
+                    },
+                    {
+                      "name": "cp632-resumen",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-632-·-el--8fb4a-»-y-es-obligatorio-DEF-113--Pixel-7-·-Edge\\attachments\\cp632-resumen-85f98f826de969ee6554717685392f67be04edd7.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-c30296302136a00799a7",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3524,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:50.237Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp633-decimales",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-633-·-un--34f10-ecimales-se-guarda-DEF-115--Pixel-7-·-Edge\\attachments\\cp633-decimales-40272db8c135b58f7e39624108e6888736fccc41.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-04624b62e2368fde4c62",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "CP-624 · un video de 5:30 explica por qué no se puede dividir",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2836,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:53.771Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp624-no-divisible",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-624-·-un--31cf0-por-qué-no-se-puede-dividir-Pixel-7-·-Edge\\attachments\\cp624-no-divisible-90e172829cf080bd48d20030fdbcf70d177ad20b.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-fe07a633a5c1d1f39694",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · sin créditos, la pantalla dice que faltan créditos (DEF-116)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3078,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:56.611Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJzdGF0dXNDb2RlIjo0MDksImVycm9yIjoiQ29uZmxpY3QiLCJjb2RpZ28iOiJMSU1JVEVfQUxDQU5aQURPIiwibWVzc2FnZSI6IlR1IGVtcHJlc2Egbm8gdGllbmUgY3LDqWRpdG9zIGRlIElBIHN1ZmljaWVudGVzOiBxdWVkYW4gMCBkZSAwIGVuIGVzdGUgcGVyaW9kbyB5IGxhIG9wZXJhY2nDs24gY3Vlc3RhIDEwMC4iLCJyZWN1cnNvIjoiQ1JFRElUT1NfSUEiLCJ1c28iOjM1MDAsImxpbWl0ZSI6MH0="
+                    },
+                    {
+                      "name": "cp635-sin-creditos",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-635-·-sin-1f2e7-ue-faltan-créditos-DEF-116--Pixel-7-·-Edge\\attachments\\cp635-sin-creditos-c7940cb36760d7edb504bb68c6ddf7fd14a5c4fe.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-657023ef0ed48788294f",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · si la IA falla, el mensaje dice qué hacer y se puede reintentar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2435,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:59:59.694Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-fallo-ia",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-635-·-si--483e5-hacer-y-se-puede-reintentar-Pixel-7-·-Edge\\attachments\\cp635-fallo-ia-9898d11291db926ce556ec75971c941e288c9e43.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-01d1a840c98ac6f29d3c",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · sin transcripción (PROCESANDO), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2272,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:00:02.133Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-procesando",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-635-·-sin-b0500-ice-su-estado-real-DEF-117--Pixel-7-·-Edge\\attachments\\cp635-transcripcion-procesando-1e4e2db6bc41668e4bad26ee9af76aa4e61b8773.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-d09cb0ef00bb5dcf45e6",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · sin transcripción (ERROR), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2213,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:00:04.408Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-635-·-sin-55873-ice-su-estado-real-DEF-117--Pixel-7-·-Edge\\attachments\\cp635-transcripcion-error-000ee73befd6c1df0066cd59ae4b4447a6fd7731.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-a38d88cd06c75d4aec12",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · sin transcripción (NO_APLICA), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2242,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:00:06.624Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-sin",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-635-·-sin-d0843-ice-su-estado-real-DEF-117--Pixel-7-·-Edge\\attachments\\cp635-transcripcion-sin-7d3ce12ecb13b915eb12a00b5734ef6179f344e0.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-6979445cf27d59b0d77a",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · el editor se usa con teclado y no se desborda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2048,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:00:08.869Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-6dca66f23ae7a0b1251d",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · la duración del editor se muestra en m:ss y no contradice el error (DEF-118)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3075,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:00:10.921Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "duración mostrada para 2:45",
+                      "contentType": "text/plain",
+                      "body": "RHVyYWNpw7NuOiAyOjQ1IMK3IFZpZGVvIGRlIDk6MDA="
+                    },
+                    {
+                      "name": "cp635-duracion",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-635-·-la--263db-ontradice-el-error-DEF-118--Pixel-7-·-Edge\\attachments\\cp635-duracion-9ec14e39fbbc12349b30555add508b5209ed6b49.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-5e86aec1eb8edeae39ed",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · contraste del recorrido y del editor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3693,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:00:13.999Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-contraste",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-635-·-contraste-del-recorrido-y-del-editor-Pixel-7-·-Edge\\attachments\\cp635-contraste-a0d4e0d5d90f9fd884e5222cf6fa9f5ca3b1c583.png"
+                    },
+                    {
+                      "name": "textos bajo AA",
+                      "contentType": "text/plain",
+                      "body": "ewogInJlY29ycmlkbyI6IFtdLAogImVkaXRvciI6IFtdCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-8fda0bfe70acec622c58",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "CP-1017 · con la pregunta en 4:20 y el corte movido a 4:00, el trabajador termina la cápsula 1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 19128,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:63:654",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                      "column": 654,
+                      "line": 63
+                    },
+                    "snippet": " \u001b[90m 61 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/trabajador/capacitaciones/${x.c}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/^(Empezar|Comenzar|Continuar|Iniciar|Abrir|Ver)/\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m v \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'video'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(v)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForFunction(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mquerySelector(\u001b[32m'video'\u001b[39m)\u001b[33m?.\u001b[39mreadyState \u001b[33m>=\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m { x\u001b[33m,\u001b[39m c1\u001b[33m,\u001b[39m v }\n \u001b[90m 62 |\u001b[39m }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 63 |\u001b[39m test(\u001b[32m'CP-1017 · con la pregunta en 4:20 y el corte movido a 4:00, el trabajador termina la cápsula 1'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { test\u001b[33m.\u001b[39msetTimeout(\u001b[35m90000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m { x\u001b[33m,\u001b[39m c1\u001b[33m,\u001b[39m v } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m recorrido(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[35m260\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'fuera'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mevaluate(e \u001b[33m=>\u001b[39m { e\u001b[33m.\u001b[39mmuted \u001b[33m=\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mplay() })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m12000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp1017-fuera-trabajador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'segundo del video'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mevaluate(e \u001b[33m=>\u001b[39m ({ segundo\u001b[33m:\u001b[39m e\u001b[33m.\u001b[39mcurrentTime\u001b[33m,\u001b[39m pausado\u001b[33m:\u001b[39m e\u001b[33m.\u001b[39mpaused })))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m [f] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m'select segundo_maximo, completada_en is not null completa from avances_capsula where capsula_id=$1'\u001b[39m\u001b[33m,\u001b[39m [c1\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'avance guardado'\u001b[39m\u001b[33m,\u001b[39m f)\u001b[33m;\u001b[39m expect(f\u001b[33m.\u001b[39mcompleta)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 64 |\u001b[39m test(\u001b[32m'CP-1017 · control: con la pregunta dentro (3:55), responde y termina la cápsula 1'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { test\u001b[33m.\u001b[39msetTimeout(\u001b[35m90000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m { c1\u001b[33m,\u001b[39m v } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m recorrido(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[35m236\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'dentro'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mevaluate(e \u001b[33m=>\u001b[39m { e\u001b[33m.\u001b[39mmuted \u001b[33m=\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mplay() })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Responder'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(r)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m sql(\u001b[32m'select opciones from preguntas where capsula_id=$1'\u001b[39m\u001b[33m,\u001b[39m [c1\u001b[33m.\u001b[39mid]))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(q\u001b[33m.\u001b[39mopciones\u001b[33m.\u001b[39mfind(o \u001b[33m=>\u001b[39m o\u001b[33m.\u001b[39mcorrecta)\u001b[33m.\u001b[39mtexto\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Continuar/\u001b[39m })\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mclick({ timeout\u001b[33m:\u001b[39m \u001b[35m5000\u001b[39m })\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m9000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp1017-dentro-trabajador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m [f] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m'select segundo_maximo, completada_en is not null completa from avances_capsula where capsula_id=$1'\u001b[39m\u001b[33m,\u001b[39m [c1\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'avance guardado'\u001b[39m\u001b[33m,\u001b[39m f)\u001b[33m;\u001b[39m expect(f\u001b[33m.\u001b[39mcompleta)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m) })\n \u001b[90m 65 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                        "column": 654,
+                        "line": 63
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  61 |   await page.goto(`/trabajador/capacitaciones/${x.c}`); await page.getByRole('button', { name: /^(Empezar|Comenzar|Continuar|Iniciar|Abrir|Ver)/ }).first().click(); const v = page.locator('video'); await expect(v).toBeVisible({ timeout: 15000 }); await page.waitForFunction(() => document.querySelector('video')?.readyState >= 2, null, { timeout: 15000 }); return { x, c1, v }\n  62 | }\n> 63 | test('CP-1017 · con la pregunta en 4:20 y el corte movido a 4:00, el trabajador termina la cápsula 1', async ({ page }, t) => { test.setTimeout(90000); const { x, c1, v } = await recorrido(page, t, 260, 'fuera'); await v.evaluate(e => { e.muted = true; return e.play() }); await page.waitForTimeout(12000); await foto(page, t, 'cp1017-fuera-trabajador'); await nota(t, 'segundo del video', await v.evaluate(e => ({ segundo: e.currentTime, pausado: e.paused }))); const [f] = await sql('select segundo_maximo, completada_en is not null completa from avances_capsula where capsula_id=$1', [c1.id]); await nota(t, 'avance guardado', f); expect(f.completa).toBe(true) })\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^\n  64 | test('CP-1017 · control: con la pregunta dentro (3:55), responde y termina la cápsula 1', async ({ page }, t) => { test.setTimeout(90000); const { c1, v } = await recorrido(page, t, 236, 'dentro'); await v.evaluate(e => { e.muted = true; return e.play() }); const r = page.getByRole('button', { name: 'Responder' }); await expect(r).toBeVisible({ timeout: 15000 }); const q = (await sql('select opciones from preguntas where capsula_id=$1', [c1.id]))[0]; await page.getByText(q.opciones.find(o => o.correcta).texto, { exact: true }).click(); await r.click(); await page.getByRole('button', { name: /Continuar/ }).last().click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(9000); await foto(page, t, 'cp1017-dentro-trabajador'); const [f] = await sql('select segundo_maximo, completada_en is not null completa from avances_capsula where capsula_id=$1', [c1.id]); await nota(t, 'avance guardado', f); expect(f.completa).toBe(true) })\n  65 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:63:654"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:00:17.694Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp1017-fuera-editor",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-1017-·-co-498e2-ajador-termina-la-cápsula-1-Pixel-7-·-Edge\\attachments\\cp1017-fuera-editor-0c326c4cb8c0f76b4202fb6f346c38be21b1e800.png"
+                    },
+                    {
+                      "name": "cp1017-fuera-trabajador",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-1017-·-co-498e2-ajador-termina-la-cápsula-1-Pixel-7-·-Edge\\attachments\\cp1017-fuera-trabajador-c029e0578ae1cf3126a1cd1d55014eb5093d649b.png"
+                    },
+                    {
+                      "name": "segundo del video",
+                      "contentType": "text/plain",
+                      "body": "ewogInNlZ3VuZG8iOiAyNDAsCiAicGF1c2FkbyI6IHRydWUKfQ=="
+                    },
+                    {
+                      "name": "avance guardado",
+                      "contentType": "text/plain",
+                      "body": "ewogInNlZ3VuZG9fbWF4aW1vIjogMjQwLAogImNvbXBsZXRhIjogZmFsc2UKfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-1017-·-co-498e2-ajador-termina-la-cápsula-1-Pixel-7-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                    "column": 654,
+                    "line": 63
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-c0d3d5dc63be58db50fe",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "CP-1017 · control: con la pregunta dentro (3:55), responde y termina la cápsula 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20249,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:00:49.743Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp1017-dentro-editor",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-1017-·-co-f419e-onde-y-termina-la-cápsula-1-Pixel-7-·-Edge\\attachments\\cp1017-dentro-editor-96d768997b63136b22a73003d393e915820b08df.png"
+                    },
+                    {
+                      "name": "cp1017-dentro-trabajador",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\426080282338\\scratchpad\\pw-pixel\\qa_hu24_r3_ui-CP-1017-·-co-f419e-onde-y-termina-la-cápsula-1-Pixel-7-·-Edge\\attachments\\cp1017-dentro-trabajador-1987b8c33746ab54796975e86286246ace46bba6.png"
+                    },
+                    {
+                      "name": "avance guardado",
+                      "contentType": "text/plain",
+                      "body": "ewogInNlZ3VuZG9fbWF4aW1vIjogMjQwLAogImNvbXBsZXRhIjogdHJ1ZQp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-34d82b1d2522e1ae1aba",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 64,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T15:59:00.203Z",
+    "duration": 131542.81900000002,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

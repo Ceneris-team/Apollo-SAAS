@@ -1,0 +1,1243 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa_hu24_ui.config.cjs",
+      "--project=Laptop · Edge"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r3_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7 · Edge",
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r3_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r3_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3",
+        "testIgnore": [],
+        "testMatch": "qa_hu24_r3_ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "baseURL": "http://localhost:8641",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop · Edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU24/R3-1dd323e/playwright-html-laptop",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU24/R3-1dd323e/playwright-resultados-laptop.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu24_r3_ui.spec.cjs",
+      "file": "qa_hu24_r3_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-620 · generar desde la pantalla muestra las cápsulas en orden",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4854,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:56:41.146Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp620-generando",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-620-·-gen-c25f9-estra-las-cápsulas-en-orden-Laptop-·-Edge\\attachments\\cp620-generando-0ce7cd219ce95686b057c974fda93b40013c202f.png"
+                    },
+                    {
+                      "name": "cp620-generadas",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-620-·-gen-c25f9-estra-las-cápsulas-en-orden-Laptop-·-Edge\\attachments\\cp620-generadas-e6470668e2615989afd476a483ee7d40b8bdecfd.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-bdc12635c068272df0ae",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-629 · mover el fin, guardar y recargar conserva el corte",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4416,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:56:46.573Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp629-guardado",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-629-·-mov-b45d8--recargar-conserva-el-corte-Laptop-·-Edge\\attachments\\cp629-guardado-8dfe6e29abf80992ed96b48a8aeca753196b16f1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-c5d68a9202eb2755de9c",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-630 · los cortes inválidos se avisan junto al campo y no se guardan",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3009,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:56:50.993Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-a2b548daef3a6d3a0a50",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-631 · acortar la primera cápsula ajusta la vecina (DEF-111)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4439,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:56:54.005Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-ajustada",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-631-·-aco-bc930-a-ajusta-la-vecina-DEF-111--Laptop-·-Edge\\attachments\\cp631-vecina-ajustada-a351ec7cd24ddcf7899c6eeb15eb7410c828434a.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-97a5816ac833f4f222f8",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3654,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:56:58.447Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-invalida",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-631-·-si--2f1c8-min-se-avisa-y-no-se-guarda-Laptop-·-Edge\\attachments\\cp631-vecina-invalida-6257ad9144de8960cd9af4985a932f89ad417dd7.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-3f869e6e08ef48b02705",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3075,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:02.105Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-mitad-frase",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-625-·-un--486ae-n-un-mensaje-claro-DEF-114--Laptop-·-Edge\\attachments\\cp625-mitad-frase-f4ec093417f7757ca92cdfaf1ceec0af30c13ef4.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-8a1fd46cf0c506c7d107",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2378,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:05.183Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-generar-rechazado",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-625-·-si--8ad73--y-pide-reintentar-DEF-114--Laptop-·-Edge\\attachments\\cp625-generar-rechazado-f4d5f8afa05de67ed68dec2ff0e1559ccef44070.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-96177e6f327094d78fa2",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5045,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:22:359",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                      "column": 359,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m \u001b[36mconst\u001b[39m antigua \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m p \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(p\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m\"update capsulas set contenido=jsonb_set(contenido,'{finSeg}','270') where capacitacion_id=$1 and orden=1\"\u001b[39m\u001b[33m,\u001b[39m [x\u001b[33m.\u001b[39mc])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m\"update capsulas set contenido=jsonb_set(contenido,'{inicioSeg}','270') where capacitacion_id=$1 and orden=2\"\u001b[39m\u001b[33m,\u001b[39m [x\u001b[33m.\u001b[39mc])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/^Cápsulas/\u001b[39m })\u001b[33m.\u001b[39mwaitFor()\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m x }\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m curso({ dur\u001b[33m:\u001b[39m \u001b[35m540\u001b[39m })\u001b[33m,\u001b[39m malo \u001b[33m=\u001b[39m { capsulas\u001b[33m:\u001b[39m [capsula(\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m)\u001b[33m,\u001b[39m capsula(\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)] }\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guion(malo\u001b[33m,\u001b[39m malo)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Vuelve a intentarlo/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-generar-rechazado'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([]) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m antigua(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'8:40'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-editar-otro-borde'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m])\u001b[33m.\u001b[39mtoEqual([\u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m520\u001b[39m]) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m antigua(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'input'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mfill(\u001b[32m'Título nuevo'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-editar-titulo'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m]\u001b[33m.\u001b[39mtitulo)\u001b[33m.\u001b[39mtoBe(\u001b[32m'Título nuevo'\u001b[39m) })\n \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m antes \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m av \u001b[33m=\u001b[39m d\u001b[33m.\u001b[39mgetByText(\u001b[35m/debe conservar su pregunta de control/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(av)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m av\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'mensaje'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m av\u001b[33m.\u001b[39minnerText())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-aviso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Desanclar/\u001b[39m }))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m]])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual(antes) })\n \u001b[90m 25 |\u001b[39m test(\u001b[32m'CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'4:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cápsula actualizada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m q \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect(c\u001b[33m.\u001b[39mmap(y \u001b[33m=>\u001b[39m q\u001b[33m.\u001b[39mfilter(z \u001b[33m=>\u001b[39m z\u001b[33m.\u001b[39mcapsula_id \u001b[33m===\u001b[39m y\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mlength))\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m]) })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                        "column": 359,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  20 | const antigua = async p => { const x = await generada(p, 540, 0, 280, 540); await sql(\"update capsulas set contenido=jsonb_set(contenido,'{finSeg}','270') where capacitacion_id=$1 and orden=1\", [x.c]); await sql(\"update capsulas set contenido=jsonb_set(contenido,'{inicioSeg}','270') where capacitacion_id=$1 and orden=2\", [x.c]); await p.reload(); await p.getByRole('heading', { name: /^Cápsulas/ }).waitFor(); return x }\n  21 | test('CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)', async ({ page }, t) => { const x = await curso({ dur: 540 }), malo = { capsulas: [capsula(1, 0, 270), capsula(2, 270, 540)] }; await guion(malo, malo); await abrir(page, x); await boton(page).click(); await expect(page.getByText(/Vuelve a intentarlo/).first()).toBeVisible(); await foto(page, t, 'cp625-generar-rechazado'); expect(await capsulas(x.c)).toEqual([]) })\n> 22 | test('CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)', async ({ page }, t) => { const x = await antigua(page); const d = await editar(page, 2); await d.getByLabel('Fin').fill('8:40'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-editar-otro-borde'); expect((await tramos(x.c))[1]).toEqual([270, 520]) })\n     |                                                                                                                                                                                                                                                                                                                                                                       ^\n  23 | test('CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)', async ({ page }, t) => { const x = await antigua(page); const d = await editar(page, 2); await d.locator('input').first().fill('Título nuevo'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-editar-titulo'); expect((await capsulas(x.c))[1].titulo).toBe('Título nuevo') })\n  24 | test('CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)', async ({ page }, t) => { const x = await generada(page, 480, 0, 240, 480); const antes = await preguntas(x.c), d = await editar(page, 1); await d.getByLabel('Fin').fill('3:00'); await guardar(d); const av = d.getByText(/debe conservar su pregunta de control/).first(); await expect(av).toBeVisible(); await av.scrollIntoViewIfNeeded(); await nota(t, 'mensaje', await av.innerText()); await foto(page, t, 'cp632-aviso'); await expect(d.getByRole('button', { name: /Desanclar/ })).toHaveCount(0); expect(await tramos(x.c)).toEqual([[0, 240], [240, 480]]); expect(await preguntas(x.c)).toEqual(antes) })\n  25 | test('CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); await d.getByLabel('Fin').fill('4:00'); await guardar(d); await expect(page.getByText('Cápsula actualizada')).toBeVisible(); const c = await capsulas(x.c), q = await preguntas(x.c); expect(c.map(y => q.filter(z => z.capsula_id === y.id).length)).toEqual([1, 1]) })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:22:359"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:07.563Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-editar-otro-borde",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-625-·-una-7ce99-r-en-su-otro-borde-DEF-114--Laptop-·-Edge\\attachments\\cp625-editar-otro-borde-e87f1bbf0a84c43f06d83a71f73bdd3bb56a8353.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-625-·-una-7ce99-r-en-su-otro-borde-DEF-114--Laptop-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                    "column": 359,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-fd9321056a28cdcfe392",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5375,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Título nuevo\"\u001b[39m\nReceived: \u001b[31m\"Parte 2: trabajo en altura\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Título nuevo\"\u001b[39m\nReceived: \u001b[31m\"Parte 2: trabajo en altura\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:23:383",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                      "column": 383,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m curso({ dur\u001b[33m:\u001b[39m \u001b[35m540\u001b[39m })\u001b[33m,\u001b[39m malo \u001b[33m=\u001b[39m { capsulas\u001b[33m:\u001b[39m [capsula(\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m)\u001b[33m,\u001b[39m capsula(\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)] }\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guion(malo\u001b[33m,\u001b[39m malo)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Vuelve a intentarlo/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-generar-rechazado'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([]) })\n \u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m antigua(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'8:40'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-editar-otro-borde'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m])\u001b[33m.\u001b[39mtoEqual([\u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m520\u001b[39m]) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m antigua(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'input'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mfill(\u001b[32m'Título nuevo'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-editar-titulo'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m]\u001b[33m.\u001b[39mtitulo)\u001b[33m.\u001b[39mtoBe(\u001b[32m'Título nuevo'\u001b[39m) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m antes \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m av \u001b[33m=\u001b[39m d\u001b[33m.\u001b[39mgetByText(\u001b[35m/debe conservar su pregunta de control/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(av)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m av\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'mensaje'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m av\u001b[33m.\u001b[39minnerText())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-aviso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Desanclar/\u001b[39m }))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m]])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual(antes) })\n \u001b[90m 25 |\u001b[39m test(\u001b[32m'CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'4:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cápsula actualizada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m q \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect(c\u001b[33m.\u001b[39mmap(y \u001b[33m=>\u001b[39m q\u001b[33m.\u001b[39mfilter(z \u001b[33m=>\u001b[39m z\u001b[33m.\u001b[39mcapsula_id \u001b[33m===\u001b[39m y\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mlength))\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m]) })\n \u001b[90m 26 |\u001b[39m test(\u001b[32m'CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m rot \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'label'\u001b[39m)\u001b[33m.\u001b[39mallInnerTexts()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'rótulos'\u001b[39m\u001b[33m,\u001b[39m rot)\u001b[33m;\u001b[39m expect(rot\u001b[33m.\u001b[39msome(y \u001b[33m=>\u001b[39m \u001b[35m/^Resumen/\u001b[39m\u001b[33m.\u001b[39mtest(y\u001b[33m.\u001b[39mtrim())))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m expect(rot\u001b[33m.\u001b[39msome(y \u001b[33m=>\u001b[39m \u001b[35m/opcional/i\u001b[39m\u001b[33m.\u001b[39mtest(y)))\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'#capsula-descripcion'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[35m/Escribe un resumen/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-resumen'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBeTruthy() })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                        "column": 383,
+                        "line": 23
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Título nuevo\"\u001b[39m\nReceived: \u001b[31m\"Parte 2: trabajo en altura\"\u001b[39m\n\n  21 | test('CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)', async ({ page }, t) => { const x = await curso({ dur: 540 }), malo = { capsulas: [capsula(1, 0, 270), capsula(2, 270, 540)] }; await guion(malo, malo); await abrir(page, x); await boton(page).click(); await expect(page.getByText(/Vuelve a intentarlo/).first()).toBeVisible(); await foto(page, t, 'cp625-generar-rechazado'); expect(await capsulas(x.c)).toEqual([]) })\n  22 | test('CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)', async ({ page }, t) => { const x = await antigua(page); const d = await editar(page, 2); await d.getByLabel('Fin').fill('8:40'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-editar-otro-borde'); expect((await tramos(x.c))[1]).toEqual([270, 520]) })\n> 23 | test('CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)', async ({ page }, t) => { const x = await antigua(page); const d = await editar(page, 2); await d.locator('input').first().fill('Título nuevo'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-editar-titulo'); expect((await capsulas(x.c))[1].titulo).toBe('Título nuevo') })\n     |                                                                                                                                                                                                                                                                                                                                                                                               ^\n  24 | test('CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)', async ({ page }, t) => { const x = await generada(page, 480, 0, 240, 480); const antes = await preguntas(x.c), d = await editar(page, 1); await d.getByLabel('Fin').fill('3:00'); await guardar(d); const av = d.getByText(/debe conservar su pregunta de control/).first(); await expect(av).toBeVisible(); await av.scrollIntoViewIfNeeded(); await nota(t, 'mensaje', await av.innerText()); await foto(page, t, 'cp632-aviso'); await expect(d.getByRole('button', { name: /Desanclar/ })).toHaveCount(0); expect(await tramos(x.c)).toEqual([[0, 240], [240, 480]]); expect(await preguntas(x.c)).toEqual(antes) })\n  25 | test('CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); await d.getByLabel('Fin').fill('4:00'); await guardar(d); await expect(page.getByText('Cápsula actualizada')).toBeVisible(); const c = await capsulas(x.c), q = await preguntas(x.c); expect(c.map(y => q.filter(z => z.capsula_id === y.id).length)).toEqual([1, 1]) })\n  26 | test('CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); const rot = await d.locator('label').allInnerTexts(); await nota(t, 'rótulos', rot); expect(rot.some(y => /^Resumen/.test(y.trim()))).toBe(true); expect(rot.some(y => /opcional/i.test(y))).toBe(false); await d.locator('#capsula-descripcion').fill(''); await guardar(d); await expect(d.getByText(/Escribe un resumen/)).toBeVisible(); await foto(page, t, 'cp632-resumen'); expect((await capsulas(x.c))[0].descripcion).toBeTruthy() })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:23:383"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:16.630Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-editar-titulo",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-625-·-a-u-2136b-iar-solo-el-título-DEF-114--Laptop-·-Edge\\attachments\\cp625-editar-titulo-a435a714f5f6e630ea3af3c251763a4cadf404c4.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-625-·-a-u-2136b-iar-solo-el-título-DEF-114--Laptop-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                    "column": 383,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-f4fa9a64ae6dad7aa465",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3203,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:23.302Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mensaje",
+                      "contentType": "text/plain",
+                      "body": "RXN0YSBjw6Fwc3VsYSBmdWUgZ2VuZXJhZGEgeSBkZWJlIGNvbnNlcnZhciBzdSBwcmVndW50YSBkZSBjb250cm9sLiBBanVzdGEgZWwgY29ydGUgbyBtdWV2ZSBsYSBwcmVndW50YSBzaW4gZGVzYW5jbGFybGEu"
+                    },
+                    {
+                      "name": "cp632-aviso",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-632-·-si--7793e-y-dice-cómo-seguir-DEF-194--Laptop-·-Edge\\attachments\\cp632-aviso-8174d234839b629cc3528d22a5947e56e275f193.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-74f6f708c40cfb73328b",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1833,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:26.850Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-14cade8f4367aa6084c9",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3581,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:28.687Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rótulos",
+                      "contentType": "text/plain",
+                      "body": "WwogIlTDrXR1bG8iLAogIlJlc3VtZW4iLAogIk1hdGVyaWFsIiwKICJJbmljaW8iLAogIkZpbiIKXQ=="
+                    },
+                    {
+                      "name": "cp632-resumen",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-632-·-el--8fb4a-»-y-es-obligatorio-DEF-113--Laptop-·-Edge\\attachments\\cp632-resumen-cb06334603271b797a8877c05f40062543b3e3de.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-c9a9152975ae2497662c",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3397,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:32.273Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp633-decimales",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-633-·-un--34f10-ecimales-se-guarda-DEF-115--Laptop-·-Edge\\attachments\\cp633-decimales-dc976c187ecff32ec697c21dcdfd28d76f8b6032.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-9058ba606904b6cab52d",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "CP-624 · un video de 5:30 explica por qué no se puede dividir",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2390,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:35.675Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp624-no-divisible",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-624-·-un--31cf0-por-qué-no-se-puede-dividir-Laptop-·-Edge\\attachments\\cp624-no-divisible-8280b33e699c91e54695fb9f1c89f407101e1a22.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-cf6b0608222be800ca66",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · sin créditos, la pantalla dice que faltan créditos (DEF-116)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2321,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:38.067Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJzdGF0dXNDb2RlIjo0MDksImVycm9yIjoiQ29uZmxpY3QiLCJjb2RpZ28iOiJMSU1JVEVfQUxDQU5aQURPIiwibWVzc2FnZSI6IlR1IGVtcHJlc2Egbm8gdGllbmUgY3LDqWRpdG9zIGRlIElBIHN1ZmljaWVudGVzOiBxdWVkYW4gMCBkZSAwIGVuIGVzdGUgcGVyaW9kbyB5IGxhIG9wZXJhY2nDs24gY3Vlc3RhIDEwMC4iLCJyZWN1cnNvIjoiQ1JFRElUT1NfSUEiLCJ1c28iOjM2MDAsImxpbWl0ZSI6MH0="
+                    },
+                    {
+                      "name": "cp635-sin-creditos",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-635-·-sin-1f2e7-ue-faltan-créditos-DEF-116--Laptop-·-Edge\\attachments\\cp635-sin-creditos-8faa696d82c060c89f253ddafd04efdef39a552c.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-fb8e3d257365df6ad171",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · si la IA falla, el mensaje dice qué hacer y se puede reintentar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2570,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:40.391Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-fallo-ia",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-635-·-si--483e5-hacer-y-se-puede-reintentar-Laptop-·-Edge\\attachments\\cp635-fallo-ia-f7a4c940b1be8d6f2235c1a4caa257faee1863bb.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-0c9064dd968ef8af69bc",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · sin transcripción (PROCESANDO), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2274,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:42.964Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-procesando",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-635-·-sin-b0500-ice-su-estado-real-DEF-117--Laptop-·-Edge\\attachments\\cp635-transcripcion-procesando-4a483951f49f187427495f4d328a134bbe9e8387.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-4989ab1496709e85bab2",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · sin transcripción (ERROR), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:45.240Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-635-·-sin-55873-ice-su-estado-real-DEF-117--Laptop-·-Edge\\attachments\\cp635-transcripcion-error-936d41153df4087db35db7cb7890a5a987f74196.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-10350fffeba4acb5f219",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · sin transcripción (NO_APLICA), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2160,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:47.332Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-sin",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-635-·-sin-d0843-ice-su-estado-real-DEF-117--Laptop-·-Edge\\attachments\\cp635-transcripcion-sin-fcec4e562dbaa2b72059eb0299b0c805aeff5b27.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-e0f454e0beb1a28b1e7b",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · el editor se usa con teclado y no se desborda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2119,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:49.495Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-1ea03f217ca820ce09e2",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · la duración del editor se muestra en m:ss y no contradice el error (DEF-118)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3114,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:51.616Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "duración mostrada para 2:45",
+                      "contentType": "text/plain",
+                      "body": "RHVyYWNpw7NuOiAyOjQ1IMK3IFZpZGVvIGRlIDk6MDA="
+                    },
+                    {
+                      "name": "cp635-duracion",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-635-·-la--263db-ontradice-el-error-DEF-118--Laptop-·-Edge\\attachments\\cp635-duracion-70f35f3044acaf347ba302321b551c21d395fee8.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-07335caa37a24942eda9",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · contraste del recorrido y del editor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3672,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:54.733Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-contraste",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-635-·-contraste-del-recorrido-y-del-editor-Laptop-·-Edge\\attachments\\cp635-contraste-d77aa2528fbbe2f3883a22b1dd4e7567fb2f7243.png"
+                    },
+                    {
+                      "name": "textos bajo AA",
+                      "contentType": "text/plain",
+                      "body": "ewogInJlY29ycmlkbyI6IFtdLAogImVkaXRvciI6IFtdCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-aeb08092c395da56521f",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "CP-1017 · con la pregunta en 4:20 y el corte movido a 4:00, el trabajador termina la cápsula 1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17999,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:63:654",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                      "column": 654,
+                      "line": 63
+                    },
+                    "snippet": " \u001b[90m 61 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/trabajador/capacitaciones/${x.c}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/^(Empezar|Comenzar|Continuar|Iniciar|Abrir|Ver)/\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m v \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'video'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(v)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForFunction(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mquerySelector(\u001b[32m'video'\u001b[39m)\u001b[33m?.\u001b[39mreadyState \u001b[33m>=\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m { x\u001b[33m,\u001b[39m c1\u001b[33m,\u001b[39m v }\n \u001b[90m 62 |\u001b[39m }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 63 |\u001b[39m test(\u001b[32m'CP-1017 · con la pregunta en 4:20 y el corte movido a 4:00, el trabajador termina la cápsula 1'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { test\u001b[33m.\u001b[39msetTimeout(\u001b[35m90000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m { x\u001b[33m,\u001b[39m c1\u001b[33m,\u001b[39m v } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m recorrido(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[35m260\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'fuera'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mevaluate(e \u001b[33m=>\u001b[39m { e\u001b[33m.\u001b[39mmuted \u001b[33m=\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mplay() })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m12000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp1017-fuera-trabajador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'segundo del video'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mevaluate(e \u001b[33m=>\u001b[39m ({ segundo\u001b[33m:\u001b[39m e\u001b[33m.\u001b[39mcurrentTime\u001b[33m,\u001b[39m pausado\u001b[33m:\u001b[39m e\u001b[33m.\u001b[39mpaused })))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m [f] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m'select segundo_maximo, completada_en is not null completa from avances_capsula where capsula_id=$1'\u001b[39m\u001b[33m,\u001b[39m [c1\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'avance guardado'\u001b[39m\u001b[33m,\u001b[39m f)\u001b[33m;\u001b[39m expect(f\u001b[33m.\u001b[39mcompleta)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 64 |\u001b[39m test(\u001b[32m'CP-1017 · control: con la pregunta dentro (3:55), responde y termina la cápsula 1'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { test\u001b[33m.\u001b[39msetTimeout(\u001b[35m90000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m { c1\u001b[33m,\u001b[39m v } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m recorrido(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[35m236\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'dentro'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mevaluate(e \u001b[33m=>\u001b[39m { e\u001b[33m.\u001b[39mmuted \u001b[33m=\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mplay() })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Responder'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(r)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m sql(\u001b[32m'select opciones from preguntas where capsula_id=$1'\u001b[39m\u001b[33m,\u001b[39m [c1\u001b[33m.\u001b[39mid]))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(q\u001b[33m.\u001b[39mopciones\u001b[33m.\u001b[39mfind(o \u001b[33m=>\u001b[39m o\u001b[33m.\u001b[39mcorrecta)\u001b[33m.\u001b[39mtexto\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Continuar/\u001b[39m })\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mclick({ timeout\u001b[33m:\u001b[39m \u001b[35m5000\u001b[39m })\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m9000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp1017-dentro-trabajador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m [f] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m'select segundo_maximo, completada_en is not null completa from avances_capsula where capsula_id=$1'\u001b[39m\u001b[33m,\u001b[39m [c1\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'avance guardado'\u001b[39m\u001b[33m,\u001b[39m f)\u001b[33m;\u001b[39m expect(f\u001b[33m.\u001b[39mcompleta)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m) })\n \u001b[90m 65 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                        "column": 654,
+                        "line": 63
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  61 |   await page.goto(`/trabajador/capacitaciones/${x.c}`); await page.getByRole('button', { name: /^(Empezar|Comenzar|Continuar|Iniciar|Abrir|Ver)/ }).first().click(); const v = page.locator('video'); await expect(v).toBeVisible({ timeout: 15000 }); await page.waitForFunction(() => document.querySelector('video')?.readyState >= 2, null, { timeout: 15000 }); return { x, c1, v }\n  62 | }\n> 63 | test('CP-1017 · con la pregunta en 4:20 y el corte movido a 4:00, el trabajador termina la cápsula 1', async ({ page }, t) => { test.setTimeout(90000); const { x, c1, v } = await recorrido(page, t, 260, 'fuera'); await v.evaluate(e => { e.muted = true; return e.play() }); await page.waitForTimeout(12000); await foto(page, t, 'cp1017-fuera-trabajador'); await nota(t, 'segundo del video', await v.evaluate(e => ({ segundo: e.currentTime, pausado: e.paused }))); const [f] = await sql('select segundo_maximo, completada_en is not null completa from avances_capsula where capsula_id=$1', [c1.id]); await nota(t, 'avance guardado', f); expect(f.completa).toBe(true) })\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^\n  64 | test('CP-1017 · control: con la pregunta dentro (3:55), responde y termina la cápsula 1', async ({ page }, t) => { test.setTimeout(90000); const { c1, v } = await recorrido(page, t, 236, 'dentro'); await v.evaluate(e => { e.muted = true; return e.play() }); const r = page.getByRole('button', { name: 'Responder' }); await expect(r).toBeVisible({ timeout: 15000 }); const q = (await sql('select opciones from preguntas where capsula_id=$1', [c1.id]))[0]; await page.getByText(q.opciones.find(o => o.correcta).texto, { exact: true }).click(); await r.click(); await page.getByRole('button', { name: /Continuar/ }).last().click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(9000); await foto(page, t, 'cp1017-dentro-trabajador'); const [f] = await sql('select segundo_maximo, completada_en is not null completa from avances_capsula where capsula_id=$1', [c1.id]); await nota(t, 'avance guardado', f); expect(f.completa).toBe(true) })\n  65 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs:63:654"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:57:58.407Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp1017-fuera-editor",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-1017-·-co-498e2-ajador-termina-la-cápsula-1-Laptop-·-Edge\\attachments\\cp1017-fuera-editor-161638bc31cf9a88fd3c65272e4d69f99f12941f.png"
+                    },
+                    {
+                      "name": "cp1017-fuera-trabajador",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-1017-·-co-498e2-ajador-termina-la-cápsula-1-Laptop-·-Edge\\attachments\\cp1017-fuera-trabajador-fe3a8d3a62812e397d4b6e9d42e035038afa1da6.png"
+                    },
+                    {
+                      "name": "segundo del video",
+                      "contentType": "text/plain",
+                      "body": "ewogInNlZ3VuZG8iOiAyNDAsCiAicGF1c2FkbyI6IHRydWUKfQ=="
+                    },
+                    {
+                      "name": "avance guardado",
+                      "contentType": "text/plain",
+                      "body": "ewogInNlZ3VuZG9fbWF4aW1vIjogMjQwLAogImNvbXBsZXRhIjogZmFsc2UKfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-1017-·-co-498e2-ajador-termina-la-cápsula-1-Laptop-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\qa_hu24_r3_ui.spec.cjs",
+                    "column": 654,
+                    "line": 63
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-57d7bb673d3d41db34ad",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "CP-1017 · control: con la pregunta dentro (3:55), responde y termina la cápsula 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18031,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:58:17.214Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp1017-dentro-editor",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-1017-·-co-f419e-onde-y-termina-la-cápsula-1-Laptop-·-Edge\\attachments\\cp1017-dentro-editor-125666120bebf34ae767bc501c88b7dac14a5b4d.png"
+                    },
+                    {
+                      "name": "cp1017-dentro-trabajador",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r3\\pw-laptop\\qa_hu24_r3_ui-CP-1017-·-co-f419e-onde-y-termina-la-cápsula-1-Laptop-·-Edge\\attachments\\cp1017-dentro-trabajador-3cce8ca1fb9ef225076203882962221c25e62c2e.png"
+                    },
+                    {
+                      "name": "avance guardado",
+                      "contentType": "text/plain",
+                      "body": "ewogInNlZ3VuZG9fbWF4aW1vIjogMjM5Ljk4NiwKICJjb21wbGV0YSI6IHRydWUKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab967d779c9bbcd6c6f9-5c51956f9d8b0f8e7ea2",
+          "file": "qa_hu24_r3_ui.spec.cjs",
+          "line": 64,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T15:56:40.705Z",
+    "duration": 115223.795,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}
