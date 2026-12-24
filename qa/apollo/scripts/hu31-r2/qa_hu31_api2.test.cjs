@@ -1,0 +1,22 @@
+// QA HU-31 (APO-147) · ronda 2 · API compilada de b5fa7fe (dev), PostgreSQL con RLS.
+const h=require('./hu31.cjs'),{sql,pide,curso,capsula,juego,imagenes,guardar,ids,subir,bajar,esquinas,F1,F2,plantillas,sharp}=h,fs=require('fs')
+let admin,sup,sup2,trab,adminB,superadmin
+beforeAll(async()=>{[admin,sup,sup2,trab,adminB,superadmin]=await Promise.all([['admin.a','qa-hu31-a'],['sup.a','qa-hu31-a'],['sup2.a','qa-hu31-a'],['trab.a','qa-hu31-a'],['admin.b','qa-hu31-b'],['super.qa']].map(x=>h.sesion(...x)))})
+afterAll(h.cerrar)
+const nuevo=async(j=juego([F1,F2]),autor='sup.a',k=sup)=>{const c=await curso(autor),p=await capsula(c,'Bloqueo',1,autor);const g=await guardar(k,c,p,j);expect([g.s,g.j.message]).toEqual([200,undefined]);return{c,p,rev:g.j}}
+const banco=async()=>(await sql('select count(*)::int n from imagenes_banco'))[0].n
+const contenido=async p=>(await sql(`select contenido,estado from juegos_revisiones where capsula_id=$1 order by estado`,[p]))
+describe('CP-966 · la foto asignada llega al juego',()=>{
+  test.each(Object.keys(plantillas))('%s: vista previa y trabajador reciben la foto',async t=>{const {c,p}=await nuevo(plantillas[t],'admin.a',admin);const r=await subir(admin,c,p,'foto-1','horizontal.jpg');expect(r.s).toBe(201);const pre=await pide(admin,'GET',`/capacitaciones/${c}/capsulas/${p}/juego/vista-previa`);await sql(`update juegos_revisiones set estado='PUBLISHED',publicado_en=now(),publicado_por_id=$2 where capsula_id=$1`,[p,ids.U['admin.a']]);await sql(`update capacitaciones set estado='PUBLISHED' where id=$1`,[c]);await sql('insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) values($1,$2,$3)',[ids.A,c,ids.U['trab.a']])
+    const tr=await pide(trab,'GET',`/mis-capacitaciones/${c}/capsulas/${p}/juego`);expect([pre.s,tr.s]).toEqual([200,200]);const tiene=x=>JSON.stringify(x.j).includes(r.j.imagen.id);console.log(t,'vista previa',tiene(pre),'trabajador',tiene(tr));expect([tiene(pre),tiene(tr)]).toEqual([true,true])})
+})
+describe('CP-967 · cambiar la foto y editar el juego',()=>{
+  test('cambiar la foto reemplaza la asignada',async()=>{const {c,p}=await nuevo();const a=await subir(sup,c,p,'foto-1','horizontal.jpg'),b=await subir(sup,c,p,'foto-1','cuadrada.png');expect((await imagenes(sup,c)).j.imagenes[0].imagenUrl).toBe(b.j.imagen.url);expect(a.j.imagen.id).not.toBe(b.j.imagen.id)})
+  test('guardar el juego recién abierto conserva la foto',async()=>{const {c,p}=await nuevo();await subir(sup,c,p,'foto-1','horizontal.jpg');const g=await pide(sup,'GET',`/capacitaciones/${c}/capsulas/${p}/juego`);expect((await guardar(sup,c,p,g.j.contenido)).s).toBe(200);expect((await imagenes(sup,c)).j.imagenes[0].completada).toBe(true)})
+  test('editor abierto desde antes: al guardar no borra la foto en silencio',async()=>{const {c,p,rev}=await nuevo();await subir(sup,c,p,'foto-1','horizontal.jpg');const g=await guardar(sup,c,p,rev.contenido);const ok=(await imagenes(sup,c)).j.imagenes[0].completada;console.log('PUT con contenido anterior',g.s,'foto sigue:',ok);expect(g.s===409||ok).toBe(true)})
+})
+describe('CP-968 y CP-969 · CA2 recorte',()=>{
+  test.each(['horizontal.jpg','vertical.jpg','cuadrada.png','ancha.webp','cuatro-tercios.jpg','panoramica.jpg'])('automático %s: 4:3, centrado y sin deformar',async a=>{const {c,p}=await nuevo();const r=await subir(sup,c,p,'foto-1',a);expect(r.s).toBe(201);const f=await bajar(sup,r.j.imagen.url),m=await sharp(f.b).metadata();expect([m.format,m.width,m.height]).toEqual(['webp',960,720]);expect(await esquinas(f.b)).toBe('rojo,verde,azul,amarillo')})
+  test.each([[{x:0,y:0,ancho:.5,alto:.5},'rojo'],[{x:.5,y:0,ancho:.5,alto:.5},'verde'],[{x:0,y:.5,ancho:.5,alto:.5},'azul'],[{x:.5,y:.5,ancho:.5,alto:.5},'amarillo']])('manual %j → %s',async(r0,color)=>{const {c,p}=await nuevo();const r=await subir(sup,c,p,'foto-1','cuatro-tercios.jpg',r0);expect(r.s).toBe(201);expect(new Set((await esquinas((await bajar(sup,r.j.imagen.url)).b)).split(','))).toEqual(new Set([color]))})
+  test('CP-970 foto girada por EXIF queda derecha',async()=>{const {c,p}=await nuevo();const r=await subir(sup,c,p,'foto-1','exif-girada.jpg');const e=await esquinas((await bajar(sup,r.j.imagen.url)).b);expect(e).toBe('azul,rojo,amarillo,verde')})
+})

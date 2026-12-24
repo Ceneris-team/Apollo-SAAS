@@ -1,0 +1,373 @@
+{
+  "numFailedTestSuites": 1,
+  "numFailedTests": 2,
+  "numPassedTestSuites": 0,
+  "numPassedTests": 14,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 16,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798119146356,
+  "success": false,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r2\\qa_hu31_api4.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "CP-1009 · la foto se cambia en otra pestaña con el editor abierto"
+          ],
+          "duration": 1244,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": false,
+                "expected": true,
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r2\\qa_hu31_api4.test.cjs:10:499)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1009 · la foto se cambia en otra pestaña con el editor abierto guardar el editor viejo no devuelve la foto anterior en silencio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "guardar el editor viejo no devuelve la foto anterior en silencio",
+          "startAt": 1798119149832
+        },
+        {
+          "ancestorTitles": [
+            "CP-1009 · la foto se cambia en otra pestaña con el editor abierto"
+          ],
+          "duration": 2965,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1009 · la foto se cambia en otra pestaña con el editor abierto dos espacios: el que se subió después se conserva",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "dos espacios: el que se subió después se conserva",
+          "startAt": 1798119151080
+        },
+        {
+          "ancestorTitles": [
+            "CP-1009 · variante con «solo texto»"
+          ],
+          "duration": 616,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1009 · variante con «solo texto» informativo: marcar solo texto en otra pestaña y guardar el editor viejo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "informativo: marcar solo texto en otra pestaña y guardar el editor viejo",
+          "startAt": 1798119154045
+        },
+        {
+          "ancestorTitles": [
+            "CP-1010 · la misma foto a la vez y entre empresas"
+          ],
+          "duration": 3089,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": 2,
+                "expected": 0,
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 2",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 2\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r2\\qa_hu31_api4.test.cjs:17:385)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1010 · la misma foto a la vez y entre empresas dos juegos a la vez, 5 veces: una sola copia en el banco",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 15,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "dos juegos a la vez, 5 veces: una sola copia en el banco",
+          "startAt": 1798119154662
+        },
+        {
+          "ancestorTitles": [
+            "CP-1010 · la misma foto a la vez y entre empresas"
+          ],
+          "duration": 796,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1010 · la misma foto a la vez y entre empresas otra empresa sube la misma foto: tiene su propia copia y no ve la ajena",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "otra empresa sube la misma foto: tiene su propia copia y no ve la ajena",
+          "startAt": 1798119157752
+        },
+        {
+          "ancestorTitles": [
+            "CP-1011 · fotos muy grandes"
+          ],
+          "duration": 401,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1011 · fotos muy grandes 64mp.jpg se asigna",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "64mp.jpg se asigna",
+          "startAt": 1798119158548
+        },
+        {
+          "ancestorTitles": [
+            "CP-1011 · fotos muy grandes"
+          ],
+          "duration": 293,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1011 · fotos muy grandes 108mp.jpg se asigna",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "108mp.jpg se asigna",
+          "startAt": 1798119158950
+        },
+        {
+          "ancestorTitles": [
+            "CP-1011 · fotos muy grandes"
+          ],
+          "duration": 936,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1011 · fotos muy grandes 108mp-progresiva.jpg se asigna",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "108mp-progresiva.jpg se asigna",
+          "startAt": 1798119159244
+        },
+        {
+          "ancestorTitles": [
+            "CP-1011 · fotos muy grandes"
+          ],
+          "duration": 1343,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1011 · fotos muy grandes 108mp.png se asigna",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "108mp.png se asigna",
+          "startAt": 1798119160181
+        },
+        {
+          "ancestorTitles": [
+            "CP-1011 · fotos muy grandes"
+          ],
+          "duration": 63,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1011 · fotos muy grandes 122 MP: rechazo que dice el límite real",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "122 MP: rechazo que dice el límite real",
+          "startAt": 1798119161524
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 189,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador sin fotos o con el espacio pendiente: el juego abre y no muestra el pedido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin fotos o con el espacio pendiente: el juego abre y no muestra el pedido",
+          "startAt": 1798119161587
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 199,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador drag_drop_blocks con foto: no revela la respuesta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "drag_drop_blocks con foto: no revela la respuesta",
+          "startAt": 1798119161777
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 226,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador classify_blocks con foto: no revela la respuesta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "classify_blocks con foto: no revela la respuesta",
+          "startAt": 1798119161977
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 192,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador match_pairs con foto: no revela la respuesta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "match_pairs con foto: no revela la respuesta",
+          "startAt": 1798119162203
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 224,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador true_false con foto: no revela la respuesta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "true_false con foto: no revela la respuesta",
+          "startAt": 1798119162395
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 262,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador decision_scenario con foto: no revela la respuesta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "decision_scenario con foto: no revela la respuesta",
+          "startAt": 1798119162619
+        }
+      ],
+      "numPassingTests": 14,
+      "numFailingTests": 2,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "  ● CP-1009 · la foto se cambia en otra pestaña con el editor abierto › guardar el editor viejo no devuelve la foto anterior en silencio\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m  8 |\u001b[39m \u001b[36mconst\u001b[39m leer\u001b[33m=\u001b[39m(k\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp)\u001b[33m=>\u001b[39mpide(k\u001b[33m,\u001b[39m\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/capacitaciones/${c}/capsulas/${p}/juego`\u001b[39m)\n     \u001b[90m  9 |\u001b[39m describe(\u001b[32m'CP-1009 · la foto se cambia en otra pestaña con el editor abierto'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 10 |\u001b[39m   test(\u001b[32m'guardar el editor viejo no devuelve la foto anterior en silencio'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m {c\u001b[33m,\u001b[39mp}\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'horizontal.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m viejo\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m leer(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mcontenido\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'cuadrada.png'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m g\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m guardar(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39mviejo)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m u\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m imagenes(sup\u001b[33m,\u001b[39mc))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagenes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mimagenUrl\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'PUT'\u001b[39m\u001b[33m,\u001b[39mg\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39m\u001b[32m'queda la foto'\u001b[39m\u001b[33m,\u001b[39mu\u001b[33m===\u001b[39mb\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39murl\u001b[33m?\u001b[39m\u001b[32m'NUEVA'\u001b[39m\u001b[33m:\u001b[39mu\u001b[33m===\u001b[39ma\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39murl\u001b[33m?\u001b[39m\u001b[32m'ANTERIOR'\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'otra'\u001b[39m)\u001b[33m;\u001b[39mexpect(g\u001b[33m.\u001b[39ms\u001b[33m===\u001b[39m\u001b[35m409\u001b[39m\u001b[33m||\u001b[39mu\u001b[33m===\u001b[39mb\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39murl)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 11 |\u001b[39m   test(\u001b[32m'dos espacios: el que se subió después se conserva'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m {c\u001b[33m,\u001b[39mp}\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'horizontal.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m viejo\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m leer(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mcontenido\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-2'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'cuadrada.png'\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m guardar(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39mviejo))\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m imagenes(sup\u001b[33m,\u001b[39mc))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagenes\u001b[33m.\u001b[39mmap(i\u001b[33m=>\u001b[39mi\u001b[33m.\u001b[39mcompletada))\u001b[33m.\u001b[39mtoEqual([\u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m\u001b[36mtrue\u001b[39m])})\n     \u001b[90m 12 |\u001b[39m })\n     \u001b[90m 13 |\u001b[39m describe(\u001b[32m'CP-1009 · variante con «solo texto»'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[0m\n\n      at Object.<anonymous> (qa_hu31_api4.test.cjs:10:499)\n\n  ● CP-1010 · la misma foto a la vez y entre empresas › dos juegos a la vez, 5 veces: una sola copia en el banco\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 0\n    Received: 2\n\n    \u001b[0m \u001b[90m 15 |\u001b[39m })\n     \u001b[90m 16 |\u001b[39m describe(\u001b[32m'CP-1010 · la misma foto a la vez y entre empresas'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 17 |\u001b[39m   test(\u001b[32m'dos juegos a la vez, 5 veces: una sola copia en el banco'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mlet\u001b[39m rep\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<\u001b[39m\u001b[35m5\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m unica()\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39my\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([subir(sup\u001b[33m,\u001b[39mx\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39mx\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mm)\u001b[33m,\u001b[39msubir(sup\u001b[33m,\u001b[39my\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39my\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mm)])\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mmap(z\u001b[33m=>\u001b[39mz\u001b[33m.\u001b[39ms))\u001b[33m.\u001b[39mtoEqual([\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(r[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid\u001b[33m!==\u001b[39mr[\u001b[35m1\u001b[39m]\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)rep\u001b[33m++\u001b[39m}console\u001b[33m.\u001b[39mlog(\u001b[32m'repetidas'\u001b[39m\u001b[33m,\u001b[39mrep\u001b[33m,\u001b[39m\u001b[32m'de 5'\u001b[39m)\u001b[33m;\u001b[39mexpect(rep)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 18 |\u001b[39m   test(\u001b[32m'otra empresa sube la misma foto: tiene su propia copia y no ve la ajena'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m unica()\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39my\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo(juego([\u001b[33mF1\u001b[39m])\u001b[33m,\u001b[39m\u001b[32m'admin.b'\u001b[39m\u001b[33m,\u001b[39madminB\u001b[33m,\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mB\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mx\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39mx\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mm)\u001b[33m,\u001b[39mb\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m subir(adminB\u001b[33m,\u001b[39my\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39my\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mm)\u001b[33m;\u001b[39mexpect([a\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39ms])\u001b[33m.\u001b[39mtoEqual([\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m])\u001b[33m;\u001b[39mexpect(a\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(b\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m bajar(adminB\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39murl))\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m404\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m bajar(sup\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39murl))\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m404\u001b[39m)})\n     \u001b[90m 19 |\u001b[39m })\n     \u001b[90m 20 |\u001b[39m describe(\u001b[32m'CP-1011 · fotos muy grandes'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[0m\n\n      at Object.<anonymous> (qa_hu31_api4.test.cjs:17:385)\n",
+      "perfStats": {
+        "start": 1798119147079,
+        "end": 1798119162916
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}
