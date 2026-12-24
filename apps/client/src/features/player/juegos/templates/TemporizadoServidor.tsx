@@ -1,6 +1,7 @@
 import { seleccionPublicaSchema, type RespuestaSeleccion } from '@apollo/schemas'
 import { useEffect, useRef, useState } from 'react'
 import { EtiquetaJuego } from '../components/EtiquetaJuego'
+import { TarjetasVisualesJuego } from '../components/TarjetasVisualesJuego'
 import '../interaccion/interaccion.css'
 
 export type EstadoTemporizador = {
@@ -62,6 +63,7 @@ export function TemporizadoServidor({
     .sort((a, b) => b.texto.localeCompare(a.texto))
   return (
     <section className="ht18-zona">
+      <TarjetasVisualesJuego activity={actividad} />
       <div className="ht18-avance">
         <p>
           Afirmación {indice + 1} de {actividad.data.items.length}

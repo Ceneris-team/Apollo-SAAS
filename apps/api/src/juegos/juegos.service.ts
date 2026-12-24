@@ -113,28 +113,28 @@ function conservarEspaciosYAssets<
   const mapaAnteriores = new Map(espaciosAnteriores.map((e) => [e.id, e]));
   const assetsFinales: Record<string, string> = { ...(entrante.assets ?? {}) };
 
+  // DEF-205 y DEF-217: el editor de juegos no modifica las fotos ni el estado "solo texto"
+  // de los espacios de imagen; siempre prevalece la última foto o estado guardado en el borrador.
   const espaciosFinales = espaciosBase.map((espacio) => {
     const previo = mapaAnteriores.get(espacio.id);
-    const entranteTieneAsset = Object.hasOwn(assetsFinales, espacio.id);
-    if (
-      !entranteTieneAsset &&
-      espacio.soloTexto !== true &&
-      Object.hasOwn(assetsAnteriores, espacio.id)
-    ) {
+    if (Object.hasOwn(assetsAnteriores, espacio.id)) {
       assetsFinales[espacio.id] = assetsAnteriores[espacio.id];
-      return espacio;
+      return { id: espacio.id, descripcion: espacio.descripcion };
     }
-    if (!entranteTieneAsset && espacio.soloTexto === undefined && previo?.soloTexto === true) {
-      return { ...espacio, soloTexto: true };
+    if (previo?.soloTexto === true) {
+      delete assetsFinales[espacio.id];
+      return { id: espacio.id, descripcion: espacio.descripcion, soloTexto: true };
     }
     return espacio;
   });
 
+  const { assets: _assetsEntrantes, ...restoEntrante } = entrante;
+  void _assetsEntrantes;
   return {
-    ...entrante,
+    ...restoEntrante,
     ...(espaciosFinales.length > 0 ? { espaciosImagen: espaciosFinales } : {}),
     ...(Object.keys(assetsFinales).length > 0 ? { assets: assetsFinales } : {}),
-  };
+  } as T;
 }
 
 const intentoSchema = z
@@ -284,7 +284,8 @@ export class JuegosService {
         );
       }
 
-      // DEF-207: reutilizar la imagen de la empresa si ya existe con el mismo sha256.
+      // DEF-207 y DEF-218: inserción idempotente con índice único (empresa_id, sha256)
+      // para evitar duplicados incluso ante subidas simultáneas en dos cursos.
       const seleccionBanco = {
         id: true,
         nombreOriginal: true,
@@ -295,32 +296,18 @@ export class JuegosService {
         bytes: true,
         creadoEn: true,
       } as const;
-      const existente = await tx.imagenBanco.findFirst({
-        where: { empresaId, sha256: procesada.sha256 },
-        select: seleccionBanco,
-      });
-      const etiquetasNuevas = extraerEtiquetasImagen({
+      const etiquetasIniciales = extraerEtiquetasImagen({
         descripcion: espacio.descripcion,
         nombreOriginal: procesada.nombreOriginal,
-        etiquetasPrevias: existente?.etiquetas,
       });
-      let guardada = existente;
-      if (guardada) {
-        if (etiquetasNuevas.length > guardada.etiquetas.length) {
-          guardada = await tx.imagenBanco.update({
-            where: { id: guardada.id },
-            data: { etiquetas: etiquetasNuevas },
-            select: seleccionBanco,
-          });
-        }
-      } else {
-        guardada = await tx.imagenBanco.create({
-          data: {
+      const insercion = await tx.imagenBanco.createMany({
+        data: [
+          {
             empresaId,
             subidoPorId: s.id,
             nombreOriginal: procesada.nombreOriginal,
             descripcion: espacio.descripcion,
-            etiquetas: etiquetasNuevas,
+            etiquetas: etiquetasIniciales,
             formato: procesada.formato,
             ancho: procesada.ancho,
             alto: procesada.alto,
@@ -328,8 +315,26 @@ export class JuegosService {
             sha256: procesada.sha256,
             contenido: procesada.contenido,
           },
-          select: seleccionBanco,
+        ],
+        skipDuplicates: true,
+      });
+      let guardada = await tx.imagenBanco.findFirstOrThrow({
+        where: { empresaId, sha256: procesada.sha256 },
+        select: seleccionBanco,
+      });
+      if (insercion.count === 0) {
+        const etiquetasEnriquecidas = extraerEtiquetasImagen({
+          descripcion: espacio.descripcion,
+          nombreOriginal: procesada.nombreOriginal,
+          etiquetasPrevias: guardada.etiquetas,
         });
+        if (etiquetasEnriquecidas.length > guardada.etiquetas.length) {
+          guardada = await tx.imagenBanco.update({
+            where: { id: guardada.id },
+            data: { etiquetas: etiquetasEnriquecidas },
+            select: seleccionBanco,
+          });
+        }
       }
 
       const imagenDto = aImagenBancoDto(guardada);
