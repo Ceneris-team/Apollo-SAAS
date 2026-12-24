@@ -82,3 +82,30 @@ test('HU-39 recupera la afirmación actual y el tiempo del servidor al volver a 
     expect.objectContaining({ body: expect.stringContaining('"clave":"sesion"') }),
   )
 })
+
+test('DEF-203: Verdadero o Falso del trabajador muestra las fotos asignadas y tarjetas solo texto', async () => {
+  vi.mocked(juegoFetch).mockResolvedValueOnce({
+    revisionId: 'revision',
+    payload: {
+      ...payload,
+      espaciosImagen: [
+        { id: 'foto-tablero', descripcion: 'Tablero bloqueado con candado' },
+        { id: 'foto-aviso', descripcion: 'Aviso sin foto disponible', soloTexto: true },
+      ],
+      assets: { 'foto-tablero': '/api/imagenes-banco/11111111-1111-4111-8111-111111111111' },
+    },
+    temporizador: {
+      id: 'sesion',
+      respuestas: [],
+      serverNow: '2026-12-24T10:00:00Z',
+      venceEn: '2026-12-24T10:00:20Z',
+    },
+  })
+
+  render(<JuegoTrabajadorPage cursoId="curso" capsulaId="capsula" />)
+
+  const img = await screen.findByRole('img', { name: 'Tablero bloqueado con candado' })
+  expect(img.getAttribute('src')).toBe('/api/imagenes-banco/11111111-1111-4111-8111-111111111111')
+  expect(screen.getByRole('region', { name: 'Tarjeta solo texto' })).toBeTruthy()
+  expect(screen.getByText('Aviso sin foto disponible')).toBeTruthy()
+})

@@ -734,4 +734,67 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
       .send({ imagenId: imagenEmpresaB })
       .expect(404);
   });
+
+  it('DEF-217 y DEF-218: conserva la foto nueva al guardar editor viejo y deduplica subidas simultáneas en dos cursos', async () => {
+    const api = request(app!.getHttpServer());
+    const rutaSubidaCurso1 = `/api/capacitaciones/${cursoId}/imagenes-juegos/${capsulaId}/${espacioId}`;
+    const rutaSubidaCurso2 = `/api/capacitaciones/${cursoSupervisorId}/imagenes-juegos/${capsulaSupervisorId}/${espacioId}`;
+    const rutaGuardarCurso1 = `/api/capacitaciones/${cursoId}/capsulas/${capsulaId}/juego/borrador`;
+
+    // DEF-218: subir exactamente la misma foto en paralelo a dos cursos distintos.
+    const pngSimultaneo = await sharp({
+      create: { width: 240, height: 180, channels: 3, background: { r: 123, g: 45, b: 210 } },
+    })
+      .png()
+      .toBuffer();
+
+    const [res1, res2] = await Promise.all([
+      api
+        .post(rutaSubidaCurso1)
+        .set('Cookie', 'apollo_access=admin-a')
+        .attach('imagen', pngSimultaneo, { filename: 'concurrente.png', contentType: 'image/png' }),
+      api
+        .post(rutaSubidaCurso2)
+        .set('Cookie', 'apollo_access=admin-a')
+        .attach('imagen', pngSimultaneo, { filename: 'concurrente.png', contentType: 'image/png' }),
+    ]);
+
+    expect(res1.status).toBe(201);
+    expect(res2.status).toBe(201);
+    expect(res1.body.imagen.id).toBe(res2.body.imagen.id);
+
+    // DEF-217: guardar desde un editor viejo que todavía tiene la URL anterior conserva la foto nueva.
+    await api
+      .put(rutaGuardarCurso1)
+      .set('Cookie', 'apollo_access=admin-a')
+      .send({
+        templateId: 'drag_drop_blocks',
+        version: '1.0',
+        config: { pointsPerHit: 2, passingScore: 4, requireCompletion: true },
+        espaciosImagen: [
+          { id: espacioId, descripcion: 'Tablero eléctrico principal con candado rojo' },
+        ],
+        assets: { [espacioId]: '/api/imagenes-banco/00000000-0000-4000-8000-000000000000' },
+        data: {
+          steps: [
+            { id: 'a', texto: 'Cortar', explanation: 'Evita descargas.' },
+            { id: 'b', texto: 'Bloquear', explanation: 'Evita reconexiones.' },
+            { id: 'c', texto: 'Verificar', explanation: 'Confirma energía cero.' },
+          ],
+        },
+      })
+      .expect(200);
+
+    const lista = await api
+      .get(`/api/capacitaciones/${cursoId}/imagenes-juegos`)
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+    expect(lista.body.imagenes).toEqual([
+      expect.objectContaining({
+        id: espacioId,
+        completada: true,
+        imagenUrl: res1.body.imagen.url,
+      }),
+    ]);
+  });
 });

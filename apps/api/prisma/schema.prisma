@@ -1069,8 +1069,8 @@ model ImagenBanco {
   empresa   Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   subidoPor Usuario @relation("ImagenesBancoSubidas", fields: [subidoPorId], references: [id], onDelete: Restrict)
 
+  @@unique([empresaId, sha256])
   @@index([empresaId, creadoEn(sort: Desc)])
-  @@index([empresaId, sha256])
   @@index([etiquetas], type: Gin)
   @@map("imagenes_banco")
 }

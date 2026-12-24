@@ -1,0 +1,81 @@
+import type { GameContract } from '@apollo/schemas'
+import { TarjetaSoloTexto } from '../../../admin/capacitaciones/TarjetaSoloTexto'
+
+function tarjetasVisualesJuego(activity: GameContract) {
+  if (activity.templateId === 'document_viewer') return []
+  const assets = activity.assets ?? {}
+  const espacios = activity.espaciosImagen ?? []
+  const tarjetas: {
+    id: string
+    descripcion: string
+    imagenUrl?: string
+    soloTexto?: boolean
+  }[] = []
+  const cubiertos = new Set<string>()
+
+  for (const espacio of espacios) {
+    if (Object.hasOwn(assets, espacio.id)) {
+      tarjetas.push({
+        id: espacio.id,
+        descripcion: espacio.descripcion,
+        imagenUrl: assets[espacio.id],
+      })
+      cubiertos.add(espacio.id)
+    } else if (espacio.soloTexto) {
+      tarjetas.push({
+        id: espacio.id,
+        descripcion: espacio.descripcion,
+        soloTexto: true,
+      })
+      cubiertos.add(espacio.id)
+    }
+  }
+
+  for (const [id, url] of Object.entries(assets)) {
+    if (!cubiertos.has(id)) {
+      tarjetas.push({ id, descripcion: id, imagenUrl: url })
+    }
+  }
+
+  return tarjetas
+}
+
+/**
+ * DEF-203: muestra las tarjetas de foto 4:3 (y tarjetas solo texto) asignadas a un juego,
+ * tanto en GameEngine (vista previa y juegos estándar) como en TemporizadoServidor (Verdadero o Falso).
+ */
+export function TarjetasVisualesJuego({ activity }: { activity: GameContract }) {
+  const tarjetas = tarjetasVisualesJuego(activity)
+  if (tarjetas.length === 0) return null
+
+  return (
+    <section
+      aria-label="Imágenes de la actividad"
+      className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      {tarjetas.map((tarjeta) => (
+        <figure
+          key={tarjeta.id}
+          className="overflow-hidden rounded-ds-control border border-ds-border bg-ds-surface"
+        >
+          <div className="aspect-[4/3] w-full overflow-hidden bg-ds-surface-subtle">
+            {tarjeta.imagenUrl ? (
+              <img
+                src={tarjeta.imagenUrl}
+                alt={tarjeta.descripcion}
+                className="size-full object-cover"
+              />
+            ) : (
+              <TarjetaSoloTexto descripcion={tarjeta.descripcion} />
+            )}
+          </div>
+          {tarjeta.imagenUrl && tarjeta.descripcion !== tarjeta.id && (
+            <figcaption className="px-3 py-2 text-xs text-ds-text-secondary">
+              {tarjeta.descripcion}
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </section>
+  )
+}
