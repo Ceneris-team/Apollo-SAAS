@@ -1,0 +1,4 @@
+// DEF-190: mismas condiciones que la petición de SUPERADMIN (contexto de plataforma) y el registro de consumo de AiGateway.
+const q=require('./lib.cjs');process.env.DATABASE_URL=q.sec.run;const {PrismaService}=require(q.R+'/apps/api/dist/prisma/prisma.service.js')
+;(async()=>{global.d=await q.nuevo();const p=new PrismaService();await p.withTenantContext(null,true,async()=>{try{await p.withTenantContext(q.A,false,async()=>{});console.log('1) sin error')}catch(e){console.log('1) Registrar el consumo como SUPERADMIN →',e.message)}
+try{await p.juegoRevision.create({data:{empresaId:q.A,capsulaId:d.p,contenido:{}}});console.log('2) se guardó')}catch(e){console.log('2) Guardar la revisión como SUPERADMIN →',e.message.split('Message:').pop().trim())}});await p.$disconnect()})().catch(e=>console.error(e.message))

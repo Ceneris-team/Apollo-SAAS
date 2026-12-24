@@ -1,0 +1,512 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu27-r2",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu27-r2/pw-pixel7",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu27-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\pw-pixel7",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "pixel7",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2",
+        "testIgnore": [],
+        "testMatch": "ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5327",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "pixel7"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU27\\R2-8b0fca7\\playwright-pixel7-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU27\\R2-8b0fca7\\playwright-pixel7.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui.spec.cjs",
+      "file": "ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-911 generar desde la pantalla @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13286,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:25:53.335Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-6df22b7ba49f09d3775b",
+          "file": "ui.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "CP-912 y CP-918 DEF-189 lo editado se ve en la vista previa, también la consecuencia de la correcta @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 17443,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:25:53.221Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-9c85f96aed1d036efdb4",
+          "file": "ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-915 DEF-188 escenario guardado: pide confirmación y cancelar conserva el escenario @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8101,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:26:09.536Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-33ae1b754e9c3a0540b8",
+          "file": "ui.spec.cjs",
+          "line": 18,
+          "column": 98
+        },
+        {
+          "title": "CP-915 DEF-188 escenario guardado: pide confirmación y aceptar lo reemplaza @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8154,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:26:13.800Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-ed89753bcc51afa69599",
+          "file": "ui.spec.cjs",
+          "line": 18,
+          "column": 98
+        },
+        {
+          "title": "CP-1013 DEF-188 escenario nuevo escrito a mano y nunca guardado: generar pide confirmación @movil",
+          "ok": false,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "observado",
+                  "description": "diálogos: 0 · situación 1 ahora: Situación (UI pisa lo escrito): ves un enchufe con la carcasa rota. ¿Qué harías?"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9911,
+                  "error": {
+                    "message": "Error: diálogos de confirmación\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                    "stack": "Error: diálogos de confirmación\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\ui.spec.cjs:20:902",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\ui.spec.cjs",
+                      "column": 902,
+                      "line": 20
+                    },
+                    "snippet": " \u001b[90m 18 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [n\u001b[33m,\u001b[39macepta] \u001b[36mof\u001b[39m [[\u001b[32m'cancelar conserva el escenario'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'aceptar lo reemplaza'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mtrue\u001b[39m]])test(\u001b[32m'CP-915 DEF-188 escenario guardado: pide confirmación y '\u001b[39m\u001b[33m+\u001b[39mn\u001b[33m+\u001b[39m\u001b[32m' @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m g\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m generar(\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m'cp915'\u001b[39m)\u001b[33m,\u001b[39mc\u001b[33m=\u001b[39mstructuredClone(g\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mcontenido)\u001b[33m;\u001b[39mc\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mitems[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mtexto\u001b[33m=\u001b[39m\u001b[32m'QA: escrito a mano'\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m pide(\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PUT'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mu\u001b[33m+\u001b[39m\u001b[32m'/borrador'\u001b[39m\u001b[33m,\u001b[39mc)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39mdialogos(page\u001b[33m,\u001b[39macepta)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(campo(page\u001b[33m,\u001b[39m\u001b[32m'Texto de situación 1'\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'QA: escrito a mano'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tema(page\u001b[33m,\u001b[39m\u001b[32m'UI segundo'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m btn(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(acepta)\u001b[36mawait\u001b[39m listo(page)\u001b[33m;\u001b[39m\u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39mexpect(v)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39mexpect(v[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoContain(\u001b[32m'reemplazará'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m revs(d))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mcontenido\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mitems[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mtexto\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(acepta)expect(t)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m'QA: escrito a mano'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36melse\u001b[39m{expect(t)\u001b[33m.\u001b[39mtoBe(\u001b[32m'QA: escrito a mano'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(campo(page\u001b[33m,\u001b[39m\u001b[32m'Texto de situación 1'\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'QA: escrito a mano'\u001b[39m)}})\n \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-915b DEF-188 cambios sin guardar sobre un escenario guardado: pide confirmación'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m generar(\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m'cp915b'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39mdialogos(page\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m campo(page\u001b[33m,\u001b[39m\u001b[32m'Texto de situación 1'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'QA: sin guardar'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tema(page\u001b[33m,\u001b[39m\u001b[32m'UI otro'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m btn(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39mexpect(v)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39mexpect(v[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoContain(\u001b[32m'no has guardado'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(campo(page\u001b[33m,\u001b[39m\u001b[32m'Texto de situación 1'\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'QA: sin guardar'\u001b[39m)})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m test(\u001b[32m'CP-1013 DEF-188 escenario nuevo escrito a mano y nunca guardado: generar pide confirmación @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39mdialogos(page\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'region'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Elegir plantilla'\u001b[39m})\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/decisi|escenario/i\u001b[39m})\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m campo(page\u001b[33m,\u001b[39m\u001b[32m'Texto de situación 1'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'QA: media hora de trabajo escrita a mano'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m campo(page\u001b[33m,\u001b[39m\u001b[32m'Consecuencia de opción 1'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'QA: consecuencia escrita a mano'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[32m'cp1013-antes'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tema(page\u001b[33m,\u001b[39m\u001b[32m'UI pisa lo escrito'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m btn(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[32m'cp1013-despues'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m campo(page\u001b[33m,\u001b[39m\u001b[32m'Texto de situación 1'\u001b[39m)\u001b[33m.\u001b[39minputValue()\u001b[33m;\u001b[39mtest\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({type\u001b[33m:\u001b[39m\u001b[32m'observado'\u001b[39m\u001b[33m,\u001b[39mdescription\u001b[33m:\u001b[39m\u001b[32m`diálogos: ${v.length} · situación 1 ahora: ${x}`\u001b[39m})\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m'diálogos de confirmación'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mtoBe(\u001b[32m'QA: media hora de trabajo escrita a mano'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-907e DEF-187 la pantalla explica el fallo de la IA y conserva el tema @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tema(page\u001b[33m,\u001b[39m\u001b[32m'[una_opcion] UI tema'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m btn(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'La IA no generó un escenario válido después de dos intentos'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Situación o tema para generar'\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'[una_opcion] UI tema'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(btn(page))\u001b[33m.\u001b[39mtoBeEnabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[32m'cp907'\u001b[39m)})\n \u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-921 DEF-190 SUPERADMIN genera desde la pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'superadmin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'superadmin'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tema(page\u001b[33m,\u001b[39m\u001b[32m'UI superadmin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m btn(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[32m'cp921'\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m.\u001b[39mallInnerTexts())\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m listo(page)})\n \u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-1014 el trabajador no ve la consecuencia antes de confirmar @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m generar(\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m'cp1014 ui'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39mpublicar(d)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/trabajador/capacitaciones/${d.c}/capsulas/${d.p}/juego`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m vistas\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m o \u001b[36mof\u001b[39m [\u001b[32m'Usar el enchufe con cuidado'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cubrir el enchufe con cinta aislante'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Desconectar el equipo y avisar al supervisor'\u001b[39m]){\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mgetByText(o\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick({timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m250\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mgetByText(\u001b[35m/^Consecuencia:/\u001b[39m)\u001b[33m.\u001b[39mallInnerTexts()\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(t\u001b[33m.\u001b[39mlength)vistas\u001b[33m.\u001b[39mpush(o\u001b[33m+\u001b[39m\u001b[32m' → '\u001b[39m\u001b[33m+\u001b[39mt[\u001b[35m0\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(o\u001b[33m.\u001b[39mstartsWith(\u001b[32m'Usar'\u001b[39m))\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[32m'cp1014-antes-de-confirmar'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m)}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\ui.spec.cjs",
+                        "column": 902,
+                        "line": 20
+                      },
+                      "message": "Error: diálogos de confirmación\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  18 | for(const [n,acepta] of [['cancelar conserva el escenario',false],['aceptar lo reemplaza',true]])test('CP-915 DEF-188 escenario guardado: pide confirmación y '+n+' @movil',async({page},i)=>{const d=await nuevo();const g=await generar('sup',d,'cp915'),c=structuredClone(g.j.contenido);c.data.items[0].texto='QA: escrito a mano';await pide('sup','PUT',d.u+'/borrador',c);const v=dialogos(page,acepta);await entrar(page,'sup');await abrir(page,'sup',d);await expect(campo(page,'Texto de situación 1')).toHaveValue('QA: escrito a mano');await tema(page,'UI segundo');await btn(page).click();if(acepta)await listo(page);else await page.waitForTimeout(1500);expect(v).toHaveLength(1);expect(v[0]).toContain('reemplazará');const t=(await revs(d))[0].contenido.data.items[0].texto;if(acepta)expect(t).not.toBe('QA: escrito a mano');else{expect(t).toBe('QA: escrito a mano');await expect(campo(page,'Texto de situación 1')).toHaveValue('QA: escrito a mano')}})\n  19 | test('CP-915b DEF-188 cambios sin guardar sobre un escenario guardado: pide confirmación',async({page})=>{const d=await nuevo();await generar('sup',d,'cp915b');const v=dialogos(page,false);await entrar(page,'sup');await abrir(page,'sup',d);await campo(page,'Texto de situación 1').fill('QA: sin guardar');await tema(page,'UI otro');await btn(page).click();await page.waitForTimeout(1500);expect(v).toHaveLength(1);expect(v[0]).toContain('no has guardado');await expect(campo(page,'Texto de situación 1')).toHaveValue('QA: sin guardar')})\n> 20 | test('CP-1013 DEF-188 escenario nuevo escrito a mano y nunca guardado: generar pide confirmación @movil',async({page},i)=>{const d=await nuevo();const v=dialogos(page,false);await entrar(page,'sup');await abrir(page,'sup',d);await page.getByRole('region',{name:'Elegir plantilla'}).getByRole('button',{name:/decisi|escenario/i}).first().click();await campo(page,'Texto de situación 1').fill('QA: media hora de trabajo escrita a mano');await campo(page,'Consecuencia de opción 1').fill('QA: consecuencia escrita a mano');await foto(page,i,'cp1013-antes');await tema(page,'UI pisa lo escrito');await btn(page).click();await page.waitForTimeout(3500);await foto(page,i,'cp1013-despues');const x=await campo(page,'Texto de situación 1').inputValue();test.info().annotations.push({type:'observado',description:`diálogos: ${v.length} · situación 1 ahora: ${x}`});expect(v.length,'diálogos de confirmación').toBe(1);expect(x).toBe('QA: media hora de trabajo escrita a mano')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n  21 | test('CP-907e DEF-187 la pantalla explica el fallo de la IA y conserva el tema @movil',async({page},i)=>{const d=await nuevo();await entrar(page,'sup');await abrir(page,'sup',d);await tema(page,'[una_opcion] UI tema');await btn(page).click();await expect(page.getByText('La IA no generó un escenario válido después de dos intentos').first()).toBeVisible({timeout:15000});await expect(page.getByLabel('Situación o tema para generar')).toHaveValue('[una_opcion] UI tema');await expect(btn(page)).toBeEnabled();await foto(page,i,'cp907')})\n  22 | test('CP-921 DEF-190 SUPERADMIN genera desde la pantalla',async({page},i)=>{const d=await nuevo();await entrar(page,'superadmin');await abrir(page,'superadmin',d);await tema(page,'UI superadmin');await btn(page).click();await page.waitForTimeout(3000);await foto(page,i,'cp921');expect(await page.getByRole('alert').allInnerTexts()).toEqual([]);await listo(page)})\n  23 | test('CP-1014 el trabajador no ve la consecuencia antes de confirmar @movil',async({page},i)=>{const d=await nuevo();await generar('sup',d,'cp1014 ui');await q.publicar(d);await entrar(page,'trab');await page.goto(`/trabajador/capacitaciones/${d.c}/capsulas/${d.p}/juego`);const m=page.getByRole('dialog');const vistas=[];for(const o of ['Usar el enchufe con cuidado','Cubrir el enchufe con cinta aislante','Desconectar el equipo y avisar al supervisor']){await m.getByText(o,{exact:true}).click({timeout:15000});await page.waitForTimeout(250);const t=await m.getByText(/^Consecuencia:/).allInnerTexts();if(t.length)vistas.push(o+' → '+t[0]);if(o.startsWith('Usar'))await foto(page,i,'cp1014-antes-de-confirmar',false)}\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\ui.spec.cjs:20:902"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:26:17.660Z",
+                  "annotations": [
+                    {
+                      "type": "observado",
+                      "description": "diálogos: 0 · situación 1 ahora: Situación (UI pisa lo escrito): ves un enchufe con la carcasa rota. ¿Qué harías?"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\pw-pixel7\\ui-CP-1013-DEF-188-escenar-b2ae9-rar-pide-confirmación-movil-pixel7\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\pw-pixel7\\ui-CP-1013-DEF-188-escenar-b2ae9-rar-pide-confirmación-movil-pixel7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\ui.spec.cjs",
+                    "column": 902,
+                    "line": 20
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-a002e4cc355bf9b0a611",
+          "file": "ui.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "CP-907e DEF-187 la pantalla explica el fallo de la IA y conserva el tema @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5822,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:26:21.970Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-532718360a37294944ac",
+          "file": "ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-1014 el trabajador no ve la consecuencia antes de confirmar @movil",
+          "ok": false,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "observado",
+                  "description": "Usar el enchufe con cuidado → Consecuencia: Puedes recibir una descarga eléctrica o provocar un incendio. | Cubrir el enchufe con cinta aislante → Consecuencia: El daño sigue oculto y otro trabajador puede usarlo sin saberlo. | Desconectar el equipo y avisar al supervisor → Consecuencia: El equipo queda fuera de servicio y nadie se expone a una descarga."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 4595,
+                  "error": {
+                    "message": "Error: consecuencias vistas sin confirmar ninguna respuesta\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Usar el enchufe con cuidado → Consecuencia: Puedes recibir una descarga eléctrica o provocar un incendio.\",\u001b[39m\n\u001b[31m+   \"Cubrir el enchufe con cinta aislante → Consecuencia: El daño sigue oculto y otro trabajador puede usarlo sin saberlo.\",\u001b[39m\n\u001b[31m+   \"Desconectar el equipo y avisar al supervisor → Consecuencia: El equipo queda fuera de servicio y nadie se expone a una descarga.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: consecuencias vistas sin confirmar ninguna respuesta\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Usar el enchufe con cuidado → Consecuencia: Puedes recibir una descarga eléctrica o provocar un incendio.\",\u001b[39m\n\u001b[31m+   \"Cubrir el enchufe con cinta aislante → Consecuencia: El daño sigue oculto y otro trabajador puede usarlo sin saberlo.\",\u001b[39m\n\u001b[31m+   \"Desconectar el equipo y avisar al supervisor → Consecuencia: El equipo queda fuera de servicio y nadie se expone a una descarga.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\ui.spec.cjs:24:268",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\ui.spec.cjs",
+                      "column": 268,
+                      "line": 24
+                    },
+                    "snippet": " \u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-921 DEF-190 SUPERADMIN genera desde la pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'superadmin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'superadmin'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tema(page\u001b[33m,\u001b[39m\u001b[32m'UI superadmin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m btn(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[32m'cp921'\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m.\u001b[39mallInnerTexts())\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m listo(page)})\n \u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-1014 el trabajador no ve la consecuencia antes de confirmar @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m generar(\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m'cp1014 ui'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39mpublicar(d)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/trabajador/capacitaciones/${d.c}/capsulas/${d.p}/juego`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m vistas\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m o \u001b[36mof\u001b[39m [\u001b[32m'Usar el enchufe con cuidado'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cubrir el enchufe con cinta aislante'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Desconectar el equipo y avisar al supervisor'\u001b[39m]){\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mgetByText(o\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick({timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m250\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mgetByText(\u001b[35m/^Consecuencia:/\u001b[39m)\u001b[33m.\u001b[39mallInnerTexts()\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(t\u001b[33m.\u001b[39mlength)vistas\u001b[33m.\u001b[39mpush(o\u001b[33m+\u001b[39m\u001b[32m' → '\u001b[39m\u001b[33m+\u001b[39mt[\u001b[35m0\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(o\u001b[33m.\u001b[39mstartsWith(\u001b[32m'Usar'\u001b[39m))\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[32m'cp1014-antes-de-confirmar'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m)}\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m  \u001b[36mawait\u001b[39m expect(m\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pregunta 1 de 2'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[32m'cp1014-correcta-sin-confirmar'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39mtest\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({type\u001b[33m:\u001b[39m\u001b[32m'observado'\u001b[39m\u001b[33m,\u001b[39mdescription\u001b[33m:\u001b[39mvistas\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m)})\u001b[33m;\u001b[39mexpect(vistas\u001b[33m,\u001b[39m\u001b[32m'consecuencias vistas sin confirmar ninguna respuesta'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m test(\u001b[32m'CP-919 sin desborde, axe WCAG A/AA y teclado @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m generar(\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m'cp919'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m ancho\u001b[33m=\u001b[39m()\u001b[33m=>\u001b[39mpage\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m-\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth)\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m ancho())\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m axe\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39maddScriptTag({path\u001b[33m:\u001b[39mq\u001b[33m.\u001b[39m\u001b[33mR\u001b[39m\u001b[33m+\u001b[39m\u001b[32m'/node_modules/.pnpm/axe-core@4.14.1/node_modules/axe-core/axe.min.js'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m page\u001b[33m.\u001b[39mevaluate(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m axe\u001b[33m.\u001b[39mrun(document\u001b[33m,\u001b[39m{runOnly\u001b[33m:\u001b[39m[\u001b[32m'wcag2a'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'wcag2aa'\u001b[39m]}))\u001b[33m.\u001b[39mviolations\u001b[33m.\u001b[39mmap(v\u001b[33m=>\u001b[39mv\u001b[33m.\u001b[39mid\u001b[33m+\u001b[39m\u001b[32m' ('\u001b[39m\u001b[33m+\u001b[39mv\u001b[33m.\u001b[39mimpact\u001b[33m+\u001b[39m\u001b[32m'): '\u001b[39m\u001b[33m+\u001b[39mv\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m160\u001b[39m)))}\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m axe())\u001b[33m.\u001b[39mtoEqual([])\n \u001b[90m 26 |\u001b[39m  \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Vista previa'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mgetByText(\u001b[32m'Usar el enchufe con cuidado'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick({timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(m\u001b[33m.\u001b[39mgetByText(\u001b[35m/^Consecuencia:/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[32m'cp919-previa'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m axe())\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m ancho())\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\n \u001b[90m 27 |\u001b[39m  \u001b[36mif\u001b[39m(i\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m===\u001b[39m\u001b[32m'laptop'\u001b[39m){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Situación o tema para generar'\u001b[39m)\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mtype(\u001b[32m'Teclado'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Tab'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(btn(page))\u001b[33m.\u001b[39mtoBeFocused()}})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\ui.spec.cjs",
+                        "column": 268,
+                        "line": 24
+                      },
+                      "message": "Error: consecuencias vistas sin confirmar ninguna respuesta\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Usar el enchufe con cuidado → Consecuencia: Puedes recibir una descarga eléctrica o provocar un incendio.\",\u001b[39m\n\u001b[31m+   \"Cubrir el enchufe con cinta aislante → Consecuencia: El daño sigue oculto y otro trabajador puede usarlo sin saberlo.\",\u001b[39m\n\u001b[31m+   \"Desconectar el equipo y avisar al supervisor → Consecuencia: El equipo queda fuera de servicio y nadie se expone a una descarga.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  22 | test('CP-921 DEF-190 SUPERADMIN genera desde la pantalla',async({page},i)=>{const d=await nuevo();await entrar(page,'superadmin');await abrir(page,'superadmin',d);await tema(page,'UI superadmin');await btn(page).click();await page.waitForTimeout(3000);await foto(page,i,'cp921');expect(await page.getByRole('alert').allInnerTexts()).toEqual([]);await listo(page)})\n  23 | test('CP-1014 el trabajador no ve la consecuencia antes de confirmar @movil',async({page},i)=>{const d=await nuevo();await generar('sup',d,'cp1014 ui');await q.publicar(d);await entrar(page,'trab');await page.goto(`/trabajador/capacitaciones/${d.c}/capsulas/${d.p}/juego`);const m=page.getByRole('dialog');const vistas=[];for(const o of ['Usar el enchufe con cuidado','Cubrir el enchufe con cinta aislante','Desconectar el equipo y avisar al supervisor']){await m.getByText(o,{exact:true}).click({timeout:15000});await page.waitForTimeout(250);const t=await m.getByText(/^Consecuencia:/).allInnerTexts();if(t.length)vistas.push(o+' → '+t[0]);if(o.startsWith('Usar'))await foto(page,i,'cp1014-antes-de-confirmar',false)}\n> 24 |  await expect(m.getByText('Pregunta 1 de 2')).toBeVisible();await foto(page,i,'cp1014-correcta-sin-confirmar',false);test.info().annotations.push({type:'observado',description:vistas.join(' | ')});expect(vistas,'consecuencias vistas sin confirmar ninguna respuesta').toEqual([])})\n     |                                                                                                                                                                                                                                                                            ^\n  25 | test('CP-919 sin desborde, axe WCAG A/AA y teclado @movil',async({page},i)=>{const d=await nuevo();await generar('sup',d,'cp919');await entrar(page,'sup');await abrir(page,'sup',d);await page.waitForTimeout(500);const ancho=()=>page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);expect(await ancho()).toBeLessThanOrEqual(1);const axe=async()=>{await page.addScriptTag({path:q.R+'/node_modules/.pnpm/axe-core@4.14.1/node_modules/axe-core/axe.min.js'});return page.evaluate(async()=>(await axe.run(document,{runOnly:['wcag2a','wcag2aa']})).violations.map(v=>v.id+' ('+v.impact+'): '+v.nodes[0].html.slice(0,160)))};expect(await axe()).toEqual([])\n  26 |  await page.getByRole('button',{name:'Vista previa'}).click();const m=page.getByRole('dialog');await m.getByText('Usar el enchufe con cuidado',{exact:true}).click({timeout:15000});await expect(m.getByText(/^Consecuencia:/)).toBeVisible();await foto(page,i,'cp919-previa',false);expect(await axe()).toEqual([]);expect(await ancho()).toBeLessThanOrEqual(1);await page.keyboard.press('Escape')\n  27 |  if(i.project.name==='laptop'){await page.getByLabel('Situación o tema para generar').focus();await page.keyboard.type('Teclado');await page.keyboard.press('Tab');await expect(btn(page)).toBeFocused()}})\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\ui.spec.cjs:24:268"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:26:27.802Z",
+                  "annotations": [
+                    {
+                      "type": "observado",
+                      "description": "Usar el enchufe con cuidado → Consecuencia: Puedes recibir una descarga eléctrica o provocar un incendio. | Cubrir el enchufe con cinta aislante → Consecuencia: El daño sigue oculto y otro trabajador puede usarlo sin saberlo. | Desconectar el equipo y avisar al supervisor → Consecuencia: El equipo queda fuera de servicio y nadie se expone a una descarga."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\pw-pixel7\\ui-CP-1014-el-trabajador-n-15ae1-ia-antes-de-confirmar-movil-pixel7\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\pw-pixel7\\ui-CP-1014-el-trabajador-n-15ae1-ia-antes-de-confirmar-movil-pixel7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r2\\ui.spec.cjs",
+                    "column": 268,
+                    "line": 24
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-8c5d0547b9fdf45abe49",
+          "file": "ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-919 sin desborde, axe WCAG A/AA y teclado @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5228,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T15:26:45.505Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-d6ba5f93aa0df5377077",
+          "file": "ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T15:25:50.952Z",
+    "duration": 60927.820999999996,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
