@@ -15,6 +15,7 @@ import {
   filtroCapacitacionTrabajador,
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
+import { exigirCapsulaDesbloqueada } from '../mis-capacitaciones/orden-capsulas';
 
 /**
  * HT-12: acceso autorizado a la playlist HLS. Las cookies firmadas de CloudFront
@@ -57,6 +58,7 @@ export class VideoCapsulaService {
       },
     });
     if (!capsula) throw new NotFoundException('Cápsula no encontrada.');
+    await exigirCapsulaDesbloqueada(this.db, s, cursoId, capsulaId);
     if (capsula.tipo !== 'VIDEO' || !capsula.material)
       throw new BadRequestException('Esta cápsula no es de video.');
     if (capsula.material.estado !== 'LISTO')

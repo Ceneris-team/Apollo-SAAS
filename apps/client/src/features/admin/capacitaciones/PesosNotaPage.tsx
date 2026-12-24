@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
-import { Clapperboard, FileText, Gamepad2, ListChecks, Lock, type LucideIcon } from 'lucide-react'
+import { Clapperboard, FileText, Gamepad2, ListChecks, type LucideIcon } from 'lucide-react'
 import type {
   ActividadCalificableDto,
   PesosNotaDto,
@@ -271,6 +271,8 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
         rol={rol}
         cursoId={cursoId}
         actual="nota"
+        estado={data?.capacitacion.estado}
+        editable={data?.capacitacion.editable}
         titulo={data?.capacitacion.titulo ?? 'Nota'}
         descripcion=""
       />
@@ -295,13 +297,6 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
             <h2 id="titulo-pesos" className="font-semibold">
               Peso de cada actividad
             </h2>
-            {!editable && (
-              <p className="flex items-center gap-2 rounded-ds-control bg-ds-secondary px-4 py-3 text-sm text-ds-text-secondary">
-                <Lock className="size-4 shrink-0" aria-hidden />
-                La capacitación está en revisión, aprobada o publicada: los pesos se muestran en
-                modo lectura.
-              </p>
-            )}
             {data.error && <Alerta>{data.error} Te proponemos un reparto nuevo.</Alerta>}
             <p
               role="status"

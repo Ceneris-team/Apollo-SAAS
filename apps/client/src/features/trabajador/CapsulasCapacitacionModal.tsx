@@ -214,6 +214,8 @@ function Reproductor({
   /** HU-47: hay cambios sin enviar al servidor. */
   const sucio = useRef(false)
   const enviando = useRef(false)
+  const cambiandoSeccion = useRef(false)
+  const [guardandoSeccion, setGuardandoSeccion] = useState(false)
   /** El intento terminó o cambió: ya no se guarda nada. */
   const sinGuardar = useRef(false)
   /** Identifica esta pestaña y ordena sus envíos: el servidor descarta uno que llegue tarde. */
@@ -258,8 +260,6 @@ function Reproductor({
             leerProgreso(claveBase && claveProgreso(claveBase, trabajador)),
             trabajador.puntoGuardado,
           )
-          posiciones.current = anterior.posiciones
-          eventosPendientes.current = anterior.eventos ?? []
           sucio.current = false
           sinGuardar.current = !!trabajador.puedeReintentar
           setSinGuardarAviso('')
@@ -273,11 +273,22 @@ function Reproductor({
                 ? juegos.has(id)
                 : tipo === 'VIDEO'
                   ? videos.has(id)
-                  : anterior.completadas.includes(id),
+                  : trabajador.versionRecorrido
+                    ? trabajador.puntoGuardado?.completadas.includes(id)
+                    : anterior.completadas.includes(id),
             )
             .map(({ id }) => id)
           const pendiente = pasos.findIndex(({ id }) => !completadas.includes(id))
           const disponible = pendiente === -1 ? pasos.length - 1 : pendiente
+          const habilitadas = new Set(pasos.slice(0, disponible + 1).map(({ id }) => id))
+          posiciones.current = Object.fromEntries(
+            Object.entries(anterior.posiciones).filter(([id]) => habilitadas.has(id)),
+          )
+          eventosPendientes.current = (anterior.eventos ?? []).filter((evento) =>
+            'capsulaId' in evento
+              ? habilitadas.has(evento.capsulaId)
+              : habilitadas.has('preguntas'),
+          )
           const pedido = pasos.findIndex(({ id }) => id === curso.capsulaId)
           // HU-47 CA2: sin una sección pedida, se continúa donde quedó (en cualquier dispositivo).
           const solicitado =
@@ -294,7 +305,14 @@ function Reproductor({
                 : 'El curso se abre en la sección donde puedes continuar.',
             )
           }
-          setProgreso({ completadas, respuestas: anterior.respuestas })
+          setProgreso({
+            completadas: pasos
+              .slice(0, pendiente === -1 ? pasos.length : pendiente)
+              .map(({ id }) => id),
+            respuestas: Object.fromEntries(
+              Object.entries(anterior.respuestas).filter(([id]) => habilitadas.has(id)),
+            ),
+          })
           setSeleccion(pasos[abrirSolicitado ? solicitado : disponible]?.id)
           setRecorrido(trabajador)
         }
@@ -516,14 +534,31 @@ function Reproductor({
   }, [pasoId])
 
   function permiteIr(destino: number) {
-    if (destino === -1) return false
+    if (destino < 0 || destino >= pasos.length || guardandoSeccion) return false
     if (!paso || destino === indice) return true
     if (destino < indice) return opciones.permitirRetroceder
-    return pasos.slice(indice, destino).every(({ id }) => completadas.has(id))
+    return pasos.slice(0, destino).every(({ id }) => completadas.has(id))
   }
 
-  function irA(id: string) {
-    if (paso?.id === id || !permiteIr(pasos.findIndex((item) => item.id === id))) return
+  async function irA(id: string) {
+    const destino = pasos.findIndex((item) => item.id === id)
+    if (cambiandoSeccion.current || paso?.id === id || !permiteIr(destino)) return
+    if (!vistaPrevia && recorrido?.versionRecorrido && destino > indice) {
+      cambiandoSeccion.current = true
+      setGuardandoSeccion(true)
+      try {
+        // El servidor debe confirmar el avance antes de abrir la siguiente cápsula.
+        sucio.current = true
+        await guardarAvance(true)
+        if (sucio.current || sinGuardar.current) {
+          setAviso('No se pudo confirmar el avance. Vuelve a intentar antes de continuar.')
+          return
+        }
+      } finally {
+        cambiandoSeccion.current = false
+        setGuardandoSeccion(false)
+      }
+    }
     setAviso('')
     setSeleccion(id)
     if (cuerpoPaso.current) cuerpoPaso.current.scrollTop = 0
@@ -542,6 +577,12 @@ function Reproductor({
     setGuardandoCierre(true)
     setErrorCierre('')
     try {
+      if (!porVencimiento && recorrido?.versionRecorrido && paso?.tipo === 'DIAPOSITIVAS') {
+        sucio.current = true
+        await guardarAvance(true)
+        if (sucio.current || sinGuardar.current)
+          throw new Error('No se pudo guardar la última cápsula. Vuelve a intentar.')
+      }
       while (!porVencimiento && eventosPendientes.current.length > EVENTOS_POR_ENVIO) {
         const pendientes = eventosPendientes.current.length
         await guardarAvance(true)

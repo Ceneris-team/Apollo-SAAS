@@ -36,6 +36,7 @@ import { apiFetch, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { abrirEnAplicacion, navegarEnAplicacion } from '../../../shared/lib/navegacion'
 import { SeguimientoPropuestaIa } from './SeguimientoPropuestaIa'
 import { notify } from '../../../shared/lib/toast'
+import { motivoEdicionCurso } from './CabeceraCapacitacion'
 
 const inicial = {
   titulo: '',
@@ -280,6 +281,9 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
       fallos.notaMinima = 'Ingresa una nota de 0 a 20, con hasta dos decimales'
     setErrores(fallos)
     if (Object.keys(fallos).length) {
+      notify.error('Revisa los datos de la capacitación', {
+        message: Object.values(fallos).join('. '),
+      })
       requestAnimationFrame(() =>
         formulario.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),
       )
@@ -713,7 +717,14 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
                                     },
                                   },
                                 ]
-                              : []),
+                              : [
+                                  {
+                                    etiqueta: 'Editar datos',
+                                    icono: <Pencil />,
+                                    deshabilitada: motivoEdicionCurso(item.estado, sesion.role),
+                                    onSeleccionar: () => undefined,
+                                  },
+                                ]),
                             {
                               etiqueta: 'Configuración',
                               icono: <Settings />,

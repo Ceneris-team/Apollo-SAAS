@@ -18,6 +18,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { esPantalla } from './politica';
 import { bloquearIntentoCurso } from '../mis-capacitaciones/cierre-curso.service';
 import { eleccionValida, esCorrecta, filtroIntento } from '../mis-capacitaciones/preguntas-video';
+import { exigirCapsulaDesbloqueada } from '../mis-capacitaciones/orden-capsulas';
 
 type Opcion = { id: string; texto: string; correcta: boolean };
 type PreguntaPantalla = { tipo: string; opciones: unknown; explicacion: string };
@@ -59,6 +60,7 @@ export class PantallasService {
     });
     if (!capsula || !esPantalla(capsula.contenido))
       throw new NotFoundException('Pantalla no disponible.');
+    await exigirCapsulaDesbloqueada(this.db, s, curso, id);
     return { ...capsula, contenido: capsula.contenido };
   }
 
@@ -134,6 +136,7 @@ export class PantallasService {
       });
       if (!capsula || !esPantalla(capsula.contenido))
         throw new NotFoundException('Pantalla no disponible.');
+      await exigirCapsulaDesbloqueada(tx, s, curso, id);
       const pregunta = capsula.preguntas[0];
       const correccion = corregir(pregunta);
       const identidad = { usuarioId: s.id, capacitacionId: curso };

@@ -44,6 +44,7 @@ import { bloquearIntentoCurso } from '../mis-capacitaciones/cierre-curso.service
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
 import { INSTRUCCION_ESPACIOS_IMAGEN } from '../ai-gateway/espacios-imagen';
 import { avanzarTemporizador, type RespuestaTemporizada } from './temporizador-juego';
+import { exigirCapsulaDesbloqueada } from '../mis-capacitaciones/orden-capsulas';
 import { parsearRecorteOpcional, procesarImagenJuego } from './imagenes-banco';
 import {
   extraerEtiquetasImagen,
@@ -609,7 +610,7 @@ export class JuegosService {
         tipo: 'JUEGO',
         capacitacion: s.rol === 'SUPERADMIN' ? { id: cursoId } : filtroCapacitacion(s, cursoId),
       },
-      select: { id: true, empresaId: true },
+      select: { id: true, empresaId: true, capacitacion: { select: { estado: true } } },
     });
     if (!capsula) throw new NotFoundException('No se encontró la cápsula de juego.');
     return capsula;
@@ -617,7 +618,18 @@ export class JuegosService {
 
   async revisionAutor(s: UsuarioSesion, cursoId: string, capsulaId: string) {
     const capsula = await this.capsulaAutor(s, cursoId, capsulaId);
-    const where = { capsulaId, empresaId: capsula.empresaId };
+    return this.revisionDeCapsula(capsulaId, capsula.empresaId);
+  }
+
+  async contextoAutor(s: UsuarioSesion, cursoId: string, capsulaId: string) {
+    const capsula = await this.capsulaAutor(s, cursoId, capsulaId);
+    const estadoCurso = capsula.capacitacion.estado;
+    const revision = await this.revisionDeCapsula(capsulaId, capsula.empresaId);
+    return { revision, estadoCurso };
+  }
+
+  private async revisionDeCapsula(capsulaId: string, empresaId: string) {
+    const where = { capsulaId, empresaId };
     const activa = await this.prisma.juegoRevision.findFirst({
       where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
     });
@@ -892,6 +904,7 @@ export class JuegosService {
       },
     });
     if (!capsula) throw new NotFoundException('Juego no disponible.');
+    await exigirCapsulaDesbloqueada(this.prisma, s, cursoId, capsulaId);
     return capsula;
   }
 
@@ -925,6 +938,7 @@ export class JuegosService {
       return this.prisma.$transaction(async (tx) => {
         await bloquearIntentoCurso(tx, s.id, cursoId);
         await bloquearCursoPublicado(tx, cursoId, capsula.empresaId);
+        await exigirCapsulaDesbloqueada(tx, s, cursoId, capsulaId);
         const ciclo = await this.cicloTemporizado(tx, s.id, cursoId);
         const ultima = await tx.sesionJuegoTemporizado.findFirst({
           where: { usuarioId: s.id, empresaId: capsula.empresaId, revisionId: revision.id, ciclo },
@@ -1041,6 +1055,7 @@ export class JuegosService {
     return this.prisma.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, s.id, cursoId);
       await bloquearCursoPublicado(tx, cursoId, capsula.empresaId);
+      await exigirCapsulaDesbloqueada(tx, s, cursoId, capsulaId);
       const ciclo = await this.cicloTemporizado(tx, s.id, cursoId);
       const sesion = await tx.sesionJuegoTemporizado.findFirst({
         where: {
@@ -1101,6 +1116,7 @@ export class JuegosService {
     return this.prisma.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, s.id, cursoId);
       await bloquearCursoPublicado(tx, cursoId, capsula.empresaId);
+      await exigirCapsulaDesbloqueada(tx, s, cursoId, capsulaId);
       const avance = await tx.avanceCapacitacion.findUnique({
         where: { usuarioId_capacitacionId: { usuarioId: s.id, capacitacionId: cursoId } },
         select: { reiniciadoEn: true, completadoEn: true },

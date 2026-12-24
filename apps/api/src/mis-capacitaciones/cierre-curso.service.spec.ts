@@ -277,6 +277,17 @@ describe('finalizar y el certificado', () => {
   const capsula = '0b7a3f2e-5c1d-4e8f-9a6b-1c2d3e4f5a6b';
   const intento = '2026-12-14T15:00:00.000Z';
   const cuerpo = { version: '3:4', intento, secciones: [capsula], respuestas: {} };
+  const avanceCompleto = {
+    reiniciadoEn: new Date(intento),
+    intentosUsados: 0,
+    puntoGuardado: {
+      version: cuerpo.version,
+      intento,
+      completadas: [capsula],
+      respuestas: {},
+      posiciones: {},
+    },
+  };
 
   function preparar(anterior: Record<string, unknown> | null, notaMinima = 11, verificada = true) {
     const tx = {
@@ -338,8 +349,17 @@ describe('finalizar y el certificado', () => {
     return { tx, servicio: new CierreCursoService(db) };
   }
 
-  test('al aprobar emite el certificado con la copia de los datos verificados', async () => {
+  test('DEF-5004: declarar diapositivas en el cierre sin avance guardado no permite aprobar', async () => {
     const { tx, servicio } = preparar({ reiniciadoEn: new Date(intento), intentosUsados: 0 });
+    await expect(servicio.finalizar(trabajador, 'curso', cuerpo)).rejects.toMatchObject({
+      status: 409,
+    });
+    expect(tx.avanceCapacitacion.upsert).not.toHaveBeenCalled();
+    expect(tx.certificado.create).not.toHaveBeenCalled();
+  });
+
+  test('al aprobar emite el certificado con la copia de los datos verificados', async () => {
+    const { tx, servicio } = preparar(avanceCompleto);
     await expect(servicio.finalizar(trabajador, 'curso', cuerpo)).resolves.toEqual({
       nota: 20,
       aprobada: true,
@@ -379,7 +399,7 @@ describe('finalizar y el certificado', () => {
   });
 
   test('si desaprueba no emite certificado', async () => {
-    const { tx, servicio } = preparar({ reiniciadoEn: new Date(intento), intentosUsados: 0 }, 21);
+    const { tx, servicio } = preparar(avanceCompleto, 21);
     await expect(servicio.finalizar(trabajador, 'curso', cuerpo)).resolves.toMatchObject({
       aprobada: false,
       codigo: null,
@@ -391,7 +411,7 @@ describe('finalizar y el certificado', () => {
   });
 
   test('DEF-133: retiene el certificado si los datos cambiaron después de la aprobación', async () => {
-    const { tx, servicio } = preparar({ reiniciadoEn: new Date(intento), intentosUsados: 0 });
+    const { tx, servicio } = preparar(avanceCompleto);
     tx.envioIdentidad.findFirst.mockResolvedValue({
       ...envioAprobado,
       consentimiento: { usuario: { versionDatosIdentidad: 'modificada' } },
@@ -407,8 +427,7 @@ describe('finalizar y el certificado', () => {
 
   test('si ya tenía certificado (reactivado) lo conserva y no emite otro', async () => {
     const { tx, servicio } = preparar({
-      reiniciadoEn: new Date(intento),
-      intentosUsados: 0,
+      ...avanceCompleto,
       certificadoCodigo: 'emitido',
       aprobadoEn: null,
     });
@@ -425,11 +444,7 @@ describe('finalizar y el certificado', () => {
   test.each(['empresa-a', 'empresa-b'])(
     'HU-62 CA1 (%s): si aprueba sin identidad verificada retiene el certificado en cualquier empresa',
     async (empresaId) => {
-      const { tx, servicio } = preparar(
-        { reiniciadoEn: new Date(intento), intentosUsados: 0 },
-        11,
-        false,
-      );
+      const { tx, servicio } = preparar(avanceCompleto, 11, false);
       await expect(
         servicio.finalizar({ ...trabajador, empresaId }, 'curso', cuerpo),
       ).resolves.toEqual({

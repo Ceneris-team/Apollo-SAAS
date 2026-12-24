@@ -5,7 +5,6 @@ import {
   Check,
   Clapperboard,
   Copy,
-  Lock,
   Pencil,
   Plus,
   Presentation,
@@ -346,6 +345,8 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
         rol={rol}
         cursoId={cursoId}
         actual="preguntas"
+        estado={data?.capacitacion.estado}
+        editable={data?.capacitacion.editable}
         titulo={data?.capacitacion.titulo ?? 'Preguntas'}
         descripcion="Revisa de dónde salió cada pregunta, edita o regenera solo la que no te convenza antes de publicar."
       />
@@ -358,14 +359,6 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
         )
       ) : (
         <>
-          {!editable && (
-            <p className="flex items-center gap-2 rounded-ds-control bg-ds-secondary px-4 py-3 text-sm text-ds-text-secondary">
-              <Lock className="size-4 shrink-0" aria-hidden />
-              La capacitación está en revisión o aprobada: las preguntas se muestran en modo
-              lectura.
-            </p>
-          )}
-
           {editable && (
             <AmpliarContenidoIa
               cursoId={cursoId}

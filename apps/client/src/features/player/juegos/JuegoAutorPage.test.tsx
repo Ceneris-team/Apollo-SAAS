@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, expect, test, vi } from 'vitest'
 import JuegoAutorPage from './JuegoAutorPage'
 import { juegoFetch } from './juegosApi'
+import { notify } from '../../../shared/lib/toast'
+vi.mock('../../../shared/lib/toast', () => ({ notify: { success: vi.fn(), error: vi.fn() } }))
 
 vi.mock('./juegosApi', () => ({ juegoFetch: vi.fn() }))
 vi.mock('../../trabajador/CapsulasCapacitacionModal', () => ({
@@ -33,7 +35,10 @@ function contenido(total: number) {
 test('informa el puntaje imposible y permite aplicar el máximo alcanzable', async () => {
   const juego = contenido(5)
   juego.config = { ...juego.config, pointsPerHit: 2, passingScore: 10 }
-  vi.mocked(juegoFetch).mockResolvedValueOnce({ id: 'revision', estado: 'DRAFT', contenido: juego })
+  vi.mocked(juegoFetch).mockResolvedValueOnce({
+    estadoCurso: 'DRAFT',
+    revision: { id: 'revision', estado: 'DRAFT', contenido: juego },
+  })
   render(<JuegoAutorPage cursoId="curso" capsulaId="capsula" puedePublicar />)
   fireEvent.change(await screen.findByLabelText('Puntaje mínimo'), { target: { value: '15' } })
   expect(
@@ -102,7 +107,7 @@ test('HU-27: muestra el editor visual y genera un escenario', async () => {
     },
   }
   vi.mocked(juegoFetch)
-    .mockResolvedValueOnce(revision)
+    .mockResolvedValueOnce({ estadoCurso: 'DRAFT', revision })
     .mockResolvedValueOnce(generado)
     .mockImplementationOnce(async (_url, init) => ({
       ...generado,
@@ -135,9 +140,65 @@ test('HU-27: muestra el editor visual y genera un escenario', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Guardar borrador' }))
   await waitFor(() => expect(juegoFetch).toHaveBeenCalledTimes(3))
   const cuerpo = JSON.parse(vi.mocked(juegoFetch).mock.calls[2][1]!.body as string)
+  await waitFor(() =>
+    expect(notify.success).toHaveBeenCalledWith('Cambios del juego guardados correctamente'),
+  )
   expect(cuerpo.version).toBe('1.1')
   expect(cuerpo.data.items[0].texto).toBe('La alarma indica una fuga.')
   expect(cuerpo.data.opciones[0].consecuencia).toBe('Se evita la exposición.')
+})
+
+test('explica por qué un curso en revisión no permite editar aunque el juego sea borrador', async () => {
+  vi.mocked(juegoFetch).mockResolvedValueOnce({
+    estadoCurso: 'IN_REVIEW',
+    revision: { id: 'revision', estado: 'DRAFT', contenido: contenido(3) },
+  })
+  render(<JuegoAutorPage cursoId="curso" capsulaId="capsula" puedePublicar />)
+  expect(
+    await screen.findByText(
+      'La capacitación está en revisión. Devuélvela a borrador para modificar el juego.',
+    ),
+  ).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Guardar borrador' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Generar escenario con IA' })).toBeNull()
+})
+
+test('muestra como toast e informe el rechazo de una pieza repetida al guardar', async () => {
+  const opciones = ['a', 'b', 'c'].map((id) => ({ id, texto: `Pareja ${id}` }))
+  const juego = {
+    templateId: 'match_pairs',
+    version: '1.0',
+    config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+    data: {
+      opciones,
+      items: opciones.map(({ id }, i) => ({
+        id: `i${i}`,
+        texto: `Pieza ${i}`,
+        opcionesIds: opciones.map((o) => o.id),
+        correctaId: id,
+        explanation: 'Motivo',
+      })),
+    },
+  }
+  vi.mocked(juegoFetch).mockResolvedValueOnce({
+    estadoCurso: 'DRAFT',
+    revision: { id: 'revision', estado: 'DRAFT', contenido: juego },
+  })
+  render(<JuegoAutorPage cursoId="curso" capsulaId="capsula" puedePublicar />)
+  fireEvent.change(await screen.findByRole('textbox', { name: 'Texto de pieza 2' }), {
+    target: { value: '  PIEZA 0  ' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar borrador' }))
+  expect((await screen.findByRole('alert')).textContent).toContain(
+    'Esta pieza ya existe en el mismo lado del emparejamiento.',
+  )
+  expect(notify.error).toHaveBeenCalledWith(
+    'No se pudieron guardar los cambios del juego',
+    expect.objectContaining({
+      message: expect.stringContaining('Esta pieza ya existe en el mismo lado del emparejamiento.'),
+    }),
+  )
+  expect(juegoFetch).toHaveBeenCalledTimes(1)
 })
 
 test('DEF-188: pide confirmación antes de reemplazar un escenario editado', async () => {
@@ -146,26 +207,29 @@ test('DEF-188: pide confirmación antes de reemplazar un escenario editado', asy
     vi.fn(() => false),
   )
   vi.mocked(juegoFetch).mockResolvedValueOnce({
-    id: 'revision',
-    estado: 'DRAFT',
-    contenido: {
-      templateId: 'decision_scenario',
-      version: '1.1',
-      config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
-      data: {
-        opciones: [
-          { id: 'a', texto: 'Detener', consecuencia: 'Evita el riesgo.' },
-          { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
-        ],
-        items: [
-          {
-            id: 'i',
-            texto: 'Hay un peligro.',
-            opcionesIds: ['a', 'b'],
-            correctaId: 'a',
-            explanation: 'Se detiene la tarea.',
-          },
-        ],
+    estadoCurso: 'DRAFT',
+    revision: {
+      id: 'revision',
+      estado: 'DRAFT',
+      contenido: {
+        templateId: 'decision_scenario',
+        version: '1.1',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [
+            { id: 'a', texto: 'Detener', consecuencia: 'Evita el riesgo.' },
+            { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+          ],
+          items: [
+            {
+              id: 'i',
+              texto: 'Hay un peligro.',
+              opcionesIds: ['a', 'b'],
+              correctaId: 'a',
+              explanation: 'Se detiene la tarea.',
+            },
+          ],
+        },
       },
     },
   })
@@ -184,9 +248,12 @@ test.each([2, 11])(
   'DEF-80: avisa en español al guardar %i pasos y no envía contenido inválido',
   async (total) => {
     vi.mocked(juegoFetch).mockResolvedValueOnce({
-      id: 'revision',
-      estado: 'DRAFT',
-      contenido: contenido(total),
+      estadoCurso: 'DRAFT',
+      revision: {
+        id: 'revision',
+        estado: 'DRAFT',
+        contenido: contenido(total),
+      },
     })
     render(<JuegoAutorPage cursoId="curso" capsulaId="capsula" puedePublicar />)
     const campo = await screen.findByRole('textbox', { name: 'Texto del paso 1' })
@@ -195,6 +262,12 @@ test.each([2, 11])(
     fireEvent.click(screen.getByRole('button', { name: 'Guardar borrador' }))
     expect((await screen.findByRole('alert')).textContent).toContain(
       total < 3 ? 'al menos 3 pasos' : 'como máximo 10 pasos',
+    )
+    expect(notify.error).toHaveBeenCalledWith(
+      'No se pudieron guardar los cambios del juego',
+      expect.objectContaining({
+        message: expect.stringContaining(total < 3 ? 'al menos 3 pasos' : 'como máximo 10 pasos'),
+      }),
     )
     expect(juegoFetch).toHaveBeenCalledTimes(1)
 
@@ -224,12 +297,14 @@ test.each([2, 11])(
     const body = JSON.parse(vi.mocked(juegoFetch).mock.calls[1][1]!.body as string)
     expect(body.data.steps).toHaveLength(total < 3 ? 3 : 10)
     expect(body.data.steps[0].texto).toBe('Paso corregido')
-    expect((await screen.findByRole('status')).textContent).toContain('Borrador')
+    expect((await screen.findByRole('status')).textContent).toContain(
+      'Cambios del juego guardados correctamente',
+    )
   },
 )
 
 test('permite crear un verdadero/falso y seleccionar gráficamente la solución', async () => {
-  vi.mocked(juegoFetch).mockResolvedValueOnce(null)
+  vi.mocked(juegoFetch).mockResolvedValueOnce({ estadoCurso: 'DRAFT', revision: null })
   render(<JuegoAutorPage cursoId="curso" capsulaId="capsula" puedePublicar />)
   fireEvent.click(await screen.findByRole('button', { name: /Verdadero o falso/ }))
   fireEvent.change(screen.getByRole('textbox', { name: 'Texto de afirmación 1' }), {
@@ -254,7 +329,7 @@ test.each([
   ['Escenario de decisión', 'Situación', 'Opción', 'Respuesta correcta'],
 ])('crea %s con su formulario y guarda el contrato', async (plantilla, item, opcion, solucion) => {
   vi.mocked(juegoFetch)
-    .mockResolvedValueOnce(null)
+    .mockResolvedValueOnce({ estadoCurso: 'DRAFT', revision: null })
     .mockImplementationOnce(async (_url, init) => ({
       id: 'revision',
       estado: 'DRAFT',
@@ -294,7 +369,7 @@ test.each([
 
 test('configura un visor de PDF sin editar JSON', async () => {
   vi.mocked(juegoFetch)
-    .mockResolvedValueOnce(null)
+    .mockResolvedValueOnce({ estadoCurso: 'DRAFT', revision: null })
     .mockImplementationOnce(async (_url, init) => ({
       id: 'revision',
       estado: 'DRAFT',

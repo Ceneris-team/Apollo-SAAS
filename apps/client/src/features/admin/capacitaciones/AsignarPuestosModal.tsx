@@ -123,7 +123,9 @@ export function AsignarPuestosModal({
       )
       onCerrar()
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudo guardar la asignación.')
+      const detalle = e instanceof Error ? e.message : 'No se pudo guardar la asignación.'
+      setError(detalle)
+      notify.error('No se pudo guardar la asignación', { message: detalle })
     } finally {
       setGuardando(false)
     }

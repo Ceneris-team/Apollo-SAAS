@@ -7,7 +7,7 @@ import { GameEngine } from '../components/GameEngine'
 afterEach(cleanup)
 test('HU-38 muestra imágenes y texto, permite completar las tres parejas', () => {
   const opciones = [
-    { id: 'x', texto: 'Casco' },
+    { id: 'x', texto: 'Casco', imagenUrl: '/favicon.svg' },
     { id: 'y', texto: 'Guantes' },
     { id: 'z', texto: 'Gafas' },
   ]
@@ -30,7 +30,9 @@ test('HU-38 muestra imágenes y texto, permite completar las tres parejas', () =
   const publico = publicEvaluationContent(draft)
   const completar = vi.fn()
   render(<GameEngine payload={publico} onComplete={completar} />)
-  expect(document.querySelectorAll('img')).toHaveLength(3)
+  expect(document.querySelectorAll('img')).toHaveLength(4)
+  const casco = screen.getByRole('button', { name: 'Casco' })
+  expect(casco.querySelector('img')?.getAttribute('src')).toBe('/favicon.svg')
   opciones.forEach((o, i) => {
     fireEvent.click(screen.getByRole('button', { name: `Señal ${i}` }))
     fireEvent.click(screen.getByRole('button', { name: o.texto }))
