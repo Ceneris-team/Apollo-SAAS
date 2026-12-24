@@ -101,6 +101,8 @@ it('mueve una tarjeta de clasificación con flechas, conserva su foco y verifica
     />,
   )
 
+  const terminar = screen.getByRole('button', { name: 'Terminar' })
+  expect(terminar).toHaveProperty('disabled', true)
   await user.tab()
   await user.tab()
   await user.keyboard('[Space][ArrowDown]')
@@ -114,9 +116,9 @@ it('mueve una tarjeta de clasificación con flechas, conserva su foco y verifica
   expect(document.activeElement).toBe(tarjeta)
   expect(screen.getByText('Tarjeta A colocada en Columna A.')).toBeTruthy()
 
-  const comprobar = screen.getByRole('button', { name: 'Comprobar clasificación' })
-  for (let paso = 0; paso < 3 && document.activeElement !== comprobar; paso++) await user.tab()
-  expect(document.activeElement).toBe(comprobar)
+  expect(terminar).toHaveProperty('disabled', false)
+  for (let paso = 0; paso < 3 && document.activeElement !== terminar; paso++) await user.tab()
+  expect(document.activeElement).toBe(terminar)
   await user.keyboard('[Enter]')
   expect(verificar).toHaveBeenCalledExactlyOnceWith([{ itemId: 'a', opcionId: 'a' }])
 })
