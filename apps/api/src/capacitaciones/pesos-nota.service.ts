@@ -8,7 +8,7 @@ import type { UsuarioSesion } from '../auth/decoradores';
 import { Prisma } from '../generated/prisma/client';
 import type { RedondeoNota } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
-import { esEditable, filtroCapacitacion } from './acceso';
+import { esConfigurable, filtroCapacitacion } from './acceso';
 import {
   actividadesCalificables,
   errorPesos,
@@ -60,7 +60,15 @@ export class PesosNotaService {
     return curso;
   }
 
-  private respuesta(curso: Prisma.CapacitacionGetPayload<{ select: typeof datosPesos }>) {
+  /**
+   * HU-12 / DEF-197: para el administrador el curso en revisión sigue configurable;
+   * cambiar las preguntas por intento puede descuadrar los pesos y es él quien los
+   * corrige antes de publicar. Para el supervisor manda `ESTADOS_EDITABLES`.
+   */
+  private respuesta(
+    curso: Prisma.CapacitacionGetPayload<{ select: typeof datosPesos }>,
+    rol: string,
+  ) {
     const actividades = actividadesCalificables(curso.capsulas, curso.preguntas);
     const pesos = leerPesos(curso.pesosNota);
     return {
@@ -68,7 +76,7 @@ export class PesosNotaService {
         id: curso.id,
         titulo: curso.titulo,
         estado: curso.estado,
-        editable: esEditable(curso.estado),
+        editable: esConfigurable(curso.estado, rol),
       },
       notaMinima: curso.notaMinima,
       redondeo: curso.redondeoNota,
@@ -81,7 +89,7 @@ export class PesosNotaService {
   }
 
   async consultar(s: UsuarioSesion, id: string) {
-    return this.respuesta(await this.curso(this.db, s, id));
+    return this.respuesta(await this.curso(this.db, s, id), s.rol);
   }
 
   /**
@@ -100,9 +108,11 @@ export class PesosNotaService {
         WHERE id = ${id}::uuid AND empresa_id = ${filtro.empresaId}::uuid FOR UPDATE`;
       if (!filas.length) throw new NotFoundException('No se encontró la capacitación.');
       const curso = await this.curso(tx, s, id);
-      if (!esEditable(curso.estado))
+      if (!esConfigurable(curso.estado, s.rol))
         throw new ConflictException(
-          'Solo puedes cambiar los pesos de capacitaciones en borrador u observadas.',
+          s.rol === 'ADMINISTRADOR_EMPRESA'
+            ? 'Solo puedes cambiar los pesos de capacitaciones en borrador, observadas o en revisión.'
+            : 'Solo puedes cambiar los pesos de capacitaciones en borrador u observadas.',
         );
       if (dto.pesos) {
         const error = errorPesos(
@@ -116,7 +126,7 @@ export class PesosNotaService {
         data: { pesosNota: dto.pesos ?? Prisma.DbNull, redondeoNota: dto.redondeo },
         select: datosPesos,
       });
-      return this.respuesta(actualizado);
+      return this.respuesta(actualizado, s.rol);
     });
   }
 }

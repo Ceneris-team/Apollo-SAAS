@@ -12,6 +12,12 @@ import {
   notaSobreVeinte,
 } from './cierre-curso.service';
 
+const imagenFirma = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAIAAAB7QOjdAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAD0lEQVR4nGP4//8/AwMDAA74Av7Ji4P1AAAAAElFTkSuQmCC',
+  'base64',
+);
+const imagenUrl = `data:image/png;base64,${imagenFirma.toString('base64')}`;
+
 const envioAprobado = {
   enviadoEn: new Date('2026-12-15T12:00:00Z'),
   versionDatos: 'actual',
@@ -314,7 +320,7 @@ describe('finalizar y el certificado', () => {
             colorAcento: null,
             firmantesCertificado: [
               {
-                firma: { nombre: 'Firmante Uno', cargo: 'Gerente SSOMA', imagen: Buffer.from([1]) },
+                firma: { nombre: 'Firmante Uno', cargo: 'Gerente SSOMA', imagen: imagenFirma },
               },
               { firma: { nombre: 'Firmante Dos', cargo: '', imagen: null } },
             ],
@@ -364,9 +370,7 @@ describe('finalizar y el certificado', () => {
       empresaLogoUrl: '/logo.png',
       empresaColorPrimario: '#0f766e',
       empresaColorAcento: null,
-      firmas: [
-        { nombre: 'Firmante Uno', cargo: 'Gerente SSOMA', imagenUrl: 'data:image/png;base64,AQ==' },
-      ],
+      firmas: [{ nombre: 'Firmante Uno', cargo: 'Gerente SSOMA', imagenUrl }],
       plantillaVersion: 1,
     });
     const { update } = tx.avanceCapacitacion.upsert.mock.calls[0][0];
@@ -895,15 +899,15 @@ test('reemite solo con firmas distintas y enlaza el certificado anterior', async
     nota: 18,
     empresaRazonSocial: 'Empresa Demo',
     plantillaVersion: 1,
-    firmas: [{ nombre: 'Firmante', cargo: 'Instructor', imagenUrl: 'data:image/png;base64,AQID' }],
+    firmas: [{ nombre: 'Firmante', cargo: 'Instructor', imagenUrl }],
   };
   const findMany = jest
     .fn()
     .mockResolvedValueOnce([
-      { firma: { nombre: 'Firmante', cargo: 'Instructor', imagen: Buffer.from([1, 2, 3]) } },
+      { firma: { nombre: 'Firmante', cargo: 'Instructor', imagen: imagenFirma } },
     ])
     .mockResolvedValue([
-      { firma: { nombre: 'Firmante nuevo', cargo: 'Instructor', imagen: Buffer.from([4]) } },
+      { firma: { nombre: 'Firmante nuevo', cargo: 'Instructor', imagen: imagenFirma } },
     ]);
   const create = jest.fn().mockResolvedValue({ codigo: 'nuevo' });
   const update = jest.fn();
@@ -956,7 +960,7 @@ test('reemite solo con firmas distintas y enlaza el certificado anterior', async
           {
             nombre: 'Firmante nuevo',
             cargo: 'Instructor',
-            imagenUrl: 'data:image/png;base64,BA==',
+            imagenUrl,
           },
         ],
       }),

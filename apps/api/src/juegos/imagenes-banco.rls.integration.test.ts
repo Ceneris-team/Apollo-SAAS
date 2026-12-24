@@ -276,6 +276,9 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
       await db!.capsula.deleteMany({ where: { empresaId: empresaA } });
       await db!.capacitacion.deleteMany({ where: { empresaId: empresaA } });
     });
+    await db.withTenantContext(empresaB, false, async () => {
+      await db!.imagenBanco.deleteMany({ where: { empresaId: empresaB } });
+    });
     await db.withTenantContext(null, true, async () => {
       await db!.usuario.deleteMany({ where: { empresaId: { in: [empresaA, empresaB] } } });
       await db!.empresa.deleteMany({ where: { id: { in: [empresaA, empresaB] } } });
@@ -617,5 +620,118 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
         imagenUrl: primera.body.imagen.url,
       }),
     ]);
+  });
+
+  it('HU-32: sugiere las 6 imágenes más parecidas por etiquetas exclusivas de la empresa y permite asignar del banco', async () => {
+    const api = request(app!.getHttpServer());
+    const crearWebp = (r: number, g: number, b: number) =>
+      sharp({ create: { width: 120, height: 90, channels: 3, background: { r, g, b } } })
+        .webp()
+        .toBuffer();
+
+    const imagenEmpresaB = randomUUID();
+    const imagenTopA = randomUUID();
+    const imagenMediaA = randomUUID();
+
+    // Poblar 7 imágenes adicionales en Empresa A + 1 imagen exacta en Empresa B (no debe filtrarse).
+    const registrosA = [
+      {
+        id: imagenTopA,
+        nombreOriginal: 'candado-tablero.webp',
+        descripcion: 'Candado de bloqueo en tablero eléctrico',
+        etiquetas: ['candado', 'bloqueo', 'tablero', 'electrico'],
+        color: [11, 22, 33] as const,
+      },
+      {
+        id: imagenMediaA,
+        nombreOriginal: 'tablero-general.webp',
+        descripcion: 'Tablero industrial cerrado',
+        etiquetas: ['tablero', 'industrial', 'cerrado'],
+        color: [44, 55, 66] as const,
+      },
+      ...Array.from({ length: 5 }, (_, i) => ({
+        id: randomUUID(),
+        nombreOriginal: `otra-${i}.webp`,
+        descripcion: `Elemento genérico ${i}`,
+        etiquetas: [`generico${i}`, 'almacen'],
+        color: [100 + i * 10, 50, 20] as const,
+      })),
+    ];
+
+    await db!.withTenantContext(empresaA, false, async () => {
+      for (const reg of registrosA) {
+        const buf = await crearWebp(reg.color[0], reg.color[1], reg.color[2]);
+        await db!.imagenBanco.create({
+          data: {
+            id: reg.id,
+            empresaId: empresaA,
+            subidoPorId: adminA,
+            nombreOriginal: reg.nombreOriginal,
+            descripcion: reg.descripcion,
+            etiquetas: reg.etiquetas,
+            formato: 'webp',
+            ancho: 120,
+            alto: 90,
+            bytes: buf.length,
+            sha256: `${reg.id.replace(/-/g, '')}${reg.id.replace(/-/g, '')}`,
+            contenido: Uint8Array.from(buf),
+          },
+        });
+      }
+    });
+
+    await db!.withTenantContext(empresaB, false, async () => {
+      const bufB = await crearWebp(250, 200, 10);
+      await db!.imagenBanco.create({
+        data: {
+          id: imagenEmpresaB,
+          empresaId: empresaB,
+          subidoPorId: adminB,
+          nombreOriginal: 'candado-tablero-b.webp',
+          descripcion: 'Candado de bloqueo en tablero eléctrico empresa B',
+          etiquetas: ['candado', 'bloqueo', 'tablero', 'electrico'],
+          formato: 'webp',
+          ancho: 120,
+          alto: 90,
+          bytes: bufB.length,
+          sha256: `${imagenEmpresaB.replace(/-/g, '')}${imagenEmpresaB.replace(/-/g, '')}`,
+          contenido: Uint8Array.from(bufB),
+        },
+      });
+    });
+
+    // 1. Buscar sugerencias por etiquetas devuelve exactamente 6 y excluye Empresa B.
+    const sugerencias = await api
+      .get('/api/imagenes-banco?q=candado%20bloqueo%20tablero%20electrico')
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+    expect(sugerencias.body).toHaveLength(6);
+    expect(sugerencias.body[0].id).toBe(imagenTopA);
+    expect(sugerencias.body.some((img: { id: string }) => img.id === imagenEmpresaB)).toBe(false);
+
+    // 2. Asignar imagen de Empresa A al espacio funciona sin duplicar en el banco.
+    const rutaAsignarBanco = `/api/capacitaciones/${cursoId}/imagenes-juegos/${capsulaId}/${espacioId}/banco`;
+    const asignada = await api
+      .post(rutaAsignarBanco)
+      .set('Cookie', 'apollo_access=admin-a')
+      .send({ imagenId: imagenTopA })
+      .expect(201);
+    expect(asignada.body).toMatchObject({
+      espacioId,
+      juegoId: capsulaId,
+      completada: true,
+      imagen: {
+        id: imagenTopA,
+        url: `/api/imagenes-banco/${imagenTopA}`,
+        etiquetas: ['candado', 'bloqueo', 'tablero', 'electrico'],
+      },
+    });
+
+    // 3. Intentar asignar una imagen del banco de Empresa B responde 404 (aislamiento).
+    await api
+      .post(rutaAsignarBanco)
+      .set('Cookie', 'apollo_access=admin-a')
+      .send({ imagenId: imagenEmpresaB })
+      .expect(404);
   });
 });

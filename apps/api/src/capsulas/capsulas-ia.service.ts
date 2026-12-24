@@ -25,7 +25,29 @@ const TOLERANCIA_CORTE_SEG = 0.001;
 const LONGITUD_MAX_TITULO = 120;
 const LONGITUD_MAX_RESUMEN = 1000;
 
-function salidaCapsulasSchema(duracionVideo: number, minimo: number, maximo: number) {
+export function corteTranscripcionValido(
+  corte: number,
+  segmentos: Array<{ inicioSeg: number; finSeg: number }>,
+  duracionVideo?: number,
+) {
+  const coincidente = segmentos.some(
+    (segmento) =>
+      Math.abs(corte - segmento.inicioSeg) <= TOLERANCIA_CORTE_SEG ||
+      Math.abs(corte - segmento.finSeg) <= TOLERANCIA_CORTE_SEG,
+  );
+  return (
+    coincidente ||
+    Math.abs(corte) <= TOLERANCIA_CORTE_SEG ||
+    (duracionVideo !== undefined && Math.abs(corte - duracionVideo) <= TOLERANCIA_CORTE_SEG)
+  );
+}
+
+function salidaCapsulasSchema(
+  duracionVideo: number,
+  minimo: number,
+  maximo: number,
+  segmentos: Array<{ inicioSeg: number; finSeg: number }>,
+) {
   return z
     .object({ capsulas: z.array(CapsulaTeoriaSchema).min(minimo).max(maximo) })
     .strict()
@@ -89,6 +111,20 @@ function salidaCapsulasSchema(duracionVideo: number, minimo: number, maximo: num
             code: z.ZodIssueCode.custom,
             path: ['capsulas', indice, 'sourceReference', 'videoTimestampStart'],
             message: 'Las cápsulas deben cubrir el video en orden y sin huecos.',
+          });
+        if (!corteTranscripcionValido(inicio, segmentos, duracionVideo))
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['capsulas', indice, 'sourceReference', 'videoTimestampStart'],
+            message:
+              'El inicio de la cápsula debe coincidir con el inicio o fin de una frase de la transcripción.',
+          });
+        if (!corteTranscripcionValido(fin, segmentos, duracionVideo))
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['capsulas', indice, 'sourceReference', 'videoTimestampEnd'],
+            message:
+              'El fin de la cápsula debe coincidir con el inicio o fin de una frase de la transcripción.',
           });
         const pregunta = capsula.questions[0];
         if (
@@ -239,7 +275,7 @@ export class CapsulasIaService {
     let propuesta: { capsulas: CapsulaTeoria[] };
     try {
       propuesta = await generarValidado(
-        salidaCapsulasSchema(duracionVideo, rangos.minimo, maximo),
+        salidaCapsulasSchema(duracionVideo, rangos.minimo, maximo, transcripcion.data),
         async (correcciones) => {
           const messages: AiMessage[] = [
             {

@@ -125,7 +125,14 @@ export class DiapositivasService {
       capsula: { id: capsula.id, titulo: capsula.titulo },
       anchos: [...anchos],
     };
-    if (renderEstado === 'ERROR')
+    /*
+     * DEF-184: al volver a generar un render antiguo (para poder ampliarlo con
+     * nitidez) el worker escribe en una carpeta nueva y solo reemplaza el
+     * manifiesto al terminar, así que las imágenes anteriores siguen sirviendo.
+     * Mientras dura el reproceso —y si llegara a fallar— el trabajador sigue
+     * viendo las diapositivas que ya tenía en vez de una pantalla de espera.
+     */
+    if (renderEstado === 'ERROR' && !render)
       return {
         ...base,
         estado: 'ERROR' as const,
@@ -134,7 +141,7 @@ export class DiapositivasService {
         expiraEn: null,
         diapositivas: [] as DiapositivaListada[],
       };
-    if (renderEstado !== 'LISTO' || !render)
+    if (!render)
       return {
         ...base,
         estado: 'PROCESANDO' as const,

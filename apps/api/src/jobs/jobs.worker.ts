@@ -52,14 +52,14 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
   onModuleInit() {
     const enabled = process.env.SQS_WORKER_ENABLED ?? 'false';
     if (enabled !== 'true' && enabled !== 'false') {
-      throw new Error('SQS_WORKER_ENABLED must be either "true" or "false".');
+      throw new Error('SQS_WORKER_ENABLED debe ser "true" o "false".');
     }
     if (enabled === 'false') {
       this.logger.log('SQS polling is disabled for this process.');
       return;
     }
     if (!this.queueUrl) {
-      throw new Error('SQS_QUEUE_URL is required when the SQS worker is enabled.');
+      throw new Error('Falta configurar SQS_QUEUE_URL para activar el worker de trabajos.');
     }
 
     this.running = true;

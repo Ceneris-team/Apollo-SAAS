@@ -27,6 +27,7 @@ import {
   ValidateIf,
 } from 'class-validator';
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { Opcional } from '../validacion';
 import { CapacitacionesService } from './capacitaciones.service';
 import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
 import { AmpliarPaqueteIaDto } from './ampliar-paquete-ia.dto';
@@ -49,7 +50,7 @@ import { MaterialesModule } from '../materiales/materiales.module';
 import { REDONDEOS, type PesosNota } from './pesos-nota';
 import { PesosNotaService } from './pesos-nota.service';
 
-class EvaluarDto {
+export class EvaluarDto {
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0)
   @Max(20)
@@ -69,14 +70,14 @@ class EvaluarDto {
   tiempoExamenMinutos?: number | null;
 
   /** HU-54: intentos permitidos por trabajador. Sin enviar no cambia. */
-  @IsOptional()
+  @Opcional()
   @IsInt()
   @Min(1)
   @Max(100)
   intentos?: number;
 
   /** HU-54: horas de espera tras un intento desaprobado; 0: sin espera. */
-  @IsOptional()
+  @Opcional()
   @IsInt()
   @Min(0)
   @Max(720)
@@ -96,30 +97,32 @@ class PesosNotaDto {
 /**
  * HU-12 (CA1) / DEF-167: datos editables de la ficha; el resto se gestiona aparte.
  * Es un PATCH: cada campo es opcional y solo se guardan los enviados.
+ * DEF-196: `@IsOptional()` también dejaba pasar null, que la columna no admite.
+ * `@Opcional()` valida todo lo que llegue, así que null se rechaza con HTTP 400.
  */
-class EditarDatosDto {
-  @IsOptional()
+export class EditarDatosDto {
+  @Opcional()
   @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
   titulo?: string;
 
-  @IsOptional()
+  @Opcional()
   @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
   @MaxLength(5000)
   descripcion?: string;
 
-  @IsOptional()
+  @Opcional()
   @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
   @MaxLength(120)
   categoria?: string;
 
-  @IsOptional()
+  @Opcional()
   @IsInt()
   @Min(1)
   @Max(2_147_483_647)

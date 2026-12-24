@@ -194,7 +194,7 @@ export function CapsulaModal({
       ...(tipo === 'JUEGO' ? {} : { materialId }),
       ...rangoBody,
       version: datos.version,
-      ...(ancladas ? { desanclarPreguntas: true } : {}),
+      ...(ancladas && !capsula?.generadaPorIa ? { desanclarPreguntas: true } : {}),
     }
     setGuardando(true)
     try {
@@ -204,15 +204,22 @@ export function CapsulaModal({
       onGuardado(r, !capsula)
     } catch (e) {
       if (e instanceof ErrorApi && e.code === 'PREGUNTAS_ANCLADAS') {
-        const datos = e.datos
-        if (
-          datos &&
-          typeof datos === 'object' &&
-          'preguntas' in datos &&
-          Array.isArray(datos.preguntas)
-        )
-          setAncladas(datos.preguntas as { id: string; enunciado: string; segundo: number }[])
-        else setError('No se pudieron leer las preguntas asociadas al video.')
+        if (capsula?.generadaPorIa) {
+          setError(
+            'Esta cápsula fue generada y debe conservar su pregunta de control. Ajusta el corte o mueve la pregunta sin desanclarla.',
+          )
+          setAncladas(null)
+        } else {
+          const datos = e.datos
+          if (
+            datos &&
+            typeof datos === 'object' &&
+            'preguntas' in datos &&
+            Array.isArray(datos.preguntas)
+          )
+            setAncladas(datos.preguntas as { id: string; enunciado: string; segundo: number }[])
+          else setError('No se pudieron leer las preguntas asociadas al video.')
+        }
       } else if (e instanceof ErrorApi && e.status === 409) onConflicto(e)
       else {
         const detalle = e instanceof Error ? e.message : 'No se pudo guardar la cápsula.'
@@ -275,7 +282,7 @@ export function CapsulaModal({
               </Button>
             )}
             <Button bloque onClick={() => void guardar()} cargando={guardando}>
-              {ancladas
+              {ancladas && !capsula?.generadaPorIa
                 ? 'Desanclar y guardar'
                 : capsula
                   ? 'Guardar cambios'
@@ -530,7 +537,7 @@ export function CapsulaModal({
               )}
             </>
           )}
-          {ancladas && (
+          {ancladas && !capsula?.generadaPorIa && (
             <div
               role="alert"
               className="rounded-ds-control border border-ds-accent/40 bg-ds-accent-subtle/40 px-3 py-2.5 text-[13px] text-ds-text"

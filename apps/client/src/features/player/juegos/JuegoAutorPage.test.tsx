@@ -59,6 +59,10 @@ test('informa el puntaje imposible y permite aplicar el máximo alcanzable', asy
 })
 
 test('HU-27: muestra el editor visual y genera un escenario', async () => {
+  vi.stubGlobal(
+    'confirm',
+    vi.fn(() => true),
+  )
   const revision = {
     id: 'revision',
     estado: 'DRAFT',
@@ -194,6 +198,49 @@ test('muestra como toast e informe el rechazo de una pieza repetida al guardar',
       message: expect.stringContaining('Esta pieza ya existe en el mismo lado del emparejamiento.'),
     }),
   )
+  expect(juegoFetch).toHaveBeenCalledTimes(1)
+})
+
+test('DEF-188: pide confirmación antes de reemplazar un escenario editado', async () => {
+  vi.stubGlobal(
+    'confirm',
+    vi.fn(() => false),
+  )
+  vi.mocked(juegoFetch).mockResolvedValueOnce({
+    estadoCurso: 'DRAFT',
+    revision: {
+      id: 'revision',
+      estado: 'DRAFT',
+      contenido: {
+        templateId: 'decision_scenario',
+        version: '1.1',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [
+            { id: 'a', texto: 'Detener', consecuencia: 'Evita el riesgo.' },
+            { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+          ],
+          items: [
+            {
+              id: 'i',
+              texto: 'Hay un peligro.',
+              opcionesIds: ['a', 'b'],
+              correctaId: 'a',
+              explanation: 'Se detiene la tarea.',
+            },
+          ],
+        },
+      },
+    },
+  })
+  render(<JuegoAutorPage cursoId="curso" capsulaId="capsula" puedePublicar />)
+  const situacion = await screen.findByRole('textbox', { name: 'Texto de situación 1' })
+  fireEvent.change(situacion, { target: { value: 'Situación editada' } })
+  fireEvent.change(screen.getByRole('textbox', { name: 'Situación o tema para generar' }), {
+    target: { value: 'Nuevo escenario' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Generar escenario con IA' }))
+  expect(window.confirm).toHaveBeenCalled()
   expect(juegoFetch).toHaveBeenCalledTimes(1)
 })
 

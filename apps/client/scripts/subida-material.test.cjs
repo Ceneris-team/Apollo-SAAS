@@ -62,7 +62,8 @@ function preparar({
   }
   vm.runInNewContext(codigo, {
     exports,
-    require: () => ({ apiFetch }),
+    // Todos los imports del módulo: apiFetch y la precarga de DEF-183 (aquí, sin nada precargado).
+    require: () => ({ apiFetch, tomarPrecargaApi: () => undefined }),
     XMLHttpRequest: XHR,
     DOMException,
     Error,

@@ -69,15 +69,61 @@ describe('HU20: reintento de diapositivas desde materiales', () => {
     await expect(servicio.reintentarRender(sesion, 'curso', 'm1')).resolves.toBeDefined();
   });
 
-  it('rechaza el reintento si las diapositivas no están en error', async () => {
+  it('rechaza el reintento si las diapositivas ya están en la mejor calidad', async () => {
     db.materialCapacitacion.findFirst.mockResolvedValue({
       ...material,
       renderEstado: 'LISTO',
+      render: { anchos: [480, 1280, 2560, 5120] },
     });
     await expect(servicio.reintentarRender(sesion, 'curso', 'm1')).rejects.toBeInstanceOf(
       ConflictException,
     );
     expect(db.materialCapacitacion.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('DEF-184: vuelve a generar un render listo anterior a la versión de 5120 px', async () => {
+    db.materialCapacitacion.findFirst.mockResolvedValue({
+      ...material,
+      renderEstado: 'LISTO',
+      renderMotivo: null,
+      render: { anchos: [480, 1280, 2560] },
+    });
+    await expect(servicio.reintentarRender(sesion, 'curso', 'm1')).resolves.toBeDefined();
+    expect(db.materialCapacitacion.updateMany).toHaveBeenCalledWith({
+      // El estado en el where evita pisar al worker si ya lo tomó.
+      where: { id: 'm1', renderEstado: 'LISTO' },
+      data: {
+        renderEstado: 'PENDIENTE',
+        renderMotivo: null,
+        renderIntentos: 0,
+        renderLeaseHasta: null,
+        renderLeaseToken: null,
+      },
+    });
+  });
+
+  it('DEF-184: la lista de materiales marca el render que se puede volver a generar', () => {
+    const base = {
+      clienteId: 'c',
+      nombre: 'a.pdf',
+      bytes: 1,
+      motivo: null,
+      metadatos: null,
+      hashes: [],
+      creadoEn: new Date(),
+    };
+    const vista = (render: unknown, renderEstado = 'LISTO') =>
+      publico({
+        ...material,
+        ...base,
+        renderEstado,
+        render,
+      } as unknown as MaterialCapacitacion);
+    expect(vista({ anchos: [480, 1280, 2560] }).renderReprocesable).toBe(true);
+    expect(vista({ anchos: [480, 1280, 2560, 5120] }).renderReprocesable).toBe(false);
+    // Sin render o aún en proceso no hay nada que volver a generar.
+    expect(vista(null).renderReprocesable).toBe(false);
+    expect(vista({ anchos: [480, 1280, 2560] }, 'PROCESANDO').renderReprocesable).toBe(false);
   });
 
   it('no permite reintentar materiales de capacitaciones ajenas', async () => {

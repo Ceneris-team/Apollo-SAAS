@@ -1,10 +1,26 @@
 import { ConflictException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import type { UsuarioSesion } from '../auth/decoradores';
 import type { Prisma } from '../generated/prisma/client';
+import type { EstadoCapacitacion } from '../generated/prisma/enums';
 import type { PrismaService } from '../prisma/prisma.service';
 
 /** Estados en los que el creador puede modificar material y recorrido. */
 export const ESTADOS_EDITABLES = ['DRAFT', 'OBSERVED'] as const;
+
+/**
+ * HU-12 (CA2) / DEF-197: lo que solo el administrador de empresa puede configurar
+ * (evaluación final y pesos de la nota) también se toca mientras el curso está en
+ * su revisión; si no, el que le envía el supervisor nunca se podría publicar.
+ */
+export const ESTADOS_CONFIGURABLES_ADMIN = [...ESTADOS_EDITABLES, 'IN_REVIEW'] as const;
+
+export function estadosConfigurables(rol: string): readonly EstadoCapacitacion[] {
+  return rol === 'ADMINISTRADOR_EMPRESA' ? ESTADOS_CONFIGURABLES_ADMIN : ESTADOS_EDITABLES;
+}
+
+export function esConfigurable(estado: string, rol: string) {
+  return (estadosConfigurables(rol) as readonly string[]).includes(estado);
+}
 
 export async function bloquearCursoPublicado(
   tx: Prisma.TransactionClient,

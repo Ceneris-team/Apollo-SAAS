@@ -4,7 +4,8 @@ import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
 import { CapacitacionesService } from './capacitaciones.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { UsuarioSesion } from '../auth/decoradores';
-import { CapacitacionesController } from './capacitaciones.module';
+import { CapacitacionesController, EditarDatosDto, EvaluarDto } from './capacitaciones.module';
+import { crearValidationPipe } from '../validacion';
 import { ROLES } from '../auth/decoradores';
 
 const valido = {
@@ -250,5 +251,88 @@ describe('HU-12 (CA1) / DEF-167: editar datos de la ficha', () => {
     updateMany.mockResolvedValueOnce({ count: 0 });
     findFirst.mockResolvedValueOnce({ id: 'curso' });
     await expect(service.editar(sesion, 'curso', cambios)).rejects.toMatchObject({ status: 409 });
+  });
+});
+
+describe('HU-12 / DEF-196: un dato nulo se rechaza con HTTP 400, no con 500', () => {
+  const validar = (dto: unknown, metatype: unknown) =>
+    crearValidationPipe().transform(dto, {
+      type: 'body',
+      metatype: metatype as new () => unknown,
+    });
+
+  it.each(['titulo', 'descripcion', 'categoria', 'duracionMinutos'])(
+    'rechaza %s en nulo diciendo qué corregir',
+    async (campo) => {
+      await expect(validar({ [campo]: null }, EditarDatosDto)).rejects.toMatchObject({
+        status: 400,
+      });
+    },
+  );
+
+  it('sigue aceptando la ficha completa y los campos sueltos (DEF-167)', async () => {
+    await expect(
+      validar(
+        {
+          titulo: 'Inducción SST',
+          descripcion: 'Actualizada',
+          categoria: 'Seguridad',
+          duracionMinutos: 90,
+        },
+        EditarDatosDto,
+      ),
+    ).resolves.toMatchObject({ titulo: 'Inducción SST', duracionMinutos: 90 });
+    await expect(validar({ categoria: 'Seguridad' }, EditarDatosDto)).resolves.toEqual({
+      categoria: 'Seguridad',
+    });
+  });
+
+  it.each(['intentos', 'esperaIntentosHoras'])(
+    'la evaluación también rechaza %s en nulo',
+    async (campo) => {
+      await expect(validar({ notaMinima: 14, [campo]: null }, EvaluarDto)).rejects.toMatchObject({
+        status: 400,
+      });
+    },
+  );
+
+  it('la evaluación conserva los nulos que la columna sí admite', async () => {
+    await expect(
+      validar({ notaMinima: 14, preguntasEvaluacion: null, tiempoExamenMinutos: null }, EvaluarDto),
+    ).resolves.toEqual({ notaMinima: 14, preguntasEvaluacion: null, tiempoExamenMinutos: null });
+  });
+});
+
+describe('HU-12 (CA2) / DEF-197: el administrador configura la evaluación en revisión', () => {
+  const admin: UsuarioSesion = { ...sesion, id: 'admin', rol: 'ADMINISTRADOR_EMPRESA' };
+  const updateMany = jest.fn().mockResolvedValue({ count: 1 });
+  const findFirst = jest.fn();
+  const service = new CapacitacionesService({
+    capacitacion: { updateMany, findFirst },
+  } as unknown as PrismaService);
+  beforeEach(() => jest.clearAllMocks());
+
+  it('acepta el curso que el supervisor le envió (IN_REVIEW), sin tener que devolverlo', async () => {
+    await service.evaluar(admin, 'curso', 14, 10);
+    expect(updateMany.mock.calls[0][0].where.estado).toEqual({
+      in: ['DRAFT', 'OBSERVED', 'IN_REVIEW'],
+    });
+  });
+
+  it('409 solo cuando el estado no admite cambios (p. ej. publicada)', async () => {
+    updateMany.mockResolvedValueOnce({ count: 0 });
+    findFirst.mockResolvedValueOnce({ id: 'curso' });
+    await expect(service.evaluar(admin, 'curso', 14, 10)).rejects.toMatchObject({ status: 409 });
+  });
+
+  it('404 si la capacitación no es de su empresa', async () => {
+    updateMany.mockResolvedValueOnce({ count: 0 });
+    findFirst.mockResolvedValueOnce(null);
+    await expect(service.evaluar(admin, 'ajeno', 14, 10)).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('no abre la evaluación a otros roles', async () => {
+    await expect(service.evaluar(sesion, 'curso', 14, 10)).rejects.toThrow(ForbiddenException);
+    expect(updateMany).not.toHaveBeenCalled();
   });
 });

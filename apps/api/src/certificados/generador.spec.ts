@@ -164,44 +164,48 @@ describe('HU-57 generación del PDF al aprobar (APO-261)', () => {
     expect([1, 2, 3, 4].map(esperaReintento)).toEqual([1_000, 2_000, 4_000, 8_000]);
   });
 
-  it('DEF-200: el PDF emitido por Chromium contiene el QR y las dos firmas', async () => {
-    process.env.PUBLIC_APP_URL = 'https://certificados.apollo.test';
-    const documentosPdf = new DocumentosPdfService();
-    const { db, almacen, configuracion } = preparar();
-    try {
-      const firmas = await Promise.all(
-        ['navy', 'maroon'].map(async (background, i) => ({
-          nombre: `Firmante ${i + 1}`,
-          cargo: 'Gerencia',
-          imagenPng: await sharp({
-            create: { width: 80 + i, height: 20, channels: 3, background },
-          })
-            .png()
-            .toBuffer(),
-        })),
-      );
-      jest.mocked(configuracion.firmasConImagen).mockResolvedValue(firmas);
-      const generador = new GeneradorCertificados(db, almacen, configuracion, documentosPdf);
-      await expect(generador.tick()).resolves.toBe(1);
-      const pdf = await PDFDocument.load(
-        almacen.objetos.get(clavePdf('empresa', certificadoBase.codigo))!,
-      );
-      expect(pdf.getPageCount()).toBe(1);
-      const xObjects = pdf.getPage(0).node.Resources()?.lookup(PDFName.of('XObject'));
-      const imagenes = pdf.context
-        .enumerateIndirectObjects()
-        .flatMap(([, objeto]) =>
-          objeto instanceof PDFRawStream &&
-          objeto.dict.get(PDFName.of('Subtype')) === PDFName.of('Image')
-            ? [String(objeto.dict.get(PDFName.of('Width')))]
-            : [],
+  it.each([20, 150])(
+    'el PDF emitido contiene el QR y dos firmas con textos de %i caracteres',
+    async (largo) => {
+      process.env.PUBLIC_APP_URL = 'https://certificados.apollo.test';
+      const documentosPdf = new DocumentosPdfService();
+      const { db, almacen, configuracion } = preparar();
+      try {
+        const firmas = await Promise.all(
+          ['navy', 'maroon'].map(async (background, i) => ({
+            nombre: (i === 0 ? 'W' : 'N').repeat(largo),
+            cargo: 'Dirección ejecutiva de seguridad y operaciones '.repeat(largo).slice(0, largo),
+            imagenPng: await sharp({
+              create: { width: 80 + i, height: 20, channels: 3, background },
+            })
+              .png()
+              .toBuffer(),
+          })),
         );
-      expect(xObjects).toBeDefined();
-      expect(imagenes.sort()).toEqual(['240', '80', '81']);
-    } finally {
-      await documentosPdf.onModuleDestroy();
-    }
-  }, 30_000);
+        jest.mocked(configuracion.firmasConImagen).mockResolvedValue(firmas);
+        const generador = new GeneradorCertificados(db, almacen, configuracion, documentosPdf);
+        await expect(generador.tick()).resolves.toBe(1);
+        const pdf = await PDFDocument.load(
+          almacen.objetos.get(clavePdf('empresa', certificadoBase.codigo))!,
+        );
+        expect(pdf.getPageCount()).toBe(1);
+        const xObjects = pdf.getPage(0).node.Resources()?.lookup(PDFName.of('XObject'));
+        const imagenes = pdf.context
+          .enumerateIndirectObjects()
+          .flatMap(([, objeto]) =>
+            objeto instanceof PDFRawStream &&
+            objeto.dict.get(PDFName.of('Subtype')) === PDFName.of('Image')
+              ? [String(objeto.dict.get(PDFName.of('Width')))]
+              : [],
+          );
+        expect(xObjects).toBeDefined();
+        expect(imagenes.sort()).toEqual(['240', '80', '81']);
+      } finally {
+        await documentosPdf.onModuleDestroy();
+      }
+    },
+    30_000,
+  );
 
   it('tras el último intento queda en ERROR con una espera para reintentarlo', async () => {
     const { generador, updateMany, almacen } = preparar(MAX_INTENTOS_PDF - 1);

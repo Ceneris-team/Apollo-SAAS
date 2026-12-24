@@ -181,7 +181,7 @@ function Decision({
         <p className="text-sm text-ds-text-secondary">Tiempo restante: {restan} s</p>
       )}
       <div className="ht18-respuestas" data-binaria={binaria || undefined}>
-        {opciones.map(({ id, texto, icono }) => (
+        {opciones.map(({ id, texto, icono, consecuencia }) => (
           <label key={id} className="ht18-respuesta" data-elegida={seleccion === id || undefined}>
             <input
               className="sr-only"
@@ -197,6 +197,11 @@ function Decision({
             <span className="ht18-indicador-respuesta" aria-hidden="true">
               {seleccion === id && <Check size={15} />}
             </span>
+            {seleccion === id && consecuencia && (
+              <p className="mt-2 text-sm text-ds-text-secondary" role="status">
+                Consecuencia: {consecuencia}
+              </p>
+            )}
           </label>
         ))}
       </div>

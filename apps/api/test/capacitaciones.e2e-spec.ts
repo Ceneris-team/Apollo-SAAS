@@ -11,6 +11,7 @@ import { CapacitacionesController } from '../src/capacitaciones/capacitaciones.m
 import { CapacitacionesService } from '../src/capacitaciones/capacitaciones.service';
 import { ContenidoIaService } from '../src/capacitaciones/contenido-ia.service';
 import { PaqueteIaService } from '../src/capacitaciones/paquete-ia.service';
+import { PesosNotaService } from '../src/capacitaciones/pesos-nota.service';
 
 // HTTP, ValidationPipe y guard reales; autenticación y persistencia simuladas.
 // No sustituye la prueba integrada contra PostgreSQL.
@@ -34,6 +35,8 @@ describe('HU-17 HTTP y autorización', () => {
         CapacitacionesService,
         { provide: ContenidoIaService, useValue: { sugerir } },
         { provide: PaqueteIaService, useValue: {} },
+        // OBS-137 (HU-12): el controlador también inyecta los pesos de la nota (HU-52).
+        { provide: PesosNotaService, useValue: {} },
         {
           provide: PrismaService,
           useValue: { capacitacion: { create, findMany } },
