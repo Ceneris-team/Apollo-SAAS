@@ -91,9 +91,11 @@ describe('HU20: worker + proceso de render real', () => {
     // DEF-42: el lado mayor llega a 5120 px para ampliar en pantallas densas.
     expect(manifiesto.hojas[0]).toMatchObject({ ancho: 5120, alto: 2880 });
 
-    // 3 páginas x 4 anchos + texto.json, todo dentro del prefijo del render.
-    expect(subidos.size).toBe(13);
+    // 3 páginas x 5 anchos + texto.json, todo dentro del prefijo del render.
+    expect(subidos.size).toBe(16);
     expect(subidos.has(`${manifiesto.prefijo}1-5120.webp`)).toBe(true);
+    // DEF-183: la versión de 960 px es la que se lleva un celular corriente.
+    expect(subidos.has(`${manifiesto.prefijo}1-960.webp`)).toBe(true);
     expect([...subidos.keys()].every((k) => k.startsWith(manifiesto.prefijo))).toBe(true);
     const normal = subidos.get(`${manifiesto.prefijo}1-1280.webp`)!;
     expect(normal.tipo).toBe('image/webp');

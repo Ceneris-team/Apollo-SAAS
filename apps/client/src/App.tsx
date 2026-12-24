@@ -5,7 +5,10 @@ import { esRol, INICIO } from './shared/lib/espacios'
 import { obtenerUsuarioSesion, RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
 import { useRutaActual } from './shared/lib/navegacion'
 import { CargaPagina } from './shared/components/ui/Carga'
-import { precargarPrimeraDiapositiva } from './features/diapositivas/precargaVisor'
+import {
+  precargarCursoDelTrabajador,
+  precargarPrimeraDiapositiva,
+} from './features/diapositivas/precargaVisor'
 import { CargaCertificado } from './features/certificados/CargaCertificado'
 import { ReporteVerificacionPage } from './features/espacios/ReporteVerificacionPage'
 
@@ -140,6 +143,12 @@ const enlaceDirectoVisor =
 if (enlaceDirectoVisor) {
   void import('./features/diapositivas/VisorDiapositivasPage')
   precargarPrimeraDiapositiva(enlaceDirectoVisor[1], enlaceDirectoVisor[2])
+  // Sin «?consulta=1» la cápsula se abre dentro de la ventana del curso: también su
+  // pantalla (unos 60 KB con la ventana) y sus dos consultas se piden desde ya.
+  if (new URLSearchParams(window.location.search).get('consulta') !== '1') {
+    void import('./features/trabajador/CursoModulosPage')
+    precargarCursoDelTrabajador(enlaceDirectoVisor[1])
+  }
 }
 const PracticaInteraccionPage = import.meta.env.DEV
   ? lazy(() => import('./features/player/juegos/PracticaInteraccionPage'))

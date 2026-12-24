@@ -9,7 +9,7 @@
  * DEF-42: 5120 px es para ampliar en pantallas de alta densidad (retina ×2,
  * monitores ×1,5). Los renders anteriores a DEF-42 solo tienen hasta 2560.
  */
-export const ANCHOS = [480, 1280, 2560, 5120] as const
+export const ANCHOS = [480, 960, 1280, 2560, 5120] as const
 export type Ancho = (typeof ANCHOS)[number]
 /** Una imagen hasta 10 % menor que los píxeles físicos se ve igual (como en `elegirAncho`). */
 export const TOLERANCIA_NITIDEZ = 0.9
@@ -88,7 +88,9 @@ export function anchosDisponibles(
     const firmados = ANCHOS.filter((a) => !!urls[a])
     if (firmados.length) return firmados
   }
-  return anchoHoja > 2560 ? [...ANCHOS] : ANCHOS.filter((a) => a <= 2560)
+  // DEF-183: sin URLs firmadas se deduce lo mínimo seguro: los anchos que generaba
+  // el renderizador anterior, que son los que tiene cualquier render.
+  return anchoHoja > 2560 ? [480, 1280, 2560, 5120] : [480, 1280, 2560]
 }
 
 /** Impide desplazar la diapositiva ampliada más allá de sus bordes (sin franjas vacías). */

@@ -64,10 +64,12 @@ test('DEF-160: el visor marca si está integrado para que el CSS le dé el alto 
   expect(document.querySelector('.visor-barra-contador')).toBeTruthy()
 })
 
-test('DEF-160 (ronda 5): en horizontal el visor toma el alto que deja libre la ventana del curso', async () => {
-  // iPhone 15 horizontal: la media query de ventana baja coincide.
+test('DEF-160 (ronda 5): con poca altura el visor toma el alto que deja libre la ventana del curso', async () => {
+  // Ventana baja y apaisada con ratón (Edge a 812 × 375): el visor se queda dentro
+  // del curso y toma el alto que le dejan. Con pantalla táctil pasa a pantalla
+  // completa, que es el caso de la prueba de la ronda 6.
   vi.stubGlobal('matchMedia', (consulta: string) => ({
-    matches: /max-height: 560px/.test(consulta),
+    matches: /max-height: 560px/.test(consulta) && !/pointer: coarse/.test(consulta),
     addEventListener: () => {},
     removeEventListener: () => {},
   }))
@@ -89,6 +91,52 @@ test('DEF-160 (ronda 5): en horizontal el visor toma el alto que deja libre la v
   fireEvent(window, new Event('resize'))
   // 353 (fin del cuerpo visible) − 150 (dónde empieza) − 4 de margen.
   await waitFor(() => expect(raiz().style.getPropertyValue('--visor-alto')).toBe('199px'))
+})
+
+test('DEF-160 (ronda 6): al girar el celular el visor del curso ocupa la pantalla', async () => {
+  const oyentes: (() => void)[] = []
+  let horizontal = false
+  vi.stubGlobal('matchMedia', (consulta: string) => ({
+    get matches() {
+      return /pointer: coarse/.test(consulta)
+        ? horizontal
+        : /max-height/.test(consulta) && horizontal
+    },
+    addEventListener: (_: string, fn: () => void) => oyentes.push(fn),
+    removeEventListener: () => {},
+  }))
+  visor()
+  await waitFor(() => expect(screen.getByText('EPP')).toBeTruthy())
+  // En vertical, el visor va dentro de la ventana del curso.
+  expect(raiz().dataset.completa).toBe('')
+
+  horizontal = true
+  oyentes.forEach((fn) => fn())
+  await waitFor(() => expect(raiz().dataset.completa).toBe('css'))
+
+  // Se puede volver a la ventana del curso sin desgirar, y no vuelve a entrar solo.
+  fireEvent.click(screen.getByRole('button', { name: 'Salir de pantalla completa' }))
+  await waitFor(() => expect(raiz().dataset.completa).toBe(''))
+  oyentes.forEach((fn) => fn())
+  await new Promise((r) => setTimeout(r, 0))
+  expect(raiz().dataset.completa).toBe('')
+
+  // Al volver a vertical se deshace solo.
+  horizontal = false
+  oyentes.forEach((fn) => fn())
+  await waitFor(() => expect(raiz().dataset.completa).toBe(''))
+})
+
+test('DEF-160 (ronda 6): en PC (sin pantalla táctil) no se mete solo en pantalla completa', async () => {
+  vi.stubGlobal('matchMedia', (consulta: string) => ({
+    // Ventana baja y apaisada, pero con ratón: manda el visor dentro del curso.
+    matches: /max-height/.test(consulta) && !/pointer: coarse/.test(consulta),
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }))
+  visor()
+  await waitFor(() => expect(screen.getByText('EPP')).toBeTruthy())
+  expect(raiz().dataset.completa).toBe('')
 })
 
 test('DEF-160 (ronda 5): en vertical o en PC manda el CSS, no una medida', async () => {

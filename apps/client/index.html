@@ -18,6 +18,70 @@
         }
       }
     </script>
+    <script>
+      /*
+       * DEF-183 (HU-20 · CA1): con un enlace directo a una cápsula de diapositivas, los
+       * datos y la primera imagen se pedían recién cuando la aplicación terminaba de
+       * descargarse y arrancar: con 4G lento, más de un segundo después. Aquí se piden
+       * ya, en paralelo con esa descarga, y la aplicación recoge estas respuestas en
+       * vez de repetirlas (ver `precargarApi` en src/shared/lib/sesion.ts).
+       *
+       * Si algo falla, no pasa nada: la aplicación pedirá lo suyo como siempre.
+       */
+      {
+        const visor = window.location.pathname.match(
+          /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
+        )
+        if (visor) {
+          // Los trozos de las pantallas del visor y del curso (vite.config.ts los
+          // escribe aquí al compilar): se piden junto con el paquete principal en vez
+          // de esperar a que arranque. En desarrollo la lista va vacía.
+          const adelantar = (href, rel, como) => {
+            const enlace = document.createElement('link')
+            enlace.rel = rel
+            if (como) enlace.as = como
+            enlace.crossOrigin = 'anonymous'
+            enlace.href = href
+            document.head.append(enlace)
+          }
+          for (const trozo of window.__apolloTrozos || []) adelantar(trozo, 'modulepreload')
+          for (const hoja of window.__apolloHojas || []) adelantar(hoja, 'preload', 'style')
+          const pedir = (ruta) => {
+            const respuesta = fetch(ruta, { credentials: 'include' })
+            respuesta.catch(() => {})
+            ;(window.__apolloPrecargas ||= {})[ruta] = respuesta
+            return respuesta
+          }
+          const diapositivas = pedir(
+            `/api/capacitaciones/${visor[1]}/capsulas/${visor[2]}/diapositivas?desde=1&cantidad=6`,
+          )
+          // Sin «?consulta=1» la cápsula se abre dentro de la ventana del curso.
+          if (new URLSearchParams(window.location.search).get('consulta') !== '1') {
+            pedir('/api/mis-capacitaciones')
+            pedir(`/api/mis-capacitaciones/${visor[1]}/capsulas`)
+          }
+          diapositivas
+            .then((r) => (r.ok ? r.clone().json() : null))
+            .then((datos) => {
+              const hoja = datos && datos.estado === 'LISTO' && datos.diapositivas[0]
+              if (!hoja || !hoja.urls) return
+              // Mismo criterio que `elegirAncho` (src/features/diapositivas/zoom.ts) sin
+              // zoom: la imagen más liviana que cubre los píxeles físicos (10 % de holgura).
+              const necesario = window.innerWidth * (window.devicePixelRatio || 1) * 0.9
+              const anchos = Object.keys(hoja.urls)
+                .map(Number)
+                .sort((a, b) => a - b)
+              const ancho = anchos.find((a) => a >= necesario) ?? anchos[anchos.length - 1]
+              if (!hoja.urls[ancho]) return
+              const imagen = new Image()
+              imagen.decoding = 'async'
+              imagen.fetchPriority = 'high'
+              imagen.src = hoja.urls[ancho]
+            })
+            .catch(() => {})
+        }
+      }
+    </script>
     <style>
       .apollo-arranque {
         position: fixed;

@@ -200,3 +200,54 @@ pnpm --filter api reprocesar-renders -- --aplicar --limite 20   # por tandas
 > Documentos de más de ~300 páginas pueden quedarse sin la versión de 5120 px en las
 > últimas páginas (presupuesto del render): esas páginas siguen sin poder ampliarse
 > en pantallas densas. Queda anotado como mejora aparte.
+
+## Ronda 6 de QA: DEF-160, DEF-183 y DEF-184 (DEF-42 cerrado)
+
+### DEF-184 · el botón no aparecía en «Materiales»
+
+La API ya aceptaba volver a generar un render antiguo, pero el listado de materiales
+no leía el manifiesto: `select` no incluía `render`, así que `renderReprocesable`
+siempre salía `false` y el botón nunca se mostraba. El listado ahora pide aparte solo
+los anchos de cada render (`render->'anchos'`): traer el manifiesto entero son
+cientos de KB por material —lleva una vista previa por página— en una pantalla que se
+consulta cada pocos segundos mientras hay conversiones en curso.
+
+### DEF-160 · celular en horizontal
+
+Con los cambios de la ronda 5 la diapositiva ya se veía entera, pero diminuta
+(110 × 62 px): más chica que en vertical, así que no se leía. Dos cambios:
+
+- **Con pantalla táctil**, al girar el teléfono el visor pasa a ocupar la pantalla
+  (lo mismo que hace el botón de pantalla completa). Se sale con el botón de la barra
+  y no vuelve a entrar solo hasta el siguiente giro; al volver a vertical se deshace.
+  Medido en el navegador: **530 × 298 px** de diapositiva, contra 333 × 187 en vertical.
+- **Sin pantalla táctil** (una ventana baja y apaisada en PC), la ventana del curso se
+  queda, pero ocupa toda la pantalla y suelta lo que no es la diapositiva: el índice
+  —para eso está el pie—, el encabezado de la sección y la barra de progreso del pie.
+  A 812 × 375 la diapositiva pasa de 112 × 63 a **281 × 158 px**, en pantalla desde el
+  primer momento.
+
+### DEF-183 · primera diapositiva en 4G lento por enlace directo
+
+El enlace directo sin «?consulta=1» abre la cápsula dentro de la ventana del curso, y
+eso encadenaba: descargar la aplicación → comprobar la sesión → la pantalla del curso
+→ dos consultas → la ventana → el visor → los datos → la imagen. Ahora:
+
+- `index.html` pide los datos de la cápsula, los del curso y la **primera imagen**
+  apenas se abre la página, sin esperar a que la aplicación arranque; `apiFetch`
+  recoge esas respuestas en lugar de repetirlas.
+- También desde el HTML se adelantan los trozos de JavaScript y las hojas de estilo de
+  esas dos pantallas (`vite.config.ts` deja la lista al compilar), y solo en esas URLs.
+- El SDK de Sentry (unos 30 KB comprimidos) se carga cuando la página terminó de
+  cargar, no antes. No se pierde ningún error: los de arranque se guardan y se envían
+  en cuanto el SDK está listo (HT-25 sigue igual de cubierto).
+- Mientras el reproductor está encima, el curso que queda detrás no se dibuja hasta
+  que el navegador tiene un hueco, y el marco del trabajador tampoco se monta.
+- El renderizador genera además la versión de **960 px**, que es la que necesita un
+  celular corriente: 40 KB en lugar de los 59 KB de la de 1280.
+- Sin `experimentalMinChunkSize`: al fundir los trozos pequeños, los reproductores de
+  video y de pantallas pasaban a ser dependencias fijas de la ventana del curso y se
+  descargaban (41 KB) también para una cápsula de diapositivas.
+
+> El material ya convertido no tiene la versión de 960 px: hay que volver a generarlo
+> (`pnpm --filter api reprocesar-renders -- --aplicar`, el mismo paso de DEF-184).

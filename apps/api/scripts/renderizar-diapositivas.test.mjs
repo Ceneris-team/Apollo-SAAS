@@ -45,7 +45,7 @@ async function pdf(paginas) {
   return doc.save()
 }
 
-test('genera cuatro anchos WebP (con 5120, DEF-42), vista previa y texto por página', async () => {
+test('genera cinco anchos WebP (960 y 5120), vista previa y texto por página', async () => {
   await conCarpeta(async (dir) => {
     const archivo = join(dir, 'original.pdf')
     await writeFile(
@@ -57,7 +57,7 @@ test('genera cuatro anchos WebP (con 5120, DEF-42), vista previa y texto por pá
     )
     const m = await renderizar(archivo, 'pdf', join(dir, 'salida'))
     assert.equal(m.paginas, 2)
-    assert.deepEqual(m.anchos, [480, 1280, 2560, 5120])
+    assert.deepEqual(m.anchos, [480, 960, 1280, 2560, 5120])
     // La hoja informa la versión mayor (5120). Vertical: el alto a 5120 y el ancho proporcional.
     assert.deepEqual([m.hojas[0].ancho, m.hojas[0].alto], [5120, 2880])
     assert.equal(m.hojas[1].alto, 5120)
@@ -72,10 +72,12 @@ test('genera cuatro anchos WebP (con 5120, DEF-42), vista previa y texto por pá
       '1-2560.webp',
       '1-480.webp',
       '1-5120.webp',
+      '1-960.webp',
       '2-1280.webp',
       '2-2560.webp',
       '2-480.webp',
       '2-5120.webp',
+      '2-960.webp',
     ])
     // La de 2560 sigue igual que antes de DEF-42 (misma rasterización y calidad).
     const zoom = await sharp(
@@ -86,6 +88,11 @@ test('genera cuatro anchos WebP (con 5120, DEF-42), vista previa y texto por pá
       await readFile(join(dir, 'salida', 'paginas', '1-5120.webp')),
     ).metadata()
     assert.deepEqual([densa.width, densa.height], [5120, 2880])
+    // DEF-183: la de 960 px es la que se lleva un celular corriente; tiene que ser liviana.
+    const celular = await readFile(join(dir, 'salida', 'paginas', '1-960.webp'))
+    assert.equal((await sharp(celular).metadata()).width, 960)
+    assert.ok(celular.length < 60_000, `960 px pesa ${celular.length} bytes`)
+
     const imagen = await readFile(join(dir, 'salida', 'paginas', '1-1280.webp'))
     const info = await sharp(imagen).metadata()
     assert.equal(info.format, 'webp')
@@ -104,8 +111,8 @@ test('DEF-42: sin presupuesto para la pasada densa, el documento sale con los an
     const archivo = join(dir, 'original.pdf')
     await writeFile(archivo, await pdf([[960, 540]]))
     const m = await renderizar(archivo, 'pdf', join(dir, 'salida'), { presupuestoDenso: 0 })
-    // Igual que un render anterior a DEF-42: el visor amplía con la de 2560.
-    assert.deepEqual(m.anchos, [480, 1280, 2560])
+    // Sin la pasada densa: el visor amplía con la de 2560, como antes de DEF-42.
+    assert.deepEqual(m.anchos, [480, 960, 1280, 2560])
     assert.equal(m.hojas[0].densa, false)
     assert.deepEqual([m.hojas[0].ancho, m.hojas[0].alto], [2560, 1440])
     const archivos = await readdir(join(dir, 'salida', 'paginas'))
@@ -132,7 +139,7 @@ test('DEF-42: el corte es por página, no por documento: las primeras traen la d
       [true, false, false],
     )
     // La unión de anchos avisa que la densa existe; `densa` dice en qué páginas.
-    assert.deepEqual(m.anchos, [480, 1280, 2560, 5120])
+    assert.deepEqual(m.anchos, [480, 960, 1280, 2560, 5120])
     assert.deepEqual([m.hojas[0].ancho, m.hojas[0].alto], [5120, 2880])
     assert.deepEqual([m.hojas[1].ancho, m.hojas[1].alto], [2560, 1440])
     const archivos = (await readdir(join(dir, 'salida', 'paginas'))).filter((n) =>
@@ -141,7 +148,7 @@ test('DEF-42: el corte es por página, no por documento: las primeras traen la d
     assert.deepEqual(archivos, ['1-5120.webp'])
     // Las páginas sin la densa conservan los anchos de siempre, completos.
     for (const n of [2, 3])
-      for (const a of [480, 1280, 2560])
+      for (const a of [480, 960, 1280, 2560])
         assert.ok((await readFile(join(dir, 'salida', 'paginas', `${n}-${a}.webp`))).length > 0)
   })
 })
