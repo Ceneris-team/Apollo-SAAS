@@ -1,0 +1,382 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/pw5/hu25-pw-dos-videos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dos-videos",
+        "name": "dos-videos",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "dos.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\pw5\\hu25-pw-dos-videos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "dos-videos",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3",
+        "testIgnore": [],
+        "testMatch": "dos.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "locale": "es-PE",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "dos-videos"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R3-1dd323e\\playwright-dos-videos",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R3-1dd323e\\playwright-dos-videos.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "dos.spec.cjs",
+      "file": "dos.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1037a · «Añadir preguntas con IA»: una pregunta de Escaleras.mp4 muestra ese video",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dos-videos",
+              "projectName": "dos-videos",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7346,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"25250000-0000-4000-8000-00000000030\u001b[7m2\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"25250000-0000-4000-8000-00000000030\u001b[7m1\u001b[27m\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"25250000-0000-4000-8000-00000000030\u001b[7m2\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"25250000-0000-4000-8000-00000000030\u001b[7m1\u001b[27m\"\u001b[39m\n    at ok (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs:10:178)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs:11:485",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs",
+                      "column": 178,
+                      "line": 10
+                    },
+                    "snippet": " \u001b[90m  8 |\u001b[39m test\u001b[33m.\u001b[39mbeforeEach(\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{limpiar()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39mentrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(page)})\n \u001b[90m  9 |\u001b[39m test\u001b[33m.\u001b[39mafterAll(limpiar)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 10 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [caso\u001b[33m,\u001b[39mtexto\u001b[33m,\u001b[39mok] \u001b[36mof\u001b[39m [[\u001b[32m'CP-1037a · «Añadir preguntas con IA»: una pregunta de Escaleras.mp4 muestra ese video'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Escaleras: ¿qué se revisa'\u001b[39m\u001b[33m,\u001b[39mj\u001b[33m=>\u001b[39mexpect(j\u001b[33m.\u001b[39mvideo\u001b[33m.\u001b[39mmaterialId)\u001b[33m.\u001b[39mtoBe(id(\u001b[35m302\u001b[39m))]\u001b[33m,\u001b[39m[\u001b[32m'CP-1037b · «Añadir preguntas con IA»: una pregunta del Manual del arnés muestra su diapositiva 3'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Arnés: ¿qué dice la diapositiva 3'\u001b[39m\u001b[33m,\u001b[39mj\u001b[33m=>\u001b[39m{expect(j\u001b[33m.\u001b[39mdiapositiva\u001b[33m.\u001b[39mmaterialId)\u001b[33m.\u001b[39mtoBe(id(\u001b[35m303\u001b[39m))\u001b[33m;\u001b[39mexpect(j\u001b[33m.\u001b[39mdiapositiva\u001b[33m.\u001b[39mnumero)\u001b[33m.\u001b[39mtoBe(\u001b[35m3\u001b[39m)}]])\n \u001b[90m    |\u001b[39m                                                                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 11 |\u001b[39m test(caso\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Añadir preguntas con IA'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mgetByText(\u001b[32m'Contenido añadido al borrador'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m [qid\u001b[33m,\u001b[39mf]\u001b[33m=\u001b[39mpsql(\u001b[32m`select id||'#'||coalesce(fuente::text,'null') from preguntas where enunciado like '${texto}%'`\u001b[39m)\u001b[33m.\u001b[39msplit(\u001b[32m'#'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'fuente guardada'\u001b[39m\u001b[33m,\u001b[39mf)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m j\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m verFuente(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39mtexto\u001b[33m,\u001b[39mqid)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39mcaso\u001b[33m.\u001b[39mslice(\u001b[35m3\u001b[39m\u001b[33m,\u001b[39m\u001b[35m8\u001b[39m)\u001b[33m.\u001b[39mtrim()\u001b[33m+\u001b[39m(caso\u001b[33m.\u001b[39mincludes(\u001b[32m'Escaleras'\u001b[39m)\u001b[33m?\u001b[39m\u001b[32m'-otro-video'\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'-diapositiva'\u001b[39m))\u001b[33m;\u001b[39mok(j)})\n \u001b[90m 12 |\u001b[39m test(\u001b[32m'CP-1038 · al quitar la cápsula de una pregunta de Altura.mp4, su fuente sigue siendo ese video'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m antes\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m verFuente(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m\u001b[33m,\u001b[39mid(\u001b[35m601\u001b[39m))\u001b[33m;\u001b[39mexpect(antes\u001b[33m.\u001b[39mvideo\u001b[33m.\u001b[39mmaterialId)\u001b[33m.\u001b[39mtoBe(id(\u001b[35m301\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(\u001b[36masync\u001b[39m([c\u001b[33m,\u001b[39mk])\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m(\u001b[36mawait\u001b[39m fetch(\u001b[32m`/api/capacitaciones/${c}/capsulas`\u001b[39m))\u001b[33m.\u001b[39mjson()\u001b[33m,\u001b[39mv\u001b[33m=\u001b[39ml\u001b[33m.\u001b[39mcapacitacion\u001b[33m?.\u001b[39mversion\u001b[33m??\u001b[39ml\u001b[33m.\u001b[39mversion\u001b[33m??\u001b[39ml\u001b[33m.\u001b[39mcapacitacion\u001b[33m?.\u001b[39mversionCapsulas\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m fetch(\u001b[32m`/api/capacitaciones/${c}/capsulas/${k}?desanclarPreguntas=true${v===undefined?'':'&version='+v}`\u001b[39m\u001b[33m,\u001b[39m{method\u001b[33m:\u001b[39m\u001b[32m'DELETE'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m x\u001b[33m.\u001b[39mstatus\u001b[33m+\u001b[39m\u001b[32m' '\u001b[39m\u001b[33m+\u001b[39m(\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mtext())\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m200\u001b[39m)}\u001b[33m,\u001b[39m[id(\u001b[35m201\u001b[39m)\u001b[33m,\u001b[39mid(\u001b[35m501\u001b[39m)])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'eliminar cápsula'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m160\u001b[39m))\u001b[33m;\u001b[39mexpect(r)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/^200/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(p)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m j\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m verFuente(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m\u001b[33m,\u001b[39mid(\u001b[35m601\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'CP-1038-capsula-eliminada'\u001b[39m)\u001b[33m;\u001b[39mexpect(j\u001b[33m.\u001b[39mvideo\u001b[33m.\u001b[39mmaterialId)\u001b[33m.\u001b[39mtoBe(id(\u001b[35m301\u001b[39m))})\n \u001b[90m 13 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs",
+                        "column": 178,
+                        "line": 10
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"25250000-0000-4000-8000-00000000030\u001b[7m2\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"25250000-0000-4000-8000-00000000030\u001b[7m1\u001b[27m\"\u001b[39m\n\n   8 | test.beforeEach(async({page})=>{limpiar();await q.entrar(page);await banco(page)})\n   9 | test.afterAll(limpiar)\n> 10 | for(const [caso,texto,ok] of [['CP-1037a · «Añadir preguntas con IA»: una pregunta de Escaleras.mp4 muestra ese video','Escaleras: ¿qué se revisa',j=>expect(j.video.materialId).toBe(id(302))],['CP-1037b · «Añadir preguntas con IA»: una pregunta del Manual del arnés muestra su diapositiva 3','Arnés: ¿qué dice la diapositiva 3',j=>{expect(j.diapositiva.materialId).toBe(id(303));expect(j.diapositiva.numero).toBe(3)}]])\n     |                                                                                                                                                                                  ^\n  11 | test(caso,async({page:p},t)=>{await p.getByRole('button',{name:'Añadir preguntas con IA'}).click();await expect(p.getByText('Contenido añadido al borrador')).toBeVisible({timeout:30000});const [qid,f]=psql(`select id||'#'||coalesce(fuente::text,'null') from preguntas where enunciado like '${texto}%'`).split('#');await nota(t,'fuente guardada',f);const j=await verFuente(p,t,texto,qid);await foto(p,t,caso.slice(3,8).trim()+(caso.includes('Escaleras')?'-otro-video':'-diapositiva'));ok(j)})\n  12 | test('CP-1038 · al quitar la cápsula de una pregunta de Altura.mp4, su fuente sigue siendo ese video',async({page:p},t)=>{const antes=await verFuente(p,t,'¿Qué se revisa antes',id(601));expect(antes.video.materialId).toBe(id(301));const r=await p.evaluate(async([c,k])=>{const l=await(await fetch(`/api/capacitaciones/${c}/capsulas`)).json(),v=l.capacitacion?.version??l.version??l.capacitacion?.versionCapsulas;const x=await fetch(`/api/capacitaciones/${c}/capsulas/${k}?desanclarPreguntas=true${v===undefined?'':'&version='+v}`,{method:'DELETE'});return x.status+' '+(await x.text()).slice(0,200)},[id(201),id(501)]);await nota(t,'eliminar cápsula',r.slice(0,160));expect(r).toMatch(/^200/);await banco(p);const j=await verFuente(p,t,'¿Qué se revisa antes',id(601));await foto(p,t,'CP-1038-capsula-eliminada');expect(j.video.materialId).toBe(id(301))})\n  13 |\n    at ok (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs:10:178)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs:11:485"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "   fuente guardada: {\"tipo\": \"VIDEO\", \"texto\": \"Escaleras, frase 2: revisa peldaños y zapatas antes de subir.\", \"finSeg\": 20, \"inicioSeg\": 10}\n"
+                    },
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"VIDEO\",\"etiqueta\":\"Minuto 0:10\",\"capsula\":\"Inspección del arnés\",\"material\":\"301\",\"frase\":[\"Frase 2 (segundo 10 a 20): revisa el arnés y el punto de anclaje número 2.\"]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:46:50.826Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente guardada",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjogIlZJREVPIiwgInRleHRvIjogIkVzY2FsZXJhcywgZnJhc2UgMjogcmV2aXNhIHBlbGRhw7FvcyB5IHphcGF0YXMgYW50ZXMgZGUgc3ViaXIuIiwgImZpblNlZyI6IDIwLCAiaW5pY2lvU2VnIjogMTB9"
+                    },
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiVklERU8iLCJldGlxdWV0YSI6Ik1pbnV0byAwOjEwIiwiY2Fwc3VsYSI6Ikluc3BlY2Npw7NuIGRlbCBhcm7DqXMiLCJtYXRlcmlhbCI6IjMwMSIsImZyYXNlIjpbIkZyYXNlIDIgKHNlZ3VuZG8gMTAgYSAyMCk6IHJldmlzYSBlbCBhcm7DqXMgeSBlbCBwdW50byBkZSBhbmNsYWplIG7Dum1lcm8gMi4iXX0="
+                    },
+                    {
+                      "name": "1037a-otro-video",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\pw5\\hu25-pw-dos-videos\\dos-CP-1037a-·-«Añadir-pre-1358c-leras-mp4-muestra-ese-video-dos-videos\\attachments\\1037a-otro-video-a833c8016e60e449ed2f5dc25b35e9add99f51ec.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\pw5\\hu25-pw-dos-videos\\dos-CP-1037a-·-«Añadir-pre-1358c-leras-mp4-muestra-ese-video-dos-videos\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\pw5\\hu25-pw-dos-videos\\dos-CP-1037a-·-«Añadir-pre-1358c-leras-mp4-muestra-ese-video-dos-videos\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\pw5\\hu25-pw-dos-videos\\dos-CP-1037a-·-«Añadir-pre-1358c-leras-mp4-muestra-ese-video-dos-videos\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs",
+                    "column": 178,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "54f46d81f09e328f4c5c-62a59f1c9f6bc1fe44ef",
+          "file": "dos.spec.cjs",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "CP-1037b · «Añadir preguntas con IA»: una pregunta del Manual del arnés muestra su diapositiva 3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dos-videos",
+              "projectName": "dos-videos",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7567,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   fuente guardada: {\"tipo\": \"DIAPOSITIVA\", \"numero\": 3, \"materialId\": \"25250000-0000-4000-8000-000000000303\"}\n"
+                    },
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"DIAPOSITIVA\",\"etiqueta\":\"Diapositiva 3\",\"capsula\":\"Manual del arnés\",\"material\":\"303\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:47:01.662Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente guardada",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjogIkRJQVBPU0lUSVZBIiwgIm51bWVybyI6IDMsICJtYXRlcmlhbElkIjogIjI1MjUwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDMwMyJ9"
+                    },
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiRElBUE9TSVRJVkEiLCJldGlxdWV0YSI6IkRpYXBvc2l0aXZhIDMiLCJjYXBzdWxhIjoiTWFudWFsIGRlbCBhcm7DqXMiLCJtYXRlcmlhbCI6IjMwMyJ9"
+                    },
+                    {
+                      "name": "1037b-diapositiva",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\pw5\\hu25-pw-dos-videos\\dos-CP-1037b-·-«Añadir-pre-200fb-és-muestra-su-diapositiva-3-dos-videos\\attachments\\1037b-diapositiva-22d7033aa656ac56644858e4ef27d66a4623364a.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54f46d81f09e328f4c5c-a812907558f0631e04c6",
+          "file": "dos.spec.cjs",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "CP-1038 · al quitar la cápsula de una pregunta de Altura.mp4, su fuente sigue siendo ese video",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dos-videos",
+              "projectName": "dos-videos",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4452,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"25250000-0000-4000-8000-00000000030\u001b[7m1\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"25250000-0000-4000-8000-00000000030\u001b[7m2\u001b[27m\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"25250000-0000-4000-8000-00000000030\u001b[7m1\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"25250000-0000-4000-8000-00000000030\u001b[7m2\u001b[27m\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs:12:840",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs",
+                      "column": 840,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [caso\u001b[33m,\u001b[39mtexto\u001b[33m,\u001b[39mok] \u001b[36mof\u001b[39m [[\u001b[32m'CP-1037a · «Añadir preguntas con IA»: una pregunta de Escaleras.mp4 muestra ese video'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Escaleras: ¿qué se revisa'\u001b[39m\u001b[33m,\u001b[39mj\u001b[33m=>\u001b[39mexpect(j\u001b[33m.\u001b[39mvideo\u001b[33m.\u001b[39mmaterialId)\u001b[33m.\u001b[39mtoBe(id(\u001b[35m302\u001b[39m))]\u001b[33m,\u001b[39m[\u001b[32m'CP-1037b · «Añadir preguntas con IA»: una pregunta del Manual del arnés muestra su diapositiva 3'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Arnés: ¿qué dice la diapositiva 3'\u001b[39m\u001b[33m,\u001b[39mj\u001b[33m=>\u001b[39m{expect(j\u001b[33m.\u001b[39mdiapositiva\u001b[33m.\u001b[39mmaterialId)\u001b[33m.\u001b[39mtoBe(id(\u001b[35m303\u001b[39m))\u001b[33m;\u001b[39mexpect(j\u001b[33m.\u001b[39mdiapositiva\u001b[33m.\u001b[39mnumero)\u001b[33m.\u001b[39mtoBe(\u001b[35m3\u001b[39m)}]])\n \u001b[90m 11 |\u001b[39m test(caso\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Añadir preguntas con IA'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mgetByText(\u001b[32m'Contenido añadido al borrador'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m [qid\u001b[33m,\u001b[39mf]\u001b[33m=\u001b[39mpsql(\u001b[32m`select id||'#'||coalesce(fuente::text,'null') from preguntas where enunciado like '${texto}%'`\u001b[39m)\u001b[33m.\u001b[39msplit(\u001b[32m'#'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'fuente guardada'\u001b[39m\u001b[33m,\u001b[39mf)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m j\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m verFuente(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39mtexto\u001b[33m,\u001b[39mqid)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39mcaso\u001b[33m.\u001b[39mslice(\u001b[35m3\u001b[39m\u001b[33m,\u001b[39m\u001b[35m8\u001b[39m)\u001b[33m.\u001b[39mtrim()\u001b[33m+\u001b[39m(caso\u001b[33m.\u001b[39mincludes(\u001b[32m'Escaleras'\u001b[39m)\u001b[33m?\u001b[39m\u001b[32m'-otro-video'\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'-diapositiva'\u001b[39m))\u001b[33m;\u001b[39mok(j)})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m test(\u001b[32m'CP-1038 · al quitar la cápsula de una pregunta de Altura.mp4, su fuente sigue siendo ese video'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m antes\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m verFuente(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m\u001b[33m,\u001b[39mid(\u001b[35m601\u001b[39m))\u001b[33m;\u001b[39mexpect(antes\u001b[33m.\u001b[39mvideo\u001b[33m.\u001b[39mmaterialId)\u001b[33m.\u001b[39mtoBe(id(\u001b[35m301\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(\u001b[36masync\u001b[39m([c\u001b[33m,\u001b[39mk])\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m(\u001b[36mawait\u001b[39m fetch(\u001b[32m`/api/capacitaciones/${c}/capsulas`\u001b[39m))\u001b[33m.\u001b[39mjson()\u001b[33m,\u001b[39mv\u001b[33m=\u001b[39ml\u001b[33m.\u001b[39mcapacitacion\u001b[33m?.\u001b[39mversion\u001b[33m??\u001b[39ml\u001b[33m.\u001b[39mversion\u001b[33m??\u001b[39ml\u001b[33m.\u001b[39mcapacitacion\u001b[33m?.\u001b[39mversionCapsulas\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m fetch(\u001b[32m`/api/capacitaciones/${c}/capsulas/${k}?desanclarPreguntas=true${v===undefined?'':'&version='+v}`\u001b[39m\u001b[33m,\u001b[39m{method\u001b[33m:\u001b[39m\u001b[32m'DELETE'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m x\u001b[33m.\u001b[39mstatus\u001b[33m+\u001b[39m\u001b[32m' '\u001b[39m\u001b[33m+\u001b[39m(\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mtext())\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m200\u001b[39m)}\u001b[33m,\u001b[39m[id(\u001b[35m201\u001b[39m)\u001b[33m,\u001b[39mid(\u001b[35m501\u001b[39m)])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'eliminar cápsula'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m160\u001b[39m))\u001b[33m;\u001b[39mexpect(r)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/^200/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(p)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m j\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m verFuente(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m\u001b[33m,\u001b[39mid(\u001b[35m601\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'CP-1038-capsula-eliminada'\u001b[39m)\u001b[33m;\u001b[39mexpect(j\u001b[33m.\u001b[39mvideo\u001b[33m.\u001b[39mmaterialId)\u001b[33m.\u001b[39mtoBe(id(\u001b[35m301\u001b[39m))})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs",
+                        "column": 840,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"25250000-0000-4000-8000-00000000030\u001b[7m1\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"25250000-0000-4000-8000-00000000030\u001b[7m2\u001b[27m\"\u001b[39m\n\n  10 | for(const [caso,texto,ok] of [['CP-1037a · «Añadir preguntas con IA»: una pregunta de Escaleras.mp4 muestra ese video','Escaleras: ¿qué se revisa',j=>expect(j.video.materialId).toBe(id(302))],['CP-1037b · «Añadir preguntas con IA»: una pregunta del Manual del arnés muestra su diapositiva 3','Arnés: ¿qué dice la diapositiva 3',j=>{expect(j.diapositiva.materialId).toBe(id(303));expect(j.diapositiva.numero).toBe(3)}]])\n  11 | test(caso,async({page:p},t)=>{await p.getByRole('button',{name:'Añadir preguntas con IA'}).click();await expect(p.getByText('Contenido añadido al borrador')).toBeVisible({timeout:30000});const [qid,f]=psql(`select id||'#'||coalesce(fuente::text,'null') from preguntas where enunciado like '${texto}%'`).split('#');await nota(t,'fuente guardada',f);const j=await verFuente(p,t,texto,qid);await foto(p,t,caso.slice(3,8).trim()+(caso.includes('Escaleras')?'-otro-video':'-diapositiva'));ok(j)})\n> 12 | test('CP-1038 · al quitar la cápsula de una pregunta de Altura.mp4, su fuente sigue siendo ese video',async({page:p},t)=>{const antes=await verFuente(p,t,'¿Qué se revisa antes',id(601));expect(antes.video.materialId).toBe(id(301));const r=await p.evaluate(async([c,k])=>{const l=await(await fetch(`/api/capacitaciones/${c}/capsulas`)).json(),v=l.capacitacion?.version??l.version??l.capacitacion?.versionCapsulas;const x=await fetch(`/api/capacitaciones/${c}/capsulas/${k}?desanclarPreguntas=true${v===undefined?'':'&version='+v}`,{method:'DELETE'});return x.status+' '+(await x.text()).slice(0,200)},[id(201),id(501)]);await nota(t,'eliminar cápsula',r.slice(0,160));expect(r).toMatch(/^200/);await banco(p);const j=await verFuente(p,t,'¿Qué se revisa antes',id(601));await foto(p,t,'CP-1038-capsula-eliminada');expect(j.video.materialId).toBe(id(301))})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs:12:840"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"VIDEO\",\"etiqueta\":\"Minuto 0:10\",\"capsula\":\"Inspección del arnés\",\"material\":\"301\",\"frase\":[\"Frase 2 (segundo 10 a 20): revisa el arnés y el punto de anclaje número 2.\"]}\n"
+                    },
+                    {
+                      "text": "   eliminar cápsula: 200 {\"capacitacion\":{\"id\":\"25250000-0000-4000-8000-000000000201\",\"titulo\":\"QA HU25 Trabajo en altura\",\"estado\":\"DRAFT\",\"editable\":true},\"version\":2,\"maxCapsulas\n"
+                    },
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"VIDEO\",\"etiqueta\":\"Minuto 0:10\",\"capsula\":\"Uso de escaleras\",\"material\":\"302\",\"frase\":[\"Escaleras, frase 2: revisa peldaños y zapatas antes de subir.\"]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:47:09.719Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiVklERU8iLCJldGlxdWV0YSI6Ik1pbnV0byAwOjEwIiwiY2Fwc3VsYSI6Ikluc3BlY2Npw7NuIGRlbCBhcm7DqXMiLCJtYXRlcmlhbCI6IjMwMSIsImZyYXNlIjpbIkZyYXNlIDIgKHNlZ3VuZG8gMTAgYSAyMCk6IHJldmlzYSBlbCBhcm7DqXMgeSBlbCBwdW50byBkZSBhbmNsYWplIG7Dum1lcm8gMi4iXX0="
+                    },
+                    {
+                      "name": "eliminar cápsula",
+                      "contentType": "text/plain",
+                      "body": "MjAwIHsiY2FwYWNpdGFjaW9uIjp7ImlkIjoiMjUyNTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMjAxIiwidGl0dWxvIjoiUUEgSFUyNSBUcmFiYWpvIGVuIGFsdHVyYSIsImVzdGFkbyI6IkRSQUZUIiwiZWRpdGFibGUiOnRydWV9LCJ2ZXJzaW9uIjoyLCJtYXhDYXBzdWxhcw=="
+                    },
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiVklERU8iLCJldGlxdWV0YSI6Ik1pbnV0byAwOjEwIiwiY2Fwc3VsYSI6IlVzbyBkZSBlc2NhbGVyYXMiLCJtYXRlcmlhbCI6IjMwMiIsImZyYXNlIjpbIkVzY2FsZXJhcywgZnJhc2UgMjogcmV2aXNhIHBlbGRhw7FvcyB5IHphcGF0YXMgYW50ZXMgZGUgc3ViaXIuIl19"
+                    },
+                    {
+                      "name": "CP-1038-capsula-eliminada",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\pw5\\hu25-pw-dos-videos\\dos-CP-1038-·-al-quitar-la-f35ea-ente-sigue-siendo-ese-video-dos-videos\\attachments\\CP-1038-capsula-eliminada-dc200d58103f05191d47a8709ea3704ef35c8b02.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\pw5\\hu25-pw-dos-videos\\dos-CP-1038-·-al-quitar-la-f35ea-ente-sigue-siendo-ese-video-dos-videos\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\pw5\\hu25-pw-dos-videos\\dos-CP-1038-·-al-quitar-la-f35ea-ente-sigue-siendo-ese-video-dos-videos\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\pw5\\hu25-pw-dos-videos\\dos-CP-1038-·-al-quitar-la-f35ea-ente-sigue-siendo-ese-video-dos-videos\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r3\\dos.spec.cjs",
+                    "column": 840,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "54f46d81f09e328f4c5c-35c8e6aaa547739e46a9",
+          "file": "dos.spec.cjs",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T16:46:50.461Z",
+    "duration": 24624.511000000002,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
