@@ -25,8 +25,10 @@ describe('HU20: reintento de diapositivas desde materiales', () => {
     materialCapacitacion: {
       findFirst: jest.fn(),
       findUniqueOrThrow: jest.fn(),
+      findMany: jest.fn(),
       updateMany: jest.fn(),
     },
+    $queryRaw: jest.fn(),
   };
   let servicio: MaterialesService;
   beforeEach(() => {
@@ -73,7 +75,7 @@ describe('HU20: reintento de diapositivas desde materiales', () => {
     db.materialCapacitacion.findFirst.mockResolvedValue({
       ...material,
       renderEstado: 'LISTO',
-      render: { anchos: [480, 1280, 2560, 5120] },
+      render: { anchos: [480, 960, 1280, 2560, 5120] },
     });
     await expect(servicio.reintentarRender(sesion, 'curso', 'm1')).rejects.toBeInstanceOf(
       ConflictException,
@@ -120,10 +122,55 @@ describe('HU20: reintento de diapositivas desde materiales', () => {
         render,
       } as unknown as MaterialCapacitacion);
     expect(vista({ anchos: [480, 1280, 2560] }).renderReprocesable).toBe(true);
-    expect(vista({ anchos: [480, 1280, 2560, 5120] }).renderReprocesable).toBe(false);
+    expect(vista({ anchos: [480, 960, 1280, 2560, 5120] }).renderReprocesable).toBe(false);
+    // DEF-183: un render con 5120 pero sin la versión de celular también se rehace.
+    expect(vista({ anchos: [480, 1280, 2560, 5120] }).renderReprocesable).toBe(true);
     // Sin render o aún en proceso no hay nada que volver a generar.
     expect(vista(null).renderReprocesable).toBe(false);
     expect(vista({ anchos: [480, 1280, 2560] }, 'PROCESANDO').renderReprocesable).toBe(false);
+  });
+
+  it('DEF-184: el listado de materiales trae el dato que habilita volver a generar', async () => {
+    const base = {
+      id: 'm1',
+      clienteId: 'c',
+      nombre: 'a.pdf',
+      extension: 'pdf',
+      bytes: 1n,
+      estado: 'LISTO',
+      motivo: null,
+      metadatos: null,
+      hashes: [],
+      creadoEn: new Date(),
+      renderMotivo: null,
+      transcripcionDisponible: false,
+      transcripcionEstado: 'NO_APLICA',
+      transcripcionMotivo: null,
+      transcripcionAudioKey: null,
+      videoEstado: 'NO_APLICA',
+      videoMotivo: null,
+      videoJobId: null,
+      videoManifestKey: null,
+      videoThumbnailKey: null,
+      videoIntentos: 0,
+    };
+    db.materialCapacitacion.findMany.mockResolvedValue([
+      { ...base, id: 'antiguo', renderEstado: 'LISTO' },
+      { ...base, id: 'nuevo', renderEstado: 'LISTO' },
+      { ...base, id: 'sin-render', renderEstado: 'NO_APLICA' },
+    ]);
+    // El listado no trae el manifiesto entero (pesa cientos de KB): solo sus anchos.
+    db.$queryRaw.mockResolvedValue([
+      { id: 'antiguo', anchos: [480, 1280, 2560] },
+      { id: 'nuevo', anchos: [480, 960, 1280, 2560, 5120] },
+    ]);
+    const r = await servicio.listar(sesion, 'curso');
+    expect(db.materialCapacitacion.findMany.mock.calls[0][0].select.render).toBeUndefined();
+    expect(r.materiales.map((m) => [m.id, m.renderReprocesable])).toEqual([
+      ['antiguo', true],
+      ['nuevo', false],
+      ['sin-render', false],
+    ]);
   });
 
   it('no permite reintentar materiales de capacitaciones ajenas', async () => {

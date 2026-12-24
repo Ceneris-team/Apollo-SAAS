@@ -69,8 +69,64 @@ export function tomarAvisoLogin() {
   return aviso
 }
 
+/**
+ * DEF-183 (HU-20 · CA1): consultas GET que la app lanza al arrancar, antes de que
+ * exista la pantalla que las necesita. Con 4G lento cada ida y vuelta eran cientos
+ * de milisegundos en fila; así viajan en paralelo con la descarga de la app. Quien
+ * las necesita las recoge sin enterarse: lo hace `apiFetch` por la dirección.
+ */
+/*
+ * Diez segundos: lo que tarda la app en arrancar y montar la pantalla. Dentro de esa
+ * ventana la respuesta sirve a quien pida la misma dirección —la ventana del curso
+ * repite la consulta de su pantalla—, y después se descarta para no dar datos viejos.
+ */
+const VIDA_PRECARGA_MS = 10_000
+const precargas = new Map<string, { respuesta: Promise<Response>; en: number }>()
+
+/*
+ * index.html pide las consultas del visor antes de que exista este módulo (así viajan
+ * con la descarga de la app, no después). Se recogen aquí al arrancar.
+ */
+const delArranque = (window as Window & { __apolloPrecargas?: Record<string, Promise<Response>> })
+  .__apolloPrecargas
+if (delArranque)
+  for (const [url, respuesta] of Object.entries(delArranque))
+    precargas.set(url, { respuesta, en: Date.now() })
+
+export function precargarApi(url: string, init: RequestInit = {}) {
+  const previa = precargas.get(url)
+  if (previa) return previa.respuesta
+  // Un fallo aquí no es un error de la pantalla: se descarta y se pide de nuevo.
+  const respuesta = apiFetch(url, init, true)
+  respuesta.catch(() => precargas.delete(url))
+  precargas.set(url, { respuesta, en: Date.now() })
+  return respuesta
+}
+
+function tomarPrecarga(url: string, init: RequestInit, sinPrecarga: boolean) {
+  if (sinPrecarga || init.body || (init.method ?? 'GET') !== 'GET') return undefined
+  const previa = precargas.get(url)
+  if (!previa) return undefined
+  if (Date.now() - previa.en > VIDA_PRECARGA_MS) {
+    precargas.delete(url)
+    return undefined
+  }
+  // Siempre una copia: el cuerpo original queda intacto para el siguiente que la pida.
+  // Una respuesta con error (p. ej. la sesión caducó) se descarta: la pide apiFetch,
+  // que sabe renovar la sesión y avisar.
+  return previa.respuesta.then((r) => {
+    if (!r.ok) {
+      precargas.delete(url)
+      return undefined
+    }
+    return r.clone()
+  })
+}
+
 /** Todas las peticiones protegidas usan la cookie HttpOnly emitida por el API. */
-export async function apiFetch(url: string, init: RequestInit = {}) {
+export async function apiFetch(url: string, init: RequestInit = {}, sinPrecarga = false) {
+  const precargada = await tomarPrecarga(url, init, sinPrecarga)?.catch(() => undefined)
+  if (precargada) return precargada
   const versionSolicitud = versionSesion
   let respuesta = await fetch(url, { ...init, credentials: 'include' })
 

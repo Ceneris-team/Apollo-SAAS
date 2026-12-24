@@ -125,6 +125,18 @@ export class MaterialesService {
         videoIntentos: true,
       },
     });
+    /*
+     * DEF-184: para saber si un render se puede volver a generar basta con sus anchos.
+     * El manifiesto entero no entra en el `select` de arriba a propósito: lleva una
+     * vista previa por página, así que son cientos de KB por material en un listado
+     * que la pantalla consulta cada pocos segundos mientras hay conversiones en curso.
+     */
+    const anchos = await this.db.$queryRaw<{ id: string; anchos: number[] | null }[]>`
+      SELECT id, render->'anchos' AS anchos
+      FROM materiales_capacitacion
+      WHERE capacitacion_id = ${id}::uuid AND render IS NOT NULL
+    `;
+    const anchosPorMaterial = new Map(anchos.map((f) => [f.id, f.anchos]));
     return {
       capacitacion: {
         id: curso.id,
@@ -133,7 +145,10 @@ export class MaterialesService {
       },
       maxArchivoBytes: Number(curso.empresa.maxArchivoBytes),
       parteBytes: PARTE_BYTES,
-      materiales: materiales.map(publico),
+      materiales: materiales.map((m) => {
+        const suyos = anchosPorMaterial.get(m.id);
+        return publico({ ...m, render: suyos ? { anchos: suyos } : null });
+      }),
     };
   }
   async guardarTranscripcion(

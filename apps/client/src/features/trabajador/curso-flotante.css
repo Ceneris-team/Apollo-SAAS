@@ -286,6 +286,50 @@
   .curso-contenido:has(.visor-diapositivas) > * + * {
     margin-top: 0.4rem;
   }
+
+  /*
+   * DEF-160 (ronda 6): con todo lo anterior la diapositiva ya se veía entera, pero
+   * diminuta (110 × 62 px): más chica que en vertical, así que no se leía y el
+   * consejo de girar el celular quedaba al revés. En horizontal, con el visor
+   * delante, la ventana del curso ocupa toda la pantalla y suelta lo que no es la
+   * diapositiva: el índice (está el pie para moverse) y la fila de botones de la
+   * sección. Así la diapositiva pasa a unos 340 × 190 px, más que en vertical.
+   */
+  .ds-modal:has(.curso-flotante .visor-diapositivas) {
+    padding: 0;
+  }
+
+  .curso-flotante:has(.visor-diapositivas) {
+    width: 100vw !important;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .curso-flotante:has(.visor-diapositivas) > :first-child,
+  .curso-flotante:has(.visor-diapositivas) [data-modal-cuerpo],
+  .curso-flotante:has(.visor-diapositivas) [data-modal-pie] {
+    padding-inline: 0.6rem;
+  }
+
+  .curso-flotante:has(.visor-diapositivas) [data-modal-pie] {
+    padding-bottom: 0.35rem;
+    padding-top: 0.35rem;
+  }
+
+  .curso-rejilla:has(.visor-diapositivas) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .curso-rejilla:has(.visor-diapositivas) .curso-indice {
+    display: none;
+  }
+
+  .curso-contenido:has(.visor-diapositivas) > header {
+    display: none;
+  }
 }
 
 .curso-flotante.curso-flotante-expandido {

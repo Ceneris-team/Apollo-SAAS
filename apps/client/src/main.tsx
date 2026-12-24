@@ -1,7 +1,6 @@
-// HT-25: Sentry se inicializa antes que cualquier otro módulo.
-import './instrument'
-import * as Sentry from '@sentry/react'
-import { StrictMode } from 'react'
+// HT-25: el reporte de errores se prepara antes que cualquier otro módulo.
+import { reportarError } from './instrument'
+import { Component, StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { AppProviders } from './app/providers'
@@ -21,17 +20,33 @@ import './index.css'
 // HT-08: el tema de la empresa se aplica antes del primer render (sin parpadeo).
 aplicarTema(obtenerUsuarioSesion()?.empresa)
 
-// HT-25: los errores de render los reporta el ErrorBoundary (y muestra un aviso en vez de una
-// página en blanco); estos manejadores cubren los que React no deja llegar a ningún boundary.
+/**
+ * HT-25: muestra un aviso en vez de una página en blanco y reporta el error.
+ * DEF-183: no depende del SDK de Sentry, que se carga cuando el navegador queda libre.
+ */
+class LimiteDeError extends Component<{ children: ReactNode }, { fallo: boolean }> {
+  state = { fallo: false }
+  static getDerivedStateFromError() {
+    return { fallo: true }
+  }
+  componentDidCatch(error: unknown) {
+    reportarError(error)
+  }
+  render() {
+    return this.state.fallo ? <ErrorInesperado /> : this.props.children
+  }
+}
+
+// HT-25: estos manejadores cubren los errores que React no deja llegar a ningún boundary.
 createRoot(document.getElementById('root')!, {
-  onUncaughtError: Sentry.reactErrorHandler(),
-  onRecoverableError: Sentry.reactErrorHandler(),
+  onUncaughtError: (error) => reportarError(error),
+  onRecoverableError: (error) => reportarError(error),
 }).render(
   <StrictMode>
-    <Sentry.ErrorBoundary fallback={<ErrorInesperado />}>
+    <LimiteDeError>
       <AppProviders>
         <App />
       </AppProviders>
-    </Sentry.ErrorBoundary>
+    </LimiteDeError>
   </StrictMode>,
 )
