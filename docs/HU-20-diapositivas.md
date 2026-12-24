@@ -251,3 +251,23 @@ eso encadenaba: descargar la aplicación → comprobar la sesión → la pantall
 
 > El material ya convertido no tiene la versión de 960 px: hay que volver a generarlo
 > (`pnpm --filter api reprocesar-renders -- --aplicar`, el mismo paso de DEF-184).
+
+**Medición (23–24/12/2026).** Mismo banco que en la ronda 5 (build de producción con
+las respuestas comprimidas, celular 375 × 812 ×2, CPU 4× más lenta, 4G lento de
+1,6 Mbps y 150 ms, material de 12 diapositivas generado con el renderizador real),
+contra el enlace directo **sin** «?consulta=1», que es el caso que mide QA:
+
+| Caso | Antes (ronda 6 de QA) | Después |
+|---|---|---|
+| Enlace directo sin caché | 3078–3238 ms | mediana 2,9 s (2,86–3,20 s) |
+| Desde la app ya abierta (criterio) | — | 1,9–2,1 s |
+| Enlace de repaso («?consulta=1») | 2282 ms | ~2,3 s |
+
+En la cascada de red, que no depende de la carga de la máquina, se ve el cambio de
+fondo: la consulta de la cápsula ahora sale a los **240 ms** (antes, a los 1500 ms,
+cuando arrancaba la aplicación) y la primera imagen termina de bajar a los **2,0 s**
+(antes, a los 2,5 s), con los trozos de las dos pantallas ya descargados.
+
+> El banco es sensible a lo que esté haciendo la máquina: con otros procesos
+> compilando al mismo tiempo, los mismos commits miden entre 3,4 y 5,9 s. Las cifras
+> de arriba son de una ventana con la máquina libre; conviene medir igual.
