@@ -1,0 +1,713 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "laptop"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-reg31\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-reg31",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-reg31/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-reg31",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-reg31/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-reg31",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-reg31/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-reg31",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-reg31/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-reg31",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-reg31\\pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-reg31",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-reg31",
+        "testIgnore": [],
+        "testMatch": "qa_hu31_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5331",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU32\\R1-1dd323e\\reg31\\playwright-laptop-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU32\\R1-1dd323e\\reg31\\playwright-laptop.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu31_ui.spec.cjs",
+      "file": "qa_hu31_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-962 admin sube horizontal.jpg: pasa a Completado, se ve y sigue al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8663,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:15:49.624Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-9c5563e28cfd5d1284d8",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 13,
+          "column": 93
+        },
+        {
+          "title": "CP-962 sup sube cuadrada.png: pasa a Completado, se ve y sigue al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8776,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:15:49.730Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-98e9403a16aae4d4e7a9",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 13,
+          "column": 93
+        },
+        {
+          "title": "CP-962 sup sube ancha.webp: pasa a Completado, se ve y sigue al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 9088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:15:49.693Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-01ef19fa7d0e431eaf0c",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 13,
+          "column": 93
+        },
+        {
+          "title": "CP-962 arrastrar y soltar el archivo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 6738,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:15:49.664Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-a10e04598f387ae9602e",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-964 y CP-965 mensajes en pantalla: formato, peso, dañada y 48 MP",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 6598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:15:57.956Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-ce1ef35671c7cde1df85",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-966 la foto se ve en el juego: drag_drop_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11914,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "drag_drop_blocks {\"previa\":1,\"trabajador\":1,\"texto\":\"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de \"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:15:59.850Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-403e9e025f26bb92fbce",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 16,
+          "column": 42
+        },
+        {
+          "title": "CP-966 la foto se ve en el juego: classify_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13378,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "classify_blocks {\"previa\":1,\"trabajador\":1,\"texto\":\"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de \"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:15:59.949Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-c4d7fbc04ea0596b42ed",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 16,
+          "column": 42
+        },
+        {
+          "title": "CP-966 la foto se ve en el juego: match_pairs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 12495,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "match_pairs {\"previa\":1,\"trabajador\":1,\"texto\":\"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de \"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:16:00.304Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-790ec89f123a6240be8a",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 16,
+          "column": 42
+        },
+        {
+          "title": "CP-966 la foto se ve en el juego: true_false",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 11853,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "true_false {\"previa\":1,\"trabajador\":1,\"texto\":\"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de \"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:16:04.570Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-ecf955ddca8c989453fd",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 16,
+          "column": 42
+        },
+        {
+          "title": "CP-966 la foto se ve en el juego: decision_scenario",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17383,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "decision_scenario {\"previa\":1,\"trabajador\":1,\"texto\":\"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de \"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:16:11.777Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-2968d6214bd4c485723a",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 16,
+          "column": 42
+        },
+        {
+          "title": "CP-967 editor abierto en otra pestaña: guardar no borra la foto",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 11312,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:16:12.811Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-8ef3efc2bcc783a0e997",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-969 restablecer, elegir otra, cancelar y teclado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8221,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:16:13.347Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-b0a283b62c42a0d432e6",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-975 supervisor con curso publicado y en revisión: rechaza con un mensaje claro",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 8081,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[[\"PUBLISHED\",true,\"No puedes modificar el juego de una capacitación publicada. Pide al administrador que la devuelva a revisión.\"],[\"IN_REVIEW\",true,\"Devuelve la capacitación a borrador para modificar el juego.\"]]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:16:16.438Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-b2870d81eaab754aad3c",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-976 aviso de rostros, carga, doble clic y error del servidor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:16:21.583Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-12ee2848e0c8410077c3",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 7841,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "{\"aviso\":\"Cambios del juego guardados correctamente\",\"queda\":\"NUEVA\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T16:16:24.134Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-815e225326154f2cd4de",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T16:15:47.397Z",
+    "duration": 91486.73999999999,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

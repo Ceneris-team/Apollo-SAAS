@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">1 passed, 3 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">56 passed, 60 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU32\\R1-1dd323e\\jest-stare&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-152 · HU-32 · API y reglas&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-152 · HU-32 · API y reglas&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 2,
+  &quot;numFailedTests&quot;: 4,
+  &quot;numPassedTestSuites&quot;: 1,
+  &quot;numPassedTests&quot;: 56,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 3,
+  &quot;numTotalTests&quot;: 60,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798129317178,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32\\qa_hu32_api1.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1019 · las 6 más parecidas, primero las que más comparten&quot;
+          ],
+          &quot;duration&quot;: 5554,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1019 · las 6 más parecidas, primero las que más comparten banco de 12 fotos: salen las 6 de extintor y ninguna de otro tema, para administrador y supervisor&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;banco de 12 fotos: salen las 6 de extintor y ninguna de otro tema, para administrador y supervisor&quot;,
+          &quot;startAt&quot;: 1798129317862
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1019 · las 6 más parecidas, primero las que más comparten&quot;
+          ],
+          &quot;duration&quot;: 5056,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1019 · las 6 más parecidas, primero las que más comparten sin indicar límite también devuelve 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin indicar límite también devuelve 6&quot;,
+          &quot;startAt&quot;: 1798129323418
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1020 · la foto del objeto pedido frente a palabras comunes&quot;
+          ],
+          &quot;duration&quot;: 2626,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: &quot;Foto de una manguera enrollada; se usa en el paso de cierre.&quot;,
+                &quot;expected&quot;: &quot;Tablero principal de la subestación&quot;,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;Tablero principal de la subestación\&quot;\nReceived: \&quot;Foto de una manguera enrollada; se usa en el paso de cierre.\&quot;&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;Tablero principal de la subestación\&quot;\nReceived: \&quot;Foto de una manguera enrollada; se usa en el paso de cierre.\&quot;\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32\\qa_hu32_api1.test.cjs:11:451)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1020 · la foto del objeto pedido frente a palabras comunes DEF-222 descripciones como las de la IA: el tablero debe salir antes que fotos que solo comparten «usa» y «paso»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-222 descripciones como las de la IA: el tablero debe salir antes que fotos que solo comparten «usa» y «paso»&quot;,
+          &quot;startAt&quot;: 1798129328475
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1020 · la foto del objeto pedido frente a palabras comunes&quot;
+          ],
+          &quot;duration&quot;: 2049,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected value: \&quot;Extintor de polvo químico seco colgado en la pared\&quot;\nReceived array: [\&quot;Trabajador usando amoladora\&quot;, \&quot;Trabajador usando respirador\&quot;, \&quot;Trabajador usando escalera\&quot;, \&quot;Trabajador usando taladro\&quot;, \&quot;Trabajador usando guantes de cuero\&quot;, \&quot;Trabajador usando casco y lentes\&quot;]&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected value: \&quot;Extintor de polvo químico seco colgado en la pared\&quot;\nReceived array: [\&quot;Trabajador usando amoladora\&quot;, \&quot;Trabajador usando respirador\&quot;, \&quot;Trabajador usando escalera\&quot;, \&quot;Trabajador usando taladro\&quot;, \&quot;Trabajador usando guantes de cuero\&quot;, \&quot;Trabajador usando casco y lentes\&quot;]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32\\qa_hu32_api1.test.cjs:12:310)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1020 · la foto del objeto pedido frente a palabras comunes DEF-222 «Trabajador usando un extintor» con 7 fotos de trabajadores más nuevas: la del extintor debe salir entre las 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-222 «Trabajador usando un extintor» con 7 fotos de trabajadores más nuevas: la del extintor debe salir entre las 6&quot;,
+          &quot;startAt&quot;: 1798129331102
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1020 · la foto del objeto pedido frente a palabras comunes&quot;
+          ],
+          &quot;duration&quot;: 1827,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1020 · la foto del objeto pedido frente a palabras comunes informativo: «Trabajador con extintor», una coincidencia cada una; el empate se resuelve por fecha&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;informativo: «Trabajador con extintor», una coincidencia cada una; el empate se resuelve por fecha&quot;,
+          &quot;startAt&quot;: 1798129333151
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1020 · la foto del objeto pedido frente a palabras comunes&quot;
+          ],
+          &quot;duration&quot;: 973,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1020 · la foto del objeto pedido frente a palabras comunes buscando «extintor» a mano sí sale primera&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;buscando «extintor» a mano sí sale primera&quot;,
+          &quot;startAt&quot;: 1798129334978
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 21,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir «SEÑALIZACION» → primero «Señalización de evacuación»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«SEÑALIZACION» → primero «Señalización de evacuación»&quot;,
+          &quot;startAt&quot;: 1798129337038
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir «evacuacion» → primero «Señalización de evacuación»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«evacuacion» → primero «Señalización de evacuación»&quot;,
+          &quot;startAt&quot;: 1798129337059
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir «EPP» → primero «Equipo de EPP completo»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«EPP» → primero «Equipo de EPP completo»&quot;,
+          &quot;startAt&quot;: 1798129337079
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 20,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir «epp» → primero «Equipo de EPP completo»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«epp» → primero «Equipo de EPP completo»&quot;,
+          &quot;startAt&quot;: 1798129337098
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir «extintor» → primero «Extintores alineados»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«extintor» → primero «Extintores alineados»&quot;,
+          &quot;startAt&quot;: 1798129337118
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 18,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir «EXTINTORES» → primero «Extintores alineados»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«EXTINTORES» → primero «Extintores alineados»&quot;,
+          &quot;startAt&quot;: 1798129337138
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 18,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir «área» → primero «Área de tránsito»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«área» → primero «Área de tránsito»&quot;,
+          &quot;startAt&quot;: 1798129337156
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 20,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir «bota dieléctrica» → primero «Botas dieléctricas»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«bota dieléctrica» → primero «Botas dieléctricas»&quot;,
+          &quot;startAt&quot;: 1798129337174
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir «andamios» → primero «Andamio certificado»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«andamios» → primero «Andamio certificado»&quot;,
+          &quot;startAt&quot;: 1798129337194
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir «gases» → primero «Detector de gases en espacio confinado»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«gases» → primero «Detector de gases en espacio confinado»&quot;,
+          &quot;startAt&quot;: 1798129337213
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir informativo OBS-162: plural de palabra corta «gas» → «Detector de gases en espacio confinado»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;informativo OBS-162: plural de palabra corta «gas» → «Detector de gases en espacio confinado»&quot;,
+          &quot;startAt&quot;: 1798129337232
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 20,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir informativo OBS-162: plural de palabra corta «luz» → «Luces de emergencia encendidas»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;informativo OBS-162: plural de palabra corta «luz» → «Luces de emergencia encendidas»&quot;,
+          &quot;startAt&quot;: 1798129337252
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1021 · formas de escribir&quot;
+          ],
+          &quot;duration&quot;: 1054,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: &quot;Escalera de tijera&quot;,
+                &quot;expected&quot;: &quot;Extintor de polvo químico seco colgado en la pared&quot;,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;Extintor de polvo químico seco colgado en la pared\&quot;\nReceived: \&quot;Escalera de tijera\&quot;&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;Extintor de polvo químico seco colgado en la pared\&quot;\nReceived: \&quot;Escalera de tijera\&quot;\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32\\qa_hu32_api1.test.cjs:20:646)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1021 · formas de escribir DEF-224 descripción de casi 300 caracteres: la palabra clave al final también cuenta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-224 descripción de casi 300 caracteres: la palabra clave al final también cuenta&quot;,
+          &quot;startAt&quot;: 1798129337272
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1022 · bancos con pocas fotos&quot;
+          ],
+          &quot;duration&quot;: 62,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1022 · bancos con pocas fotos 0 fotos → 0 sugerencias&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;0 fotos → 0 sugerencias&quot;,
+          &quot;startAt&quot;: 1798129338327
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1022 · bancos con pocas fotos&quot;
+          ],
+          &quot;duration&quot;: 176,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1022 · bancos con pocas fotos 1 fotos → 1 sugerencias&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;1 fotos → 1 sugerencias&quot;,
+          &quot;startAt&quot;: 1798129338389
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1022 · bancos con pocas fotos&quot;
+          ],
+          &quot;duration&quot;: 614,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1022 · bancos con pocas fotos 5 fotos → 5 sugerencias&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;5 fotos → 5 sugerencias&quot;,
+          &quot;startAt&quot;: 1798129338565
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1022 · bancos con pocas fotos&quot;
+          ],
+          &quot;duration&quot;: 707,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1022 · bancos con pocas fotos 6 fotos → 6 sugerencias&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;6 fotos → 6 sugerencias&quot;,
+          &quot;startAt&quot;: 1798129339179
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1022 · bancos con pocas fotos&quot;
+          ],
+          &quot;duration&quot;: 845,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1022 · bancos con pocas fotos 7 fotos → 6 sugerencias&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;7 fotos → 6 sugerencias&quot;,
+          &quot;startAt&quot;: 1798129339886
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1022 · bancos con pocas fotos&quot;
+          ],
+          &quot;duration&quot;: 984,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1022 · bancos con pocas fotos hay 2 parecidas: van primero y se completa con otras&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;hay 2 parecidas: van primero y se completa con otras&quot;,
+          &quot;startAt&quot;: 1798129340731
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1022 · bancos con pocas fotos&quot;
+          ],
+          &quot;duration&quot;: 729,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1022 · bancos con pocas fotos informativo DEF-223: sin parecidas, la respuesta no lo indica&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;informativo DEF-223: sin parecidas, la respuesta no lo indica&quot;,
+          &quot;startAt&quot;: 1798129341716
+        }
+      ],
+      &quot;numPassingTests&quot;: 23,
+      &quot;numFailingTests&quot;: 3,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-1020 · la foto del objeto pedido frente a palabras comunes › DEF-222 descripciones como las de la IA: el tablero debe salir antes que fotos que solo comparten «usa» y «paso»\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: \&quot;Tablero principal de la subestación\&quot;\n    Received: \&quot;Foto de una manguera enrollada; se usa en el paso de cierre.\&quot;\n\n    \u001b[0m \u001b[90m  9 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mTRAB\u001b[39m\u001b[33m&#x3D;\u001b[39m[\u001b[32m&#39;Trabajador usando arnés en altura&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador usando casco y lentes&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador usando guantes de cuero&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador usando taladro&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador usando escalera&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador usando respirador&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador usando amoladora&#39;\u001b[39m]\n     \u001b[90m 10 |\u001b[39m describe(\u001b[32m&#39;CP-1020 · la foto del objeto pedido frente a palabras comunes&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 11 |\u001b[39m   test(\u001b[32m&#39;DEF-222 descripciones como las de la IA: el tablero debe salir antes que fotos que solo comparten «usa» y «paso»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[[\u001b[32m&#39;Tablero principal de la subestación&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;TABLERO&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39mq\u001b[33m.\u001b[39m\u001b[33mCOMO_IA\u001b[39m\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39m[x])])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;Foto del tablero con el candado puesto; se usa en el paso de verificación.&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(r\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m+\u001b[39m\u001b[32m&#39; [&#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39; &#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;]&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(d(r)[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;Tablero principal de la subestación&#39;\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 12 |\u001b[39m   test(\u001b[32m&#39;DEF-222 «Trabajador usando un extintor» con 7 fotos de trabajadores más nuevas: la del extintor debe salir entre las 6&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mTRAB\u001b[39m\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39m[x])])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador usando un extintor&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(d(r))\u001b[33m;\u001b[39mexpect(d(r))\u001b[33m.\u001b[39mtoContain(\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m0\u001b[39m])})\n     \u001b[90m 13 |\u001b[39m   test(\u001b[32m&#39;informativo: «Trabajador con extintor», una coincidencia cada una; el empate se resuelve por fecha&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mTRAB\u001b[39m\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39m[x])])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;Foto de un trabajador con un extintor&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;sale la del extintor:&#39;\u001b[39m\u001b[33m,\u001b[39md(r)\u001b[33m.\u001b[39mincludes(\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m0\u001b[39m]))\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m6\u001b[39m)})\n     \u001b[90m 14 |\u001b[39m   test(\u001b[32m&#39;buscando «extintor» a mano sí sale primera&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mTRAB\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m)\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39m[x])])\u001b[33m;\u001b[39mexpect(d(\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;extintor&#39;\u001b[39m))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m0\u001b[39m])})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu32_api1.test.cjs:11:451)\n\n  ● CP-1020 · la foto del objeto pedido frente a palabras comunes › DEF-222 «Trabajador usando un extintor» con 7 fotos de trabajadores más nuevas: la del extintor debe salir entre las 6\n\n    expect(received).toContain(expected) &#x2F;&#x2F; indexOf\n\n    Expected value: \&quot;Extintor de polvo químico seco colgado en la pared\&quot;\n    Received array: [\&quot;Trabajador usando amoladora\&quot;, \&quot;Trabajador usando respirador\&quot;, \&quot;Trabajador usando escalera\&quot;, \&quot;Trabajador usando taladro\&quot;, \&quot;Trabajador usando guantes de cuero\&quot;, \&quot;Trabajador usando casco y lentes\&quot;]\n\n    \u001b[0m \u001b[90m 10 |\u001b[39m describe(\u001b[32m&#39;CP-1020 · la foto del objeto pedido frente a palabras comunes&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 11 |\u001b[39m   test(\u001b[32m&#39;DEF-222 descripciones como las de la IA: el tablero debe salir antes que fotos que solo comparten «usa» y «paso»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[[\u001b[32m&#39;Tablero principal de la subestación&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;TABLERO&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39mq\u001b[33m.\u001b[39m\u001b[33mCOMO_IA\u001b[39m\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39m[x])])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;Foto del tablero con el candado puesto; se usa en el paso de verificación.&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(r\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m+\u001b[39m\u001b[32m&#39; [&#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39; &#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;]&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(d(r)[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;Tablero principal de la subestación&#39;\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m   test(\u001b[32m&#39;DEF-222 «Trabajador usando un extintor» con 7 fotos de trabajadores más nuevas: la del extintor debe salir entre las 6&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mTRAB\u001b[39m\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39m[x])])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador usando un extintor&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(d(r))\u001b[33m;\u001b[39mexpect(d(r))\u001b[33m.\u001b[39mtoContain(\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m0\u001b[39m])})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 13 |\u001b[39m   test(\u001b[32m&#39;informativo: «Trabajador con extintor», una coincidencia cada una; el empate se resuelve por fecha&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mTRAB\u001b[39m\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39m[x])])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;Foto de un trabajador con un extintor&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;sale la del extintor:&#39;\u001b[39m\u001b[33m,\u001b[39md(r)\u001b[33m.\u001b[39mincludes(\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m0\u001b[39m]))\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m6\u001b[39m)})\n     \u001b[90m 14 |\u001b[39m   test(\u001b[32m&#39;buscando «extintor» a mano sí sale primera&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mTRAB\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m)\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39m[x])])\u001b[33m;\u001b[39mexpect(d(\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;extintor&#39;\u001b[39m))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m0\u001b[39m])})\n     \u001b[90m 15 |\u001b[39m })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu32_api1.test.cjs:12:310)\n\n  ● CP-1021 · formas de escribir › DEF-224 descripción de casi 300 caracteres: la palabra clave al final también cuenta\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: \&quot;Extintor de polvo químico seco colgado en la pared\&quot;\n    Received: \&quot;Escalera de tijera\&quot;\n\n    \u001b[0m \u001b[90m 18 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;SEÑALIZACION&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Señalización de evacuación&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;evacuacion&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Señalización de evacuación&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;EPP&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Equipo de EPP completo&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;epp&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Equipo de EPP completo&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintor&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Extintores alineados&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;EXTINTORES&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Extintores alineados&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;área&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Área de tránsito&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;bota dieléctrica&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Botas dieléctricas&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;andamios&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Andamio certificado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;gases&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Detector de gases en espacio confinado&#39;\u001b[39m]])(\u001b[32m&#39;«%s» → primero «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mx)\u001b[33m&#x3D;&gt;\u001b[39m{expect(d(\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mb))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(x)})\n     \u001b[90m 19 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;gas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Detector de gases en espacio confinado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;luz&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Luces de emergencia encendidas&#39;\u001b[39m]])(\u001b[32m&#39;informativo OBS-162: plural de palabra corta «%s» → «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mx)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39md(\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mb))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(b\u001b[33m,\u001b[39m\u001b[32m&#39;→ primera:&#39;\u001b[39m\u001b[33m,\u001b[39mr[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m&#39;· esperable:&#39;\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m6\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m   test(\u001b[32m&#39;DEF-224 descripción de casi 300 caracteres: la palabra clave al final también cuenta&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m z\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(z\u001b[33m,\u001b[39m[\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mDOCE\u001b[39m\u001b[33m.\u001b[39mfilter((_\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m%\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39mx)\u001b[33m,\u001b[39m[\u001b[32m&#39;Andamio con baranda&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Escalera de tijera&#39;\u001b[39m]])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;Vista general del taller mecánico durante cambio de turno, personal reunido frente mesa trabajo, herramientas ordenadas, piso limpio, iluminación natural, ventanas abiertas, cartelera informativa actualizada, pasillo libre, puerta principal despejada; debe verse claramente el extintor&#39;\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sugerir(z\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mt)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;caracteres →&#39;\u001b[39m\u001b[33m,\u001b[39md(r))\u001b[33m;\u001b[39mexpect(d(r)[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m0\u001b[39m])})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 21 |\u001b[39m })\n     \u001b[90m 22 |\u001b[39m describe(\u001b[32m&#39;CP-1022 · bancos con pocas fotos&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 23 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m5\u001b[39m\u001b[33m,\u001b[39m\u001b[35m5\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m6\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m7\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m]])(\u001b[32m&#39;%i fotos → %i sugerencias&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(n\u001b[33m,\u001b[39mm)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m\u001b[33mDOCE\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mn))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;Extintor en la pared&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect([r\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mlength])\u001b[33m.\u001b[39mtoEqual([\u001b[35m200\u001b[39m\u001b[33m,\u001b[39mm])\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(n)expect(d(r)[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[33mDOCE\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m0\u001b[39m])})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu32_api1.test.cjs:20:646)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798129317571,
+        &quot;end&quot;: 1798129342460
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32\\qa_hu32_api3.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1028 · banco exclusivo de cada empresa&quot;
+          ],
+          &quot;duration&quot;: 794,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1028 · banco exclusivo de cada empresa mismas etiquetas en A y B: cada una ve solo lo suyo, con y sin búsqueda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 12,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mismas etiquetas en A y B: cada una ve solo lo suyo, con y sin búsqueda&quot;,
+          &quot;startAt&quot;: 1798129319874
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1028 · banco exclusivo de cada empresa&quot;
+          ],
+          &quot;duration&quot;: 1706,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1028 · banco exclusivo de cada empresa A no abre ni asigna una foto de B aunque conozca su id&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;A no abre ni asigna una foto de B aunque conozca su id&quot;,
+          &quot;startAt&quot;: 1798129320671
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1028 · banco exclusivo de cada empresa&quot;
+          ],
+          &quot;duration&quot;: 549,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1028 · banco exclusivo de cada empresa A no asigna su foto en un curso de B&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;A no asigna su foto en un curso de B&quot;,
+          &quot;startAt&quot;: 1798129322378
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1028 · banco exclusivo de cada empresa&quot;
+          ],
+          &quot;duration&quot;: 1413,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1028 · banco exclusivo de cada empresa la misma foto en A y B son dos registros; enriquecer la de B no cambia las etiquetas de A&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la misma foto en A y B son dos registros; enriquecer la de B no cambia las etiquetas de A&quot;,
+          &quot;startAt&quot;: 1798129322928
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1028 · banco exclusivo de cada empresa&quot;
+          ],
+          &quot;duration&quot;: 277,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1028 · banco exclusivo de cada empresa en PostgreSQL, el rol de la app sin empresa no ve fotos y con A solo las de A&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;en PostgreSQL, el rol de la app sin empresa no ve fotos y con A solo las de A&quot;,
+          &quot;startAt&quot;: 1798129324341
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1029 · permisos, datos inválidos y mensajes&quot;
+          ],
+          &quot;duration&quot;: 748,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1029 · permisos, datos inválidos y mensajes ver el banco: administrador y supervisores 200; trabajador y superadmin 403; sin sesión 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ver el banco: administrador y supervisores 200; trabajador y superadmin 403; sin sesión 401&quot;,
+          &quot;startAt&quot;: 1798129324619
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1029 · permisos, datos inválidos y mensajes&quot;
+          ],
+          &quot;duration&quot;: 717,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1029 · permisos, datos inválidos y mensajes asignar: administrador y creador 201; otro supervisor 404; trabajador y superadmin 403; sin sesión 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;asignar: administrador y creador 201; otro supervisor 404; trabajador y superadmin 403; sin sesión 401&quot;,
+          &quot;startAt&quot;: 1798129325367
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1029 · permisos, datos inválidos y mensajes&quot;
+          ],
+          &quot;duration&quot;: 1295,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1029 · permisos, datos inválidos y mensajes datos inválidos: 400 o 404 con mensaje en español y sin cambios&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 13,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;datos inválidos: 400 o 404 con mensaje en español y sin cambios&quot;,
+          &quot;startAt&quot;: 1798129326084
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1029 · permisos, datos inválidos y mensajes&quot;
+          ],
+          &quot;duration&quot;: 60,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1029 · permisos, datos inválidos y mensajes la respuesta solo trae los campos del contrato y no se guarda en caché&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la respuesta solo trae los campos del contrato y no se guarda en caché&quot;,
+          &quot;startAt&quot;: 1798129327380
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1030 · fotos anteriores y fotos muy reutilizadas&quot;
+          ],
+          &quot;duration&quot;: 2627,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1030 · fotos anteriores y fotos muy reutilizadas foto guardada antes de HU-32 (sin etiquetas) y sin descripción: se sugiere por su descripción o su nombre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;foto guardada antes de HU-32 (sin etiquetas) y sin descripción: se sugiere por su descripción o su nombre&quot;,
+          &quot;startAt&quot;: 1798129327441
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1030 · fotos anteriores y fotos muy reutilizadas&quot;
+          ],
+          &quot;duration&quot;: 4737,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: &quot;69c1492f-6811-4d0f-a02c-159f04e2bbfc&quot;,
+                &quot;expected&quot;: &quot;ac035062-3f64-409c-a7e8-cbc4add74a13&quot;,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;ac035062-3f64-409c-a7e8-cbc4add74a13\&quot;\nReceived: \&quot;69c1492f-6811-4d0f-a02c-159f04e2bbfc\&quot;&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;ac035062-3f64-409c-a7e8-cbc4add74a13\&quot;\nReceived: \&quot;69c1492f-6811-4d0f-a02c-159f04e2bbfc\&quot;\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32\\qa_hu32_api3.test.cjs:20:1049)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1030 · fotos anteriores y fotos muy reutilizadas DEF-224 foto usada en muchos espacios: el último uso también permite encontrarla&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-224 foto usada en muchos espacios: el último uso también permite encontrarla&quot;,
+          &quot;startAt&quot;: 1798129330069
+        }
+      ],
+      &quot;numPassingTests&quot;: 10,
+      &quot;numFailingTests&quot;: 1,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-1030 · fotos anteriores y fotos muy reutilizadas › DEF-224 foto usada en muchos espacios: el último uso también permite encontrarla\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: \&quot;ac035062-3f64-409c-a7e8-cbc4add74a13\&quot;\n    Received: \&quot;69c1492f-6811-4d0f-a02c-159f04e2bbfc\&quot;\n\n    \u001b[0m \u001b[90m 18 |\u001b[39m describe(\u001b[32m&#39;CP-1030 · fotos anteriores y fotos muy reutilizadas&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 19 |\u001b[39m   test(\u001b[32m&#39;foto guardada antes de HU-32 (sin etiquetas) y sin descripción: se sugiere por su descripción o su nombre&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[\u001b[33m...\u001b[39m\u001b[33mDOCE\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m,\u001b[39m[\u001b[32m&#39;x y&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;TORNO&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;torno_paralelo.jpg&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mDOCE\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m3\u001b[39m\u001b[33m,\u001b[39m\u001b[35m9\u001b[39m)\u001b[33m.\u001b[39mfilter((_\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m%\u001b[39m\u001b[35m2\u001b[39m\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m0\u001b[39m)])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\&quot;update imagenes_banco set etiquetas&#x3D;&#39;{}&#39; where empresa_id&#x3D;$1\&quot;\u001b[39m\u001b[33m,\u001b[39m[e\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;update imagenes_banco set descripcion&#x3D;null where id&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[f[\u001b[35m2\u001b[39m]\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;extintor&#39;\u001b[39m))\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mtoBe(f[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m&#39;torno&#39;\u001b[39m))\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mexpect([t\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39mt\u001b[33m.\u001b[39metiquetas])\u001b[33m.\u001b[39mtoEqual([f[\u001b[35m2\u001b[39m]\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m[\u001b[32m&#39;torno&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;paralelo&#39;\u001b[39m]])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m   test(\u001b[32m&#39;DEF-224 foto usada en muchos espacios: el último uso también permite encontrarla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m&#39;sup&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m\u001b[33mDOCE\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m3\u001b[39m\u001b[33m,\u001b[39m\u001b[35m12\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m foto(\u001b[32m&#39;PLANTA&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[33mT\u001b[39m\u001b[33m&#x3D;\u001b[39m[\u001b[32m&#39;Vista general planta concentradora norte turno día&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Ruta peatonal señalizada hacia comedor principal&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Zona descarga camiones mineral grueso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Punto reunión evacuación sismo simulacro&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Estación lavaojos emergencia química laboratorio&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Izaje carga grúa torre maniobra crítica&#39;\u001b[39m]\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[33m...\u001b[39m\u001b[33mT\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m)))\u001b[33m,\u001b[39my\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[33m...\u001b[39m\u001b[33mT\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m3\u001b[39m)))\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [z\u001b[33m,\u001b[39mn] \u001b[36mof\u001b[39m [[x\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[y\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]])\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m&#x3D;\u001b[39m\u001b[35m1\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m&lt;&#x3D;\u001b[39mn\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m)expect((\u001b[36mawait\u001b[39m subir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-&#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m,\u001b[39mm))\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39m\u001b[33mCOMO_IA\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m)\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39m[x]))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m [r]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\&quot;select id,etiquetas from imagenes_banco where empresa_id&#x3D;$1 and etiquetas @&gt; &#39;{concentradora}&#39;\&quot;\u001b[39m\u001b[33m,\u001b[39m[e\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m s\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m sugerir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[33mT\u001b[39m[\u001b[35m5\u001b[39m]))\u001b[33m.\u001b[39mj\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(r\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;etiquetas:&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39; &#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;| puesto en la búsqueda:&#39;\u001b[39m\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39mfindIndex(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mid\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39mr\u001b[33m.\u001b[39mid)\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion))\u001b[33m;\u001b[39mexpect(s[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mtoBe(r\u001b[33m.\u001b[39mid)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 21 |\u001b[39m })\n     \u001b[90m 22 |\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu32_api3.test.cjs:20:1049)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798129317570,
+        &quot;end&quot;: 1798129334841
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32\\qa_hu32_api2.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1023 · búsqueda con textos raros&quot;
+          ],
+          &quot;duration&quot;: 87,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1023 · búsqueda con textos raros «%» no falla y no muestra más de 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«%» no falla y no muestra más de 6&quot;,
+          &quot;startAt&quot;: 1798129323339
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1023 · búsqueda con textos raros&quot;
+          ],
+          &quot;duration&quot;: 108,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1023 · búsqueda con textos raros «_» no falla y no muestra más de 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«_» no falla y no muestra más de 6&quot;,
+          &quot;startAt&quot;: 1798129323428
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1023 · búsqueda con textos raros&quot;
+          ],
+          &quot;duration&quot;: 76,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1023 · búsqueda con textos raros «🙂» no falla y no muestra más de 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«🙂» no falla y no muestra más de 6&quot;,
+          &quot;startAt&quot;: 1798129323536
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1023 · búsqueda con textos raros&quot;
+          ],
+          &quot;duration&quot;: 211,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1023 · búsqueda con textos raros «&lt;script&gt;alert(1)&lt;&#x2F;script&gt;» no falla y no muestra más de 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«&lt;script&gt;alert(1)&lt;&#x2F;script&gt;» no falla y no muestra más de 6&quot;,
+          &quot;startAt&quot;: 1798129323612
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1023 · búsqueda con textos raros&quot;
+          ],
+          &quot;duration&quot;: 210,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1023 · búsqueda con textos raros «&#39;; drop table imagenes_banco;--» no falla y no muestra más de 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«&#39;; drop table imagenes_banco;--» no falla y no muestra más de 6&quot;,
+          &quot;startAt&quot;: 1798129323823
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1023 · búsqueda con textos raros&quot;
+          ],
+          &quot;duration&quot;: 323,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1023 · búsqueda con textos raros «a» no falla y no muestra más de 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«a» no falla y no muestra más de 6&quot;,
+          &quot;startAt&quot;: 1798129324034
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1023 · búsqueda con textos raros&quot;
+          ],
+          &quot;duration&quot;: 191,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1023 · búsqueda con textos raros «   » no falla y no muestra más de 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«   » no falla y no muestra más de 6&quot;,
+          &quot;startAt&quot;: 1798129324357
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1023 · búsqueda con textos raros&quot;
+          ],
+          &quot;duration&quot;: 116,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1023 · búsqueda con textos raros «\\» no falla y no muestra más de 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«\\» no falla y no muestra más de 6&quot;,
+          &quot;startAt&quot;: 1798129324548
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1023 · búsqueda con textos raros&quot;
+          ],
+          &quot;duration&quot;: 211,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1023 · búsqueda con textos raros «ññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññ» no falla y no muestra más de 6&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«ññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññ» no falla y no muestra más de 6&quot;,
+          &quot;startAt&quot;: 1798129324664
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1023 · búsqueda con textos raros&quot;
+          ],
+          &quot;duration&quot;: 1106,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1023 · búsqueda con textos raros límites raros: 0, -1, abc, 1.5, 1000 y q repetido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;límites raros: 0, -1, abc, 1.5, 1000 y q repetido&quot;,
+          &quot;startAt&quot;: 1798129324876
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1024 · elegir no vuelve a subir la foto&quot;
+          ],
+          &quot;duration&quot;: 501,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1024 · elegir no vuelve a subir la foto pasa a completado, usa la misma foto del banco y no crea otra&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;pasa a completado, usa la misma foto del banco y no crea otra&quot;,
+          &quot;startAt&quot;: 1798129325984
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1024 · elegir no vuelve a subir la foto&quot;
+          ],
+          &quot;duration&quot;: 874,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1024 · elegir no vuelve a subir la foto la misma foto en dos juegos y en dos espacios&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la misma foto en dos juegos y en dos espacios&quot;,
+          &quot;startAt&quot;: 1798129326485
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1026 · cambios sobre el mismo espacio&quot;
+          ],
+          &quot;duration&quot;: 710,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1026 · cambios sobre el mismo espacio reemplazar una foto subida por una del banco conserva ambas en el banco&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reemplazar una foto subida por una del banco conserva ambas en el banco&quot;,
+          &quot;startAt&quot;: 1798129327359
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1026 · cambios sobre el mismo espacio&quot;
+          ],
+          &quot;duration&quot;: 472,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1026 · cambios sobre el mismo espacio desde «Solo texto» queda con foto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;desde «Solo texto» queda con foto&quot;,
+          &quot;startAt&quot;: 1798129328070
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1026 · cambios sobre el mismo espacio&quot;
+          ],
+          &quot;duration&quot;: 1387,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1026 · cambios sobre el mismo espacio dos espacios a la vez, 5 veces: se conservan ambas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;dos espacios a la vez, 5 veces: se conservan ambas&quot;,
+          &quot;startAt&quot;: 1798129328543
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1026 · cambios sobre el mismo espacio&quot;
+          ],
+          &quot;duration&quot;: 359,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1026 · cambios sobre el mismo espacio el editor abierto desde antes no borra ni cambia la foto elegida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el editor abierto desde antes no borra ni cambia la foto elegida&quot;,
+          &quot;startAt&quot;: 1798129329930
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1027 · estados del juego y del curso&quot;
+          ],
+          &quot;duration&quot;: 449,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1027 · estados del juego y del curso juego en revisión y curso en revisión: 409 sin cambios&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;juego en revisión y curso en revisión: 409 sin cambios&quot;,
+          &quot;startAt&quot;: 1798129330289
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1027 · estados del juego y del curso&quot;
+          ],
+          &quot;duration&quot;: 166,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1027 · estados del juego y del curso juego publicado: crea borrador y lo publicado no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;juego publicado: crea borrador y lo publicado no cambia&quot;,
+          &quot;startAt&quot;: 1798129330738
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1025 · lo que recibe el trabajador en cada juego&quot;
+          ],
+          &quot;duration&quot;: 265,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1025 · lo que recibe el trabajador en cada juego drag_drop_blocks: llega la foto elegida y no revela la respuesta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;drag_drop_blocks: llega la foto elegida y no revela la respuesta&quot;,
+          &quot;startAt&quot;: 1798129330905
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1025 · lo que recibe el trabajador en cada juego&quot;
+          ],
+          &quot;duration&quot;: 285,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1025 · lo que recibe el trabajador en cada juego classify_blocks: llega la foto elegida y no revela la respuesta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;classify_blocks: llega la foto elegida y no revela la respuesta&quot;,
+          &quot;startAt&quot;: 1798129331170
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1025 · lo que recibe el trabajador en cada juego&quot;
+          ],
+          &quot;duration&quot;: 273,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1025 · lo que recibe el trabajador en cada juego match_pairs: llega la foto elegida y no revela la respuesta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;match_pairs: llega la foto elegida y no revela la respuesta&quot;,
+          &quot;startAt&quot;: 1798129331455
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1025 · lo que recibe el trabajador en cada juego&quot;
+          ],
+          &quot;duration&quot;: 271,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1025 · lo que recibe el trabajador en cada juego true_false: llega la foto elegida y no revela la respuesta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;true_false: llega la foto elegida y no revela la respuesta&quot;,
+          &quot;startAt&quot;: 1798129331728
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1025 · lo que recibe el trabajador en cada juego&quot;
+          ],
+          &quot;duration&quot;: 185,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1025 · lo que recibe el trabajador en cada juego decision_scenario: llega la foto elegida y no revela la respuesta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;decision_scenario: llega la foto elegida y no revela la respuesta&quot;,
+          &quot;startAt&quot;: 1798129332000
+        }
+      ],
+      &quot;numPassingTests&quot;: 23,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798129317571,
+        &quot;end&quot;: 1798129332197
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
