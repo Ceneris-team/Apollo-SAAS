@@ -86,6 +86,29 @@ export function CursoModulosPage({
   const [recarga, setRecarga] = useState(0)
   /** HU-55: se pidió ver el detalle de la nota al terminar el curso. */
   const [verDetalle, setVerDetalle] = useState(false)
+  /*
+   * DEF-183 (HU-20 · CA1): con un enlace directo a una cápsula, el curso abre el
+   * reproductor encima y lo que queda detrás no se ve. Dibujarlo le quita tiempo de
+   * procesador a la primera diapositiva, que es lo que el trabajador está esperando,
+   * así que espera a que el navegador tenga un hueco (o a que se cierre el
+   * reproductor).
+   */
+  const [fondoVisible, setFondoVisible] = useState(!capsulaInicial)
+
+  useEffect(() => {
+    if (fondoVisible) return
+    const ventana = window as Window & {
+      requestIdleCallback?: (cb: () => void, opciones?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+    const mostrar = () => setFondoVisible(true)
+    if (!ventana.requestIdleCallback) {
+      const t = window.setTimeout(mostrar, 1500)
+      return () => window.clearTimeout(t)
+    }
+    const id = ventana.requestIdleCallback(mostrar, { timeout: 4000 })
+    return () => ventana.cancelIdleCallback?.(id)
+  }, [fondoVisible])
 
   useEffect(() => {
     let activo = true
@@ -167,227 +190,244 @@ export function CursoModulosPage({
     document.getElementById('modulo-actual')?.focus()
   }
 
+  const reproductorCurso = puedeAvanzar ? (
+    <CapsulasCapacitacionModal
+      capacitacion={reproductor ? { id: cursoId, titulo: recorrido.titulo, ...reproductor } : null}
+      onVerResultado={() => setVerDetalle(true)}
+      onCerrar={(guardado) => {
+        setReproductor(null)
+        // Al cerrar el reproductor, el curso tiene que estar ahí sí o sí.
+        setFondoVisible(true)
+        // HU-47: recarga el avance cuando el servidor ya guardó el último punto.
+        void Promise.resolve(guardado).finally(() => setRecarga((n) => n + 1))
+        if (capsulaInicial)
+          window.history.replaceState(window.history.state, '', rutaCursoTrabajador(cursoId))
+      }}
+    />
+  ) : null
+
+  /*
+   * DEF-183: el reproductor va fuera del marco del trabajador (se dibuja en un portal,
+   * así que se ve igual) y siempre en la misma posición del árbol: mientras el fondo
+   * espera su hueco no se monta el marco —barra, menú y avisos— que de todas formas
+   * queda tapado, y al aparecer no se vuelve a montar el visor.
+   */
   return (
-    <TrabajadorLayout ancho>
-      <div className="flex flex-col gap-5">
-        <header className="apollo-destacada flex flex-wrap items-center gap-x-6 gap-y-4 rounded-ds-card px-6 py-5">
-          <div className="min-w-0 flex-1">
-            <p className="text-[13px] text-strong-muted">Capacitación</p>
-            <h1 className="mt-0.5 break-words text-[20px] font-bold leading-7 tracking-[-0.015em]">
-              {recorrido.titulo}
-            </h1>
-            {curso?.fechaLimite && !aprobada && !curso.soloConsulta && (
-              <div className="mt-2 text-[13px]">
-                <PlazoCurso fecha={curso.fechaLimite} destacado />
+    <>
+      {fondoVisible ? (
+        <TrabajadorLayout ancho>
+          <div className="flex flex-col gap-5">
+            <header className="apollo-destacada flex flex-wrap items-center gap-x-6 gap-y-4 rounded-ds-card px-6 py-5">
+              <div className="min-w-0 flex-1">
+                <p className="text-[13px] text-strong-muted">Capacitación</p>
+                <h1 className="mt-0.5 break-words text-[20px] font-bold leading-7 tracking-[-0.015em]">
+                  {recorrido.titulo}
+                </h1>
+                {curso?.fechaLimite && !aprobada && !curso.soloConsulta && (
+                  <div className="mt-2 text-[13px]">
+                    <PlazoCurso fecha={curso.fechaLimite} destacado />
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-          <div className="flex w-full items-center gap-3 sm:w-64">
-            <span className="whitespace-nowrap text-[13px] text-strong-muted">
-              {hechos} de {total} módulos
-            </span>
-            <div
-              className="h-2 flex-1 overflow-hidden rounded-full bg-white/15"
-              role="progressbar"
-              aria-valuenow={porcentaje}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label="Avance de la capacitación"
-            >
-              <div
-                className="h-full rounded-full bg-highlight"
-                style={{ width: `${porcentaje}%` }}
-              />
-            </div>
-            <span className="text-[13px] font-semibold tabular-nums">{porcentaje}%</span>
-          </div>
-          <div className="flex gap-2">
-            <Button
-              variante="ghost"
-              className="h-10 bg-white/10 text-white hover:bg-white/20 hover:text-white lg:hidden"
-              aria-expanded={indiceAbierto}
-              aria-controls="indice-curso"
-              onClick={() => setIndiceAbierto((v) => !v)}
-            >
-              <ListChecks aria-hidden />
-              Contenido
-            </Button>
-            <Button
-              asChild
-              variante="ghost"
-              className="h-10 bg-white/10 text-white hover:bg-white/20 hover:text-white"
-            >
-              <a href="/trabajador/capacitaciones">
-                <ArrowLeft aria-hidden />
-                Salir
-              </a>
-            </Button>
-          </div>
-        </header>
-
-        {curso?.soloConsulta && (
-          <Alerta>
-            Esta capacitación es de tu puesto anterior: puedes consultarla, pero ya no terminarla.
-          </Alerta>
-        )}
-
-        <div className="grid items-start gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
-          <nav
-            id="indice-curso"
-            aria-label="Contenido del curso"
-            className={cn(
-              'rounded-ds-card bg-ds-surface p-2 lg:sticky lg:top-24 lg:block',
-              !indiceAbierto && 'hidden',
-            )}
-          >
-            <p className="px-3 pb-2 pt-3 text-[14px] font-semibold text-ds-text">
-              Contenido del curso
-            </p>
-            <ol className="flex flex-col gap-0.5">
-              {capsulas.map((k, i) => (
-                <li key={k.id}>
-                  <ItemModulo
-                    capsula={k}
-                    indice={i}
-                    estado={
-                      i < hechos
-                        ? 'hecho'
-                        : bloqueado({ tipo: 'modulo', indice: i })
-                          ? 'bloqueado'
-                          : i === hechos && !aprobada
-                            ? 'actual'
-                            : 'pendiente'
-                    }
-                    seleccionado={paso.tipo === 'modulo' && paso.indice === i}
-                    onSeleccionar={() => ir({ tipo: 'modulo', indice: i })}
+              <div className="flex w-full items-center gap-3 sm:w-64">
+                <span className="whitespace-nowrap text-[13px] text-strong-muted">
+                  {hechos} de {total} módulos
+                </span>
+                <div
+                  className="h-2 flex-1 overflow-hidden rounded-full bg-white/15"
+                  role="progressbar"
+                  aria-valuenow={porcentaje}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label="Avance de la capacitación"
+                >
+                  <div
+                    className="h-full rounded-full bg-highlight"
+                    style={{ width: `${porcentaje}%` }}
                   />
-                </li>
-              ))}
-              <li>
-                <button
-                  type="button"
-                  onClick={() => ir({ tipo: 'final' })}
-                  disabled={bloqueado({ tipo: 'final' })}
-                  aria-current={paso.tipo === 'final' ? 'step' : undefined}
-                  className={cn(
-                    'flex w-full items-center gap-3 rounded-ds-control px-3 py-2.5 text-left transition-colors',
-                    paso.tipo === 'final' ? 'bg-ds-accent-subtle' : 'enabled:hover:bg-ds-secondary',
-                  )}
+                </div>
+                <span className="text-[13px] font-semibold tabular-nums">{porcentaje}%</span>
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  variante="ghost"
+                  className="h-10 bg-white/10 text-white hover:bg-white/20 hover:text-white lg:hidden"
+                  aria-expanded={indiceAbierto}
+                  aria-controls="indice-curso"
+                  onClick={() => setIndiceAbierto((v) => !v)}
                 >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      'grid size-[34px] shrink-0 place-items-center rounded-full',
-                      aprobada
-                        ? 'bg-ds-active-bg text-ds-active'
-                        : 'bg-ds-secondary-hover text-ds-text-secondary',
-                    )}
-                  >
-                    {aprobada ? (
-                      <Check className="size-4" />
-                    ) : bloqueado({ tipo: 'final' }) ? (
-                      <Lock className="size-3.5" />
-                    ) : (
-                      <ListChecks className="size-4" />
-                    )}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[14px] font-semibold leading-5 text-ds-text">
-                      Evaluación final
-                    </span>
-                    <span className="block text-[12px] text-ds-text-secondary">
-                      {aprobada
-                        ? `Aprobada · nota ${curso?.nota.mejor === null || !curso ? '—' : nota(curso.nota.mejor)}`
-                        : hechos < total
-                          ? `Se desbloquea al completar los ${total} módulos`
-                          : 'Disponible'}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            </ol>
-          </nav>
+                  <ListChecks aria-hidden />
+                  Contenido
+                </Button>
+                <Button
+                  asChild
+                  variante="ghost"
+                  className="h-10 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+                >
+                  <a href="/trabajador/capacitaciones">
+                    <ArrowLeft aria-hidden />
+                    Salir
+                  </a>
+                </Button>
+              </div>
+            </header>
 
-          <article
-            id="modulo-actual"
-            tabIndex={-1}
-            aria-live="polite"
-            className="min-w-0 overflow-hidden rounded-ds-card bg-ds-surface focus:outline-none"
-          >
-            <div className="p-5 sm:p-8">
-              {paso.tipo === 'modulo' ? (
-                <DetalleModulo
-                  cursoId={recorrido.id}
-                  capsula={capsulas[paso.indice]}
-                  indice={paso.indice}
-                  hecho={paso.indice < hechos}
-                  abrir={
-                    puedeAvanzar
-                      ? () => setReproductor({ capsulaId: capsulas[paso.indice].id })
-                      : undefined
-                  }
-                />
-              ) : (
-                <DetalleFinal
-                  curso={curso}
-                  faltan={total - hechos}
-                  abrir={puedeAvanzar ? () => setReproductor({}) : undefined}
-                  verDetalle={verDetalle}
-                />
-              )}
+            {curso?.soloConsulta && (
+              <Alerta>
+                Esta capacitación es de tu puesto anterior: puedes consultarla, pero ya no
+                terminarla.
+              </Alerta>
+            )}
+
+            <div className="grid items-start gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
+              <nav
+                id="indice-curso"
+                aria-label="Contenido del curso"
+                className={cn(
+                  'rounded-ds-card bg-ds-surface p-2 lg:sticky lg:top-24 lg:block',
+                  !indiceAbierto && 'hidden',
+                )}
+              >
+                <p className="px-3 pb-2 pt-3 text-[14px] font-semibold text-ds-text">
+                  Contenido del curso
+                </p>
+                <ol className="flex flex-col gap-0.5">
+                  {capsulas.map((k, i) => (
+                    <li key={k.id}>
+                      <ItemModulo
+                        capsula={k}
+                        indice={i}
+                        estado={
+                          i < hechos
+                            ? 'hecho'
+                            : bloqueado({ tipo: 'modulo', indice: i })
+                              ? 'bloqueado'
+                              : i === hechos && !aprobada
+                                ? 'actual'
+                                : 'pendiente'
+                        }
+                        seleccionado={paso.tipo === 'modulo' && paso.indice === i}
+                        onSeleccionar={() => ir({ tipo: 'modulo', indice: i })}
+                      />
+                    </li>
+                  ))}
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => ir({ tipo: 'final' })}
+                      disabled={bloqueado({ tipo: 'final' })}
+                      aria-current={paso.tipo === 'final' ? 'step' : undefined}
+                      className={cn(
+                        'flex w-full items-center gap-3 rounded-ds-control px-3 py-2.5 text-left transition-colors',
+                        paso.tipo === 'final'
+                          ? 'bg-ds-accent-subtle'
+                          : 'enabled:hover:bg-ds-secondary',
+                      )}
+                    >
+                      <span
+                        aria-hidden
+                        className={cn(
+                          'grid size-[34px] shrink-0 place-items-center rounded-full',
+                          aprobada
+                            ? 'bg-ds-active-bg text-ds-active'
+                            : 'bg-ds-secondary-hover text-ds-text-secondary',
+                        )}
+                      >
+                        {aprobada ? (
+                          <Check className="size-4" />
+                        ) : bloqueado({ tipo: 'final' }) ? (
+                          <Lock className="size-3.5" />
+                        ) : (
+                          <ListChecks className="size-4" />
+                        )}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[14px] font-semibold leading-5 text-ds-text">
+                          Evaluación final
+                        </span>
+                        <span className="block text-[12px] text-ds-text-secondary">
+                          {aprobada
+                            ? `Aprobada · nota ${curso?.nota.mejor === null || !curso ? '—' : nota(curso.nota.mejor)}`
+                            : hechos < total
+                              ? `Se desbloquea al completar los ${total} módulos`
+                              : 'Disponible'}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                </ol>
+              </nav>
+
+              <article
+                id="modulo-actual"
+                tabIndex={-1}
+                aria-live="polite"
+                className="min-w-0 overflow-hidden rounded-ds-card bg-ds-surface focus:outline-none"
+              >
+                <div className="p-5 sm:p-8">
+                  {paso.tipo === 'modulo' ? (
+                    <DetalleModulo
+                      cursoId={recorrido.id}
+                      capsula={capsulas[paso.indice]}
+                      indice={paso.indice}
+                      hecho={paso.indice < hechos}
+                      abrir={
+                        puedeAvanzar
+                          ? () => setReproductor({ capsulaId: capsulas[paso.indice].id })
+                          : undefined
+                      }
+                    />
+                  ) : (
+                    <DetalleFinal
+                      curso={curso}
+                      faltan={total - hechos}
+                      abrir={puedeAvanzar ? () => setReproductor({}) : undefined}
+                      verDetalle={verDetalle}
+                    />
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-3 border-t border-ds-border px-5 py-4 sm:px-8">
+                  {anterior && (
+                    <button
+                      type="button"
+                      onClick={() => ir(anterior)}
+                      className="flex max-w-full flex-col gap-0.5 rounded-ds-control bg-ds-secondary px-4 py-3 text-left text-[14px] font-semibold text-ds-text hover:bg-ds-secondary-hover sm:max-w-[48%]"
+                    >
+                      <span className="flex items-center gap-1 text-[12px] font-medium text-ds-text-secondary">
+                        <ChevronLeft aria-hidden className="size-3.5" />
+                        Anterior
+                      </span>
+                      <span className="truncate">{nombrePaso(anterior)}</span>
+                    </button>
+                  )}
+                  {siguiente && (
+                    <button
+                      type="button"
+                      onClick={() => ir(siguiente)}
+                      disabled={bloqueado(siguiente)}
+                      className="ml-auto flex max-w-full flex-col items-end gap-0.5 rounded-ds-control bg-primary px-4 py-3 text-right text-[14px] font-semibold text-primary-foreground enabled:hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-ds-secondary disabled:text-ds-text-secondary sm:max-w-[48%]"
+                    >
+                      <span className="flex items-center gap-1 text-[12px] font-medium opacity-80">
+                        Siguiente
+                        {bloqueado(siguiente) ? (
+                          <Lock aria-hidden className="size-3.5" />
+                        ) : (
+                          <ChevronRight aria-hidden className="size-3.5" />
+                        )}
+                      </span>
+                      <span className="max-w-full truncate">{nombrePaso(siguiente)}</span>
+                    </button>
+                  )}
+                </div>
+              </article>
             </div>
-            <div className="flex flex-wrap gap-3 border-t border-ds-border px-5 py-4 sm:px-8">
-              {anterior && (
-                <button
-                  type="button"
-                  onClick={() => ir(anterior)}
-                  className="flex max-w-full flex-col gap-0.5 rounded-ds-control bg-ds-secondary px-4 py-3 text-left text-[14px] font-semibold text-ds-text hover:bg-ds-secondary-hover sm:max-w-[48%]"
-                >
-                  <span className="flex items-center gap-1 text-[12px] font-medium text-ds-text-secondary">
-                    <ChevronLeft aria-hidden className="size-3.5" />
-                    Anterior
-                  </span>
-                  <span className="truncate">{nombrePaso(anterior)}</span>
-                </button>
-              )}
-              {siguiente && (
-                <button
-                  type="button"
-                  onClick={() => ir(siguiente)}
-                  disabled={bloqueado(siguiente)}
-                  className="ml-auto flex max-w-full flex-col items-end gap-0.5 rounded-ds-control bg-primary px-4 py-3 text-right text-[14px] font-semibold text-primary-foreground enabled:hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-ds-secondary disabled:text-ds-text-secondary sm:max-w-[48%]"
-                >
-                  <span className="flex items-center gap-1 text-[12px] font-medium opacity-80">
-                    Siguiente
-                    {bloqueado(siguiente) ? (
-                      <Lock aria-hidden className="size-3.5" />
-                    ) : (
-                      <ChevronRight aria-hidden className="size-3.5" />
-                    )}
-                  </span>
-                  <span className="max-w-full truncate">{nombrePaso(siguiente)}</span>
-                </button>
-              )}
-            </div>
-          </article>
-        </div>
-      </div>
-      {puedeAvanzar && (
-        <CapsulasCapacitacionModal
-          capacitacion={
-            reproductor ? { id: cursoId, titulo: recorrido.titulo, ...reproductor } : null
-          }
-          onVerResultado={() => setVerDetalle(true)}
-          onCerrar={(guardado) => {
-            setReproductor(null)
-            // HU-47: recarga el avance cuando el servidor ya guardó el último punto.
-            void Promise.resolve(guardado).finally(() => setRecarga((n) => n + 1))
-            if (capsulaInicial)
-              window.history.replaceState(window.history.state, '', rutaCursoTrabajador(cursoId))
-          }}
-        />
-      )}
-    </TrabajadorLayout>
+          </div>
+        </TrabajadorLayout>
+      ) : null}
+      {/* El reproductor siempre en el mismo sitio del árbol: al aparecer el marco no
+          se vuelve a montar el visor ni se pierde el avance de la diapositiva. */}
+      {reproductorCurso}
+    </>
   )
 }
 

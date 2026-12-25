@@ -17,7 +17,12 @@ import { promisify } from 'node:util'
 const require = createRequire(import.meta.url)
 
 /** Anchos generados: miniatura / redes lentas, vista normal y zoom o pantallas retina. */
-export const ANCHOS_BASE = [480, 1280, 2560]
+/**
+ * DEF-183 (ronda 6): 960 px es el tamaño que necesita un celular corriente (unos
+ * 375 px de ancho a ×2). Antes le tocaba la de 1280 —un 70 % más de peso— y con 4G
+ * lento eso era más de medio segundo en la primera diapositiva.
+ */
+export const ANCHOS_BASE = [480, 960, 1280, 2560]
 /**
  * DEF-42: versión para ampliar en pantallas de alta densidad (laptop ×2, monitor
  * ×1,5). Sale de una pasada aparte para que los anchos de siempre no cambien de
@@ -39,7 +44,7 @@ export const ANCHO_DENSO = 5120
  */
 export const PRESUPUESTO_DENSO_MS = 6 * 60_000
 export const ANCHOS = [...ANCHOS_BASE, ANCHO_DENSO]
-const CALIDAD = { 480: 72, 1280: 80, 2560: 82 }
+const CALIDAD = { 480: 72, 960: 78, 1280: 80, 2560: 82 }
 const CALIDAD_DENSA = 78
 const MAX_LADO = 2560
 const MAX_PAGINAS = 500

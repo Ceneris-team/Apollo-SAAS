@@ -85,9 +85,11 @@ function servicio(ai?: { completar: jest.Mock }) {
     },
     imagenBanco: {
       create: jest.fn(),
+      createMany: jest.fn().mockResolvedValue({ count: 1 }),
       update: jest.fn(),
       findMany: jest.fn().mockResolvedValue([]),
       findFirst: jest.fn().mockResolvedValue(null),
+      findFirstOrThrow: jest.fn(),
     },
   };
   const ejecutarSql = jest.fn();
@@ -685,7 +687,8 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
   });
   const creadoEn = new Date('2026-12-22T15:00:00Z');
   const imagenId = '11111111-1111-4111-8111-111111111111';
-  db.imagenBanco.create.mockResolvedValueOnce({
+  db.imagenBanco.createMany.mockResolvedValueOnce({ count: 1 });
+  db.imagenBanco.findFirstOrThrow.mockResolvedValueOnce({
     id: imagenId,
     nombreOriginal: 'tablero.png',
     descripcion: 'Tablero eléctrico bloqueado',
@@ -728,15 +731,18 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
       creadoEn: creadoEn.toISOString(),
     },
   });
-  expect(db.imagenBanco.create).toHaveBeenCalledWith(
+  expect(db.imagenBanco.createMany).toHaveBeenCalledWith(
     expect.objectContaining({
-      data: expect.objectContaining({
-        empresaId: 'empresa',
-        subidoPorId: 'admin-1',
-        formato: 'webp',
-        ancho: 960,
-        alto: 720,
-      }),
+      skipDuplicates: true,
+      data: [
+        expect.objectContaining({
+          empresaId: 'empresa',
+          subidoPorId: 'admin-1',
+          formato: 'webp',
+          ancho: 960,
+          alto: 720,
+        }),
+      ],
     }),
   );
   expect(db.juegoRevision.update).toHaveBeenCalledWith({
@@ -777,7 +783,7 @@ test('HU-31: rechaza subir imagen si el espacio no existe o la revisión está e
     juegos.subirImagenEspacio(admin, 'curso', 'capsula', 'foto-tablero', archivo, {}),
   ).rejects.toMatchObject({ status: 404 });
 
-  expect(db.imagenBanco.create).not.toHaveBeenCalled();
+  expect(db.imagenBanco.createMany).not.toHaveBeenCalled();
 });
 
 test('HU-34: marca un espacio como solo texto, lo quita de pendientes y permite revertirlo subiendo imagen', async () => {
@@ -846,10 +852,12 @@ test('HU-34: marca un espacio como solo texto, lo quita de pendientes y permite 
     contenido: contenidoGuardado,
   });
   const imagenId = '22222222-2222-4222-8222-222222222222';
-  db.imagenBanco.create.mockResolvedValueOnce({
+  db.imagenBanco.createMany.mockResolvedValueOnce({ count: 1 });
+  db.imagenBanco.findFirstOrThrow.mockResolvedValueOnce({
     id: imagenId,
     nombreOriginal: 'nueva.png',
     descripcion: 'Tablero eléctrico bloqueado',
+    etiquetas: ['tablero', 'electrico', 'bloqueado'],
     ancho: 960,
     alto: 720,
     bytes: 512,
@@ -954,7 +962,8 @@ test('DEF-207: subir la misma foto en dos espacios reutiliza el registro del ban
       espaciosImagen: [{ id: 'foto-2', descripcion: 'Segundo espacio' }],
     },
   });
-  db.imagenBanco.findFirst.mockResolvedValueOnce(existente);
+  db.imagenBanco.createMany.mockResolvedValueOnce({ count: 0 });
+  db.imagenBanco.findFirstOrThrow.mockResolvedValueOnce(existente);
 
   const png = await sharp({
     create: { width: 200, height: 150, channels: 3, background: { r: 20, g: 80, b: 140 } },
@@ -972,7 +981,55 @@ test('DEF-207: subir la misma foto en dos espacios reutiliza el registro del ban
   );
 
   expect(respuesta.imagen.id).toBe(existente.id);
-  expect(db.imagenBanco.create).not.toHaveBeenCalled();
+  expect(db.imagenBanco.createMany).toHaveBeenCalledWith(
+    expect.objectContaining({ skipDuplicates: true }),
+  );
+  expect(db.imagenBanco.update).not.toHaveBeenCalled();
+});
+
+test('DEF-217: guardar desde un editor viejo conserva la foto nueva y el estado Solo texto', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const borradorActual = {
+    ...contenido,
+    espaciosImagen: [
+      { id: 'foto-1', descripcion: 'Tablero' },
+      { id: 'foto-2', descripcion: 'Guantes', soloTexto: true },
+    ],
+    assets: { 'foto-1': '/api/imagenes-banco/foto-nueva' },
+  };
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: borradorActual,
+  });
+
+  // El editor abierto antes del cambio envía las fotos viejas para ambos espacios.
+  await juegos.guardar(admin, 'curso', 'capsula', {
+    ...contenido,
+    espaciosImagen: [
+      { id: 'foto-1', descripcion: 'Tablero' },
+      { id: 'foto-2', descripcion: 'Guantes' },
+    ],
+    assets: {
+      'foto-1': '/api/imagenes-banco/foto-vieja',
+      'foto-2': '/api/imagenes-banco/foto-vieja-2',
+    },
+  });
+
+  expect(db.juegoRevision.updateManyAndReturn).toHaveBeenCalledWith(
+    expect.objectContaining({
+      data: {
+        contenido: expect.objectContaining({
+          espaciosImagen: [
+            { id: 'foto-1', descripcion: 'Tablero' },
+            { id: 'foto-2', descripcion: 'Guantes', soloTexto: true },
+          ],
+          assets: { 'foto-1': '/api/imagenes-banco/foto-nueva' },
+        }),
+      },
+    }),
+  );
 });
 
 test('HU-32: asigna una imagen existente del banco al espacio, revierte solo texto y rechaza ajenas', async () => {

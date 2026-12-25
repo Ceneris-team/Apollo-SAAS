@@ -1,11 +1,21 @@
 /** HU-20: reglas del renderizado de diapositivas (sin dependencias de Nest ni S3). */
 
 export const EXTENSIONES_RENDER = ['pdf', 'ppt', 'pptx'] as const;
-/** DEF-42: 5120 para ampliar en pantallas de alta densidad. */
-export const ANCHOS_RENDER = [480, 1280, 2560, 5120] as const;
+/** DEF-42: 5120 para ampliar en pantallas de alta densidad. DEF-183: 960 para el celular. */
+export const ANCHOS_RENDER = [480, 960, 1280, 2560, 5120] as const;
 export const ANCHO_DENSO = 5120;
-/** Anchos de los renders anteriores a DEF-42 (su manifiesto no trae 5120). */
+/** DEF-183: el ancho que distingue a esta generación de renders (ver `necesitaReproceso`). */
+export const ANCHO_CELULAR = 960;
+/**
+ * Listas de anchos que generaron las versiones anteriores del renderizador. Siguen
+ * siendo válidas: el visor firma y usa solo los anchos que el manifiesto declara.
+ */
 export const ANCHOS_RENDER_ANTERIOR = [480, 1280, 2560] as const;
+const ANCHOS_RENDER_ANTERIORES = [
+  [480, 1280, 2560],
+  [480, 1280, 2560, 5120],
+  [480, 960, 1280, 2560],
+] as const;
 export type AnchoRender = (typeof ANCHOS_RENDER)[number];
 /** Reintentos automáticos antes de dejar el render en ERROR (evita bucles con archivos que tumban el proceso). */
 export const MAX_INTENTOS_RENDER = 3;
@@ -54,7 +64,9 @@ export function densaEnHoja(
  * ampliar, así que ese material se vuelve a generar aunque ya esté LISTO.
  */
 export function necesitaReproceso(render: Pick<ManifiestoRender, 'anchos'> | null): boolean {
-  return !!render && !render.anchos.includes(ANCHO_DENSO);
+  // El ancho de 960 marca la generación actual: los renders que no lo traen son los
+  // que tampoco tienen el de 5120 o se generaron antes de DEF-183.
+  return !!render && !render.anchos.includes(ANCHO_CELULAR);
 }
 
 /** empresas/e/capacitaciones/c/<material>.pptx → empresas/e/capacitaciones/c/render/<material>/<id>/ */
@@ -77,8 +89,9 @@ export function validarManifiesto(m: unknown): Omit<ManifiestoRender, 'prefijo'>
     (x.paginas ?? 0) > 0 &&
     Array.isArray(x.hojas) &&
     x.hojas.length === x.paginas &&
-    // DEF-42: los documentos largos no traen la versión de 5120 px.
-    [ANCHOS_RENDER, ANCHOS_RENDER_ANTERIOR].some(
+    // DEF-42: los documentos largos no traen la versión de 5120 px. Y los renders
+    // anteriores traen las listas de su versión del renderizador.
+    [ANCHOS_RENDER, ...ANCHOS_RENDER_ANTERIORES].some(
       (lista) => JSON.stringify(x.anchos) === JSON.stringify(lista),
     ) &&
     x.hojas.every(

@@ -49,7 +49,11 @@ test('doble toque alterna entre ampliar y ver completa', () => {
 })
 
 test('elige la imagen más liviana que se ve nítida', () => {
-  assert.equal(z.elegirAncho(360, 2, 1), 1280) // celular: 720 px físicos
+  // DEF-183 (ronda 6): un celular corriente (720 px físicos) se lleva la de 960, no la
+  // de 1280: la mitad de peso para la primera diapositiva con 4G.
+  assert.equal(z.elegirAncho(360, 2, 1), 960)
+  // Un render anterior no tiene la de 960: sigue usando la de 1280.
+  assert.equal(z.elegirAncho(360, 2, 1, false, [480, 1280, 2560, 5120]), 1280)
   assert.equal(z.elegirAncho(360, 1, 1), 480)
   assert.equal(z.elegirAncho(1200, 1, 1), 1280) // PC
   assert.equal(z.elegirAncho(1200, 1, 2.5), 5120) // zoom: sin pérdida de calidad

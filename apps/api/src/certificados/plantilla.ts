@@ -58,6 +58,37 @@ const TINTA = rgb(0.13, 0.15, 0.2);
 const GRIS = rgb(0.42, 0.45, 0.5);
 const GRIS_CLARO = rgb(0.85, 0.87, 0.9);
 
+/**
+ * Pie de la firma (DEF-215). La raya de la firma, el filete del pie y el alto
+ * libre entre ambos. El nombre y el cargo se reparten dentro de ese alto: nunca
+ * pueden bajar hasta el filete ni hasta la fila de «Código:» y la URL.
+ */
+const LINEA_FIRMA = 104;
+/** Filete gris del pie de página. */
+const FILETE_PIE = MARGEN + 16;
+/** Aire entre la última línea del cargo y el filete (deja sitio a las colas). */
+const AIRE_PIE = 5;
+/** Hueco entre la raya de la firma y la primera línea del nombre. */
+const AIRE_FIRMA = 4;
+/** Separación entre el bloque del nombre y el del cargo. */
+const HUECO_NOMBRE_CARGO = 2;
+/** Espacio añadido a cada línea del pie de la firma. */
+const INTERLINEA_FIRMA = 0.5;
+const MAX_FILAS_FIRMA = 3;
+const SIZE_NOMBRE_FIRMA = 9;
+const SIZE_CARGO_FIRMA = 8;
+const SIZE_MIN_FIRMA = 5;
+
+/** Geometría del pie de la firma; las pruebas comprueban que nada la invade. */
+export const GEOMETRIA_FIRMA = {
+  lineaFirma: LINEA_FIRMA,
+  filetePie: FILETE_PIE,
+  aireFirma: AIRE_FIRMA,
+  airePie: AIRE_PIE,
+  /** Alto libre para el nombre y el cargo bajo la raya de la firma. */
+  alto: LINEA_FIRMA - AIRE_FIRMA - FILETE_PIE - AIRE_PIE,
+} as const;
+
 const formatoNota = new Intl.NumberFormat('es-PE', {
   minimumFractionDigits: 0,
   maximumFractionDigits: 2,
@@ -172,8 +203,13 @@ export function lineas(font: PDFFont, texto: string, size: number, ancho: number
     }
   }
   if (actual) resultado.push(actual);
-  if (resultado.length <= maximo) return resultado;
-  const visibles = resultado.slice(0, maximo);
+  return recortar(font, resultado, size, ancho, maximo);
+}
+
+/** Deja `maximo` filas como mucho; marca con «…» que se recortó texto. */
+function recortar(font: PDFFont, filas: string[], size: number, ancho: number, maximo: number) {
+  if (filas.length <= maximo) return filas;
+  const visibles = filas.slice(0, maximo);
   let ultima = `${visibles[maximo - 1]}…`;
   while (font.widthOfTextAtSize(ultima, size) > ancho && ultima.length > 1)
     ultima = `${ultima.slice(0, -2).trimEnd()}…`;
@@ -225,24 +261,145 @@ function encajar(imagen: PDFImage, anchoMax: number, altoMax: number) {
   return { width: imagen.width * escala, height: imagen.height * escala };
 }
 
-function repartirTextoFirma(font: PDFFont, texto: string, size: number, ancho: number) {
-  const limpio = textoImprimible(font, texto);
-  for (;;) {
-    const filas = envolver(font, limpio, size, ancho).flatMap((fila) => {
-      const partes: string[] = [];
-      let parte = '';
-      for (const caracter of fila) {
-        if (parte && font.widthOfTextAtSize(parte + caracter, size) > ancho) {
-          partes.push(parte);
-          parte = '';
-        }
-        parte += caracter;
+/**
+ * Corta `texto` en filas que caben en `ancho`, partiendo también las palabras
+ * que por sí solas se pasan de ancho (un cargo sin espacios, por ejemplo).
+ */
+function filasFirma(font: PDFFont, texto: string, size: number, ancho: number) {
+  return envolver(font, texto, size, ancho).flatMap((fila) => {
+    const partes: string[] = [];
+    let parte = '';
+    for (const caracter of fila) {
+      if (parte && font.widthOfTextAtSize(parte + caracter, size) > ancho) {
+        partes.push(parte);
+        parte = '';
       }
-      return [...partes, parte];
-    });
-    if (filas.length <= 3) return { filas, size };
-    size -= 0.5;
+      parte += caracter;
+    }
+    return [...partes, parte];
+  });
+}
+
+export interface TextoFirma {
+  size: number;
+  filas: string[];
+}
+
+export interface FilaFirma {
+  texto: string;
+  size: number;
+  /** Base de la línea, en puntos del PDF. */
+  y: number;
+  esCargo: boolean;
+}
+
+export interface BloqueFirma {
+  nombre: TextoFirma;
+  cargo: TextoFirma | null;
+  /** Alto que ocupa el bloque bajo la raya de la firma, en puntos. */
+  alto: number;
+  /** Cada línea ya situada; la más baja nunca llega al filete del pie. */
+  filas: FilaFirma[];
+}
+
+function altoBloque(nombre: TextoFirma, cargo: TextoFirma | null) {
+  const alto = nombre.filas.length * (nombre.size + INTERLINEA_FIRMA);
+  if (!cargo?.filas.length) return alto;
+  return alto + HUECO_NOMBRE_CARGO + cargo.filas.length * (cargo.size + INTERLINEA_FIRMA);
+}
+
+/** Sitúa las líneas del nombre y del cargo bajo la raya de la firma. */
+function situar(nombre: TextoFirma, cargo: TextoFirma | null): FilaFirma[] {
+  const filas: FilaFirma[] = [];
+  let y = LINEA_FIRMA - AIRE_FIRMA;
+  for (const [parte, esCargo] of [
+    [nombre, false],
+    [cargo, true],
+  ] as const) {
+    if (!parte?.filas.length) continue;
+    for (const texto of parte.filas) {
+      y -= parte.size + INTERLINEA_FIRMA;
+      filas.push({ texto, size: parte.size, y, esCargo });
+    }
+    y -= HUECO_NOMBRE_CARGO;
   }
+  return filas;
+}
+
+function bloque(nombre: TextoFirma, cargo: TextoFirma | null): BloqueFirma {
+  return { nombre, cargo, alto: altoBloque(nombre, cargo), filas: situar(nombre, cargo) };
+}
+
+/**
+ * DEF-215: reparte el nombre y el cargo de un firmante bajo la raya de la firma
+ * sin pasar de `altoDisponible`, para que la última línea nunca caiga sobre el
+ * filete del pie ni sobre «Código:» y la URL.
+ *
+ * Busca la letra más grande (de 9/8 pt a 5 pt) con la que ambos textos entren
+ * completos en tres filas como mucho y quepan en el alto. Solo si ni al mínimo
+ * caben — un ancho de columna ridículo— recorta con «…», que es preferible a
+ * escribir encima del pie.
+ */
+export function repartirFirma(
+  fuenteNombre: PDFFont,
+  fuenteCargo: PDFFont,
+  nombre: string,
+  cargo: string | null | undefined,
+  ancho: number,
+  altoDisponible: number,
+): BloqueFirma {
+  const limpioNombre = textoImprimible(fuenteNombre, nombre);
+  const limpioCargo = cargo ? textoImprimible(fuenteCargo, cargo) : '';
+  const diferencia = SIZE_NOMBRE_FIRMA - SIZE_CARGO_FIRMA;
+
+  for (let size = SIZE_NOMBRE_FIRMA; size >= SIZE_MIN_FIRMA; size -= 0.5) {
+    const sizeCargo = Math.max(SIZE_MIN_FIRMA - 0.5, size - diferencia);
+    const filasNombre = filasFirma(fuenteNombre, limpioNombre, size, ancho);
+    const filasCargo = limpioCargo ? filasFirma(fuenteCargo, limpioCargo, sizeCargo, ancho) : [];
+    if (filasNombre.length > MAX_FILAS_FIRMA || filasCargo.length > MAX_FILAS_FIRMA) continue;
+    const parteNombre = { size, filas: filasNombre };
+    const parteCargo = limpioCargo ? { size: sizeCargo, filas: filasCargo } : null;
+    const alto = altoBloque(parteNombre, parteCargo);
+    if (alto <= altoDisponible) return bloque(parteNombre, parteCargo);
+  }
+
+  // Ni con la letra más pequeña entra: se reparten las filas que sí caben.
+  const size = SIZE_MIN_FIRMA;
+  const sizeCargo = SIZE_MIN_FIRMA - 0.5;
+  let maxNombre = MAX_FILAS_FIRMA;
+  let maxCargo = limpioCargo ? MAX_FILAS_FIRMA : 0;
+  const altoDe = (n: number, c: number) =>
+    n * (size + INTERLINEA_FIRMA) +
+    (c ? HUECO_NOMBRE_CARGO + c * (sizeCargo + INTERLINEA_FIRMA) : 0);
+  while (altoDe(maxNombre, maxCargo) > altoDisponible && maxNombre + maxCargo > 1) {
+    if (maxCargo > 1 && maxCargo >= maxNombre) maxCargo -= 1;
+    else if (maxNombre > 1) maxNombre -= 1;
+    else maxCargo -= 1;
+  }
+  const parteNombre = {
+    size,
+    filas: recortar(
+      fuenteNombre,
+      filasFirma(fuenteNombre, limpioNombre, size, ancho),
+      size,
+      ancho,
+      maxNombre,
+    ),
+  };
+  const parteCargo =
+    limpioCargo && maxCargo
+      ? {
+          size: sizeCargo,
+          filas: recortar(
+            fuenteCargo,
+            filasFirma(fuenteCargo, limpioCargo, sizeCargo, ancho),
+            sizeCargo,
+            ancho,
+            maxCargo,
+          ),
+        }
+      : null;
+  return bloque(parteNombre, parteCargo);
 }
 
 function dibujarQr(page: PDFPage, contenido: string, x: number, y: number, lado: number) {
@@ -420,33 +577,34 @@ export async function renderCertificadoPdf(datos: DatosPlantilla): Promise<Uint8
   const zonaFirmas = { desde: MARGEN + 30, hasta: ANCHO - MARGEN - 30 - ladoQr - 40 };
   const anchoFirma = Math.min(190, (zonaFirmas.hasta - zonaFirmas.desde) / firmas.length - 20);
   const paso = (zonaFirmas.hasta - zonaFirmas.desde) / firmas.length;
-  const lineaFirma = 92;
+  // DEF-215: el nombre y el cargo se reparten dentro del alto que queda entre la
+  // raya de la firma y el filete del pie, para que nunca lo tachen ni se encimen
+  // con «Código:» y la URL.
+  const altoFirma = GEOMETRIA_FIRMA.alto;
   for (const [i, firma] of firmas.entries()) {
     const cx = zonaFirmas.desde + paso * i + paso / 2;
     if (firma.imagenPng) {
       const imagen = await pdf.embedPng(firma.imagenPng);
       const medida = encajar(imagen, anchoFirma, 50);
-      page.drawImage(imagen, { ...medida, x: cx - medida.width / 2, y: lineaFirma + 3 });
+      page.drawImage(imagen, { ...medida, x: cx - medida.width / 2, y: LINEA_FIRMA + 3 });
     }
     page.drawLine({
-      start: { x: cx - anchoFirma / 2, y: lineaFirma },
-      end: { x: cx + anchoFirma / 2, y: lineaFirma },
+      start: { x: cx - anchoFirma / 2, y: LINEA_FIRMA },
+      end: { x: cx + anchoFirma / 2, y: LINEA_FIRMA },
       thickness: 0.8,
       color: TINTA,
     });
-    let y = lineaFirma - 4;
-    for (const { texto, font, maximo, color } of [
-      { texto: firma.nombre, font: negrita, maximo: 9, color: TINTA },
-      { texto: firma.cargo, font: sans, maximo: 8, color: GRIS },
-    ]) {
-      if (!texto) continue;
-      const { filas, size } = repartirTextoFirma(font, texto, maximo, anchoFirma);
-      for (const fila of filas) {
-        y -= size + 0.5;
-        centrado(page, fila, y, font, size, color, cx);
-      }
-      y -= 2;
-    }
+    const pie = repartirFirma(negrita, sans, firma.nombre, firma.cargo, anchoFirma, altoFirma);
+    for (const fila of pie.filas)
+      centrado(
+        page,
+        fila.texto,
+        fila.y,
+        fila.esCargo ? sans : negrita,
+        fila.size,
+        fila.esCargo ? GRIS : TINTA,
+        cx,
+      );
   }
 
   // QR y código único para verificar.
@@ -471,8 +629,8 @@ export async function renderCertificadoPdf(datos: DatosPlantilla): Promise<Uint8
     color: GRIS,
   });
   page.drawLine({
-    start: { x: MARGEN + 30, y: MARGEN + 16 },
-    end: { x: ANCHO - MARGEN - 30, y: MARGEN + 16 },
+    start: { x: MARGEN + 30, y: FILETE_PIE },
+    end: { x: ANCHO - MARGEN - 30, y: FILETE_PIE },
     thickness: 0.4,
     color: GRIS_CLARO,
   });

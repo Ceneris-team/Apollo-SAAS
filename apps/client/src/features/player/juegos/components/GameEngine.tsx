@@ -9,9 +9,9 @@ import type { GameContract } from '@apollo/schemas'
 import { Suspense, useRef, useState } from 'react'
 import type { ComponentType } from 'react'
 import { CargaContenido } from '../../../../shared/components/ui/Carga'
-import { TarjetaSoloTexto } from '../../../admin/capacitaciones/TarjetaSoloTexto'
 import { TemplateRegistry } from '../engine/TemplateRegistry'
 import type { TemplateProps } from '../engine/TemplateRegistry'
+import { TarjetasVisualesJuego } from './TarjetasVisualesJuego'
 
 interface GameEngineProps {
   payload: unknown
@@ -78,45 +78,6 @@ export function GameEngine({
   )
 }
 
-function tarjetasVisualesJuego(activity: GameContract) {
-  if (activity.templateId === 'document_viewer') return []
-  const assets = activity.assets ?? {}
-  const espacios = activity.espaciosImagen ?? []
-  const tarjetas: {
-    id: string
-    descripcion: string
-    imagenUrl?: string
-    soloTexto?: boolean
-  }[] = []
-  const cubiertos = new Set<string>()
-
-  for (const espacio of espacios) {
-    if (Object.hasOwn(assets, espacio.id)) {
-      tarjetas.push({
-        id: espacio.id,
-        descripcion: espacio.descripcion,
-        imagenUrl: assets[espacio.id],
-      })
-      cubiertos.add(espacio.id)
-    } else if (espacio.soloTexto) {
-      tarjetas.push({
-        id: espacio.id,
-        descripcion: espacio.descripcion,
-        soloTexto: true,
-      })
-      cubiertos.add(espacio.id)
-    }
-  }
-
-  for (const [id, url] of Object.entries(assets)) {
-    if (!cubiertos.has(id)) {
-      tarjetas.push({ id, descripcion: id, imagenUrl: url })
-    }
-  }
-
-  return tarjetas
-}
-
 function GameSession({
   activity,
   Template,
@@ -135,7 +96,6 @@ function GameSession({
   const submitted = useRef(false)
   const [error, setError] = useState('')
   const [reinicio, setReinicio] = useState(0)
-  const tarjetas = tarjetasVisualesJuego(activity)
 
   return (
     <>
@@ -157,36 +117,7 @@ function GameSession({
           </button>
         </div>
       )}
-      {tarjetas.length > 0 && (
-        <section
-          aria-label="Imágenes de la actividad"
-          className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {tarjetas.map((tarjeta) => (
-            <figure
-              key={tarjeta.id}
-              className="overflow-hidden rounded-ds-control border border-ds-border bg-ds-surface"
-            >
-              <div className="aspect-[4/3] w-full overflow-hidden bg-ds-surface-subtle">
-                {tarjeta.imagenUrl ? (
-                  <img
-                    src={tarjeta.imagenUrl}
-                    alt={tarjeta.descripcion}
-                    className="size-full object-cover"
-                  />
-                ) : (
-                  <TarjetaSoloTexto descripcion={tarjeta.descripcion} />
-                )}
-              </div>
-              {tarjeta.imagenUrl && tarjeta.descripcion !== tarjeta.id && (
-                <figcaption className="px-3 py-2 text-xs text-ds-text-secondary">
-                  {tarjeta.descripcion}
-                </figcaption>
-              )}
-            </figure>
-          ))}
-        </section>
-      )}
+      <TarjetasVisualesJuego activity={activity} />
       <Template
         key={reinicio}
         version={activity.version}

@@ -443,6 +443,35 @@ export function VisorDiapositivas({
     return () => document.removeEventListener('fullscreenchange', cambio)
   }, [])
   /**
+   * DEF-160 (ronda 6): en un celular en horizontal, por mucho que la ventana del
+   * curso se compacte, a la diapositiva le quedan unos 180 px de alto: igual o menos
+   * que en vertical, así que no se lee y el consejo de girar el teléfono quedaba al
+   * revés. Al girar, el visor pasa a ocupar la pantalla (lo mismo que hace el botón
+   * de pantalla completa), que es donde la diapositiva se ve de verdad. Se sale con
+   * el botón de la barra y no vuelve a entrar solo hasta el siguiente giro.
+   */
+  const giroEnPantallaCompleta = useRef(false)
+  useEffect(() => {
+    if (!integrado) return
+    const girado = window.matchMedia(
+      '(max-height: 560px) and (orientation: landscape) and (pointer: coarse)',
+    )
+    const aplicar = () => {
+      if (girado.matches && !giroEnPantallaCompleta.current) {
+        giroEnPantallaCompleta.current = true
+        setCompleta((m) => m || 'css')
+      } else if (!girado.matches) {
+        giroEnPantallaCompleta.current = false
+        // Al volver a vertical el visor regresa a su sitio dentro del curso.
+        setCompleta((m) => (m === 'css' ? '' : m))
+      }
+    }
+    aplicar()
+    girado.addEventListener?.('change', aplicar)
+    return () => girado.removeEventListener?.('change', aplicar)
+  }, [integrado])
+
+  /**
    * DEF-160 (ronda 5): dentro de la ventana del curso, en celular horizontal el visor
    * pedía 86dvh —más de lo que dejan libres el encabezado del curso, el título y el
    * pie— y la diapositiva quedaba por debajo de la zona visible: al abrir el módulo
