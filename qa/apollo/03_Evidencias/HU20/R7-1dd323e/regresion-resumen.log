@@ -1,0 +1,27 @@
+OK    CP-220 | Procesando | visible
+OK    CP-220 | Pasa a listo sin recargar | a los 3306 ms
+OK    CP-224 | Miniaturas del PDF de 101 páginas | {"total":101,"visibles":8,"conImagen":8}
+OK    CP-220 | Error | visible
+OK    CP-997 | Reprocesar · Trabajador | 403 · LISTO
+OK    CP-997 | Reprocesar · Supervisor ajeno | 404 · LISTO
+OK    CP-997 | Reprocesar · Admin de otra empresa | 404 · LISTO
+OK    CP-997 | Reprocesar · Sin sesión | 401 · LISTO
+OK    CP-997 | Reprocesar un material ya en alta resolución | 409 · Estas diapositivas ya están en la mejor calidad disponible.
+OK    CP-997 | Botón «Volver a generar en alta resolución» | 1 botón
+OK    CP-997 | Al pulsar, vuelve a la cola | PENDIENTE
+OK    CP-997 | El visor sigue mostrando el material mientras se reprocesa | visible · PENDIENTE
+OK    CP-1033 | Autor · listado marca solo el material antiguo | 200 · {"301":false,"302":false,"303":false,"304":false,"305":false,"306":false,"307":true}
+OK    CP-1033 | Listado sin el manifiesto completo | 4866 bytes
+OK    CP-1033 | Admin de la misma empresa · listar | 200
+OK    CP-1033 | Supervisor de otro curso · listar | 404
+OK    CP-1033 | Admin de la empresa B sobre A · listar | 404
+OK    CP-1033 | Supervisor de A sobre curso de B · listar | 404
+OK    CP-1033 | Trabajador · listar | 403
+OK    CP-1033 | Sin sesión · listar | 401
+OK    CP-1033 | Empresa B ve solo lo suyo | 341
+OK    CP-226 | Diapositivas · Trabajador con permiso | 200
+OK    CP-226 | Diapositivas · Borrador | 404
+OK    CP-226 | Diapositivas · Otro puesto | 404
+OK    CP-226 | Diapositivas · Empresa B | 404
+OK    CP-226 | Diapositivas · Admin B sobre A | 404
+OK    CP-226 | Diapositivas · Sin sesión | 401

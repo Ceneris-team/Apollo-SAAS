@@ -1,0 +1,15 @@
+OK   CP-1033 · Autor · listado marca solo el material antiguo → 200 · {"301":false,"302":false,"303":false,"304":false,"305":false,"306":false,"307":true}
+OK   CP-1033 · Listado sin el manifiesto completo → 4866 bytes
+OK   CP-1033 · Admin de la misma empresa · listar → 200
+OK   CP-1033 · Supervisor de otro curso · listar → 404
+OK   CP-1033 · Admin de la empresa B sobre A · listar → 404
+OK   CP-1033 · Supervisor de A sobre curso de B · listar → 404
+OK   CP-1033 · Trabajador · listar → 403
+OK   CP-1033 · Sin sesión · listar → 401
+OK   CP-1033 · Empresa B ve solo lo suyo → 341
+OK   CP-226 · Diapositivas · Trabajador con permiso → 200
+OK   CP-226 · Diapositivas · Borrador → 404
+OK   CP-226 · Diapositivas · Otro puesto → 404
+OK   CP-226 · Diapositivas · Empresa B → 404
+OK   CP-226 · Diapositivas · Admin B sobre A → 404
+OK   CP-226 · Diapositivas · Sin sesión → 401

@@ -1,0 +1,28 @@
+Primera diapositiva por enlace directo, sin cache. 4G lento (1,6 Mbps, 150 ms), celular 375x812 x2, CPU 4x. Meta: 7 de 7 bajo 3000 ms
+
+Ronda 6 (c187d74), control         mediana 3264 ms | bajo 3 s: 0/7 | 3345 / 3253 / 3217 / 3331 / 3264 / 3340 / 3246
+Ronda 7 (1dd323e), serie 1         mediana 2904 ms | bajo 3 s: 4/7 | 2904 / 2898 / 2848 / 2855 / 3298 / 3154 / 3290
+Ronda 7 (1dd323e), serie 2         mediana 3037 ms | bajo 3 s: 1/7 | 3037 / 2818 / 3000 / 3023 / 3155 / 3218 / 3131
+Ronda 7 (1dd323e), serie 3         mediana 3107 ms | bajo 3 s: 2/7 | 2951 / 2779 / 3146 / 3107 / 3049 / 3162 / 3124
+Ronda 7, material sin regenerar    mediana 3083 ms | bajo 3 s: 3/7 | 3191 / 2940 / 2898 / 2998 / 3096 / 3110 / 3083
+ENSAYO QA con la correccion        mediana 2455 ms | bajo 3 s: 7/7 | 2513 / 2275 / 2485 / 2266 / 2474 / 2179 / 2455
+
+En que se va el tiempo (ms desde abrir el enlace, un intento)
+Ronda 7
+    219  vacío
+    908  Cargando Apollo…
+   1866  Verificando tu sesión…
+   2076  Cargando…
+   2438  Saltar al contenido QH HU Inicio Mis capacitaciones Mi progr
+   2507  HU20 R2 Publicada · mi puesto Recorrido de la capacitación C
+   2576  HU20 R2 Publicada · mi puesto Recorrido de la capacitación S
+   2655  visor montado sin imagen
+   2800  IMAGEN VISIBLE
+ENSAYO QA
+    237  vacío
+    889  Cargando Apollo…
+   1968  Saltar al contenido QH HU Inicio Mis capacitaciones Mi progr
+   2022  HU20 R2 Publicada · mi puesto Recorrido de la capacitación C
+   2043  HU20 R2 Publicada · mi puesto Recorrido de la capacitación S
+   2068  visor montado sin imagen
+   2164  IMAGEN VISIBLE
