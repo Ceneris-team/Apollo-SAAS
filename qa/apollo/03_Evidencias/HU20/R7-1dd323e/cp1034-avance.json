@@ -1,0 +1,10 @@
+[
+  {
+    "cp": "CP-1034",
+    "caso": "Avance al cerrar el visor a los 3115 ms de abrir el enlace",
+    "esperado": "igual que tras recargar (1 de 2 módulos 50% Salir C)",
+    "obtenido": "0 de 2 módulos 0% Salir Co",
+    "ok": false,
+    "evidencia": ""
+  }
+]

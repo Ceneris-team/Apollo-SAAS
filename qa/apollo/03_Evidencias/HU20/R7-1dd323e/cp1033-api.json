@@ -1,0 +1,122 @@
+[
+  {
+    "cp": "CP-1033",
+    "caso": "Autor · listado marca solo el material antiguo",
+    "esperado": "200 · solo 307 reprocesable",
+    "obtenido": "200 · {\"301\":false,\"302\":false,\"303\":false,\"304\":false,\"305\":false,\"306\":false,\"307\":true}",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-1033",
+    "caso": "Listado sin el manifiesto completo",
+    "esperado": "no expone render ni claves de S3",
+    "obtenido": "4866 bytes",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-1033",
+    "caso": "Admin de la misma empresa · listar",
+    "esperado": "200",
+    "obtenido": "200",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-1033",
+    "caso": "Supervisor de otro curso · listar",
+    "esperado": "403/404",
+    "obtenido": "404",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-1033",
+    "caso": "Admin de la empresa B sobre A · listar",
+    "esperado": "403/404",
+    "obtenido": "404",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-1033",
+    "caso": "Supervisor de A sobre curso de B · listar",
+    "esperado": "403/404",
+    "obtenido": "404",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-1033",
+    "caso": "Trabajador · listar",
+    "esperado": "403",
+    "obtenido": "403",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-1033",
+    "caso": "Sin sesión · listar",
+    "esperado": "401",
+    "obtenido": "401",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-1033",
+    "caso": "Empresa B ve solo lo suyo",
+    "esperado": "solo 341",
+    "obtenido": "341",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-226",
+    "caso": "Diapositivas · Trabajador con permiso",
+    "esperado": "200",
+    "obtenido": "200",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-226",
+    "caso": "Diapositivas · Borrador",
+    "esperado": "403/404",
+    "obtenido": "404",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-226",
+    "caso": "Diapositivas · Otro puesto",
+    "esperado": "403/404",
+    "obtenido": "404",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-226",
+    "caso": "Diapositivas · Empresa B",
+    "esperado": "403/404",
+    "obtenido": "404",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-226",
+    "caso": "Diapositivas · Admin B sobre A",
+    "esperado": "403/404",
+    "obtenido": "404",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-226",
+    "caso": "Diapositivas · Sin sesión",
+    "esperado": "401",
+    "obtenido": "401",
+    "ok": true,
+    "evidencia": ""
+  }
+]

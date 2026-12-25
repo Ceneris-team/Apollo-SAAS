@@ -1,0 +1,151 @@
+{
+  "etiqueta": "r6-control",
+  "web": "http://localhost:4174",
+  "tiempos": [
+    3345,
+    3253,
+    3217,
+    3331,
+    3264,
+    3340,
+    3246
+  ],
+  "mediana": 3264,
+  "min": 3217,
+  "max": 3345,
+  "bajo3s": "0/7",
+  "red": [
+    {
+      "r": "1/capsulas/20200000-0000-4000-8000-000000000671/diapositivas",
+      "ini": 8,
+      "fin": 327,
+      "kb": 1.4
+    },
+    {
+      "r": "/assets/iconos-CvcL1Hiu.js",
+      "ini": 242,
+      "fin": 643,
+      "kb": 16.4
+    },
+    {
+      "r": "/assets/index-cvwFtF5P.css",
+      "ini": 242,
+      "fin": 733,
+      "kb": 23.3
+    },
+    {
+      "r": "/assets/index-Bqr94Wfi.js",
+      "ini": 242,
+      "fin": 1446,
+      "kb": 161
+    },
+    {
+      "r": "/assets/VisorDiapositivasPage-B8RZhK78.css",
+      "ini": 1507,
+      "fin": 1671,
+      "kb": 1.2
+    },
+    {
+      "r": "/assets/VisorDiapositivasPage-C7VqxVLz.js",
+      "ini": 1507,
+      "fin": 1734,
+      "kb": 7.3
+    },
+    {
+      "r": "/api/auth/me",
+      "ini": 1588,
+      "fin": 1781,
+      "kb": 0.7
+    },
+    {
+      "r": "1/capsulas/20200000-0000-4000-8000-000000000671/diapositivas",
+      "ini": 1507,
+      "fin": 1844,
+      "kb": 17
+    },
+    {
+      "r": "/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2",
+      "ini": 1576,
+      "fin": 1953,
+      "kb": 27
+    },
+    {
+      "r": "/assets/PantallaCursoPage-CV4ZRsFT.css",
+      "ini": 1826,
+      "fin": 2069,
+      "kb": 2.6
+    },
+    {
+      "r": "/assets/CursoModulosPage-EZECPTuh.js",
+      "ini": 1826,
+      "fin": 2117,
+      "kb": 5.9
+    },
+    {
+      "r": "/assets/Dialogs-fRXFDLfX.js",
+      "ini": 1826,
+      "fin": 2208,
+      "kb": 4.3
+    },
+    {
+      "r": "/assets/PantallaCursoPage-J9D0U0_i.js",
+      "ini": 1826,
+      "fin": 2240,
+      "kb": 10.1
+    },
+    {
+      "r": "/assets/ReproductorPreguntas-BLcTJ6Ak.js",
+      "ini": 1826,
+      "fin": 2321,
+      "kb": 15.3
+    },
+    {
+      "r": "/assets/VideoConsultaPage-BviKwlaR.js",
+      "ini": 1826,
+      "fin": 2325,
+      "kb": 16
+    },
+    {
+      "r": "er/20200000-0000-4000-8000-000000000301/07007776/1-1280.webp",
+      "ini": 1852,
+      "fin": 2609,
+      "kb": 56.9
+    },
+    {
+      "r": "/api/notificaciones",
+      "ini": 2467,
+      "fin": 2636,
+      "kb": 0.3
+    },
+    {
+      "r": "/api/mis-capacitaciones",
+      "ini": 2467,
+      "fin": 2682,
+      "kb": 1.5
+    },
+    {
+      "r": "capacitaciones/20200000-0000-4000-8000-000000000651/capsulas",
+      "ini": 2467,
+      "fin": 2684,
+      "kb": 1.5
+    },
+    {
+      "r": "/apollo-favicon.webp",
+      "ini": 2626,
+      "fin": 2868,
+      "kb": 1.3
+    },
+    {
+      "r": "capacitaciones/20200000-0000-4000-8000-000000000651/capsulas",
+      "ini": 2852,
+      "fin": 2904,
+      "kb": 0.2
+    },
+    {
+      "r": "aQDKACHpSvg62EvTOQAA/usme+sRyyEbrJEnqnRLbpqqiANaIndOBsPtPwAA",
+      "ini": 3308,
+      "fin": 3308,
+      "kb": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+// QA HU-20 R7 · ensayo de DEF-183 sobre la copia compilada. A = no esperar /api/auth/me si hay sesión guardada de trabajador; B = montar la página ya descargada sin pasar por «Cargando…» (Suspense).
+const fs = require('fs'), [, , o, d, v] = process.argv, n = 'assets/index-BkaUFINz.js'; const una = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('no único: ' + a.slice(0, 70)); return s.replace(a, () => b); };
+fs.copyFileSync(o + '/index.html', d + '/index.html'); let s = fs.readFileSync(o + '/' + n, 'utf8');
+s = una(s, 'async function $y(l,s={},r=!1){var g;', 'async function $y(l,s={},r=!1){var g;(s.method??"GET")!=="GET"&&Jl.clear();');
+if (v.includes('A')) s = una(s, 'if(s==="verificando")return S.jsx(co,{mensaje:"Verificando tu sesión…"});', 'if(s==="verificando"){const w=l.match(/^\\/trabajador\\/capacitaciones\\/([0-9a-f-]{36})\\/capsulas\\/([0-9a-f-]{36})\\/diapositivas$/i);if(w&&f&&f.role==="TRABAJADOR"&&!f.debeCambiarPassword)return S.jsx(QM,{cursoId:w[1],capsulaInicial:w[2]},l);return S.jsx(co,{mensaje:"Verificando tu sesión…"})}');
+s = una(s, 'return S.jsx(MT,{cursoId:v[1],capsulaInicial:v[2]},l)', 'return S.jsx(QM,{cursoId:v[1],capsulaInicial:v[2]},l)');
+s = una(s, 'function Qi({destino:l}){return q.useEffect', 'let qm=null;const QM=p=>S.jsx(qm||MT,p);function Qi({destino:l}){return q.useEffect');
+if (v.includes('B')) { s = una(s, 'LS.createRoot(document.getElementById("root")', 'const qr=()=>LS.createRoot(document.getElementById("root")'); s = una(s, 'children:S.jsx(eA,{})})})}));export{', 'children:S.jsx(eA,{})})})}));su&&new URLSearchParams(window.location.search).get("consulta")!=="1"?Promise.race([import("./CursoModulosPage-DT7NKDCJ.js").then(m=>{qm=m.CursoModulosPage}),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(qr):qr();export{'); }
+fs.writeFileSync(d + '/' + n, s);

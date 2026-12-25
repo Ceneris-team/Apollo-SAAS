@@ -1,0 +1,154 @@
+[
+  {
+    "cp": "CP-825",
+    "caso": "edge-375x812 · vertical (control)",
+    "esperado": "entera y visible",
+    "obtenido": "314 × 177 px · entera y visible · completa=\"\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-edge-375x812-1-vertical.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-430x932 · vertical (control)",
+    "esperado": "entera y visible",
+    "obtenido": "369 × 208 px · entera y visible · completa=\"\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-edge-430x932-1-vertical.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "iphone15 · vertical (control)",
+    "esperado": "entera y visible",
+    "obtenido": "276 × 155 px · entera y visible · completa=\"\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-iphone15-1-vertical.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-375x812 · al girar a horizontal",
+    "esperado": "entera, visible y más ancha que en vertical (314 px)",
+    "obtenido": "521 × 293 px · entera y visible · completa=\"css\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-edge-375x812-2-giro.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-430x932 · al girar a horizontal",
+    "esperado": "entera, visible y más ancha que en vertical (369 px)",
+    "obtenido": "619 × 348 px · entera y visible · completa=\"css\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-edge-430x932-2-giro.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-375x812 · salir con el botón, aún horizontal",
+    "esperado": "vuelve al curso, entera y visible, sin reentrar sola",
+    "obtenido": "279 × 157 px · entera y visible · completa=\"\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-edge-375x812-3-salir.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "iphone15 · al girar a horizontal",
+    "esperado": "entera, visible y más ancha que en vertical (276 px)",
+    "obtenido": "464 × 261 px · entera y visible · completa=\"css\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-iphone15-2-giro.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-430x932 · salir con el botón, aún horizontal",
+    "esperado": "vuelve al curso, entera y visible, sin reentrar sola",
+    "obtenido": "377 × 212 px · entera y visible · completa=\"\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-edge-430x932-3-salir.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-375x812 · volver a vertical",
+    "esperado": "igual que al inicio, dentro del curso",
+    "obtenido": "314 × 177 px · entera y visible · completa=\"\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-edge-375x812-4-vuelta.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-430x932 · volver a vertical",
+    "esperado": "igual que al inicio, dentro del curso",
+    "obtenido": "369 × 208 px · entera y visible · completa=\"\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-edge-430x932-4-vuelta.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "iphone15 · salir con el botón, aún horizontal",
+    "esperado": "vuelve al curso, entera y visible, sin reentrar sola",
+    "obtenido": "222 × 125 px · entera y visible · completa=\"\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-iphone15-3-salir.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-375x812 · segundo giro",
+    "esperado": "vuelve a ocupar la pantalla",
+    "obtenido": "521 × 293 px · entera y visible · completa=\"css\"",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-430x932 · segundo giro",
+    "esperado": "vuelve a ocupar la pantalla",
+    "obtenido": "619 × 348 px · entera y visible · completa=\"css\"",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-825",
+    "caso": "iphone15 · volver a vertical",
+    "esperado": "igual que al inicio, dentro del curso",
+    "obtenido": "276 × 155 px · entera y visible · completa=\"\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-iphone15-4-vuelta.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "iphone15 · segundo giro",
+    "esperado": "vuelve a ocupar la pantalla",
+    "obtenido": "464 × 261 px · entera y visible · completa=\"css\"",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-375x812 · abrir el módulo ya en horizontal",
+    "esperado": "entera, visible y más ancha que en vertical (314 px)",
+    "obtenido": "521 × 293 px · entera y visible · completa=\"css\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-edge-375x812-5-abrir-horizontal.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "edge-430x932 · abrir el módulo ya en horizontal",
+    "esperado": "entera, visible y más ancha que en vertical (369 px)",
+    "obtenido": "619 × 348 px · entera y visible · completa=\"css\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-edge-430x932-5-abrir-horizontal.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "iphone15 · abrir el módulo ya en horizontal",
+    "esperado": "entera, visible y más ancha que en vertical (276 px)",
+    "obtenido": "464 × 261 px · entera y visible · completa=\"css\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-iphone15-5-abrir-horizontal.png"
+  },
+  {
+    "cp": "CP-825",
+    "caso": "PC con ventana baja 812 × 375 (ratón)",
+    "esperado": "entera y visible dentro del curso",
+    "obtenido": "279 × 157 px · entera y visible · completa=\"\"",
+    "ok": true,
+    "evidencia": "EV-CP-825-R7-pc-ventana-baja.png"
+  }
+]

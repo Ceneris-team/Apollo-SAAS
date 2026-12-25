@@ -1,0 +1,38 @@
+[
+  {
+    "cp": "CP-220",
+    "caso": "Procesando",
+    "esperado": "«Estamos preparando las diapositivas»",
+    "obtenido": "visible",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-220",
+    "caso": "Pasa a listo sin recargar",
+    "esperado": "diapositiva visible",
+    "obtenido": "a los 3306 ms",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-224",
+    "caso": "Miniaturas del PDF de 101 páginas",
+    "esperado": "101 y todas las visibles con imagen",
+    "obtenido": {
+      "total": 101,
+      "visibles": 8,
+      "conImagen": 8
+    },
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-220",
+    "caso": "Error",
+    "esperado": "mensaje controlado y reintento",
+    "obtenido": "visible",
+    "ok": true,
+    "evidencia": ""
+  }
+]

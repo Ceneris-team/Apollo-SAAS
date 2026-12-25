@@ -1,0 +1,50 @@
+[
+  {
+    "caso": "Reprocesar · Trabajador",
+    "esperado": "403 · sin cambios",
+    "obtenido": "403 · LISTO",
+    "ok": true
+  },
+  {
+    "caso": "Reprocesar · Supervisor ajeno",
+    "esperado": "403/404 · sin cambios",
+    "obtenido": "404 · LISTO",
+    "ok": true
+  },
+  {
+    "caso": "Reprocesar · Admin de otra empresa",
+    "esperado": "403/404 · sin cambios",
+    "obtenido": "404 · LISTO",
+    "ok": true
+  },
+  {
+    "caso": "Reprocesar · Sin sesión",
+    "esperado": "401 · sin cambios",
+    "obtenido": "401 · LISTO",
+    "ok": true
+  },
+  {
+    "caso": "Reprocesar un material ya en alta resolución",
+    "esperado": "409",
+    "obtenido": "409 · Estas diapositivas ya están en la mejor calidad disponible.",
+    "ok": true
+  },
+  {
+    "caso": "Botón «Volver a generar en alta resolución»",
+    "esperado": "solo en el material antiguo",
+    "obtenido": "1 botón",
+    "ok": true
+  },
+  {
+    "caso": "Al pulsar, vuelve a la cola",
+    "esperado": "PENDIENTE/PROCESANDO",
+    "obtenido": "PENDIENTE",
+    "ok": true
+  },
+  {
+    "caso": "El visor sigue mostrando el material mientras se reprocesa",
+    "esperado": "diapositiva 1 visible",
+    "obtenido": "visible · PENDIENTE",
+    "ok": true
+  }
+]

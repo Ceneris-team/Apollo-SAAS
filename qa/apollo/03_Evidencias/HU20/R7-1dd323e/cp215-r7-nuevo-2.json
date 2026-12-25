@@ -1,0 +1,187 @@
+{
+  "etiqueta": "r7-nuevo-2",
+  "web": "http://localhost:4173",
+  "tiempos": [
+    3037,
+    2818,
+    3000,
+    3023,
+    3155,
+    3218,
+    3131
+  ],
+  "mediana": 3037,
+  "min": 2818,
+  "max": 3218,
+  "bajo3s": "1/7",
+  "red": [
+    {
+      "r": "1/capsulas/20200000-0000-4000-8000-000000000671/diapositivas",
+      "ini": 15,
+      "fin": 268,
+      "kb": 2.9
+    },
+    {
+      "r": "/assets/TrabajadorLayout-OyKzZVxF.js",
+      "ini": 265,
+      "fin": 433,
+      "kb": 1.4
+    },
+    {
+      "r": "/assets/CursoModulosPage-DT7NKDCJ.js",
+      "ini": 263,
+      "fin": 595,
+      "kb": 6.2
+    },
+    {
+      "r": "/assets/CapsulasCapacitacionModal-DHf97gzo.css",
+      "ini": 266,
+      "fin": 670,
+      "kb": 2.7
+    },
+    {
+      "r": "/assets/MenuPerfil-BvxqOLar.js",
+      "ini": 265,
+      "fin": 734,
+      "kb": 12.3
+    },
+    {
+      "r": "/assets/VisorDiapositivasPage-B8RZhK78.css",
+      "ini": 266,
+      "fin": 779,
+      "kb": 1.2
+    },
+    {
+      "r": "/assets/iconos-BKuBQIfH.js",
+      "ini": 235,
+      "fin": 811,
+      "kb": 16.4
+    },
+    {
+      "r": "/assets/index-cvwFtF5P.css",
+      "ini": 235,
+      "fin": 882,
+      "kb": 23.3
+    },
+    {
+      "r": "/assets/PlazoCurso-BdKFfZVX.js",
+      "ini": 265,
+      "fin": 903,
+      "kb": 1.5
+    },
+    {
+      "r": "/assets/index-DSAY1-NG.js",
+      "ini": 265,
+      "fin": 998,
+      "kb": 10.7
+    },
+    {
+      "r": "/assets/Modal-DMsf4kCA.js",
+      "ini": 265,
+      "fin": 1042,
+      "kb": 3.2
+    },
+    {
+      "r": "/assets/perfilApi-DuJs3-qa.js",
+      "ini": 265,
+      "fin": 1045,
+      "kb": 1.3
+    },
+    {
+      "r": "/assets/CapsulasCapacitacionModal-7-bKuEDQ.js",
+      "ini": 265,
+      "fin": 1102,
+      "kb": 9.3
+    },
+    {
+      "r": "/assets/preguntas-B5F8T6s0.js",
+      "ini": 265,
+      "fin": 1109,
+      "kb": 2.1
+    },
+    {
+      "r": "/assets/subidaMaterial-BmpQteT0.js",
+      "ini": 265,
+      "fin": 1179,
+      "kb": 2.5
+    },
+    {
+      "r": "/assets/respuestaApi-ByDz_w-i.js",
+      "ini": 266,
+      "fin": 1216,
+      "kb": 0.8
+    },
+    {
+      "r": "/assets/capsulas-Dr3qe96l.js",
+      "ini": 266,
+      "fin": 1300,
+      "kb": 1.5
+    },
+    {
+      "r": "/assets/VisorDiapositivasPage-CbCKh-aB.js",
+      "ini": 266,
+      "fin": 1315,
+      "kb": 7.4
+    },
+    {
+      "r": "capacitaciones/20200000-0000-4000-8000-000000000651/capsulas",
+      "ini": 266,
+      "fin": 1443,
+      "kb": 1.8
+    },
+    {
+      "r": "1/capsulas/20200000-0000-4000-8000-000000000671/diapositivas",
+      "ini": 266,
+      "fin": 1497,
+      "kb": 17
+    },
+    {
+      "r": "/assets/index-BkaUFINz.js",
+      "ini": 235,
+      "fin": 1818,
+      "kb": 122.4
+    },
+    {
+      "r": "der/20200000-0000-4000-8000-000000000301/07007776/1-960.webp",
+      "ini": 1501,
+      "fin": 1919,
+      "kb": 34.9
+    },
+    {
+      "r": "/api/auth/me",
+      "ini": 1900,
+      "fin": 2073,
+      "kb": 0.7
+    },
+    {
+      "r": "/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2",
+      "ini": 1894,
+      "fin": 2223,
+      "kb": 27
+    },
+    {
+      "r": "/apollo-favicon.webp",
+      "ini": 2226,
+      "fin": 2477,
+      "kb": 1.3
+    },
+    {
+      "r": "/api/mis-capacitaciones",
+      "ini": 266,
+      "fin": 2478,
+      "kb": 1.5
+    },
+    {
+      "r": "/api/notificaciones",
+      "ini": 2430,
+      "fin": 2680,
+      "kb": 0.3
+    },
+    {
+      "r": "aQDKACHpSvg62EvTOQAA/usme+sRyyEbrJEnqnRLbpqqiANaIndOBsPtPwAA",
+      "ini": 2990,
+      "fin": 2990,
+      "kb": 0
+    }
+  ]
+}
