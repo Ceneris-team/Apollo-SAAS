@@ -1,0 +1,7 @@
+
+Running 1 test using 1 worker
+
+{"aviso":"Cambios del juego guardados correctamente","queda":"NUEVA"}
+  ok 1 [laptop] › qa_hu31_ui.spec.cjs:28:1 › CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior (10.3s)
+
+  1 passed (16.5s)

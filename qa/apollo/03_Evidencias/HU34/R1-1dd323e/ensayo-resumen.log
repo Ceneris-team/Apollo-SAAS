@@ -1,0 +1,18 @@
+ENSAYO DE LAS CORRECCIONES · copia compilada fuera del repo · 25/12/2026
+
+HU-34 API: Tests:       29 passed, 29 total
+HU-34 pantalla:
+  ok 10 [laptop] › hu34_ui.spec.cjs:16:86 › CP-1043 DEF-232 el trabajador lee la descripción completa: ia-207  (6.8s)
+  ok 11 [laptop] › hu34_ui.spec.cjs:16:86 › CP-1043 DEF-232 el trabajador lee la descripción completa: maximo-300  (5.7s)
+  ok 12 [laptop] › hu34_ui.spec.cjs:18:1 › CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente (7.5s)
+sin red: Sin conexión. Comprueba tu conexión de red y vuelve a intentarlo.
+  ok 16 [laptop] › hu34_ui.spec.cjs:22:1 › CP-1050 DEF-234 sin conexión: el mensaje debe estar en español (4.2s)
+  ok 19 [celular375] › hu34_ui.spec.cjs:16:86 › CP-1043 DEF-232 el trabajador lee la descripción completa: ia-207 @movil (9.2s)
+  ok 20 [celular375] › hu34_ui.spec.cjs:16:86 › CP-1043 DEF-232 el trabajador lee la descripción completa: maximo-300 @movil (9.2s)
+  ok 22 [celular320] › hu34_ui.spec.cjs:16:86 › CP-1043 DEF-232 el trabajador lee la descripción completa: ia-207 @movil (7.3s)
+  ok 23 [celular320] › hu34_ui.spec.cjs:16:86 › CP-1043 DEF-232 el trabajador lee la descripción completa: maximo-300 @movil (7.2s)
+  23 passed (1.4m)
+HU-30 API: Tests:       29 passed, 29 total
+HU-31 API: Tests:       1 failed, 66 passed, 67 total  (CP-974: dato residual de la propia empresa B; aislado y con el banco vacío pasa 3 de 3)
+HU-31 pantalla (CP-966, 967, 1009, 1012): 8 passed
+HU-32 pantalla (CP-1025, 1026 desde «Solo texto», 1027): 7 passed

@@ -1,0 +1,31 @@
+// QA HU-34 (APO-160) R1 · reversión, datos y estados · dev 1dd323ef
+const q=require('./lib.cjs'),{empresa,curso,E,foto,subir,asignar,lista,banco,texto,juegoDe,pide,sql,publicar,jugar,guion,asignarTrab}=q
+afterAll(q.cerrar)
+let e;beforeAll(async()=>{e=await empresa(['admin','sup','trab'])})
+const revs=async p=>sql('select estado,contenido from juegos_revisiones where capsula_id=$1 order by estado',[p])
+describe('CP-1042 · se revierte con una imagen',()=>{
+  test('subiendo una imagen: queda con foto y sin rastro de «solo texto»; se puede volver a marcar',async()=>{const x=await curso(e,E('A','B'));await texto(e.K.sup,x,'foto-1');await texto(e.K.sup,x,'foto-2');const s=await subir(e.K.sup,x.c,x.p,'foto-1',await foto('NUEVA'));expect(s.s).toBe(201);let l=await lista(e.K.sup,x);expect(l.map(i=>[i.completada,i.soloTexto,!!i.imagenUrl])).toEqual([[true,undefined,true],[true,true,false]]);expect((await revs(x.p))[0].contenido.espaciosImagen[0]).toEqual({id:'foto-1',descripcion:'A'});await texto(e.K.sup,x,'foto-1');l=await lista(e.K.sup,x);expect([l[0].soloTexto,l[0].imagenUrl]).toEqual([true,undefined])})
+  test('eligiendo del banco',async()=>{const y=await curso(e,E('Origen'));const s=await subir(e.K.sup,y.c,y.p,'foto-1',await foto('BANCO'));const x=await curso(e,E('A'));await texto(e.K.sup,x,'foto-1');expect((await asignar(e.K.sup,x,'foto-1',s.j.imagen.id)).s).toBe(201);const l=(await lista(e.K.sup,x))[0];expect([l.soloTexto,l.imagenUrl]).toEqual([undefined,s.j.imagen.url])})
+  test('una subida rechazada no quita «solo texto»',async()=>{const x=await curso(e,E('A'));await texto(e.K.sup,x,'foto-1');const s=await subir(e.K.sup,x.c,x.p,'foto-1',Buffer.from('no soy una imagen'));console.log(s.s,s.j.message);expect(s.s).toBeGreaterThanOrEqual(400);expect(s.s).toBeLessThan(500);expect((await lista(e.K.sup,x))[0].soloTexto).toBe(true)})
+})
+describe('CP-1045 · no daña el resto del juego',()=>{
+  test('solo cambia ese espacio: pasos, puntaje y otra foto quedan idénticos',async()=>{const x=await curso(e,E('A','B','C'));await subir(e.K.sup,x.c,x.p,'foto-3',await foto('C'));const a=(await revs(x.p))[0].contenido;await texto(e.K.sup,x,'foto-1');const b=(await revs(x.p))[0].contenido;expect(b).toEqual({...a,espaciosImagen:[{...a.espaciosImagen[0],soloTexto:true},...a.espaciosImagen.slice(1)]})})
+  test('dos espacios marcados a la vez, 5 veces: se guardan los dos',async()=>{for(let i=0;i<5;i++){const x=await curso(e,E('A','B'));const r=await Promise.all([texto(e.K.sup,x,'foto-1'),texto(e.K.sup,x,'foto-2')]);expect(r.map(z=>z.s)).toEqual([201,201]);expect((await lista(e.K.sup,x)).map(z=>z.soloTexto)).toEqual([true,true])}})
+  test('el editor abierto desde antes no borra «solo texto»',async()=>{const x=await curso(e,E('A'));const viejo=(await juegoDe(e.K.sup,x)).contenido;await texto(e.K.sup,x,'foto-1');expect((await pide(e.K.sup,'PUT',`/capacitaciones/${x.c}/capsulas/${x.p}/juego/borrador`,viejo)).s).toBe(200);expect((await lista(e.K.sup,x))[0].soloTexto).toBe(true)})
+})
+describe('CP-1046 · espacio que ya tenía foto',()=>{
+  test('quita la foto del juego y la conserva en el banco',async()=>{const x=await curso(e,E('A'));const s=await subir(e.K.sup,x.c,x.p,'foto-1',await foto('CON FOTO'));const n=await banco(e);expect((await texto(e.K.sup,x,'foto-1')).s).toBe(201);const l=(await lista(e.K.sup,x))[0];expect([l.soloTexto,l.imagenUrl]).toEqual([true,undefined]);expect((await revs(x.p))[0].contenido.assets).toBeUndefined();expect(await banco(e)).toBe(n);expect((await pide(e.K.sup,'GET',s.j.imagen.url.replace('/api',''))).s).toBe(200)})
+})
+describe('CP-1041 · publicar sin foto por el flujo real',()=>{
+  const recorrido=async marcar=>{const x=await curso(e,E('Foto que no tengo'),{autor:'sup'});if(marcar)await texto(e.K.sup,x,'foto-1');await asignarTrab(e,x);const env=await pide(e.K.sup,'POST',`/capacitaciones/${x.c}/revision/enviar`),rev=await pide(e.K.admin,'GET',`/capacitaciones/${x.c}/revision`),pub=await pide(e.K.admin,'POST',`/capacitaciones/${x.c}/revision/publicar`),j=await jugar(e.K.trab,x);console.log(marcar?'marcado':'pendiente',env.s,JSON.stringify(rev.j.faltantes),pub.s,JSON.stringify(pub.j.message??''),j.s,JSON.stringify(j.j.payload?.espaciosImagen));return[env.s,pub.s,j.s,j.j.payload?.espaciosImagen?.length??0]}
+  test('marcado: se envía, se publica y el trabajador recibe la tarjeta',async()=>{const [a,b,c,n]=await recorrido(true);expect([a<300,b<300,c,n]).toEqual([true,true,200,1])})
+  test('informativo: el mismo curso con el espacio pendiente',async()=>{await recorrido(false)})
+})
+describe('CP-1048 · curso ya publicado',()=>{
+  test('supervisor 409; administrador crea borrador y lo publicado no cambia',async()=>{const x=await curso(e,E('A'),{autor:'sup'});await publicar(e,x);const s=await texto(e.K.sup,x,'foto-1');console.log(s.s,s.j.message);expect(s.s).toBe(409);const a=await texto(e.K.admin,x,'foto-1');expect(a.s).toBe(201);console.log('respuesta al administrador',JSON.stringify(a.j));const r=await revs(x.p);expect(r.map(z=>[z.estado,!!z.contenido.espaciosImagen[0].soloTexto]).sort()).toEqual([['DRAFT',true],['PUBLISHED',false]]);const l=(await lista(e.K.admin,x))[0],j=await jugar(e.K.trab,x);console.log('lista del administrador',JSON.stringify(l),'· trabajador recibe',JSON.stringify(j.j.payload.espaciosImagen));expect(j.j.payload.espaciosImagen).toBeUndefined()})
+})
+describe('CP-1047 · regenerar el escenario con IA',()=>{
+  const regenera=async prep=>{const x=await curso(e,E('Foto del enchufe roto'),{plantilla:'decision_scenario'});await prep(x);guion({espacios:[{id:'foto-1',descripcion:'Foto de una escalera sin barandas'}]});const g=await pide(e.K.sup,'POST',`/capacitaciones/${x.c}/capsulas/${x.p}/juego/generar-escenario`,{tema:'Escalera sin barandas'});expect(g.s).toBe(201);const l=(await lista(e.K.sup,x))[0];console.log(JSON.stringify(l));return l}
+  test('un espacio nuevo, con otra foto pedida, debe quedar pendiente aunque el anterior fuera «solo texto»',async()=>{const l=await regenera(x=>texto(e.K.sup,x,'foto-1'));expect(l.descripcion).toBe('Foto de una escalera sin barandas');expect([l.completada,l.soloTexto]).toEqual([false,undefined])})
+  test('informativo (HU-31): lo mismo con una foto ya asignada',async()=>{await regenera(async x=>subir(e.K.sup,x.c,x.p,'foto-1',await foto('ENCHUFE')))})
+})

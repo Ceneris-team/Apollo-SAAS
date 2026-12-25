@@ -1,0 +1,1159 @@
+{
+  "config": {
+    "argv": [
+      "E:\\INGENIERIA DE SISTEMAS\\Programacion 1\\nodejs\\node.exe",
+      "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--workers",
+      "4"
+    ],
+    "configFile": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\pw.config.cjs",
+    "rootDir": "C:/Users/USUARIO/Desktop/proyectos/apolo/Apollo-SAAS/qa/apollo/scripts/hu34",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/qa-apollo-hu34/pw/hu34",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Users/USUARIO/Desktop/proyectos/apolo/Apollo-SAAS/qa/apollo/scripts/hu34",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "E:/qa-apollo-hu34/pw/hu34",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Users/USUARIO/Desktop/proyectos/apolo/Apollo-SAAS/qa/apollo/scripts/hu34",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "E:\\qa-apollo-hu34\\pw\\hu34",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "laptop",
+        "testDir": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34",
+        "snapshotDir": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34",
+        "testIgnore": [],
+        "testMatch": "hu34_ui.spec.cjs",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "channel": "msedge",
+          "actionTimeout": 8000,
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\qa-apollo-hu34\\pw\\hu34",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "celular375",
+        "testDir": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34",
+        "snapshotDir": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34",
+        "testIgnore": [],
+        "testMatch": "hu34_ui.spec.cjs",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "channel": "msedge",
+          "actionTimeout": 8000,
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 375,
+            "height": 667
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "celular375"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU34\\R1-1dd323e/playwright",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU34\\R1-1dd323e/playwright.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "hu34_ui.spec.cjs",
+      "file": "hu34_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1039 admin: de Pendiente a Completado con tarjeta de texto, y sigue al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15641,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:32:38.635Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-475fdf9b0ed22e5a7504",
+          "file": "hu34_ui.spec.cjs",
+          "line": 12,
+          "column": 32
+        },
+        {
+          "title": "CP-1039 sup: de Pendiente a Completado con tarjeta de texto, y sigue al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 14834,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:32:38.924Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-3cd020d48bcf1e4122d8",
+          "file": "hu34_ui.spec.cjs",
+          "line": 12,
+          "column": 32
+        },
+        {
+          "title": "CP-1040 la tarjeta se ve en la vista previa y en el juego del trabajador: drag_drop_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 18182,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:32:43.197Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-c19e8c6711062f5633b3",
+          "file": "hu34_ui.spec.cjs",
+          "line": 13,
+          "column": 40
+        },
+        {
+          "title": "CP-1040 la tarjeta se ve en la vista previa y en el juego del trabajador: classify_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 17915,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:32:40.241Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-6155687956cfaf31692e",
+          "file": "hu34_ui.spec.cjs",
+          "line": 13,
+          "column": 40
+        },
+        {
+          "title": "CP-1040 la tarjeta se ve en la vista previa y en el juego del trabajador: match_pairs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 15473,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:32:55.214Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-abc1b8fac0888009c958",
+          "file": "hu34_ui.spec.cjs",
+          "line": 13,
+          "column": 40
+        },
+        {
+          "title": "CP-1040 la tarjeta se ve en la vista previa y en el juego del trabajador: true_false",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15069,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:32:55.492Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-eb5102fc0884a211fb20",
+          "file": "hu34_ui.spec.cjs",
+          "line": 13,
+          "column": 40
+        },
+        {
+          "title": "CP-1040 la tarjeta se ve en la vista previa y en el juego del trabajador: decision_scenario",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 14377,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:01.770Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-5a4701b6cc8f7f378ed7",
+          "file": "hu34_ui.spec.cjs",
+          "line": 13,
+          "column": 40
+        },
+        {
+          "title": "CP-1041 publicar sin foto: marcar, enviar a revisión y publicar en pantalla",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 16132,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:05.178Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-a3e2f836bc637d66610c",
+          "file": "hu34_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-1042 revertir subiendo una imagen y eligiendo del banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8059,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:10.573Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-12fdc34c535ce2203913",
+          "file": "hu34_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-1043 DEF-232 el trabajador lee la descripción completa: ia-207 ",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 8733,
+                  "error": {
+                    "message": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:16:914",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                      "column": 914,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m test(\u001b[32m'CP-1041 publicar sin foto: marcar, enviar a revisión y publicar en pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mbrowser}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Casco de seguridad'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m asignarTrab(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/supervisor/capacitaciones/${x.c}/revision`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/enviar a revisión/i\u001b[39m})\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mcount())\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/enviar/i\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'select estado from capacitaciones where id=$1'\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m.\u001b[39mc]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m'IN_REVIEW'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL\u001b[33m:\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39muse\u001b[33m.\u001b[39mbaseURL\u001b[33m,\u001b[39mviewport\u001b[33m:\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39muse\u001b[33m.\u001b[39mviewport})\u001b[33m,\u001b[39ma\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mnewPage()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(a\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${x.c}/revision`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Aprobar y publicar'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39ma\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mcount())\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/publicar/i\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'select estado from capacitaciones where id=$1'\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m.\u001b[39mc]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m'PUBLISHED'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m trabajador(browser\u001b[33m,\u001b[39minfo\u001b[33m,\u001b[39me\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(w))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Casco de seguridad'\u001b[39m)})\n \u001b[90m 15 |\u001b[39m test(\u001b[32m'CP-1042 revertir subiendo una imagen y eligiendo del banco'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[[\u001b[32m'Casco de seguridad'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CASCO'\u001b[39m]])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Tablero eléctrico'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Casco de seguridad'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-2'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m,\u001b[39mg\u001b[33m=\u001b[39mfila(page\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({name\u001b[33m:\u001b[39m\u001b[32m'tablero.jpg'\u001b[39m\u001b[33m,\u001b[39mmimeType\u001b[33m:\u001b[39m\u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39mbuffer\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m foto(\u001b[32m'TABLERO'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mlocator(\u001b[32m'img[src*=\"imagenes-banco\"]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(boton(f))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Usar esta imagen'\u001b[39m})\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(g))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m h \u001b[36mof\u001b[39m [f\u001b[33m,\u001b[39mg]){\u001b[36mawait\u001b[39m expect(h\u001b[33m.\u001b[39mlocator(\u001b[32m'img'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(h\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()}\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1042-revertido'\u001b[39m)})})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [n\u001b[33m,\u001b[39md] \u001b[36mof\u001b[39m [[\u001b[32m'ia-207'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mIA\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'maximo-300'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mLARGA\u001b[39m]])\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'@movil'\u001b[39m])test(\u001b[32m`CP-1043 DEF-232 el trabajador lee la descripción completa: ${n} ${m}`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({browser}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(d)\u001b[33m,\u001b[39m{autor\u001b[33m:\u001b[39m\u001b[32m'admin'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39madmin\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m publicar(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m trabajador(browser\u001b[33m,\u001b[39minfo\u001b[33m,\u001b[39me\u001b[33m,\u001b[39mx)\u001b[33m,\u001b[39mc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m corte(tarjeta(w))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m lim\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m tarjeta(w)\u001b[33m.\u001b[39mlocator(\u001b[32m'p'\u001b[39m)\u001b[33m.\u001b[39mevaluate(p\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m o\u001b[33m=\u001b[39mp\u001b[33m.\u001b[39mtextContent\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m k\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m60\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<=\u001b[39mo\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){p\u001b[33m.\u001b[39mtextContent\u001b[33m=\u001b[39mo\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mi)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(p\u001b[33m.\u001b[39mscrollHeight\u001b[33m>\u001b[39mp\u001b[33m.\u001b[39mclientHeight\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m){k\u001b[33m=\u001b[39mi\u001b[33m;\u001b[39m\u001b[36mbreak\u001b[39m}}p\u001b[33m.\u001b[39mtextContent\u001b[33m=\u001b[39mo\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m k})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(info\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(c)\u001b[33m,\u001b[39m\u001b[32m'se corta desde el carácter'\u001b[39m\u001b[33m,\u001b[39mlim)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m`cp1043-${n}-${info.project.name}`\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tarjeta(w)\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m`cp1043-tarjeta-${n}-${info.project.name}`\u001b[39m)})\u001b[33m;\u001b[39mexpect(c\u001b[33m.\u001b[39mcortado\u001b[33m,\u001b[39m\u001b[32m'el texto no debe quedar cortado'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m\n \u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Foto del enchufe roto'\u001b[39m)\u001b[33m,\u001b[39m{plantilla\u001b[33m:\u001b[39m\u001b[32m'decision_scenario'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1047-1-marcado'\u001b[39m)})\u001b[33m;\u001b[39mguion({espacios\u001b[33m:\u001b[39m[{id\u001b[33m:\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mdescripcion\u001b[33m:\u001b[39m\u001b[32m'Foto de una escalera sin barandas'\u001b[39m}]})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m fila(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m=>\u001b[39md\u001b[33m.\u001b[39maccept())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Situación o tema para generar'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'Escalera sin barandas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m g\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForResponse(r\u001b[33m=>\u001b[39mr\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'generar-escenario'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Generar escenario con IA'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m g)\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Foto de una escalera sin barandas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1047-2-regenerado'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pendiente'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Tablero eléctrico'\u001b[39m)\u001b[33m,\u001b[39m{autor\u001b[33m:\u001b[39m\u001b[32m'admin'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m publicar(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1048-publicado'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'body'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'avisa que falta publicar:'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/borrador|volver a publicar|publica(r)? (el juego|los cambios)|sin publicar/i\u001b[39m\u001b[33m.\u001b[39mtest(t))})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                        "column": 914,
+                        "line": 16
+                      },
+                      "message": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  14 | test('CP-1041 publicar sin foto: marcar, enviar a revisión y publicar en pantalla',async({page,browser},info)=>{const e=await empresa(['admin','sup','trab']),x=await curso(e,E('Casco de seguridad'));await asignarTrab(e,x);await entrar(page,e,'sup');await abrir(page,'sup',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.goto(`/supervisor/capacitaciones/${x.c}/revision`);await page.getByRole('button',{name:/enviar a revisión/i}).first().click();const d=page.getByRole('dialog');if(await d.count())await d.getByRole('button',{name:/enviar/i}).click();await expect.poll(async()=>(await q.sql('select estado from capacitaciones where id=$1',[x.c]))[0].estado).toBe('IN_REVIEW');const c=await browser.newContext({baseURL:info.project.use.baseURL,viewport:info.project.use.viewport}),a=await c.newPage();await entrar(a,e,'admin');await a.goto(`/admin/capacitaciones/${x.c}/revision`);await a.getByRole('button',{name:'Aprobar y publicar'}).click();await a.waitForTimeout(500);const m=a.getByRole('dialog');if(await m.count())await m.getByRole('button',{name:/publicar/i}).click();await expect.poll(async()=>(await q.sql('select estado from capacitaciones where id=$1',[x.c]))[0].estado).toBe('PUBLISHED');const w=await trabajador(browser,info,e,x);await expect(tarjeta(w)).toContainText('Casco de seguridad')})\n  15 | test('CP-1042 revertir subiendo una imagen y eligiendo del banco',async({page})=>{const e=await empresa(['sup']);await llenar(e,[['Casco de seguridad','CASCO']]);const x=await curso(e,E('Tablero eléctrico','Casco de seguridad'));await texto(e.K.sup,x,'foto-1');await texto(e.K.sup,x,'foto-2');await entrar(page,e,'sup');await abrir(page,'sup',x);const f=fila(page),g=fila(page,1);await expect(tarjeta(f)).toBeVisible();await f.locator('input[type=file]').setInputFiles({name:'tablero.jpg',mimeType:'image/jpeg',buffer:await foto('TABLERO')});await f.getByRole('button',{name:'Guardar imagen'}).click();await expect(tarjeta(f)).toHaveCount(0);await expect(f.locator('img[src*=\"imagenes-banco\"]')).toBeVisible();await expect(boton(f)).toBeVisible();await g.getByRole('button',{name:'Elegir del banco'}).click();await g.getByRole('button',{name:'Usar esta imagen'}).first().click();await expect(tarjeta(g)).toHaveCount(0);await page.reload();for(const h of [f,g]){await expect(h.locator('img')).toBeVisible();await expect(h.getByText('Completado')).toBeVisible()}await page.screenshot({path:ev('cp1042-revertido')})})\n> 16 | for(const [n,d] of [['ia-207',IA],['maximo-300',LARGA]])for(const m of ['','@movil'])test(`CP-1043 DEF-232 el trabajador lee la descripción completa: ${n} ${m}`,async({browser},info)=>{const e=await empresa(['admin','trab']),x=await curso(e,E(d),{autor:'admin'});await texto(e.K.admin,x,'foto-1');await publicar(e,x);const w=await trabajador(browser,info,e,x),c=await corte(tarjeta(w));const lim=await tarjeta(w).locator('p').evaluate(p=>{const o=p.textContent;let k=0;for(let i=60;i<=o.length;i++){p.textContent=o.slice(0,i);if(p.scrollHeight>p.clientHeight+1){k=i;break}}p.textContent=o;return k});console.log(info.project.name,n,JSON.stringify(c),'se corta desde el carácter',lim);await w.waitForTimeout(300);await w.screenshot({path:ev(`cp1043-${n}-${info.project.name}`)});await tarjeta(w).screenshot({path:ev(`cp1043-tarjeta-${n}-${info.project.name}`)});expect(c.cortado,'el texto no debe quedar cortado').toBe(false)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^\n  17 |\n  18 | test('CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('Foto del enchufe roto'),{plantilla:'decision_scenario'});await entrar(page,e,'sup');await abrir(page,'sup',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.screenshot({path:ev('cp1047-1-marcado')});guion({espacios:[{id:'foto-1',descripcion:'Foto de una escalera sin barandas'}]});await fila(page).getByRole('link').click();page.on('dialog',d=>d.accept());await page.getByLabel('Situación o tema para generar').fill('Escalera sin barandas');const g=page.waitForResponse(r=>r.url().includes('generar-escenario'));await page.getByRole('button',{name:'Generar escenario con IA'}).click();expect((await g).status()).toBe(201);await abrir(page,'sup',x);await expect(fila(page)).toContainText('Foto de una escalera sin barandas');await page.waitForTimeout(300);await page.screenshot({path:ev('cp1047-2-regenerado')});await expect(fila(page).getByText('Pendiente')).toBeVisible()})\n  19 | test('CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)',async({page})=>{const e=await empresa(['admin','trab']),x=await curso(e,E('Tablero eléctrico'),{autor:'admin'});await publicar(e,x);await entrar(page,e,'admin');await abrir(page,'admin',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.waitForTimeout(1000);await page.screenshot({path:ev('cp1048-publicado'),fullPage:true});const t=(await page.locator('body').innerText()).replace(/\\s+/g,' ');console.log('avisa que falta publicar:',/borrador|volver a publicar|publica(r)? (el juego|los cambios)|sin publicar/i.test(t))})\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:16:914"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "laptop ia-207 {\"visible\":3,\"necesita\":5,\"cortado\":true,\"ancho\":289,\"letra\":\"12px\",\"caracteres\":208,\"titulo\":null} se corta desde el carácter \u001b[33m149\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:10.718Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1043-DEF-232-el-03a2d-escripción-completa-ia-207--laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1043-DEF-232-el-03a2d-escripción-completa-ia-207--laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                    "column": 914,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-c087caac9af21f563ba5",
+          "file": "hu34_ui.spec.cjs",
+          "line": 16,
+          "column": 86
+        },
+        {
+          "title": "CP-1043 DEF-232 el trabajador lee la descripción completa: maximo-300 ",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 6216,
+                  "error": {
+                    "message": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:16:914",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                      "column": 914,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m test(\u001b[32m'CP-1041 publicar sin foto: marcar, enviar a revisión y publicar en pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mbrowser}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Casco de seguridad'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m asignarTrab(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/supervisor/capacitaciones/${x.c}/revision`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/enviar a revisión/i\u001b[39m})\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mcount())\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/enviar/i\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'select estado from capacitaciones where id=$1'\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m.\u001b[39mc]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m'IN_REVIEW'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL\u001b[33m:\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39muse\u001b[33m.\u001b[39mbaseURL\u001b[33m,\u001b[39mviewport\u001b[33m:\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39muse\u001b[33m.\u001b[39mviewport})\u001b[33m,\u001b[39ma\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mnewPage()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(a\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${x.c}/revision`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Aprobar y publicar'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39ma\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mcount())\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/publicar/i\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'select estado from capacitaciones where id=$1'\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m.\u001b[39mc]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m'PUBLISHED'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m trabajador(browser\u001b[33m,\u001b[39minfo\u001b[33m,\u001b[39me\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(w))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Casco de seguridad'\u001b[39m)})\n \u001b[90m 15 |\u001b[39m test(\u001b[32m'CP-1042 revertir subiendo una imagen y eligiendo del banco'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[[\u001b[32m'Casco de seguridad'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CASCO'\u001b[39m]])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Tablero eléctrico'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Casco de seguridad'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-2'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m,\u001b[39mg\u001b[33m=\u001b[39mfila(page\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({name\u001b[33m:\u001b[39m\u001b[32m'tablero.jpg'\u001b[39m\u001b[33m,\u001b[39mmimeType\u001b[33m:\u001b[39m\u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39mbuffer\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m foto(\u001b[32m'TABLERO'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mlocator(\u001b[32m'img[src*=\"imagenes-banco\"]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(boton(f))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Usar esta imagen'\u001b[39m})\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(g))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m h \u001b[36mof\u001b[39m [f\u001b[33m,\u001b[39mg]){\u001b[36mawait\u001b[39m expect(h\u001b[33m.\u001b[39mlocator(\u001b[32m'img'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(h\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()}\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1042-revertido'\u001b[39m)})})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [n\u001b[33m,\u001b[39md] \u001b[36mof\u001b[39m [[\u001b[32m'ia-207'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mIA\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'maximo-300'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mLARGA\u001b[39m]])\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'@movil'\u001b[39m])test(\u001b[32m`CP-1043 DEF-232 el trabajador lee la descripción completa: ${n} ${m}`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({browser}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(d)\u001b[33m,\u001b[39m{autor\u001b[33m:\u001b[39m\u001b[32m'admin'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39madmin\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m publicar(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m trabajador(browser\u001b[33m,\u001b[39minfo\u001b[33m,\u001b[39me\u001b[33m,\u001b[39mx)\u001b[33m,\u001b[39mc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m corte(tarjeta(w))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m lim\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m tarjeta(w)\u001b[33m.\u001b[39mlocator(\u001b[32m'p'\u001b[39m)\u001b[33m.\u001b[39mevaluate(p\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m o\u001b[33m=\u001b[39mp\u001b[33m.\u001b[39mtextContent\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m k\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m60\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<=\u001b[39mo\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){p\u001b[33m.\u001b[39mtextContent\u001b[33m=\u001b[39mo\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mi)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(p\u001b[33m.\u001b[39mscrollHeight\u001b[33m>\u001b[39mp\u001b[33m.\u001b[39mclientHeight\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m){k\u001b[33m=\u001b[39mi\u001b[33m;\u001b[39m\u001b[36mbreak\u001b[39m}}p\u001b[33m.\u001b[39mtextContent\u001b[33m=\u001b[39mo\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m k})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(info\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(c)\u001b[33m,\u001b[39m\u001b[32m'se corta desde el carácter'\u001b[39m\u001b[33m,\u001b[39mlim)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m`cp1043-${n}-${info.project.name}`\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tarjeta(w)\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m`cp1043-tarjeta-${n}-${info.project.name}`\u001b[39m)})\u001b[33m;\u001b[39mexpect(c\u001b[33m.\u001b[39mcortado\u001b[33m,\u001b[39m\u001b[32m'el texto no debe quedar cortado'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m\n \u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Foto del enchufe roto'\u001b[39m)\u001b[33m,\u001b[39m{plantilla\u001b[33m:\u001b[39m\u001b[32m'decision_scenario'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1047-1-marcado'\u001b[39m)})\u001b[33m;\u001b[39mguion({espacios\u001b[33m:\u001b[39m[{id\u001b[33m:\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mdescripcion\u001b[33m:\u001b[39m\u001b[32m'Foto de una escalera sin barandas'\u001b[39m}]})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m fila(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m=>\u001b[39md\u001b[33m.\u001b[39maccept())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Situación o tema para generar'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'Escalera sin barandas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m g\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForResponse(r\u001b[33m=>\u001b[39mr\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'generar-escenario'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Generar escenario con IA'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m g)\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Foto de una escalera sin barandas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1047-2-regenerado'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pendiente'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Tablero eléctrico'\u001b[39m)\u001b[33m,\u001b[39m{autor\u001b[33m:\u001b[39m\u001b[32m'admin'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m publicar(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1048-publicado'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'body'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'avisa que falta publicar:'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/borrador|volver a publicar|publica(r)? (el juego|los cambios)|sin publicar/i\u001b[39m\u001b[33m.\u001b[39mtest(t))})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                        "column": 914,
+                        "line": 16
+                      },
+                      "message": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  14 | test('CP-1041 publicar sin foto: marcar, enviar a revisión y publicar en pantalla',async({page,browser},info)=>{const e=await empresa(['admin','sup','trab']),x=await curso(e,E('Casco de seguridad'));await asignarTrab(e,x);await entrar(page,e,'sup');await abrir(page,'sup',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.goto(`/supervisor/capacitaciones/${x.c}/revision`);await page.getByRole('button',{name:/enviar a revisión/i}).first().click();const d=page.getByRole('dialog');if(await d.count())await d.getByRole('button',{name:/enviar/i}).click();await expect.poll(async()=>(await q.sql('select estado from capacitaciones where id=$1',[x.c]))[0].estado).toBe('IN_REVIEW');const c=await browser.newContext({baseURL:info.project.use.baseURL,viewport:info.project.use.viewport}),a=await c.newPage();await entrar(a,e,'admin');await a.goto(`/admin/capacitaciones/${x.c}/revision`);await a.getByRole('button',{name:'Aprobar y publicar'}).click();await a.waitForTimeout(500);const m=a.getByRole('dialog');if(await m.count())await m.getByRole('button',{name:/publicar/i}).click();await expect.poll(async()=>(await q.sql('select estado from capacitaciones where id=$1',[x.c]))[0].estado).toBe('PUBLISHED');const w=await trabajador(browser,info,e,x);await expect(tarjeta(w)).toContainText('Casco de seguridad')})\n  15 | test('CP-1042 revertir subiendo una imagen y eligiendo del banco',async({page})=>{const e=await empresa(['sup']);await llenar(e,[['Casco de seguridad','CASCO']]);const x=await curso(e,E('Tablero eléctrico','Casco de seguridad'));await texto(e.K.sup,x,'foto-1');await texto(e.K.sup,x,'foto-2');await entrar(page,e,'sup');await abrir(page,'sup',x);const f=fila(page),g=fila(page,1);await expect(tarjeta(f)).toBeVisible();await f.locator('input[type=file]').setInputFiles({name:'tablero.jpg',mimeType:'image/jpeg',buffer:await foto('TABLERO')});await f.getByRole('button',{name:'Guardar imagen'}).click();await expect(tarjeta(f)).toHaveCount(0);await expect(f.locator('img[src*=\"imagenes-banco\"]')).toBeVisible();await expect(boton(f)).toBeVisible();await g.getByRole('button',{name:'Elegir del banco'}).click();await g.getByRole('button',{name:'Usar esta imagen'}).first().click();await expect(tarjeta(g)).toHaveCount(0);await page.reload();for(const h of [f,g]){await expect(h.locator('img')).toBeVisible();await expect(h.getByText('Completado')).toBeVisible()}await page.screenshot({path:ev('cp1042-revertido')})})\n> 16 | for(const [n,d] of [['ia-207',IA],['maximo-300',LARGA]])for(const m of ['','@movil'])test(`CP-1043 DEF-232 el trabajador lee la descripción completa: ${n} ${m}`,async({browser},info)=>{const e=await empresa(['admin','trab']),x=await curso(e,E(d),{autor:'admin'});await texto(e.K.admin,x,'foto-1');await publicar(e,x);const w=await trabajador(browser,info,e,x),c=await corte(tarjeta(w));const lim=await tarjeta(w).locator('p').evaluate(p=>{const o=p.textContent;let k=0;for(let i=60;i<=o.length;i++){p.textContent=o.slice(0,i);if(p.scrollHeight>p.clientHeight+1){k=i;break}}p.textContent=o;return k});console.log(info.project.name,n,JSON.stringify(c),'se corta desde el carácter',lim);await w.waitForTimeout(300);await w.screenshot({path:ev(`cp1043-${n}-${info.project.name}`)});await tarjeta(w).screenshot({path:ev(`cp1043-tarjeta-${n}-${info.project.name}`)});expect(c.cortado,'el texto no debe quedar cortado').toBe(false)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^\n  17 |\n  18 | test('CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('Foto del enchufe roto'),{plantilla:'decision_scenario'});await entrar(page,e,'sup');await abrir(page,'sup',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.screenshot({path:ev('cp1047-1-marcado')});guion({espacios:[{id:'foto-1',descripcion:'Foto de una escalera sin barandas'}]});await fila(page).getByRole('link').click();page.on('dialog',d=>d.accept());await page.getByLabel('Situación o tema para generar').fill('Escalera sin barandas');const g=page.waitForResponse(r=>r.url().includes('generar-escenario'));await page.getByRole('button',{name:'Generar escenario con IA'}).click();expect((await g).status()).toBe(201);await abrir(page,'sup',x);await expect(fila(page)).toContainText('Foto de una escalera sin barandas');await page.waitForTimeout(300);await page.screenshot({path:ev('cp1047-2-regenerado')});await expect(fila(page).getByText('Pendiente')).toBeVisible()})\n  19 | test('CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)',async({page})=>{const e=await empresa(['admin','trab']),x=await curso(e,E('Tablero eléctrico'),{autor:'admin'});await publicar(e,x);await entrar(page,e,'admin');await abrir(page,'admin',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.waitForTimeout(1000);await page.screenshot({path:ev('cp1048-publicado'),fullPage:true});const t=(await page.locator('body').innerText()).replace(/\\s+/g,' ');console.log('avisa que falta publicar:',/borrador|volver a publicar|publica(r)? (el juego|los cambios)|sin publicar/i.test(t))})\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:16:914"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "laptop maximo-300 {\"visible\":3,\"necesita\":7,\"cortado\":true,\"ancho\":289,\"letra\":\"12px\",\"caracteres\":300,\"titulo\":null} se corta desde el carácter \u001b[33m150\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:16.164Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1043-DEF-232-el-07cec-ipción-completa-maximo-300--laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1043-DEF-232-el-07cec-ipción-completa-maximo-300--laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                    "column": 914,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-4698d64ada6007c0effa",
+          "file": "hu34_ui.spec.cjs",
+          "line": 16,
+          "column": 86
+        },
+        {
+          "title": "CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14970,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByText('Pendiente')\nExpected: visible\nTimeout: 8000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByText('Pendiente') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByText('Pendiente')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByText('Pendiente')\nExpected: visible\nTimeout: 8000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByText('Pendiente') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByText('Pendiente')\u001b[22m\n\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:18:1070",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                      "column": 1070,
+                      "line": 18
+                    },
+                    "snippet": " \u001b[90m 16 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [n\u001b[33m,\u001b[39md] \u001b[36mof\u001b[39m [[\u001b[32m'ia-207'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mIA\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'maximo-300'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mLARGA\u001b[39m]])\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'@movil'\u001b[39m])test(\u001b[32m`CP-1043 DEF-232 el trabajador lee la descripción completa: ${n} ${m}`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({browser}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(d)\u001b[33m,\u001b[39m{autor\u001b[33m:\u001b[39m\u001b[32m'admin'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39madmin\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m publicar(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m trabajador(browser\u001b[33m,\u001b[39minfo\u001b[33m,\u001b[39me\u001b[33m,\u001b[39mx)\u001b[33m,\u001b[39mc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m corte(tarjeta(w))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m lim\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m tarjeta(w)\u001b[33m.\u001b[39mlocator(\u001b[32m'p'\u001b[39m)\u001b[33m.\u001b[39mevaluate(p\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m o\u001b[33m=\u001b[39mp\u001b[33m.\u001b[39mtextContent\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m k\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m60\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<=\u001b[39mo\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){p\u001b[33m.\u001b[39mtextContent\u001b[33m=\u001b[39mo\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mi)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(p\u001b[33m.\u001b[39mscrollHeight\u001b[33m>\u001b[39mp\u001b[33m.\u001b[39mclientHeight\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m){k\u001b[33m=\u001b[39mi\u001b[33m;\u001b[39m\u001b[36mbreak\u001b[39m}}p\u001b[33m.\u001b[39mtextContent\u001b[33m=\u001b[39mo\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m k})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(info\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(c)\u001b[33m,\u001b[39m\u001b[32m'se corta desde el carácter'\u001b[39m\u001b[33m,\u001b[39mlim)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m`cp1043-${n}-${info.project.name}`\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tarjeta(w)\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m`cp1043-tarjeta-${n}-${info.project.name}`\u001b[39m)})\u001b[33m;\u001b[39mexpect(c\u001b[33m.\u001b[39mcortado\u001b[33m,\u001b[39m\u001b[32m'el texto no debe quedar cortado'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)})\n \u001b[90m 17 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Foto del enchufe roto'\u001b[39m)\u001b[33m,\u001b[39m{plantilla\u001b[33m:\u001b[39m\u001b[32m'decision_scenario'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1047-1-marcado'\u001b[39m)})\u001b[33m;\u001b[39mguion({espacios\u001b[33m:\u001b[39m[{id\u001b[33m:\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mdescripcion\u001b[33m:\u001b[39m\u001b[32m'Foto de una escalera sin barandas'\u001b[39m}]})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m fila(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m=>\u001b[39md\u001b[33m.\u001b[39maccept())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Situación o tema para generar'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'Escalera sin barandas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m g\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForResponse(r\u001b[33m=>\u001b[39mr\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'generar-escenario'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Generar escenario con IA'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m g)\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Foto de una escalera sin barandas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1047-2-regenerado'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pendiente'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Tablero eléctrico'\u001b[39m)\u001b[33m,\u001b[39m{autor\u001b[33m:\u001b[39m\u001b[32m'admin'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m publicar(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1048-publicado'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'body'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'avisa que falta publicar:'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/borrador|volver a publicar|publica(r)? (el juego|los cambios)|sin publicar/i\u001b[39m\u001b[33m.\u001b[39mtest(t))})\n \u001b[90m 20 |\u001b[39m test(\u001b[32m'CP-1050 doble clic manda una sola petición y se ve «Guardando…»'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'A'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/solo-texto'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m r\u001b[33m=>\u001b[39m{n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(s\u001b[33m=>\u001b[39msetTimeout(s\u001b[33m,\u001b[39m\u001b[35m900\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mcontinue()})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mdblclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardando…'\u001b[39m}))\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39mexpect(n)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)})\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-1050 juego en revisión: mensaje claro junto al espacio y sigue Pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'A'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39mpide(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/capacitaciones/${x.c}/capsulas/${x.p}/juego/${x.rev}/enviar`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(f)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Devuélvela a borrador'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pendiente'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1050-error-revision'\u001b[39m)})})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                        "column": 1070,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByText('Pendiente')\nExpected: visible\nTimeout: 8000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByText('Pendiente') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByText('Pendiente')\u001b[22m\n\n\n  16 | for(const [n,d] of [['ia-207',IA],['maximo-300',LARGA]])for(const m of ['','@movil'])test(`CP-1043 DEF-232 el trabajador lee la descripción completa: ${n} ${m}`,async({browser},info)=>{const e=await empresa(['admin','trab']),x=await curso(e,E(d),{autor:'admin'});await texto(e.K.admin,x,'foto-1');await publicar(e,x);const w=await trabajador(browser,info,e,x),c=await corte(tarjeta(w));const lim=await tarjeta(w).locator('p').evaluate(p=>{const o=p.textContent;let k=0;for(let i=60;i<=o.length;i++){p.textContent=o.slice(0,i);if(p.scrollHeight>p.clientHeight+1){k=i;break}}p.textContent=o;return k});console.log(info.project.name,n,JSON.stringify(c),'se corta desde el carácter',lim);await w.waitForTimeout(300);await w.screenshot({path:ev(`cp1043-${n}-${info.project.name}`)});await tarjeta(w).screenshot({path:ev(`cp1043-tarjeta-${n}-${info.project.name}`)});expect(c.cortado,'el texto no debe quedar cortado').toBe(false)})\n  17 |\n> 18 | test('CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('Foto del enchufe roto'),{plantilla:'decision_scenario'});await entrar(page,e,'sup');await abrir(page,'sup',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.screenshot({path:ev('cp1047-1-marcado')});guion({espacios:[{id:'foto-1',descripcion:'Foto de una escalera sin barandas'}]});await fila(page).getByRole('link').click();page.on('dialog',d=>d.accept());await page.getByLabel('Situación o tema para generar').fill('Escalera sin barandas');const g=page.waitForResponse(r=>r.url().includes('generar-escenario'));await page.getByRole('button',{name:'Generar escenario con IA'}).click();expect((await g).status()).toBe(201);await abrir(page,'sup',x);await expect(fila(page)).toContainText('Foto de una escalera sin barandas');await page.waitForTimeout(300);await page.screenshot({path:ev('cp1047-2-regenerado')});await expect(fila(page).getByText('Pendiente')).toBeVisible()})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^\n  19 | test('CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)',async({page})=>{const e=await empresa(['admin','trab']),x=await curso(e,E('Tablero eléctrico'),{autor:'admin'});await publicar(e,x);await entrar(page,e,'admin');await abrir(page,'admin',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.waitForTimeout(1000);await page.screenshot({path:ev('cp1048-publicado'),fullPage:true});const t=(await page.locator('body').innerText()).replace(/\\s+/g,' ');console.log('avisa que falta publicar:',/borrador|volver a publicar|publica(r)? (el juego|los cambios)|sin publicar/i.test(t))})\n  20 | test('CP-1050 doble clic manda una sola petición y se ve «Guardando…»',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('A'));await entrar(page,e,'sup');let n=0;await page.route('**/solo-texto',async r=>{n++;await new Promise(s=>setTimeout(s,900));await r.continue()});await abrir(page,'sup',x);await boton(fila(page)).dblclick();await expect(fila(page).getByRole('button',{name:'Guardando…'})).toBeDisabled();await expect(fila(page).getByText('Completado')).toBeVisible();expect(n).toBe(1)})\n  21 | test('CP-1050 juego en revisión: mensaje claro junto al espacio y sigue Pendiente',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('A'));await entrar(page,e,'sup');await abrir(page,'sup',x);const f=fila(page);await q.pide(e.K.sup,'POST',`/capacitaciones/${x.c}/capsulas/${x.p}/juego/${x.rev}/enviar`);await boton(f).click();await expect(f.getByRole('alert')).toContainText('Devuélvela a borrador');await expect(f.getByText('Pendiente')).toBeVisible();await page.screenshot({path:ev('cp1050-error-revision')})})\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:18:1070"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:18.656Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1047-DEF-233-re-47587--nuevo-debe-salir-Pendiente-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1047-DEF-233-re-47587--nuevo-debe-salir-Pendiente-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                    "column": 1070,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-482982d8115aadb9c7d7",
+          "file": "hu34_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9132,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "avisa que falta publicar: \u001b[33mfalse\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:28.935Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-fc3df505dd297798de26",
+          "file": "hu34_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-1050 doble clic manda una sola petición y se ve «Guardando…»",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4694,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:26.450Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-abddb833d86f26530854",
+          "file": "hu34_ui.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "CP-1050 juego en revisión: mensaje claro junto al espacio y sigue Pendiente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 7064,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:29.536Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-d7ca673e45d4f09b8e6b",
+          "file": "hu34_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-1050 DEF-234 sin conexión: el mensaje debe estar en español",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 15225,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByRole('alert')\nExpected pattern: not \u001b[32m/failed|fetch|error 5/i\u001b[39m\nReceived string: \u001b[31m\"\u001b[7mFailed\u001b[27m to fetch\"\u001b[39m\nTimeout: 8000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByRole('alert') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByRole('alert')\u001b[22m\n\u001b[2m    19 × locator resolved to <p role=\"alert\" class=\"rounded-ds-control border border-ds-danger/20 bg-ds-danger-bg px-3 py-2.5 text-[13px] text-ds-danger\">Failed to fetch</p>\u001b[22m\n\u001b[2m       - unexpected value \"Failed to fetch\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByRole('alert')\nExpected pattern: not \u001b[32m/failed|fetch|error 5/i\u001b[39m\nReceived string: \u001b[31m\"\u001b[7mFailed\u001b[27m to fetch\"\u001b[39m\nTimeout: 8000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByRole('alert') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByRole('alert')\u001b[22m\n\u001b[2m    19 × locator resolved to <p role=\"alert\" class=\"rounded-ds-control border border-ds-danger/20 bg-ds-danger-bg px-3 py-2.5 text-[13px] text-ds-danger\">Failed to fetch</p>\u001b[22m\n\u001b[2m       - unexpected value \"Failed to fetch\"\u001b[22m\n\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:22:470",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                      "column": 470,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m test(\u001b[32m'CP-1050 doble clic manda una sola petición y se ve «Guardando…»'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'A'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/solo-texto'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m r\u001b[33m=>\u001b[39m{n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(s\u001b[33m=>\u001b[39msetTimeout(s\u001b[33m,\u001b[39m\u001b[35m900\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mcontinue()})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mdblclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardando…'\u001b[39m}))\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39mexpect(n)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)})\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-1050 juego en revisión: mensaje claro junto al espacio y sigue Pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'A'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39mpide(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/capacitaciones/${x.c}/capsulas/${x.p}/juego/${x.rev}/enviar`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(f)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Devuélvela a borrador'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pendiente'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1050-error-revision'\u001b[39m)})})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-1050 DEF-234 sin conexión: el mensaje debe estar en español'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'A'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/solo-texto'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m=>\u001b[39mr\u001b[33m.\u001b[39mabort())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(f)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'sin red:'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1050-error-red'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContainText(\u001b[35m/failed|fetch|error 5/i\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-1050 con teclado: se llega con Tab, Enter marca y el foco no se pierde'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'A'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'B'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39mboton(fila(page))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m fila(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m})\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Tab'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(b)\u001b[33m.\u001b[39mtoBeFocused()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1050-foco'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39m({foco\u001b[33m:\u001b[39mdocument\u001b[33m.\u001b[39mactiveElement\u001b[33m.\u001b[39mtagName\u001b[33m+\u001b[39m\u001b[32m' '\u001b[39m\u001b[33m+\u001b[39m(document\u001b[33m.\u001b[39mactiveElement\u001b[33m.\u001b[39mtextContent\u001b[33m||\u001b[39m\u001b[32m''\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m40\u001b[39m)\u001b[33m,\u001b[39mvivo\u001b[33m:\u001b[39m[\u001b[33m...\u001b[39mdocument\u001b[33m.\u001b[39mquerySelectorAll(\u001b[32m'[role=status],[aria-live]'\u001b[39m)]\u001b[33m.\u001b[39mmap(n\u001b[33m=>\u001b[39mn\u001b[33m.\u001b[39mtextContent\u001b[33m.\u001b[39mtrim())\u001b[33m.\u001b[39mfilter(\u001b[33mBoolean\u001b[39m)}))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Tab'\u001b[39m)\u001b[33m;\u001b[39ma\u001b[33m.\u001b[39msiguiente\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mactiveElement\u001b[33m.\u001b[39mtextContent\u001b[33m.\u001b[39mtrim()\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m40\u001b[39m))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'después de marcar:'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(a))})\n \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-1050 celular 375: sin desborde y botones cómodos @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[33mLARGA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Guantes'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m,\u001b[39mh\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m boton(f)\u001b[33m.\u001b[39mevaluate(b\u001b[33m=>\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(b\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mheight))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1050-celular-antes'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(f)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m-\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tarjeta(f)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1050-celular-despues'\u001b[39m)})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'desborde'\u001b[39m\u001b[33m,\u001b[39mm\u001b[33m,\u001b[39m\u001b[32m'alto botón'\u001b[39m\u001b[33m,\u001b[39mh\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m corte(tarjeta(f))))\u001b[33m;\u001b[39mexpect(m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39mexpect(h)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m40\u001b[39m)})\n \u001b[90m 25 |\u001b[39m test(\u001b[32m'CP-1046 «Solo texto» sobre un espacio con foto: la foto se recupera desde el banco'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Tablero eléctrico'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m subir(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mx\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39mx\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m foto(\u001b[32m'MI FOTO'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m,\u001b[39mim\u001b[33m=\u001b[39mf\u001b[33m.\u001b[39mlocator(\u001b[32m'img[src*=\"imagenes-banco\"]'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(im)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1046-1-con-foto'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m nativo\u001b[33m=\u001b[39m\u001b[32m''\u001b[39m\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m=>\u001b[39m{nativo\u001b[33m=\u001b[39md\u001b[33m.\u001b[39mmessage()\u001b[33m;\u001b[39md\u001b[33m.\u001b[39maccept()})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(f)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1046-2-tras-un-clic'\u001b[39m)})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'pide confirmación:'\u001b[39m\u001b[33m,\u001b[39m\u001b[33m!\u001b[39m\u001b[33m!\u001b[39mnativo\u001b[33m||\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m.\u001b[39mcount()\u001b[33m>\u001b[39m\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Usar esta imagen'\u001b[39m})\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(im)\u001b[33m.\u001b[39mtoBeVisible()})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                        "column": 470,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByRole('alert')\nExpected pattern: not \u001b[32m/failed|fetch|error 5/i\u001b[39m\nReceived string: \u001b[31m\"\u001b[7mFailed\u001b[27m to fetch\"\u001b[39m\nTimeout: 8000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByRole('alert') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for locator('section[aria-labelledby=\"imagenes-juegos\"]>ul>li').first().getByRole('alert')\u001b[22m\n\u001b[2m    19 × locator resolved to <p role=\"alert\" class=\"rounded-ds-control border border-ds-danger/20 bg-ds-danger-bg px-3 py-2.5 text-[13px] text-ds-danger\">Failed to fetch</p>\u001b[22m\n\u001b[2m       - unexpected value \"Failed to fetch\"\u001b[22m\n\n\n  20 | test('CP-1050 doble clic manda una sola petición y se ve «Guardando…»',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('A'));await entrar(page,e,'sup');let n=0;await page.route('**/solo-texto',async r=>{n++;await new Promise(s=>setTimeout(s,900));await r.continue()});await abrir(page,'sup',x);await boton(fila(page)).dblclick();await expect(fila(page).getByRole('button',{name:'Guardando…'})).toBeDisabled();await expect(fila(page).getByText('Completado')).toBeVisible();expect(n).toBe(1)})\n  21 | test('CP-1050 juego en revisión: mensaje claro junto al espacio y sigue Pendiente',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('A'));await entrar(page,e,'sup');await abrir(page,'sup',x);const f=fila(page);await q.pide(e.K.sup,'POST',`/capacitaciones/${x.c}/capsulas/${x.p}/juego/${x.rev}/enviar`);await boton(f).click();await expect(f.getByRole('alert')).toContainText('Devuélvela a borrador');await expect(f.getByText('Pendiente')).toBeVisible();await page.screenshot({path:ev('cp1050-error-revision')})})\n> 22 | test('CP-1050 DEF-234 sin conexión: el mensaje debe estar en español',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('A'));await entrar(page,e,'sup');await abrir(page,'sup',x);const f=fila(page);await page.route('**/solo-texto',r=>r.abort());await boton(f).click();await page.waitForTimeout(500);console.log('sin red:',await f.getByRole('alert').innerText());await page.screenshot({path:ev('cp1050-error-red')});await expect(f.getByRole('alert')).not.toContainText(/failed|fetch|error 5/i)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n  23 | test('CP-1050 con teclado: se llega con Tab, Enter marca y el foco no se pierde',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('A','B'));await entrar(page,e,'sup');await abrir(page,'sup',x);const b=boton(fila(page));await fila(page).getByRole('button',{name:'Elegir del banco'}).focus();await page.keyboard.press('Tab');await expect(b).toBeFocused();await page.screenshot({path:ev('cp1050-foco')});await page.keyboard.press('Enter');await expect(fila(page).getByText('Completado')).toBeVisible();await page.waitForTimeout(300);const a=await page.evaluate(()=>({foco:document.activeElement.tagName+' '+(document.activeElement.textContent||'').slice(0,40),vivo:[...document.querySelectorAll('[role=status],[aria-live]')].map(n=>n.textContent.trim()).filter(Boolean)}));await page.keyboard.press('Tab');a.siguiente=await page.evaluate(()=>document.activeElement.textContent.trim().slice(0,40));console.log('después de marcar:',JSON.stringify(a))})\n  24 | test('CP-1050 celular 375: sin desborde y botones cómodos @movil',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E(LARGA,'Guantes'));await entrar(page,e,'sup');await abrir(page,'sup',x);const f=fila(page),h=await boton(f).evaluate(b=>Math.round(b.getBoundingClientRect().height));await f.scrollIntoViewIfNeeded();await page.screenshot({path:ev('cp1050-celular-antes')});await boton(f).click();await expect(tarjeta(f)).toBeVisible();const m=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);await tarjeta(f).scrollIntoViewIfNeeded();await page.screenshot({path:ev('cp1050-celular-despues')});console.log('desborde',m,'alto botón',h,JSON.stringify(await corte(tarjeta(f))));expect(m).toBe(0);expect(h).toBeGreaterThanOrEqual(40)})\n  25 | test('CP-1046 «Solo texto» sobre un espacio con foto: la foto se recupera desde el banco',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('Tablero eléctrico'));await subir(e.K.sup,x.c,x.p,'foto-1',await foto('MI FOTO'));await entrar(page,e,'sup');await abrir(page,'sup',x);const f=fila(page),im=f.locator('img[src*=\"imagenes-banco\"]');await expect(im).toBeVisible();await page.screenshot({path:ev('cp1046-1-con-foto')});let nativo='';page.on('dialog',d=>{nativo=d.message();d.accept()});await boton(f).click();await expect(tarjeta(f)).toBeVisible();await page.screenshot({path:ev('cp1046-2-tras-un-clic')});console.log('pide confirmación:',!!nativo||await page.getByRole('dialog').count()>0);await f.getByRole('button',{name:'Elegir del banco'}).click();await f.getByRole('button',{name:'Usar esta imagen'}).first().click();await expect(tarjeta(f)).toHaveCount(0);await expect(im).toBeVisible()})\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:22:470"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "sin red: Failed to fetch\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:31.159Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1050-DEF-234-si-8ef7c-nsaje-debe-estar-en-español-laptop\\test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1050-DEF-234-si-8ef7c-nsaje-debe-estar-en-español-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1050-DEF-234-si-8ef7c-nsaje-debe-estar-en-español-laptop\\test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1050-DEF-234-si-8ef7c-nsaje-debe-estar-en-español-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                    "column": 470,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-f5c6f6eb09a4258e7017",
+          "file": "hu34_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-1050 con teclado: se llega con Tab, Enter marca y el foco no se pierde",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5175,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "después de marcar: {\"foco\":\"BODY \\n    Saltar al contenidoApolloEquipoInic\",\"vivo\":[],\"siguiente\":\"Juego de seguridad\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:45.991Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-c873d67de741db2218c2",
+          "file": "hu34_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-1046 «Solo texto» sobre un espacio con foto: la foto se recupera desde el banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 3984,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pide confirmación: \u001b[33mfalse\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:38.819Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-bd146b8181332602222e",
+          "file": "hu34_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-1043 DEF-232 el trabajador lee la descripción completa: ia-207 @movil",
+          "ok": false,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 8744,
+                  "error": {
+                    "message": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:16:914",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                      "column": 914,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m test(\u001b[32m'CP-1041 publicar sin foto: marcar, enviar a revisión y publicar en pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mbrowser}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Casco de seguridad'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m asignarTrab(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/supervisor/capacitaciones/${x.c}/revision`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/enviar a revisión/i\u001b[39m})\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mcount())\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/enviar/i\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'select estado from capacitaciones where id=$1'\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m.\u001b[39mc]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m'IN_REVIEW'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL\u001b[33m:\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39muse\u001b[33m.\u001b[39mbaseURL\u001b[33m,\u001b[39mviewport\u001b[33m:\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39muse\u001b[33m.\u001b[39mviewport})\u001b[33m,\u001b[39ma\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mnewPage()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(a\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${x.c}/revision`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Aprobar y publicar'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39ma\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mcount())\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/publicar/i\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'select estado from capacitaciones where id=$1'\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m.\u001b[39mc]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m'PUBLISHED'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m trabajador(browser\u001b[33m,\u001b[39minfo\u001b[33m,\u001b[39me\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(w))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Casco de seguridad'\u001b[39m)})\n \u001b[90m 15 |\u001b[39m test(\u001b[32m'CP-1042 revertir subiendo una imagen y eligiendo del banco'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[[\u001b[32m'Casco de seguridad'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CASCO'\u001b[39m]])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Tablero eléctrico'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Casco de seguridad'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-2'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m,\u001b[39mg\u001b[33m=\u001b[39mfila(page\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({name\u001b[33m:\u001b[39m\u001b[32m'tablero.jpg'\u001b[39m\u001b[33m,\u001b[39mmimeType\u001b[33m:\u001b[39m\u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39mbuffer\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m foto(\u001b[32m'TABLERO'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mlocator(\u001b[32m'img[src*=\"imagenes-banco\"]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(boton(f))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Usar esta imagen'\u001b[39m})\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(g))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m h \u001b[36mof\u001b[39m [f\u001b[33m,\u001b[39mg]){\u001b[36mawait\u001b[39m expect(h\u001b[33m.\u001b[39mlocator(\u001b[32m'img'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(h\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()}\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1042-revertido'\u001b[39m)})})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [n\u001b[33m,\u001b[39md] \u001b[36mof\u001b[39m [[\u001b[32m'ia-207'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mIA\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'maximo-300'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mLARGA\u001b[39m]])\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'@movil'\u001b[39m])test(\u001b[32m`CP-1043 DEF-232 el trabajador lee la descripción completa: ${n} ${m}`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({browser}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(d)\u001b[33m,\u001b[39m{autor\u001b[33m:\u001b[39m\u001b[32m'admin'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39madmin\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m publicar(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m trabajador(browser\u001b[33m,\u001b[39minfo\u001b[33m,\u001b[39me\u001b[33m,\u001b[39mx)\u001b[33m,\u001b[39mc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m corte(tarjeta(w))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m lim\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m tarjeta(w)\u001b[33m.\u001b[39mlocator(\u001b[32m'p'\u001b[39m)\u001b[33m.\u001b[39mevaluate(p\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m o\u001b[33m=\u001b[39mp\u001b[33m.\u001b[39mtextContent\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m k\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m60\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<=\u001b[39mo\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){p\u001b[33m.\u001b[39mtextContent\u001b[33m=\u001b[39mo\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mi)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(p\u001b[33m.\u001b[39mscrollHeight\u001b[33m>\u001b[39mp\u001b[33m.\u001b[39mclientHeight\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m){k\u001b[33m=\u001b[39mi\u001b[33m;\u001b[39m\u001b[36mbreak\u001b[39m}}p\u001b[33m.\u001b[39mtextContent\u001b[33m=\u001b[39mo\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m k})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(info\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(c)\u001b[33m,\u001b[39m\u001b[32m'se corta desde el carácter'\u001b[39m\u001b[33m,\u001b[39mlim)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m`cp1043-${n}-${info.project.name}`\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tarjeta(w)\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m`cp1043-tarjeta-${n}-${info.project.name}`\u001b[39m)})\u001b[33m;\u001b[39mexpect(c\u001b[33m.\u001b[39mcortado\u001b[33m,\u001b[39m\u001b[32m'el texto no debe quedar cortado'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m\n \u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Foto del enchufe roto'\u001b[39m)\u001b[33m,\u001b[39m{plantilla\u001b[33m:\u001b[39m\u001b[32m'decision_scenario'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1047-1-marcado'\u001b[39m)})\u001b[33m;\u001b[39mguion({espacios\u001b[33m:\u001b[39m[{id\u001b[33m:\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mdescripcion\u001b[33m:\u001b[39m\u001b[32m'Foto de una escalera sin barandas'\u001b[39m}]})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m fila(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m=>\u001b[39md\u001b[33m.\u001b[39maccept())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Situación o tema para generar'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'Escalera sin barandas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m g\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForResponse(r\u001b[33m=>\u001b[39mr\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'generar-escenario'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Generar escenario con IA'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m g)\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Foto de una escalera sin barandas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1047-2-regenerado'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pendiente'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Tablero eléctrico'\u001b[39m)\u001b[33m,\u001b[39m{autor\u001b[33m:\u001b[39m\u001b[32m'admin'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m publicar(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1048-publicado'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'body'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'avisa que falta publicar:'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/borrador|volver a publicar|publica(r)? (el juego|los cambios)|sin publicar/i\u001b[39m\u001b[33m.\u001b[39mtest(t))})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                        "column": 914,
+                        "line": 16
+                      },
+                      "message": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  14 | test('CP-1041 publicar sin foto: marcar, enviar a revisión y publicar en pantalla',async({page,browser},info)=>{const e=await empresa(['admin','sup','trab']),x=await curso(e,E('Casco de seguridad'));await asignarTrab(e,x);await entrar(page,e,'sup');await abrir(page,'sup',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.goto(`/supervisor/capacitaciones/${x.c}/revision`);await page.getByRole('button',{name:/enviar a revisión/i}).first().click();const d=page.getByRole('dialog');if(await d.count())await d.getByRole('button',{name:/enviar/i}).click();await expect.poll(async()=>(await q.sql('select estado from capacitaciones where id=$1',[x.c]))[0].estado).toBe('IN_REVIEW');const c=await browser.newContext({baseURL:info.project.use.baseURL,viewport:info.project.use.viewport}),a=await c.newPage();await entrar(a,e,'admin');await a.goto(`/admin/capacitaciones/${x.c}/revision`);await a.getByRole('button',{name:'Aprobar y publicar'}).click();await a.waitForTimeout(500);const m=a.getByRole('dialog');if(await m.count())await m.getByRole('button',{name:/publicar/i}).click();await expect.poll(async()=>(await q.sql('select estado from capacitaciones where id=$1',[x.c]))[0].estado).toBe('PUBLISHED');const w=await trabajador(browser,info,e,x);await expect(tarjeta(w)).toContainText('Casco de seguridad')})\n  15 | test('CP-1042 revertir subiendo una imagen y eligiendo del banco',async({page})=>{const e=await empresa(['sup']);await llenar(e,[['Casco de seguridad','CASCO']]);const x=await curso(e,E('Tablero eléctrico','Casco de seguridad'));await texto(e.K.sup,x,'foto-1');await texto(e.K.sup,x,'foto-2');await entrar(page,e,'sup');await abrir(page,'sup',x);const f=fila(page),g=fila(page,1);await expect(tarjeta(f)).toBeVisible();await f.locator('input[type=file]').setInputFiles({name:'tablero.jpg',mimeType:'image/jpeg',buffer:await foto('TABLERO')});await f.getByRole('button',{name:'Guardar imagen'}).click();await expect(tarjeta(f)).toHaveCount(0);await expect(f.locator('img[src*=\"imagenes-banco\"]')).toBeVisible();await expect(boton(f)).toBeVisible();await g.getByRole('button',{name:'Elegir del banco'}).click();await g.getByRole('button',{name:'Usar esta imagen'}).first().click();await expect(tarjeta(g)).toHaveCount(0);await page.reload();for(const h of [f,g]){await expect(h.locator('img')).toBeVisible();await expect(h.getByText('Completado')).toBeVisible()}await page.screenshot({path:ev('cp1042-revertido')})})\n> 16 | for(const [n,d] of [['ia-207',IA],['maximo-300',LARGA]])for(const m of ['','@movil'])test(`CP-1043 DEF-232 el trabajador lee la descripción completa: ${n} ${m}`,async({browser},info)=>{const e=await empresa(['admin','trab']),x=await curso(e,E(d),{autor:'admin'});await texto(e.K.admin,x,'foto-1');await publicar(e,x);const w=await trabajador(browser,info,e,x),c=await corte(tarjeta(w));const lim=await tarjeta(w).locator('p').evaluate(p=>{const o=p.textContent;let k=0;for(let i=60;i<=o.length;i++){p.textContent=o.slice(0,i);if(p.scrollHeight>p.clientHeight+1){k=i;break}}p.textContent=o;return k});console.log(info.project.name,n,JSON.stringify(c),'se corta desde el carácter',lim);await w.waitForTimeout(300);await w.screenshot({path:ev(`cp1043-${n}-${info.project.name}`)});await tarjeta(w).screenshot({path:ev(`cp1043-tarjeta-${n}-${info.project.name}`)});expect(c.cortado,'el texto no debe quedar cortado').toBe(false)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^\n  17 |\n  18 | test('CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('Foto del enchufe roto'),{plantilla:'decision_scenario'});await entrar(page,e,'sup');await abrir(page,'sup',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.screenshot({path:ev('cp1047-1-marcado')});guion({espacios:[{id:'foto-1',descripcion:'Foto de una escalera sin barandas'}]});await fila(page).getByRole('link').click();page.on('dialog',d=>d.accept());await page.getByLabel('Situación o tema para generar').fill('Escalera sin barandas');const g=page.waitForResponse(r=>r.url().includes('generar-escenario'));await page.getByRole('button',{name:'Generar escenario con IA'}).click();expect((await g).status()).toBe(201);await abrir(page,'sup',x);await expect(fila(page)).toContainText('Foto de una escalera sin barandas');await page.waitForTimeout(300);await page.screenshot({path:ev('cp1047-2-regenerado')});await expect(fila(page).getByText('Pendiente')).toBeVisible()})\n  19 | test('CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)',async({page})=>{const e=await empresa(['admin','trab']),x=await curso(e,E('Tablero eléctrico'),{autor:'admin'});await publicar(e,x);await entrar(page,e,'admin');await abrir(page,'admin',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.waitForTimeout(1000);await page.screenshot({path:ev('cp1048-publicado'),fullPage:true});const t=(await page.locator('body').innerText()).replace(/\\s+/g,' ');console.log('avisa que falta publicar:',/borrador|volver a publicar|publica(r)? (el juego|los cambios)|sin publicar/i.test(t))})\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:16:914"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "celular375 ia-207 {\"visible\":3,\"necesita\":5,\"cortado\":true,\"ancho\":259,\"letra\":\"12px\",\"caracteres\":208,\"titulo\":null} se corta desde el carácter \u001b[33m133\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:47.893Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1043-DEF-232-el-c54b6-pción-completa-ia-207-movil-celular375\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1043-DEF-232-el-c54b6-pción-completa-ia-207-movil-celular375\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                    "column": 914,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-0c7c49eeddcaecf304b3",
+          "file": "hu34_ui.spec.cjs",
+          "line": 16,
+          "column": 86
+        },
+        {
+          "title": "CP-1043 DEF-232 el trabajador lee la descripción completa: maximo-300 @movil",
+          "ok": false,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 8254,
+                  "error": {
+                    "message": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:16:914",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                      "column": 914,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m test(\u001b[32m'CP-1041 publicar sin foto: marcar, enviar a revisión y publicar en pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mbrowser}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Casco de seguridad'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m asignarTrab(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/supervisor/capacitaciones/${x.c}/revision`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/enviar a revisión/i\u001b[39m})\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mcount())\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/enviar/i\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'select estado from capacitaciones where id=$1'\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m.\u001b[39mc]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m'IN_REVIEW'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL\u001b[33m:\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39muse\u001b[33m.\u001b[39mbaseURL\u001b[33m,\u001b[39mviewport\u001b[33m:\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39muse\u001b[33m.\u001b[39mviewport})\u001b[33m,\u001b[39ma\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mnewPage()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(a\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${x.c}/revision`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Aprobar y publicar'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39ma\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mcount())\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/publicar/i\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'select estado from capacitaciones where id=$1'\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m.\u001b[39mc]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m'PUBLISHED'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m trabajador(browser\u001b[33m,\u001b[39minfo\u001b[33m,\u001b[39me\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(w))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Casco de seguridad'\u001b[39m)})\n \u001b[90m 15 |\u001b[39m test(\u001b[32m'CP-1042 revertir subiendo una imagen y eligiendo del banco'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39m[[\u001b[32m'Casco de seguridad'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CASCO'\u001b[39m]])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Tablero eléctrico'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Casco de seguridad'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39msup\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-2'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m,\u001b[39mg\u001b[33m=\u001b[39mfila(page\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({name\u001b[33m:\u001b[39m\u001b[32m'tablero.jpg'\u001b[39m\u001b[33m,\u001b[39mmimeType\u001b[33m:\u001b[39m\u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39mbuffer\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m foto(\u001b[32m'TABLERO'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(f))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mlocator(\u001b[32m'img[src*=\"imagenes-banco\"]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(boton(f))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Usar esta imagen'\u001b[39m})\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(tarjeta(g))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m h \u001b[36mof\u001b[39m [f\u001b[33m,\u001b[39mg]){\u001b[36mawait\u001b[39m expect(h\u001b[33m.\u001b[39mlocator(\u001b[32m'img'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(h\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()}\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1042-revertido'\u001b[39m)})})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [n\u001b[33m,\u001b[39md] \u001b[36mof\u001b[39m [[\u001b[32m'ia-207'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mIA\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'maximo-300'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mLARGA\u001b[39m]])\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'@movil'\u001b[39m])test(\u001b[32m`CP-1043 DEF-232 el trabajador lee la descripción completa: ${n} ${m}`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({browser}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(d)\u001b[33m,\u001b[39m{autor\u001b[33m:\u001b[39m\u001b[32m'admin'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m texto(e\u001b[33m.\u001b[39m\u001b[33mK\u001b[39m\u001b[33m.\u001b[39madmin\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m publicar(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m trabajador(browser\u001b[33m,\u001b[39minfo\u001b[33m,\u001b[39me\u001b[33m,\u001b[39mx)\u001b[33m,\u001b[39mc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m corte(tarjeta(w))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m lim\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m tarjeta(w)\u001b[33m.\u001b[39mlocator(\u001b[32m'p'\u001b[39m)\u001b[33m.\u001b[39mevaluate(p\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m o\u001b[33m=\u001b[39mp\u001b[33m.\u001b[39mtextContent\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m k\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m60\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<=\u001b[39mo\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){p\u001b[33m.\u001b[39mtextContent\u001b[33m=\u001b[39mo\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mi)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(p\u001b[33m.\u001b[39mscrollHeight\u001b[33m>\u001b[39mp\u001b[33m.\u001b[39mclientHeight\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m){k\u001b[33m=\u001b[39mi\u001b[33m;\u001b[39m\u001b[36mbreak\u001b[39m}}p\u001b[33m.\u001b[39mtextContent\u001b[33m=\u001b[39mo\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m k})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(info\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(c)\u001b[33m,\u001b[39m\u001b[32m'se corta desde el carácter'\u001b[39m\u001b[33m,\u001b[39mlim)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m`cp1043-${n}-${info.project.name}`\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tarjeta(w)\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m`cp1043-tarjeta-${n}-${info.project.name}`\u001b[39m)})\u001b[33m;\u001b[39mexpect(c\u001b[33m.\u001b[39mcortado\u001b[33m,\u001b[39m\u001b[32m'el texto no debe quedar cortado'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m\n \u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Foto del enchufe roto'\u001b[39m)\u001b[33m,\u001b[39m{plantilla\u001b[33m:\u001b[39m\u001b[32m'decision_scenario'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1047-1-marcado'\u001b[39m)})\u001b[33m;\u001b[39mguion({espacios\u001b[33m:\u001b[39m[{id\u001b[33m:\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mdescripcion\u001b[33m:\u001b[39m\u001b[32m'Foto de una escalera sin barandas'\u001b[39m}]})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m fila(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m=>\u001b[39md\u001b[33m.\u001b[39maccept())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Situación o tema para generar'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'Escalera sin barandas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m g\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForResponse(r\u001b[33m=>\u001b[39mr\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'generar-escenario'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Generar escenario con IA'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m g)\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Foto de una escalera sin barandas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1047-2-regenerado'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pendiente'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m])\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(\u001b[32m'Tablero eléctrico'\u001b[39m)\u001b[33m,\u001b[39m{autor\u001b[33m:\u001b[39m\u001b[32m'admin'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m publicar(e\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m boton(fila(page))\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fila(page)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1048-publicado'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'body'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'avisa que falta publicar:'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/borrador|volver a publicar|publica(r)? (el juego|los cambios)|sin publicar/i\u001b[39m\u001b[33m.\u001b[39mtest(t))})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                        "column": 914,
+                        "line": 16
+                      },
+                      "message": "Error: el texto no debe quedar cortado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  14 | test('CP-1041 publicar sin foto: marcar, enviar a revisión y publicar en pantalla',async({page,browser},info)=>{const e=await empresa(['admin','sup','trab']),x=await curso(e,E('Casco de seguridad'));await asignarTrab(e,x);await entrar(page,e,'sup');await abrir(page,'sup',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.goto(`/supervisor/capacitaciones/${x.c}/revision`);await page.getByRole('button',{name:/enviar a revisión/i}).first().click();const d=page.getByRole('dialog');if(await d.count())await d.getByRole('button',{name:/enviar/i}).click();await expect.poll(async()=>(await q.sql('select estado from capacitaciones where id=$1',[x.c]))[0].estado).toBe('IN_REVIEW');const c=await browser.newContext({baseURL:info.project.use.baseURL,viewport:info.project.use.viewport}),a=await c.newPage();await entrar(a,e,'admin');await a.goto(`/admin/capacitaciones/${x.c}/revision`);await a.getByRole('button',{name:'Aprobar y publicar'}).click();await a.waitForTimeout(500);const m=a.getByRole('dialog');if(await m.count())await m.getByRole('button',{name:/publicar/i}).click();await expect.poll(async()=>(await q.sql('select estado from capacitaciones where id=$1',[x.c]))[0].estado).toBe('PUBLISHED');const w=await trabajador(browser,info,e,x);await expect(tarjeta(w)).toContainText('Casco de seguridad')})\n  15 | test('CP-1042 revertir subiendo una imagen y eligiendo del banco',async({page})=>{const e=await empresa(['sup']);await llenar(e,[['Casco de seguridad','CASCO']]);const x=await curso(e,E('Tablero eléctrico','Casco de seguridad'));await texto(e.K.sup,x,'foto-1');await texto(e.K.sup,x,'foto-2');await entrar(page,e,'sup');await abrir(page,'sup',x);const f=fila(page),g=fila(page,1);await expect(tarjeta(f)).toBeVisible();await f.locator('input[type=file]').setInputFiles({name:'tablero.jpg',mimeType:'image/jpeg',buffer:await foto('TABLERO')});await f.getByRole('button',{name:'Guardar imagen'}).click();await expect(tarjeta(f)).toHaveCount(0);await expect(f.locator('img[src*=\"imagenes-banco\"]')).toBeVisible();await expect(boton(f)).toBeVisible();await g.getByRole('button',{name:'Elegir del banco'}).click();await g.getByRole('button',{name:'Usar esta imagen'}).first().click();await expect(tarjeta(g)).toHaveCount(0);await page.reload();for(const h of [f,g]){await expect(h.locator('img')).toBeVisible();await expect(h.getByText('Completado')).toBeVisible()}await page.screenshot({path:ev('cp1042-revertido')})})\n> 16 | for(const [n,d] of [['ia-207',IA],['maximo-300',LARGA]])for(const m of ['','@movil'])test(`CP-1043 DEF-232 el trabajador lee la descripción completa: ${n} ${m}`,async({browser},info)=>{const e=await empresa(['admin','trab']),x=await curso(e,E(d),{autor:'admin'});await texto(e.K.admin,x,'foto-1');await publicar(e,x);const w=await trabajador(browser,info,e,x),c=await corte(tarjeta(w));const lim=await tarjeta(w).locator('p').evaluate(p=>{const o=p.textContent;let k=0;for(let i=60;i<=o.length;i++){p.textContent=o.slice(0,i);if(p.scrollHeight>p.clientHeight+1){k=i;break}}p.textContent=o;return k});console.log(info.project.name,n,JSON.stringify(c),'se corta desde el carácter',lim);await w.waitForTimeout(300);await w.screenshot({path:ev(`cp1043-${n}-${info.project.name}`)});await tarjeta(w).screenshot({path:ev(`cp1043-tarjeta-${n}-${info.project.name}`)});expect(c.cortado,'el texto no debe quedar cortado').toBe(false)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^\n  17 |\n  18 | test('CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente',async({page})=>{const e=await empresa(['sup']),x=await curso(e,E('Foto del enchufe roto'),{plantilla:'decision_scenario'});await entrar(page,e,'sup');await abrir(page,'sup',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.screenshot({path:ev('cp1047-1-marcado')});guion({espacios:[{id:'foto-1',descripcion:'Foto de una escalera sin barandas'}]});await fila(page).getByRole('link').click();page.on('dialog',d=>d.accept());await page.getByLabel('Situación o tema para generar').fill('Escalera sin barandas');const g=page.waitForResponse(r=>r.url().includes('generar-escenario'));await page.getByRole('button',{name:'Generar escenario con IA'}).click();expect((await g).status()).toBe(201);await abrir(page,'sup',x);await expect(fila(page)).toContainText('Foto de una escalera sin barandas');await page.waitForTimeout(300);await page.screenshot({path:ev('cp1047-2-regenerado')});await expect(fila(page).getByText('Pendiente')).toBeVisible()})\n  19 | test('CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)',async({page})=>{const e=await empresa(['admin','trab']),x=await curso(e,E('Tablero eléctrico'),{autor:'admin'});await publicar(e,x);await entrar(page,e,'admin');await abrir(page,'admin',x);await boton(fila(page)).click();await expect(fila(page).getByText('Completado')).toBeVisible();await page.waitForTimeout(1000);await page.screenshot({path:ev('cp1048-publicado'),fullPage:true});const t=(await page.locator('body').innerText()).replace(/\\s+/g,' ');console.log('avisa que falta publicar:',/borrador|volver a publicar|publica(r)? (el juego|los cambios)|sin publicar/i.test(t))})\n    at C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs:16:914"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "celular375 maximo-300 {\"visible\":3,\"necesita\":8,\"cortado\":true,\"ancho\":259,\"letra\":\"12px\",\"caracteres\":300,\"titulo\":null} se corta desde el carácter \u001b[33m131\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:49.990Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1043-DEF-232-el-e873a-n-completa-maximo-300-movil-celular375\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\pw\\hu34\\hu34_ui-CP-1043-DEF-232-el-e873a-n-completa-maximo-300-movil-celular375\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\hu34\\hu34_ui.spec.cjs",
+                    "column": 914,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-8c577a7aea8b46233209",
+          "file": "hu34_ui.spec.cjs",
+          "line": 16,
+          "column": 86
+        },
+        {
+          "title": "CP-1050 celular 375: sin desborde y botones cómodos @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5068,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "desborde \u001b[33m0\u001b[39m alto botón \u001b[33m44\u001b[39m {\"visible\":3,\"necesita\":9,\"cortado\":true,\"ancho\":223,\"letra\":\"12px\",\"caracteres\":300,\"titulo\":null}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:33:58.959Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-54a293eee516112cd970",
+          "file": "hu34_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-25T16:32:36.099Z",
+    "duration": 89007.833,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,6 @@
+$ node smoke.cjs   (dev 1dd323ef)
+web / 200 · API por la web 200
+login administrador, supervisor y trabajador: 200
+POST solo-texto 201 {"espacioId":"foto-1","juegoId":"bdec071b-a5aa-46d6-8caf-ece0a1c64b42","completada":true,"soloTexto":true}
+lista [["foto-1",true,true],["foto-2",false,null]]
+exit 0

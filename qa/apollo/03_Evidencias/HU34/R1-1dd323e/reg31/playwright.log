@@ -1,0 +1,181 @@
+
+Running 26 tests using 2 workers
+
+  ok  1 [laptop] › qa_hu31_ui.spec.cjs:13:93 › CP-962 sup sube cuadrada.png: pasa a Completado, se ve y sigue al recargar (11.7s)
+  ok  2 [laptop] › qa_hu31_ui.spec.cjs:13:93 › CP-962 admin sube horizontal.jpg: pasa a Completado, se ve y sigue al recargar (10.8s)
+  ok  4 [laptop] › qa_hu31_ui.spec.cjs:14:1 › CP-962 arrastrar y soltar el archivo (5.4s)
+  ok  3 [laptop] › qa_hu31_ui.spec.cjs:13:93 › CP-962 sup sube ancha.webp: pasa a Completado, se ve y sigue al recargar (7.2s)
+  ok  5 [laptop] › qa_hu31_ui.spec.cjs:15:1 › CP-964 y CP-965 mensajes en pantalla: formato, peso, dañada y 48 MP (7.0s)
+drag_drop_blocks {"previa":1,"trabajador":1,"texto":"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de "}
+  ok  6 [laptop] › qa_hu31_ui.spec.cjs:16:42 › CP-966 la foto se ve en el juego: drag_drop_blocks (15.3s)
+classify_blocks {"previa":1,"trabajador":1,"texto":"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de "}
+  ok  7 [laptop] › qa_hu31_ui.spec.cjs:16:42 › CP-966 la foto se ve en el juego: classify_blocks (15.0s)
+match_pairs {"previa":1,"trabajador":1,"texto":"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de "}
+  ok  8 [laptop] › qa_hu31_ui.spec.cjs:16:42 › CP-966 la foto se ve en el juego: match_pairs (15.2s)
+true_false {"previa":1,"trabajador":1,"texto":"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de "}
+  ok  9 [laptop] › qa_hu31_ui.spec.cjs:16:42 › CP-966 la foto se ve en el juego: true_false (14.5s)
+decision_scenario {"previa":1,"trabajador":1,"texto":"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de "}
+  ok 10 [laptop] › qa_hu31_ui.spec.cjs:16:42 › CP-966 la foto se ve en el juego: decision_scenario (12.6s)
+  ok 11 [laptop] › qa_hu31_ui.spec.cjs:19:1 › CP-967 editor abierto en otra pestaña: guardar no borra la foto (7.0s)
+  ok 12 [laptop] › qa_hu31_ui.spec.cjs:22:1 › CP-969 restablecer, elegir otra, cancelar y teclado (4.8s)
+[["PUBLISHED",true,"No puedes modificar el juego de una capacitación publicada. Pide al administrador que la devuelva a revisión."],["IN_REVIEW",true,"Devuelve la capacitación a borrador para modificar el juego."]]
+  ok 13 [laptop] › qa_hu31_ui.spec.cjs:23:1 › CP-975 supervisor con curso publicado y en revisión: rechaza con un mensaje claro (7.1s)
+  ok 14 [laptop] › qa_hu31_ui.spec.cjs:24:1 › CP-976 aviso de rostros, carga, doble clic y error del servidor (5.7s)
+  x  15 [laptop] › qa_hu31_ui.spec.cjs:28:1 › CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior (4.9s)
+pixel7 desborde 0 con nombre largo 0 sonda: solo la lista 0 lista y componente 0
+  ok 17 [pixel7] › qa_hu31_ui.spec.cjs:25:1 › CP-976 celular: la carga y el recorte caben en pantalla @movil (8.6s)
+pixel7 diferencia media visto/guardado (0-255) [ 2.53, 2.57 ]
+  ok 16 [pixel7] › qa_hu31_ui.spec.cjs:21:1 › CP-969 y CP-970 lo que se ve en el recorte es lo que se guarda @movil (13.3s)
+pixel7 desborde 0
+  ok 18 [pixel7] › qa_hu31_ui.spec.cjs:27:1 › CP-976 nombre de archivo de WhatsApp en celular @movil (4.2s)
+pixel7 desborde 0 tamaños [[320,240],[320,240],[320,240]]
+  ok 19 [pixel7] › qa_hu31_ui.spec.cjs:29:1 › CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil (5.7s)
+  x  20 [celular375] › qa_hu31_ui.spec.cjs:25:1 › CP-976 celular: la carga y el recorte caben en pantalla @movil (11ms)
+  x  21 [celular375] › qa_hu31_ui.spec.cjs:29:1 › CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil (7ms)
+  x  22 [celular375] › qa_hu31_ui.spec.cjs:27:1 › CP-976 nombre de archivo de WhatsApp en celular @movil (7ms)
+  x  23 [iphone15] › qa_hu31_ui.spec.cjs:21:1 › CP-969 y CP-970 lo que se ve en el recorte es lo que se guarda @movil (12ms)
+  x  24 [iphone15] › qa_hu31_ui.spec.cjs:25:1 › CP-976 celular: la carga y el recorte caben en pantalla @movil (9ms)
+  x  25 [iphone15] › qa_hu31_ui.spec.cjs:27:1 › CP-976 nombre de archivo de WhatsApp en celular @movil (5ms)
+  x  26 [iphone15] › qa_hu31_ui.spec.cjs:29:1 › CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil (5ms)
+
+
+  1) [laptop] › qa_hu31_ui.spec.cjs:28:1 › CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior 
+
+    Error: ENOENT: no such file or directory, stat 'E:\qa-apollo-hu34\reg\hu31\img\nueva.jpg'
+
+      26 |
+      27 | test('CP-976 nombre de archivo de WhatsApp en celular @movil',async({page},info)=>{const c=await entrar(page,'sup'),d=await datos(c);await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,{name:'WhatsApp Image 2026-12-23 at 10.15.30 AM.jpeg',mimeType:'image/jpeg',buffer:require('fs').readFileSync(img('horizontal.jpg'))});await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible();const m=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);await page.screenshot({path:ev('cp976-whatsapp-'+info.project.name)});console.log(info.project.name,'desborde',m);expect(m).toBe(0)})
+    > 28 | test('CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior',async({page,context})=>{const c=await entrar(page,'sup'),d=await datos(c);await q.subir(c,d.id,d.p,'foto-1','horizontal.jpg');await page.goto(`/supervisor/capacitaciones/${d.id}/capsulas/${d.p}/juego`);const paso=page.locator('main input[value="Paso 1"], main textarea').first();await expect(paso).toBeVisible();const p2=await context.newPage();await abrir(p2,'sup',d.id);const f=fila(p2);const src=()=>f.getByRole('img').first().getAttribute('src');await expect(f.getByText('Completado')).toBeVisible();const antes=await src();const r=p2.waitForResponse(x=>x.request().method()==='POST'&&x.url().includes('/imagenes-juegos/'));await elegir(f,'nueva.jpg');await f.getByRole('button',{name:'Guardar imagen'}).click();const nueva=(await (await r).json()).imagen.url;await p2.reload();await expect(f.getByText('Completado')).toBeVisible();await expect(f.getByRole('img').first()).toBeVisible();await p2.screenshot({path:ev('cp1009-1-foto-nueva')});await paso.fill('Paso editado');await page.getByRole('button',{name:'Guardar borrador'}).click();const aviso=page.getByRole('status').or(page.getByRole('alert')).first();await expect(aviso).toBeVisible();const texto=await aviso.innerText();await page.screenshot({path:ev('cp1009-2-editor')});await p2.reload();await cargada(f.getByRole('img').first());const fin=await src();await p2.screenshot({path:ev('cp1009-3-despues')});console.log(JSON.stringify({aviso:texto,queda:fin===nueva?'NUEVA':fin===antes?'ANTERIOR':fin}));expect(fin).toBe(nueva)})
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^
+      29 | test('CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil',async({page},info)=>{const a=await q.sesion('admin.a','qa-hu31-a'),F=[F1,F2,{id:'foto-3',descripcion:'Foto del probador de tensión en uso, con la descripción larga que suele escribir la IA para explicar qué debe verse en la imagen.'}],d=await datos(a,'admin.a',q.juego(F));for(const [e,x] of [['foto-1','horizontal.jpg'],['foto-2','vertical.jpg'],['foto-3','panoramica.jpg']])await q.subir(a,d.id,d.p,e,x);await q.sql(`update juegos_revisiones set estado='PUBLISHED',publicado_en=now(),publicado_por_id=$2 where capsula_id=$1`,[d.p,q.ids.U['admin.a']]);await q.sql(`update capacitaciones set estado='PUBLISHED' where id=$1`,[d.id]);await q.sql('insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) values($1,$2,$3)',[q.ids.A,d.id,q.ids.U['trab.a']]);await entrar(page,'trab');await page.goto(`/trabajador/capacitaciones/${d.id}/capsulas/${d.p}/juego`);const im=page.locator('img[src*="imagenes-banco"]');await expect(im).toHaveCount(3);for(let i=0;i<3;i++){await im.nth(i).scrollIntoViewIfNeeded();await cargada(im.nth(i))}const m=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);const t=await im.evaluateAll(x=>x.map(e=>{const r=e.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height)]}));await page.screenshot({path:ev('cp1012-'+info.project.name),fullPage:true});console.log(info.project.name,'desborde',m,'tamaños',JSON.stringify(t));expect(m).toBe(0);expect(new Set(t.map(String)).size).toBe(1)})
+      30 |
+        at E:\qa-apollo-hu34\reg\hu31\qa_hu31_ui.spec.cjs:28:717
+
+    Error: page.waitForResponse: Test ended.
+
+      26 |
+      27 | test('CP-976 nombre de archivo de WhatsApp en celular @movil',async({page},info)=>{const c=await entrar(page,'sup'),d=await datos(c);await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,{name:'WhatsApp Image 2026-12-23 at 10.15.30 AM.jpeg',mimeType:'image/jpeg',buffer:require('fs').readFileSync(img('horizontal.jpg'))});await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible();const m=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);await page.screenshot({path:ev('cp976-whatsapp-'+info.project.name)});console.log(info.project.name,'desborde',m);expect(m).toBe(0)})
+    > 28 | test('CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior',async({page,context})=>{const c=await entrar(page,'sup'),d=await datos(c);await q.subir(c,d.id,d.p,'foto-1','horizontal.jpg');await page.goto(`/supervisor/capacitaciones/${d.id}/capsulas/${d.p}/juego`);const paso=page.locator('main input[value="Paso 1"], main textarea').first();await expect(paso).toBeVisible();const p2=await context.newPage();await abrir(p2,'sup',d.id);const f=fila(p2);const src=()=>f.getByRole('img').first().getAttribute('src');await expect(f.getByText('Completado')).toBeVisible();const antes=await src();const r=p2.waitForResponse(x=>x.request().method()==='POST'&&x.url().includes('/imagenes-juegos/'));await elegir(f,'nueva.jpg');await f.getByRole('button',{name:'Guardar imagen'}).click();const nueva=(await (await r).json()).imagen.url;await p2.reload();await expect(f.getByText('Completado')).toBeVisible();await expect(f.getByRole('img').first()).toBeVisible();await p2.screenshot({path:ev('cp1009-1-foto-nueva')});await paso.fill('Paso editado');await page.getByRole('button',{name:'Guardar borrador'}).click();const aviso=page.getByRole('status').or(page.getByRole('alert')).first();await expect(aviso).toBeVisible();const texto=await aviso.innerText();await page.screenshot({path:ev('cp1009-2-editor')});await p2.reload();await cargada(f.getByRole('img').first());const fin=await src();await p2.screenshot({path:ev('cp1009-3-despues')});console.log(JSON.stringify({aviso:texto,queda:fin===nueva?'NUEVA':fin===antes?'ANTERIOR':fin}));expect(fin).toBe(nueva)})
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^
+      29 | test('CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil',async({page},info)=>{const a=await q.sesion('admin.a','qa-hu31-a'),F=[F1,F2,{id:'foto-3',descripcion:'Foto del probador de tensión en uso, con la descripción larga que suele escribir la IA para explicar qué debe verse en la imagen.'}],d=await datos(a,'admin.a',q.juego(F));for(const [e,x] of [['foto-1','horizontal.jpg'],['foto-2','vertical.jpg'],['foto-3','panoramica.jpg']])await q.subir(a,d.id,d.p,e,x);await q.sql(`update juegos_revisiones set estado='PUBLISHED',publicado_en=now(),publicado_por_id=$2 where capsula_id=$1`,[d.p,q.ids.U['admin.a']]);await q.sql(`update capacitaciones set estado='PUBLISHED' where id=$1`,[d.id]);await q.sql('insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) values($1,$2,$3)',[q.ids.A,d.id,q.ids.U['trab.a']]);await entrar(page,'trab');await page.goto(`/trabajador/capacitaciones/${d.id}/capsulas/${d.p}/juego`);const im=page.locator('img[src*="imagenes-banco"]');await expect(im).toHaveCount(3);for(let i=0;i<3;i++){await im.nth(i).scrollIntoViewIfNeeded();await cargada(im.nth(i))}const m=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);const t=await im.evaluateAll(x=>x.map(e=>{const r=e.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height)]}));await page.screenshot({path:ev('cp1012-'+info.project.name),fullPage:true});console.log(info.project.name,'desborde',m,'tamaños',JSON.stringify(t));expect(m).toBe(0);expect(new Set(t.map(String)).size).toBe(1)})
+      30 |
+        at E:\qa-apollo-hu34\reg\hu31\qa_hu31_ui.spec.cjs:28:628
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    pw-undefined\qa_hu31_ui-CP-1009-foto-ca-15baf-tor-no-devuelve-la-anterior-laptop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    pw-undefined\qa_hu31_ui-CP-1009-foto-ca-15baf-tor-no-devuelve-la-anterior-laptop\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: pw-undefined\qa_hu31_ui-CP-1009-foto-ca-15baf-tor-no-devuelve-la-anterior-laptop\error-context.md
+
+  2) [celular375] › qa_hu31_ui.spec.cjs:25:1 › CP-976 celular: la carga y el recorte caben en pantalla @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw-undefined\qa_hu31_ui-CP-976-celular--08bbf-rte-caben-en-pantalla-movil-celular375\error-context.md
+
+  3) [celular375] › qa_hu31_ui.spec.cjs:27:1 › CP-976 nombre de archivo de WhatsApp en celular @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw-undefined\qa_hu31_ui-CP-976-nombre-d-f5b7a-e-WhatsApp-en-celular-movil-celular375\error-context.md
+
+  4) [celular375] › qa_hu31_ui.spec.cjs:29:1 › CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw-undefined\qa_hu31_ui-CP-1012-juego-c-caa27-ajador-caben-y-cargan-movil-celular375\error-context.md
+
+  5) [iphone15] › qa_hu31_ui.spec.cjs:21:1 › CP-969 y CP-970 lo que se ve en el recorte es lo que se guarda @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw-undefined\qa_hu31_ui-CP-969-y-CP-970-82ea5-e-es-lo-que-se-guarda-movil-iphone15\error-context.md
+
+  6) [iphone15] › qa_hu31_ui.spec.cjs:25:1 › CP-976 celular: la carga y el recorte caben en pantalla @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw-undefined\qa_hu31_ui-CP-976-celular--08bbf-rte-caben-en-pantalla-movil-iphone15\error-context.md
+
+  7) [iphone15] › qa_hu31_ui.spec.cjs:27:1 › CP-976 nombre de archivo de WhatsApp en celular @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw-undefined\qa_hu31_ui-CP-976-nombre-d-f5b7a-e-WhatsApp-en-celular-movil-iphone15\error-context.md
+
+  8) [iphone15] › qa_hu31_ui.spec.cjs:29:1 › CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw-undefined\qa_hu31_ui-CP-1012-juego-c-caa27-ajador-caben-y-cargan-movil-iphone15\error-context.md
+
+  8 failed
+    [laptop] › qa_hu31_ui.spec.cjs:28:1 › CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior 
+    [celular375] › qa_hu31_ui.spec.cjs:25:1 › CP-976 celular: la carga y el recorte caben en pantalla @movil 
+    [celular375] › qa_hu31_ui.spec.cjs:27:1 › CP-976 nombre de archivo de WhatsApp en celular @movil 
+    [celular375] › qa_hu31_ui.spec.cjs:29:1 › CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil 
+    [iphone15] › qa_hu31_ui.spec.cjs:21:1 › CP-969 y CP-970 lo que se ve en el recorte es lo que se guarda @movil 
+    [iphone15] › qa_hu31_ui.spec.cjs:25:1 › CP-976 celular: la carga y el recorte caben en pantalla @movil 
+    [iphone15] › qa_hu31_ui.spec.cjs:27:1 › CP-976 nombre de archivo de WhatsApp en celular @movil ─
+    [iphone15] › qa_hu31_ui.spec.cjs:29:1 › CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil 
+  18 passed (1.9m)

@@ -1,0 +1,1286 @@
+{
+  "config": {
+    "argv": [
+      "E:\\INGENIERIA DE SISTEMAS\\Programacion 1\\nodejs\\node.exe",
+      "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--workers",
+      "2"
+    ],
+    "configFile": "E:\\qa-apollo-hu34\\reg\\hu31\\pw.config.cjs",
+    "rootDir": "E:/qa-apollo-hu34/reg/hu31",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/qa-apollo-hu34/reg/hu31/pw-undefined",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "E:/qa-apollo-hu34/reg/hu31",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "E:/qa-apollo-hu34/reg/hu31/pw-undefined",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "E:/qa-apollo-hu34/reg/hu31",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "E:/qa-apollo-hu34/reg/hu31/pw-undefined",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "E:/qa-apollo-hu34/reg/hu31",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "E:/qa-apollo-hu34/reg/hu31/pw-undefined",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "E:/qa-apollo-hu34/reg/hu31",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "laptop",
+        "testDir": "E:\\qa-apollo-hu34\\reg\\hu31",
+        "snapshotDir": "E:\\qa-apollo-hu34\\reg\\hu31",
+        "testIgnore": [],
+        "testMatch": "qa_hu31_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "pixel7",
+        "testDir": "E:\\qa-apollo-hu34\\reg\\hu31",
+        "snapshotDir": "E:\\qa-apollo-hu34\\reg\\hu31",
+        "testIgnore": [],
+        "testMatch": "qa_hu31_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "pixel7"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "celular375",
+        "testDir": "E:\\qa-apollo-hu34\\reg\\hu31",
+        "snapshotDir": "E:\\qa-apollo-hu34\\reg\\hu31",
+        "testIgnore": [],
+        "testMatch": "qa_hu31_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 10_3_1 like Mac OS X) AppleWebKit/603.1.30 (KHTML, like Gecko) Version/27.2 Mobile/14E304 Safari/602.1",
+          "viewport": {
+            "width": 375,
+            "height": 667
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "celular375"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "iphone15",
+        "testDir": "E:\\qa-apollo-hu34\\reg\\hu31",
+        "snapshotDir": "E:\\qa-apollo-hu34\\reg\\hu31",
+        "testIgnore": [],
+        "testMatch": "qa_hu31_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iphone15"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU34\\R1-1dd323e\\reg31\\playwright-undefined-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU34\\R1-1dd323e\\reg31\\playwright-undefined.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu31_ui.spec.cjs",
+      "file": "qa_hu31_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-962 admin sube horizontal.jpg: pasa a Completado, se ve y sigue al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10771,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:25:28.675Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-9c5563e28cfd5d1284d8",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 13,
+          "column": 93
+        },
+        {
+          "title": "CP-962 sup sube cuadrada.png: pasa a Completado, se ve y sigue al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11716,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:25:26.919Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-98e9403a16aae4d4e7a9",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 13,
+          "column": 93
+        },
+        {
+          "title": "CP-962 sup sube ancha.webp: pasa a Completado, se ve y sigue al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7178,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:25:40.686Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-01ef19fa7d0e431eaf0c",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 13,
+          "column": 93
+        },
+        {
+          "title": "CP-962 arrastrar y soltar el archivo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5394,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:25:42.276Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-a10e04598f387ae9602e",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-964 y CP-965 mensajes en pantalla: formato, peso, dañada y 48 MP",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7043,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:25:47.700Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-ce1ef35671c7cde1df85",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-966 la foto se ve en el juego: drag_drop_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 15331,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "drag_drop_blocks {\"previa\":1,\"trabajador\":1,\"texto\":\"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de \"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:25:47.949Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-403e9e025f26bb92fbce",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 16,
+          "column": 42
+        },
+        {
+          "title": "CP-966 la foto se ve en el juego: classify_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15012,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "classify_blocks {\"previa\":1,\"trabajador\":1,\"texto\":\"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de \"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:25:54.757Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-c4d7fbc04ea0596b42ed",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 16,
+          "column": 42
+        },
+        {
+          "title": "CP-966 la foto se ve en el juego: match_pairs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 15202,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "match_pairs {\"previa\":1,\"trabajador\":1,\"texto\":\"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de \"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:26:03.294Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-790ec89f123a6240be8a",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 16,
+          "column": 42
+        },
+        {
+          "title": "CP-966 la foto se ve en el juego: true_false",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14451,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "true_false {\"previa\":1,\"trabajador\":1,\"texto\":\"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de \"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:26:09.789Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-ecf955ddca8c989453fd",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 16,
+          "column": 42
+        },
+        {
+          "title": "CP-966 la foto se ve en el juego: decision_scenario",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12601,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "decision_scenario {\"previa\":1,\"trabajador\":1,\"texto\":\"Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias QH Empresa QA HU31 Empresa A TR Capacitación Bloqueo de energía en tableros 0 de \"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:26:18.509Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-2968d6214bd4c485723a",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 16,
+          "column": 42
+        },
+        {
+          "title": "CP-967 editor abierto en otra pestaña: guardar no borra la foto",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7038,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:26:24.252Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-8ef3efc2bcc783a0e997",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-969 restablecer, elegir otra, cancelar y teclado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4842,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:26:31.133Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-b0a283b62c42a0d432e6",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-975 supervisor con curso publicado y en revisión: rechaza con un mensaje claro",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7082,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[[\"PUBLISHED\",true,\"No puedes modificar el juego de una capacitación publicada. Pide al administrador que la devuelva a revisión.\"],[\"IN_REVIEW\",true,\"Devuelve la capacitación a borrador para modificar el juego.\"]]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:26:31.305Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-b2870d81eaab754aad3c",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-976 aviso de rostros, carga, doble clic y error del servidor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5737,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:26:35.990Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-12ee2848e0c8410077c3",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4899,
+                  "error": {
+                    "message": "Error: ENOENT: no such file or directory, stat 'E:\\qa-apollo-hu34\\reg\\hu31\\img\\nueva.jpg'",
+                    "stack": "Error: ENOENT: no such file or directory, stat 'E:\\qa-apollo-hu34\\reg\\hu31\\img\\nueva.jpg'\n    at E:\\qa-apollo-hu34\\reg\\hu31\\qa_hu31_ui.spec.cjs:28:717",
+                    "location": {
+                      "file": "E:\\qa-apollo-hu34\\reg\\hu31\\qa_hu31_ui.spec.cjs",
+                      "column": 717,
+                      "line": 28
+                    },
+                    "snippet": " \u001b[90m 26 |\u001b[39m\n \u001b[90m 27 |\u001b[39m test(\u001b[32m'CP-976 nombre de archivo de WhatsApp en celular @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'WhatsApp Image 2026-12-23 at 10.15.30 AM.jpeg'\u001b[39m\u001b[33m,\u001b[39mmimeType\u001b[33m:\u001b[39m\u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39mbuffer\u001b[33m:\u001b[39mrequire(\u001b[32m'fs'\u001b[39m)\u001b[33m.\u001b[39mreadFileSync(img(\u001b[32m'horizontal.jpg'\u001b[39m))})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Vista previa del recorte 4:3'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m-\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp976-whatsapp-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(info\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m\u001b[32m'desborde'\u001b[39m\u001b[33m,\u001b[39mm)\u001b[33m;\u001b[39mexpect(m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 28 |\u001b[39m test(\u001b[32m'CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mcontext})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msubir(c\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'horizontal.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/supervisor/capacitaciones/${d.id}/capsulas/${d.p}/juego`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m paso\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'main input[value=\"Paso 1\"], main textarea'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(paso)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p2\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mnewPage()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(p2\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(p2)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m src\u001b[33m=\u001b[39m()\u001b[33m=>\u001b[39mf\u001b[33m.\u001b[39mgetByRole(\u001b[32m'img'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'src'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m antes\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m src()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39mp2\u001b[33m.\u001b[39mwaitForResponse(x\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39mmethod()\u001b[33m===\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m&&\u001b[39mx\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'/imagenes-juegos/'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m\u001b[32m'nueva.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m nueva\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m r)\u001b[33m.\u001b[39mjson())\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39murl\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p2\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'img'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p2\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1009-1-foto-nueva'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m paso\u001b[33m.\u001b[39mfill(\u001b[32m'Paso editado'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar borrador'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m aviso\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'status'\u001b[39m)\u001b[33m.\u001b[39mor(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(aviso)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m texto\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m aviso\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1009-2-editor'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p2\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m cargada(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'img'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m fin\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m src()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p2\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1009-3-despues'\u001b[39m)})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({aviso\u001b[33m:\u001b[39mtexto\u001b[33m,\u001b[39mqueda\u001b[33m:\u001b[39mfin\u001b[33m===\u001b[39mnueva\u001b[33m?\u001b[39m\u001b[32m'NUEVA'\u001b[39m\u001b[33m:\u001b[39mfin\u001b[33m===\u001b[39mantes\u001b[33m?\u001b[39m\u001b[32m'ANTERIOR'\u001b[39m\u001b[33m:\u001b[39mfin}))\u001b[33m;\u001b[39mexpect(fin)\u001b[33m.\u001b[39mtoBe(nueva)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 29 |\u001b[39m test(\u001b[32m'CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msesion(\u001b[32m'admin.a'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'qa-hu31-a'\u001b[39m)\u001b[33m,\u001b[39m\u001b[33mF\u001b[39m\u001b[33m=\u001b[39m[\u001b[33mF1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mF2\u001b[39m\u001b[33m,\u001b[39m{id\u001b[33m:\u001b[39m\u001b[32m'foto-3'\u001b[39m\u001b[33m,\u001b[39mdescripcion\u001b[33m:\u001b[39m\u001b[32m'Foto del probador de tensión en uso, con la descripción larga que suele escribir la IA para explicar qué debe verse en la imagen.'\u001b[39m}]\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(a\u001b[33m,\u001b[39m\u001b[32m'admin.a'\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego(\u001b[33mF\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [e\u001b[33m,\u001b[39mx] \u001b[36mof\u001b[39m [[\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'horizontal.jpg'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'foto-2'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'vertical.jpg'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'foto-3'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'panoramica.jpg'\u001b[39m]])\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msubir(a\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39me\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m`update juegos_revisiones set estado='PUBLISHED',publicado_en=now(),publicado_por_id=$2 where capsula_id=$1`\u001b[39m\u001b[33m,\u001b[39m[d\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mU\u001b[39m[\u001b[32m'admin.a'\u001b[39m]])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m`update capacitaciones set estado='PUBLISHED' where id=$1`\u001b[39m\u001b[33m,\u001b[39m[d\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) values($1,$2,$3)'\u001b[39m\u001b[33m,\u001b[39m[q\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mA\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mU\u001b[39m[\u001b[32m'trab.a'\u001b[39m]])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/trabajador/capacitaciones/${d.id}/capsulas/${d.p}/juego`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m im\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'img[src*=\"imagenes-banco\"]'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(im)\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m3\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<\u001b[39m\u001b[35m3\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){\u001b[36mawait\u001b[39m im\u001b[33m.\u001b[39mnth(i)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m cargada(im\u001b[33m.\u001b[39mnth(i))}\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m-\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m im\u001b[33m.\u001b[39mevaluateAll(x\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39mmap(e\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39me\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m[\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(r\u001b[33m.\u001b[39mwidth)\u001b[33m,\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(r\u001b[33m.\u001b[39mheight)]}))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1012-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(info\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m\u001b[32m'desborde'\u001b[39m\u001b[33m,\u001b[39mm\u001b[33m,\u001b[39m\u001b[32m'tamaños'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(t))\u001b[33m;\u001b[39mexpect(m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(t\u001b[33m.\u001b[39mmap(\u001b[33mString\u001b[39m))\u001b[33m.\u001b[39msize)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)})\n \u001b[90m 30 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\qa-apollo-hu34\\reg\\hu31\\qa_hu31_ui.spec.cjs",
+                        "column": 717,
+                        "line": 28
+                      },
+                      "message": "Error: ENOENT: no such file or directory, stat 'E:\\qa-apollo-hu34\\reg\\hu31\\img\\nueva.jpg'\n\n  26 |\n  27 | test('CP-976 nombre de archivo de WhatsApp en celular @movil',async({page},info)=>{const c=await entrar(page,'sup'),d=await datos(c);await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,{name:'WhatsApp Image 2026-12-23 at 10.15.30 AM.jpeg',mimeType:'image/jpeg',buffer:require('fs').readFileSync(img('horizontal.jpg'))});await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible();const m=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);await page.screenshot({path:ev('cp976-whatsapp-'+info.project.name)});console.log(info.project.name,'desborde',m);expect(m).toBe(0)})\n> 28 | test('CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior',async({page,context})=>{const c=await entrar(page,'sup'),d=await datos(c);await q.subir(c,d.id,d.p,'foto-1','horizontal.jpg');await page.goto(`/supervisor/capacitaciones/${d.id}/capsulas/${d.p}/juego`);const paso=page.locator('main input[value=\"Paso 1\"], main textarea').first();await expect(paso).toBeVisible();const p2=await context.newPage();await abrir(p2,'sup',d.id);const f=fila(p2);const src=()=>f.getByRole('img').first().getAttribute('src');await expect(f.getByText('Completado')).toBeVisible();const antes=await src();const r=p2.waitForResponse(x=>x.request().method()==='POST'&&x.url().includes('/imagenes-juegos/'));await elegir(f,'nueva.jpg');await f.getByRole('button',{name:'Guardar imagen'}).click();const nueva=(await (await r).json()).imagen.url;await p2.reload();await expect(f.getByText('Completado')).toBeVisible();await expect(f.getByRole('img').first()).toBeVisible();await p2.screenshot({path:ev('cp1009-1-foto-nueva')});await paso.fill('Paso editado');await page.getByRole('button',{name:'Guardar borrador'}).click();const aviso=page.getByRole('status').or(page.getByRole('alert')).first();await expect(aviso).toBeVisible();const texto=await aviso.innerText();await page.screenshot({path:ev('cp1009-2-editor')});await p2.reload();await cargada(f.getByRole('img').first());const fin=await src();await p2.screenshot({path:ev('cp1009-3-despues')});console.log(JSON.stringify({aviso:texto,queda:fin===nueva?'NUEVA':fin===antes?'ANTERIOR':fin}));expect(fin).toBe(nueva)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^\n  29 | test('CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil',async({page},info)=>{const a=await q.sesion('admin.a','qa-hu31-a'),F=[F1,F2,{id:'foto-3',descripcion:'Foto del probador de tensión en uso, con la descripción larga que suele escribir la IA para explicar qué debe verse en la imagen.'}],d=await datos(a,'admin.a',q.juego(F));for(const [e,x] of [['foto-1','horizontal.jpg'],['foto-2','vertical.jpg'],['foto-3','panoramica.jpg']])await q.subir(a,d.id,d.p,e,x);await q.sql(`update juegos_revisiones set estado='PUBLISHED',publicado_en=now(),publicado_por_id=$2 where capsula_id=$1`,[d.p,q.ids.U['admin.a']]);await q.sql(`update capacitaciones set estado='PUBLISHED' where id=$1`,[d.id]);await q.sql('insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) values($1,$2,$3)',[q.ids.A,d.id,q.ids.U['trab.a']]);await entrar(page,'trab');await page.goto(`/trabajador/capacitaciones/${d.id}/capsulas/${d.p}/juego`);const im=page.locator('img[src*=\"imagenes-banco\"]');await expect(im).toHaveCount(3);for(let i=0;i<3;i++){await im.nth(i).scrollIntoViewIfNeeded();await cargada(im.nth(i))}const m=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);const t=await im.evaluateAll(x=>x.map(e=>{const r=e.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height)]}));await page.screenshot({path:ev('cp1012-'+info.project.name),fullPage:true});console.log(info.project.name,'desborde',m,'tamaños',JSON.stringify(t));expect(m).toBe(0);expect(new Set(t.map(String)).size).toBe(1)})\n  30 |\n    at E:\\qa-apollo-hu34\\reg\\hu31\\qa_hu31_ui.spec.cjs:28:717"
+                    },
+                    {
+                      "location": {
+                        "file": "E:\\qa-apollo-hu34\\reg\\hu31\\qa_hu31_ui.spec.cjs",
+                        "column": 628,
+                        "line": 28
+                      },
+                      "message": "Error: page.waitForResponse: Test ended.\n\n  26 |\n  27 | test('CP-976 nombre de archivo de WhatsApp en celular @movil',async({page},info)=>{const c=await entrar(page,'sup'),d=await datos(c);await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,{name:'WhatsApp Image 2026-12-23 at 10.15.30 AM.jpeg',mimeType:'image/jpeg',buffer:require('fs').readFileSync(img('horizontal.jpg'))});await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible();const m=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);await page.screenshot({path:ev('cp976-whatsapp-'+info.project.name)});console.log(info.project.name,'desborde',m);expect(m).toBe(0)})\n> 28 | test('CP-1009 foto cambiada en otra pestaña: guardar el editor no devuelve la anterior',async({page,context})=>{const c=await entrar(page,'sup'),d=await datos(c);await q.subir(c,d.id,d.p,'foto-1','horizontal.jpg');await page.goto(`/supervisor/capacitaciones/${d.id}/capsulas/${d.p}/juego`);const paso=page.locator('main input[value=\"Paso 1\"], main textarea').first();await expect(paso).toBeVisible();const p2=await context.newPage();await abrir(p2,'sup',d.id);const f=fila(p2);const src=()=>f.getByRole('img').first().getAttribute('src');await expect(f.getByText('Completado')).toBeVisible();const antes=await src();const r=p2.waitForResponse(x=>x.request().method()==='POST'&&x.url().includes('/imagenes-juegos/'));await elegir(f,'nueva.jpg');await f.getByRole('button',{name:'Guardar imagen'}).click();const nueva=(await (await r).json()).imagen.url;await p2.reload();await expect(f.getByText('Completado')).toBeVisible();await expect(f.getByRole('img').first()).toBeVisible();await p2.screenshot({path:ev('cp1009-1-foto-nueva')});await paso.fill('Paso editado');await page.getByRole('button',{name:'Guardar borrador'}).click();const aviso=page.getByRole('status').or(page.getByRole('alert')).first();await expect(aviso).toBeVisible();const texto=await aviso.innerText();await page.screenshot({path:ev('cp1009-2-editor')});await p2.reload();await cargada(f.getByRole('img').first());const fin=await src();await p2.screenshot({path:ev('cp1009-3-despues')});console.log(JSON.stringify({aviso:texto,queda:fin===nueva?'NUEVA':fin===antes?'ANTERIOR':fin}));expect(fin).toBe(nueva)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^\n  29 | test('CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil',async({page},info)=>{const a=await q.sesion('admin.a','qa-hu31-a'),F=[F1,F2,{id:'foto-3',descripcion:'Foto del probador de tensión en uso, con la descripción larga que suele escribir la IA para explicar qué debe verse en la imagen.'}],d=await datos(a,'admin.a',q.juego(F));for(const [e,x] of [['foto-1','horizontal.jpg'],['foto-2','vertical.jpg'],['foto-3','panoramica.jpg']])await q.subir(a,d.id,d.p,e,x);await q.sql(`update juegos_revisiones set estado='PUBLISHED',publicado_en=now(),publicado_por_id=$2 where capsula_id=$1`,[d.p,q.ids.U['admin.a']]);await q.sql(`update capacitaciones set estado='PUBLISHED' where id=$1`,[d.id]);await q.sql('insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) values($1,$2,$3)',[q.ids.A,d.id,q.ids.U['trab.a']]);await entrar(page,'trab');await page.goto(`/trabajador/capacitaciones/${d.id}/capsulas/${d.p}/juego`);const im=page.locator('img[src*=\"imagenes-banco\"]');await expect(im).toHaveCount(3);for(let i=0;i<3;i++){await im.nth(i).scrollIntoViewIfNeeded();await cargada(im.nth(i))}const m=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);const t=await im.evaluateAll(x=>x.map(e=>{const r=e.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height)]}));await page.screenshot({path:ev('cp1012-'+info.project.name),fullPage:true});console.log(info.project.name,'desborde',m,'tamaños',JSON.stringify(t));expect(m).toBe(0);expect(new Set(t.map(String)).size).toBe(1)})\n  30 |\n    at E:\\qa-apollo-hu34\\reg\\hu31\\qa_hu31_ui.spec.cjs:28:628"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:26:38.398Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined\\qa_hu31_ui-CP-1009-foto-ca-15baf-tor-no-devuelve-la-anterior-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined\\qa_hu31_ui-CP-1009-foto-ca-15baf-tor-no-devuelve-la-anterior-laptop\\test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined\\qa_hu31_ui-CP-1009-foto-ca-15baf-tor-no-devuelve-la-anterior-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\qa-apollo-hu34\\reg\\hu31\\qa_hu31_ui.spec.cjs",
+                    "column": 717,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-815e225326154f2cd4de",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-969 y CP-970 lo que se ve en el recorte es lo que se guarda @movil",
+          "ok": false,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13308,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pixel7 diferencia media visto/guardado (0-255) [ \u001b[33m2.53\u001b[39m, \u001b[33m2.57\u001b[39m ]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:26:50.209Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12,
+                  "error": {
+                    "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+                    "stack": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:27:15.732Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined\\qa_hu31_ui-CP-969-y-CP-970-82ea5-e-es-lo-que-se-guarda-movil-iphone15\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-c5c19ee87ef4c54762bc",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-976 celular: la carga y el recorte caben en pantalla @movil",
+          "ok": false,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8644,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pixel7 desborde \u001b[33m0\u001b[39m con nombre largo \u001b[33m0\u001b[39m sonda: solo la lista \u001b[33m0\u001b[39m lista y componente \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:26:50.880Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11,
+                  "error": {
+                    "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+                    "stack": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:27:10.089Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined\\qa_hu31_ui-CP-976-celular--08bbf-rte-caben-en-pantalla-movil-celular375\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 9,
+                  "error": {
+                    "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+                    "stack": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:27:17.117Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined\\qa_hu31_ui-CP-976-celular--08bbf-rte-caben-en-pantalla-movil-iphone15\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-1e05a19452b69fcd78fb",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-976 nombre de archivo de WhatsApp en celular @movil",
+          "ok": false,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4178,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pixel7 desborde \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:27:02.132Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 7,
+                  "error": {
+                    "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+                    "stack": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:27:13.714Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined\\qa_hu31_ui-CP-976-nombre-d-f5b7a-e-WhatsApp-en-celular-movil-celular375\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5,
+                  "error": {
+                    "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+                    "stack": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:27:18.446Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined\\qa_hu31_ui-CP-976-nombre-d-f5b7a-e-WhatsApp-en-celular-movil-iphone15\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-2bbb35a26f3cadf3d55b",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "CP-1012 juego con 3 fotos como trabajador: caben y cargan @movil",
+          "ok": false,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5663,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pixel7 desborde \u001b[33m0\u001b[39m tamaños [[320,240],[320,240],[320,240]]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:27:04.422Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7,
+                  "error": {
+                    "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+                    "stack": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:27:13.049Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined\\qa_hu31_ui-CP-1012-juego-c-caa27-ajador-caben-y-cargan-movil-celular375\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 5,
+                  "error": {
+                    "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+                    "stack": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\USUARIO\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T16:27:19.375Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\qa-apollo-hu34\\reg\\hu31\\pw-undefined\\qa_hu31_ui-CP-1012-juego-c-caa27-ajador-caben-y-cargan-movil-iphone15\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "24d2f70fef88960573ed-de25ac94635da00a5b39",
+          "file": "qa_hu31_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-25T16:25:24.101Z",
+    "duration": 115384.99900000001,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

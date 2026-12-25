@@ -1,0 +1,205 @@
+
+Running 22 tests using 1 worker
+
+  ok  1 [laptop] › qa_hu30_ui.spec.cjs:9:32 › CP-952 y CP-955 admin: llega por la pestaña, ve descripción, juego y estado, y abre el juego (12.7s)
+  ok  2 [laptop] › qa_hu30_ui.spec.cjs:9:32 › CP-952 y CP-955 sup: llega por la pestaña, ve descripción, juego y estado, y abre el juego (6.5s)
+  x   3 [laptop] › qa_hu30_ui.spec.cjs:12:1 › CP-956 editar el juego en su pantalla conserva los espacios y el estado (12.6s)
+  ok  4 [laptop] › qa_hu30_ui.spec.cjs:13:1 › CP-949 administrador: ejemplo de propuesta en pantalla → pestaña Imágenes (5.9s)
+  ok  5 [laptop] › qa_hu30_ui.spec.cjs:14:1 › CP-953 y CP-960 vacío, cargando y error con reintento (7.9s)
+  ok  6 [laptop] › qa_hu30_ui.spec.cjs:17:1 › CP-957 supervisor abre el curso de otro: mensaje claro y sin datos (3.2s)
+foco ["solid","2px","none"] contraste [["Ordena el bloqueo de",5.85],["Foto del tablero elé",17.48],["Pendiente",5.01],["Sin imagen",5.89],["Arrastra una imagen ",5.89],["Se recomienda no sub",5.89],["Ordena el bloqueo de",5.85],["Foto de un trabajado",17.48],["Arrastra una imagen ",5.89],["Se recomienda no sub",5.89],["Decide ante un enchu",5.85],["Foto de un enchufe c",17.48],["Pendiente",5.01],["Sin imagen",5.89],["Arrastra una imagen ",5.89],["Se recomienda no sub",5.89]]
+  ok  7 [laptop] › qa_hu30_ui.spec.cjs:21:1 › CP-960 teclado y contraste (5.2s)
+  ok  8 [laptop] › qa_hu30_ui.spec.cjs:28:1 › CP-1007 elegir del banco y «Solo texto» completan solo su espacio (6.6s)
+pixel7 {"desborde":0,"ancho":412,"estados":[362,168,362,362]}
+  ok  9 [pixel7] › qa_hu30_ui.spec.cjs:19:1 › CP-960 celular: textos normales y descripción de 300 caracteres sin desborde @movil (6.3s)
+renombrar por API 200
+pixel7 Imágenes {"desborde":0,"ancho":412,"estados":[362,168,362,362]}
+  ok 10 [pixel7] › qa_hu30_ui.spec.cjs:20:1 › CP-961 celular: un título sin espacios no desborda la lista @movil (4.7s)
+  ok 11 [pixel7] › qa_hu30_ui.spec.cjs:27:1 › CP-1006 subir la foto desde la pantalla completa solo ese espacio y sigue al recargar @movil (10.7s)
+pixel7 inicial {"desborde":0,"ancho":412,"estados":[362,362,362]}
+pixel7 recorte abierto {"desborde":0,"ancho":412,"estados":[362,362,362]}
+pixel7 banco abierto {"desborde":0,"ancho":412,"estados":[168,362,362]}
+pixel7 foto y solo texto {"desborde":0,"ancho":412,"estados":[168,168,362]}
+  ok 12 [pixel7] › qa_hu30_ui.spec.cjs:29:1 › CP-1008 celular: foto, recorte, banco y solo texto no cortan descripción ni estado @movil (6.6s)
+OBS-150 pixel7 {"corte":-18}
+  ok 13 [pixel7] › qa_hu30_ui.spec.cjs:31:1 › OBS-150 pestaña «Imágenes» al entrar @movil (2.5s)
+  x  14 [celular375] › qa_hu30_ui.spec.cjs:20:1 › CP-961 celular: un título sin espacios no desborda la lista @movil (9ms)
+  x  15 [celular375] › qa_hu30_ui.spec.cjs:27:1 › CP-1006 subir la foto desde la pantalla completa solo ese espacio y sigue al recargar @movil (7ms)
+  x  16 [celular375] › qa_hu30_ui.spec.cjs:29:1 › CP-1008 celular: foto, recorte, banco y solo texto no cortan descripción ni estado @movil (4ms)
+  x  17 [celular375] › qa_hu30_ui.spec.cjs:31:1 › OBS-150 pestaña «Imágenes» al entrar @movil (3ms)
+  x  18 [iphone15] › qa_hu30_ui.spec.cjs:19:1 › CP-960 celular: textos normales y descripción de 300 caracteres sin desborde @movil (5ms)
+  x  19 [iphone15] › qa_hu30_ui.spec.cjs:20:1 › CP-961 celular: un título sin espacios no desborda la lista @movil (2ms)
+  x  20 [iphone15] › qa_hu30_ui.spec.cjs:27:1 › CP-1006 subir la foto desde la pantalla completa solo ese espacio y sigue al recargar @movil (4ms)
+  x  21 [iphone15] › qa_hu30_ui.spec.cjs:29:1 › CP-1008 celular: foto, recorte, banco y solo texto no cortan descripción ni estado @movil (4ms)
+  x  22 [iphone15] › qa_hu30_ui.spec.cjs:31:1 › OBS-150 pestaña «Imágenes» al entrar @movil (3ms)
+
+
+  1) [laptop] › qa_hu30_ui.spec.cjs:12:1 › CP-956 editar el juego en su pantalla conserva los espacios y el estado 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "Borrador"
+    Received: "Cambios del juego guardados correctamente"
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 8000ms
+      - waiting for getByRole('status')
+        17 × locator resolved to <p role="status">Cambios del juego guardados correctamente</p>
+           - unexpected value "Cambios del juego guardados correctamente"
+
+
+      10 |   const li=lista(page).getByRole('listitem');await expect(li).toHaveCount(3);await expect(li.nth(0)).toContainText(F1.descripcion);await expect(li.nth(0)).toContainText('Pendiente');await expect(li.nth(1)).toContainText('Completado');await expect(li.nth(2)).toContainText('Decide ante un enchufe roto');await page.screenshot({path:ev('cp952-lista-'+k)})
+      11 |   await li.nth(2).getByRole('link').click();await expect(page).toHaveURL(new RegExp(d.b+'/juego$'));await expect(page.getByRole('heading',{name:'Configurar juego'})).toBeVisible();await page.screenshot({path:ev('cp952-juego-'+k)})})
+    > 12 | test('CP-956 editar el juego en su pantalla conserva los espacios y el estado',async({page})=>{const c=await entrar(page,'sup'),d=await datos(c,'sup.a');await page.goto(`/supervisor/capacitaciones/${d.id}/capsulas/${d.a}/juego`);await page.locator('main input[value="Paso 1"], main textarea').first().fill('Paso editado por QA');await page.getByRole('button',{name:'Guardar borrador'}).click();await expect(page.getByRole('status')).toHaveText('Borrador');await page.goto(`/supervisor/capacitaciones/${d.id}/imagenes`);const li=lista(page).getByRole('listitem');await expect(li).toHaveCount(3);await expect(li.nth(1)).toContainText('Completado')})
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^
+      13 | test('CP-949 administrador: ejemplo de propuesta en pantalla → pestaña Imágenes',async({page})=>{const c=await entrar(page,'admin');const v=await q.pide(c,'POST','/capacitaciones/propuestas-ia/vista-previa',{ejemplo:true});await q.pide(c,'POST','/capacitaciones/propuestas-ia',{vistaPreviaId:v.j.id});const e=await q.hasta(async()=>{const x=(await q.pide(c,'GET','/capacitaciones/propuestas-ia/'+v.j.id)).j;return x.paso==='COMPLETO'&&x});await page.goto(`/admin/capacitaciones/${e.cursoId}/imagenes`);await expect(lista(page).getByRole('listitem')).toHaveCount(1);await page.screenshot({path:ev('cp949-propuesta-ejemplo')})})
+      14 | test('CP-953 y CP-960 vacío, cargando y error con reintento',async({page})=>{const c=await entrar(page,'sup'),id=await q.curso('sup.a',q.ids.A,'Curso sin juegos');await page.goto(`/supervisor/capacitaciones/${id}/imagenes`);await expect(page.getByText('Aún no hay imágenes solicitadas')).toBeVisible();await page.screenshot({path:ev('cp953-vacio')})
+      15 |   let modo='lento';await page.route('**/imagenes-juegos',async r=>{if(modo==='lento'){await new Promise(s=>setTimeout(s,1500));return r.continue()}if(modo==='error')return r.fulfill({status:500,contentType:'application/json',body:'{"message":"Ocurrió un error interno. Intenta nuevamente."}'});return r.continue()});await page.reload();await expect(page.getByText('Cargando imágenes solicitadas…')).toBeVisible();await expect(page.getByText('Aún no hay imágenes solicitadas')).toBeVisible()
+        at E:\qa-apollo-hu34\reg\hu30\qa_hu30_ui.spec.cjs:12:434
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    pw\qa_hu30_ui-CP-956-editar-e-4a4ca-va-los-espacios-y-el-estado-laptop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: pw\qa_hu30_ui-CP-956-editar-e-4a4ca-va-los-espacios-y-el-estado-laptop\error-context.md
+
+  2) [celular375] › qa_hu30_ui.spec.cjs:20:1 › CP-961 celular: un título sin espacios no desborda la lista @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw\qa_hu30_ui-CP-961-celular--d22af--no-desborda-la-lista-movil-celular375\error-context.md
+
+  3) [celular375] › qa_hu30_ui.spec.cjs:27:1 › CP-1006 subir la foto desde la pantalla completa solo ese espacio y sigue al recargar @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw\qa_hu30_ui-CP-1006-subir-l-2b618-o-y-sigue-al-recargar-movil-celular375\error-context.md
+
+  4) [celular375] › qa_hu30_ui.spec.cjs:29:1 › CP-1008 celular: foto, recorte, banco y solo texto no cortan descripción ni estado @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw\qa_hu30_ui-CP-1008-celular-24aab-descripción-ni-estado-movil-celular375\error-context.md
+
+  5) [celular375] › qa_hu30_ui.spec.cjs:31:1 › OBS-150 pestaña «Imágenes» al entrar @movil ─────────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw\qa_hu30_ui-OBS-150-pestaña-«Imágenes»-al-entrar-movil-celular375\error-context.md
+
+  6) [iphone15] › qa_hu30_ui.spec.cjs:19:1 › CP-960 celular: textos normales y descripción de 300 caracteres sin desborde @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw\qa_hu30_ui-CP-960-celular--6085e-racteres-sin-desborde-movil-iphone15\error-context.md
+
+  7) [iphone15] › qa_hu30_ui.spec.cjs:20:1 › CP-961 celular: un título sin espacios no desborda la lista @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw\qa_hu30_ui-CP-961-celular--d22af--no-desborda-la-lista-movil-iphone15\error-context.md
+
+  8) [iphone15] › qa_hu30_ui.spec.cjs:27:1 › CP-1006 subir la foto desde la pantalla completa solo ese espacio y sigue al recargar @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw\qa_hu30_ui-CP-1006-subir-l-2b618-o-y-sigue-al-recargar-movil-iphone15\error-context.md
+
+  9) [iphone15] › qa_hu30_ui.spec.cjs:29:1 › CP-1008 celular: foto, recorte, banco y solo texto no cortan descripción ni estado @movil 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw\qa_hu30_ui-CP-1008-celular-24aab-descripción-ni-estado-movil-iphone15\error-context.md
+
+  10) [iphone15] › qa_hu30_ui.spec.cjs:31:1 › OBS-150 pestaña «Imágenes» al entrar @movil ──────────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\USUARIO\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: pw\qa_hu30_ui-OBS-150-pestaña-«Imágenes»-al-entrar-movil-iphone15\error-context.md
+
+  10 failed
+    [laptop] › qa_hu30_ui.spec.cjs:12:1 › CP-956 editar el juego en su pantalla conserva los espacios y el estado 
+    [celular375] › qa_hu30_ui.spec.cjs:20:1 › CP-961 celular: un título sin espacios no desborda la lista @movil 
+    [celular375] › qa_hu30_ui.spec.cjs:27:1 › CP-1006 subir la foto desde la pantalla completa solo ese espacio y sigue al recargar @movil 
+    [celular375] › qa_hu30_ui.spec.cjs:29:1 › CP-1008 celular: foto, recorte, banco y solo texto no cortan descripción ni estado @movil 
+    [celular375] › qa_hu30_ui.spec.cjs:31:1 › OBS-150 pestaña «Imágenes» al entrar @movil ──────────
+    [iphone15] › qa_hu30_ui.spec.cjs:19:1 › CP-960 celular: textos normales y descripción de 300 caracteres sin desborde @movil 
+    [iphone15] › qa_hu30_ui.spec.cjs:20:1 › CP-961 celular: un título sin espacios no desborda la lista @movil 
+    [iphone15] › qa_hu30_ui.spec.cjs:27:1 › CP-1006 subir la foto desde la pantalla completa solo ese espacio y sigue al recargar @movil 
+    [iphone15] › qa_hu30_ui.spec.cjs:29:1 › CP-1008 celular: foto, recorte, banco y solo texto no cortan descripción ni estado @movil 
+    [iphone15] › qa_hu30_ui.spec.cjs:31:1 › OBS-150 pestaña «Imágenes» al entrar @movil ────────────
+  12 passed (2.1m)

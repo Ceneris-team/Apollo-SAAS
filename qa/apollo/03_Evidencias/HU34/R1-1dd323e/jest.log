@@ -1,0 +1,101 @@
+  console.log
+    400 La imagen es inválida o está dañada.
+
+      at Object.<anonymous> (qa_hu34_api2.test.cjs:9:212)
+
+  console.log
+    marcado 201 [] 201 "" 200 [{"id":"foto-1","descripcion":"Foto que no tengo","soloTexto":true}]
+
+      at recorrido (qa_hu34_api2.test.cjs:20:413)
+
+  console.log
+    pendiente 201 [] 201 "" 200 undefined
+
+      at recorrido (qa_hu34_api2.test.cjs:20:413)
+
+  console.log
+    409 No puedes modificar el juego de una capacitación publicada. Pide al administrador que la devuelva a revisión.
+
+      at Object.<anonymous> (qa_hu34_api2.test.cjs:25:201)
+
+  console.log
+    respuesta al administrador {"espacioId":"foto-1","juegoId":"b3ffc3ad-928f-4a5c-af77-f2424849b59c","completada":true,"soloTexto":true}
+
+      at Object.<anonymous> (qa_hu34_api2.test.cjs:25:316)
+
+  console.log
+    lista del administrador {"id":"foto-1","descripcion":"A","juegoId":"b3ffc3ad-928f-4a5c-af77-f2424849b59c","juegoTitulo":"Juego de seguridad","completada":true,"soloTexto":true} · trabajador recibe undefined
+
+      at Object.<anonymous> (qa_hu34_api2.test.cjs:25:590)
+
+  console.log
+    {"id":"foto-1","descripcion":"Foto de una escalera sin barandas","juegoId":"6271bdad-9b5b-4618-8cd2-6c377d6aac12","juegoTitulo":"Juego de seguridad","completada":true,"soloTexto":true}
+
+      at regenera (qa_hu34_api2.test.cjs:28:406)
+
+  console.log
+    {"id":"foto-1","descripcion":"Foto de una escalera sin barandas","juegoId":"b18865ac-05fb-4bb7-9366-7a51b026eb6e","juegoTitulo":"Juego de seguridad","completada":true,"imagenUrl":"/api/imagenes-banco/49a3cf03-4f50-4680-9da2-81c9ae5d7113"}
+
+      at regenera (qa_hu34_api2.test.cjs:28:406)
+
+FAIL ./qa_hu34_api2.test.cjs (9.629 s)
+  ● CP-1047 · regenerar el escenario con IA › un espacio nuevo, con otra foto pedida, debe quedar pendiente aunque el anterior fuera «solo texto»
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   false,
+    -   undefined,
+    +   true,
+    +   true,
+      ]
+
+    [0m [90m 27 |[39m describe([32m'CP-1047 · regenerar el escenario con IA'[39m[33m,[39m()[33m=>[39m{
+     [90m 28 |[39m   [36mconst[39m regenera[33m=[39m[36masync[39m prep[33m=>[39m{[36mconst[39m x[33m=[39m[36mawait[39m curso(e[33m,[39m[33mE[39m([32m'Foto del enchufe roto'[39m)[33m,[39m{plantilla[33m:[39m[32m'decision_scenario'[39m})[33m;[39m[36mawait[39m prep(x)[33m;[39mguion({espacios[33m:[39m[{id[33m:[39m[32m'foto-1'[39m[33m,[39mdescripcion[33m:[39m[32m'Foto de una escalera sin barandas'[39m}]})[33m;[39m[36mconst[39m g[33m=[39m[36mawait[39m pide(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'POST'[39m[33m,[39m[32m`/capacitaciones/${x.c}/capsulas/${x.p}/juego/generar-escenario`[39m[33m,[39m{tema[33m:[39m[32m'Escalera sin barandas'[39m})[33m;[39mexpect(g[33m.[39ms)[33m.[39mtoBe([35m201[39m)[33m;[39m[36mconst[39m l[33m=[39m([36mawait[39m lista(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39mx))[[35m0[39m][33m;[39mconsole[33m.[39mlog([33mJSON[39m[33m.[39mstringify(l))[33m;[39m[36mreturn[39m l}
+    [31m[1m>[22m[39m[90m 29 |[39m   test([32m'un espacio nuevo, con otra foto pedida, debe quedar pendiente aunque el anterior fuera «solo texto»'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m l[33m=[39m[36mawait[39m regenera(x[33m=>[39mtexto(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39mx[33m,[39m[32m'foto-1'[39m))[33m;[39mexpect(l[33m.[39mdescripcion)[33m.[39mtoBe([32m'Foto de una escalera sin barandas'[39m)[33m;[39mexpect([l[33m.[39mcompletada[33m,[39ml[33m.[39msoloTexto])[33m.[39mtoEqual([[36mfalse[39m[33m,[39mundefined])})
+     [90m    |[39m                                                                                                                                                                                                                                                                                [31m[1m^[22m[39m
+     [90m 30 |[39m   test([32m'informativo (HU-31): lo mismo con una foto ya asignada'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mawait[39m regenera([36masync[39m x[33m=>[39msubir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39mx[33m.[39mc[33m,[39mx[33m.[39mp[33m,[39m[32m'foto-1'[39m[33m,[39m[36mawait[39m foto([32m'ENCHUFE'[39m)))})
+     [90m 31 |[39m })
+     [90m 32 |[39m[0m
+
+      at Object.<anonymous> (qa_hu34_api2.test.cjs:29:272)
+
+  console.log
+    foto_1 400 Identificador de espacio de imagen inválido.
+
+      at qa_hu34_api1.test.cjs:13:164
+
+  console.log
+    FOTO-1 400 Identificador de espacio de imagen inválido.
+
+      at qa_hu34_api1.test.cjs:13:164
+
+  console.log
+    x 400 Identificador de espacio de imagen inválido.
+
+      at qa_hu34_api1.test.cjs:13:164
+
+  console.log
+    foto-99 404 No se encontró el espacio de imagen solicitado en este juego.
+
+      at qa_hu34_api1.test.cjs:13:164
+
+  console.log
+    404 La cápsula aún no tiene un juego configurado.
+
+      at Object.<anonymous> (qa_hu34_api1.test.cjs:16:192)
+
+  console.log
+    409 La revisión del juego está en revisión. Devuélvela a borrador para modificar sus espacios de imagen. | 409 Devuelve la capacitación a borrador para modificar el juego.
+
+      at Object.<anonymous> (qa_hu34_api1.test.cjs:17:401)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 28 passed, 29 total
+Snapshots:   0 total
+Time:        22.882 s
+Ran all test suites.
+Test results written to: ..\..\03_Evidencias\HU34\R1-1dd323e\jest.json

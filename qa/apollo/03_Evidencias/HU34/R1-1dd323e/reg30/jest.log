@@ -1,0 +1,16 @@
+  console.log
+    escenario inválido x2 → 502 "La IA no generó un escenario válido después de dos intentos. Revisa el tema y vuelve a intentarlo."
+
+      at Object.<anonymous> (qa_hu30_api.test.cjs:22:231)
+
+  console.log
+    foto creador/admin/otra empresa/sin sesión 200/200/404/401
+
+      at Object.<anonymous> (qa_hu30_api.test.cjs:45:536)
+
+Test Suites: 1 passed, 1 total
+Tests:       29 passed, 29 total
+Snapshots:   0 total
+Time:        11.743 s
+Ran all test suites.
+Test results written to: C:\Users\USUARIO\Desktop\proyectos\apolo\Apollo-SAAS\qa\apollo\03_Evidencias\HU34\R1-1dd323e\reg30\jest.json

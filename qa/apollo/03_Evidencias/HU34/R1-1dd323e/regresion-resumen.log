@@ -1,0 +1,19 @@
+REGRESIÓN CORTA · dev 1dd323ef · 25/12/2026 (líneas tomadas de la consola de cada herramienta)
+
+HU-30 API (Jest)       Tests:       29 passed, 29 total
+HU-30 pantalla (Edge)  12 ok; CP-956 repetido con el aviso nuevo de la app: 1 ok
+HU-31 API (Jest)       Tests:       67 passed, 67 total
+HU-31 pantalla (Edge)  18 ok; CP-1009 repetido (faltaba una foto de prueba): 1 ok
+HU-32 API (Jest)       Tests:       4 failed, 56 passed, 60 total
+  ● CP-1020 · la foto del objeto pedido frente a palabras comunes › DEF-222 descripciones como las de la IA: el tablero debe salir antes que fotos que solo comparten «usa» y «paso»
+  ● CP-1020 · la foto del objeto pedido frente a palabras comunes › DEF-222 «Trabajador usando un extintor» con 7 fotos de trabajadores más nuevas: la del extintor debe salir entre l
+  ● CP-1021 · formas de escribir › DEF-224 descripción de casi 300 caracteres: la palabra clave al final también cuenta
+  ● CP-1030 · fotos anteriores y fotos muy reutilizadas › DEF-224 foto usada en muchos espacios: el último uso también permite encontrarla
+HU-32 pantalla (Edge)  14 ok
+  x   4 [laptop] › hu32_ui.spec.cjs:15:1 › CP-1020 DEF-222 descripción como la de la IA: el tablero debe estar entre las sugeridas (8.3s)
+  x   5 [laptop] › hu32_ui.spec.cjs:16:1 › CP-1023 DEF-223 buscar algo que no hay en el banco: debe avisar que no hay parecidas (7.9s)
+  x  13 [laptop] › hu32_ui.spec.cjs:20:1 › CP-1026 DEF-225 mientras se asigna una foto, «Solo texto» no debe dejar la pantalla distinta a lo guardado (7.7s)
+  x  17 [laptop] › hu32_ui.spec.cjs:23:1 › CP-1030 DEF-226 las etiquetas visibles son palabras bien escritas, sin códigos del archivo (6.9s)
+
+Los 8 fallos de HU-32 son DEF-222 a DEF-226, ya registrados en este mismo commit. Ninguno nuevo.
+No ejecutado: proyectos iphone15 y celular375 de HU-30 y HU-31 (piden WebKit, no está en este equipo).

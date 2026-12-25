@@ -1,0 +1,205 @@
+FAIL ./qa_hu32_api3.test.cjs (27.944 s)
+  ● Console
+
+    console.log
+      sin cuerpo · 400 · Selecciona una imagen válida del banco.
+      cuerpo vacío · 400 · Selecciona una imagen válida del banco.
+      número · 400 · Selecciona una imagen válida del banco.
+      no es id · 400 · Selecciona una imagen válida del banco.
+      lista · 400 · Selecciona una imagen válida del banco.
+      foto inexistente · 404 · No se encontró la imagen en el banco de tu empresa.
+      espacio inexistente · 404 · No se encontró el espacio de imagen solicitado en este juego.
+      espacio mal escrito · 400 · Identificador de espacio de imagen inválido.
+      juego inexistente · 404 · No se encontró la cápsula de juego.
+      curso no válido · 400 · El identificador enviado no es válido.
+      JSON roto · 400 · El cuerpo de la solicitud no es un JSON válido.
+
+      at Object.<anonymous> (qa_hu32_api3.test.cjs:15:841)
+
+    console.log
+      20 etiquetas: vista general planta concentradora norte turno dia ruta peatonal senalizada comedor principal zona descarga camiones mineral grueso punto reunion evacuacion | puesto en la búsqueda: 2 [
+        'Foto de un montacargas; se usa en el paso de traslado.',
+        'Vista general planta concentradora norte turno día',
+        'Montacargas en almacén',
+        'Foto de lentes claros; se usa en el paso de limpieza.',
+        'Foto de botas con punta de acero; se usa en el paso de ingreso.',
+        'Foto de un arnés colgado; se usa en el paso de altura.'
+      ]
+
+      at Object.<anonymous> (qa_hu32_api3.test.cjs:20:893)
+
+  ● CP-1030 · fotos anteriores y fotos muy reutilizadas › DEF-224 foto usada en muchos espacios: el último uso también permite encontrarla
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "674f3013-454a-409a-8cfb-a68ca97b8731"
+    Received: "4247b04f-d68c-4da0-a1b4-cba574c8f9ae"
+
+    [0m [90m 18 |[39m describe([32m'CP-1030 · fotos anteriores y fotos muy reutilizadas'[39m[33m,[39m()[33m=>[39m{
+     [90m 19 |[39m   test([32m'foto guardada antes de HU-32 (sin etiquetas) y sin descripción: se sugiere por su descripción o su nombre'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mconst[39m f[33m=[39m[36mawait[39m llenar(e[33m,[39m[[33m...[39m[33mDOCE[39m[33m.[39mslice([35m0[39m[33m,[39m[35m2[39m)[33m,[39m[[32m'x y'[39m[33m,[39m[32m'TORNO'[39m[33m,[39m[32m'torno_paralelo.jpg'[39m][33m,[39m[33m...[39m[33mDOCE[39m[33m.[39mslice([35m3[39m[33m,[39m[35m9[39m)[33m.[39mfilter((_[33m,[39mi)[33m=>[39mi[33m%[39m[35m2[39m[33m===[39m[35m0[39m)])[33m;[39m[36mawait[39m sql([32m"update imagenes_banco set etiquetas='{}' where empresa_id=$1"[39m[33m,[39m[e[33m.[39mid])[33m;[39m[36mawait[39m sql([32m'update imagenes_banco set descripcion=null where id=$1'[39m[33m,[39m[f[[35m2[39m][33m.[39mid])[33m;[39mexpect(([36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'extintor'[39m))[33m.[39mj[[35m0[39m][33m.[39mid)[33m.[39mtoBe(f[[35m0[39m][33m.[39mid)[33m;[39m[36mconst[39m t[33m=[39m([36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'torno'[39m))[33m.[39mj[[35m0[39m][33m;[39mexpect([t[33m.[39mid[33m,[39mt[33m.[39metiquetas])[33m.[39mtoEqual([f[[35m2[39m][33m.[39mid[33m,[39m[[32m'torno'[39m[33m,[39m[32m'paralelo'[39m]])})
+    [31m[1m>[22m[39m[90m 20 |[39m   test([32m'DEF-224 foto usada en muchos espacios: el último uso también permite encontrarla'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(e[33m,[39m[33mDOCE[39m[33m.[39mslice([35m3[39m[33m,[39m[35m12[39m))[33m;[39m[36mconst[39m m[33m=[39m[36mawait[39m foto([32m'PLANTA'[39m)[33m,[39m[33mT[39m[33m=[39m[[32m'Vista general planta concentradora norte turno día'[39m[33m,[39m[32m'Ruta peatonal señalizada hacia comedor principal'[39m[33m,[39m[32m'Zona descarga camiones mineral grueso'[39m[33m,[39m[32m'Punto reunión evacuación sismo simulacro'[39m[33m,[39m[32m'Estación lavaojos emergencia química laboratorio'[39m[33m,[39m[32m'Izaje carga grúa torre maniobra crítica'[39m][33m;[39m[36mconst[39m x[33m=[39m[36mawait[39m curso(e[33m,[39m[33mE[39m([33m...[39m[33mT[39m[33m.[39mslice([35m0[39m[33m,[39m[35m3[39m)))[33m,[39my[33m=[39m[36mawait[39m curso(e[33m,[39m[33mE[39m([33m...[39m[33mT[39m[33m.[39mslice([35m3[39m)))[33m;[39m[36mfor[39m([36mconst[39m [z[33m,[39mn] [36mof[39m [[x[33m,[39m[35m3[39m][33m,[39m[y[33m,[39m[35m3[39m]])[36mfor[39m([36mlet[39m i[33m=[39m[35m1[39m[33m;[39mi[33m<=[39mn[33m;[39mi[33m++[39m)expect(([36mawait[39m subir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39mz[33m.[39mc[33m,[39mz[33m.[39mp[33m,[39m[32m'foto-'[39m[33m+[39mi[33m,[39mm))[33m.[39ms)[33m.[39mtoBe([35m201[39m)[33m;[39m[36mawait[39m llenar(e[33m,[39mq[33m.[39m[33mCOMO_IA[39m[33m.[39mslice([35m0[39m[33m,[39m[35m6[39m)[33m.[39mmap(x[33m=>[39m[x]))[33m;[39m[36mconst[39m [r][33m=[39m[36mawait[39m sql([32m"select id,etiquetas from imagenes_banco where empresa_id=$1 and etiquetas @> '{concentradora}'"[39m[33m,[39m[e[33m.[39mid])[33m;[39m[36mconst[39m s[33m=[39m([36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[33mT[39m[[35m5[39m]))[33m.[39mj[33m;[39mconsole[33m.[39mlog(r[33m.[39metiquetas[33m.[39mlength[33m,[39m[32m'etiquetas:'[39m[33m,[39mr[33m.[39metiquetas[33m.[39mjoin([32m' '[39m)[33m,[39m[32m'| puesto en la búsqueda:'[39m[33m,[39ms[33m.[39mfindIndex(i[33m=>[39mi[33m.[39mid[33m===[39mr[33m.[39mid)[33m+[39m[35m1[39m[33m,[39ms[33m.[39mmap(i[33m=>[39mi[33m.[39mdescripcion))[33m;[39mexpect(s[[35m0[39m][33m.[39mid)[33m.[39mtoBe(r[33m.[39mid)})
+     [90m    |[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         [31m[1m^[22m[39m
+     [90m 21 |[39m })
+     [90m 22 |[39m[0m
+
+      at Object.<anonymous> (qa_hu32_api3.test.cjs:20:1049)
+
+FAIL ./qa_hu32_api1.test.cjs (45.807 s)
+  ● Console
+
+    console.log
+      admin [
+        'Extintor de polvo químico seco colgado en la pared',
+        'Gabinete contra incendio con extintor y manguera',
+        'Manómetro del extintor en zona verde',
+        'Extintor de CO2 junto al tablero eléctrico',
+        'Revisión mensual de la tarjeta del extintor',
+        'Señal de ubicación del extintor'
+      ]
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:6:276)
+
+    console.log
+      sup [
+        'Extintor de polvo químico seco colgado en la pared',
+        'Gabinete contra incendio con extintor y manguera',
+        'Manómetro del extintor en zona verde',
+        'Extintor de CO2 junto al tablero eléctrico',
+        'Revisión mensual de la tarjeta del extintor',
+        'Señal de ubicación del extintor'
+      ]
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:6:276)
+
+    console.log
+      [
+        'Foto de una manguera enrollada; se usa en el paso de cierre. [manguera enrollada usa paso cierre]',
+        'Foto de un montacargas; se usa en el paso de traslado. [montacargas usa paso traslado]',
+        'Foto de lentes claros; se usa en el paso de limpieza. [lentes claros usa paso limpieza]',
+        'Foto de botas con punta de acero; se usa en el paso de ingreso. [botas punta acero usa paso ingreso]',
+        'Foto de un arnés colgado; se usa en el paso de altura. [arnes colgado usa paso altura]',
+        'Foto de una escalera de tijera; se usa en el paso de acceso. [escalera tijera usa paso acceso]'
+      ]
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:11:373)
+
+    console.log
+      [
+        'Trabajador usando amoladora',
+        'Trabajador usando respirador',
+        'Trabajador usando escalera',
+        'Trabajador usando taladro',
+        'Trabajador usando guantes de cuero',
+        'Trabajador usando casco y lentes'
+      ]
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:12:287)
+
+    console.log
+      sale la del extintor: false
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:13:275)
+
+    console.log
+      gas → primera: Andamio certificado · esperable: Detector de gases en espacio confinado
+
+      at qa_hu32_api1.test.cjs:19:222
+
+    console.log
+      luz → primera: Andamio certificado · esperable: Luces de emergencia encendidas
+
+      at qa_hu32_api1.test.cjs:19:222
+
+    console.log
+      285 caracteres → [
+        'Escalera de tijera',
+        'Andamio con baranda',
+        'Lentes de protección claros',
+        'Montacargas en almacén',
+        'Arnés de cuerpo completo en andamio',
+        'Botas con punta de acero'
+      ]
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:20:596)
+
+    console.log
+      [
+        'Señal de ubicación del extintor',
+        'Extintor de polvo químico seco colgado en la pared',
+        'Lentes de protección claros',
+        'Montacargas en almacén',
+        'Arnés de cuerpo completo en andamio',
+        'Botas con punta de acero'
+      ]
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:24:218)
+
+    console.log
+      [
+        'Lentes de protección claros',
+        'Montacargas en almacén',
+        'Arnés de cuerpo completo en andamio',
+        'Botas con punta de acero',
+        'Guantes dieléctricos clase 2',
+        'Casco de seguridad con barbiquejo'
+      ] campos: id,url,nombreOriginal,descripcion,etiquetas,formato,ancho,alto,bytes,creadoEn
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:25:201)
+
+  ● CP-1020 · la foto del objeto pedido frente a palabras comunes › DEF-222 descripciones como las de la IA: el tablero debe salir antes que fotos que solo comparten «usa» y «paso»
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Tablero principal de la subestación"
+    Received: "Foto de una manguera enrollada; se usa en el paso de cierre."
+
+    [0m [90m  9 |[39m [36mconst[39m [33mTRAB[39m[33m=[39m[[32m'Trabajador usando arnés en altura'[39m[33m,[39m[32m'Trabajador usando casco y lentes'[39m[33m,[39m[32m'Trabajador usando guantes de cuero'[39m[33m,[39m[32m'Trabajador usando taladro'[39m[33m,[39m[32m'Trabajador usando escalera'[39m[33m,[39m[32m'Trabajador usando respirador'[39m[33m,[39m[32m'Trabajador usando amoladora'[39m]
+     [90m 10 |[39m describe([32m'CP-1020 · la foto del objeto pedido frente a palabras comunes'[39m[33m,[39m()[33m=>[39m{
+    [31m[1m>[22m[39m[90m 11 |[39m   test([32m'DEF-222 descripciones como las de la IA: el tablero debe salir antes que fotos que solo comparten «usa» y «paso»'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(e[33m,[39m[[[32m'Tablero principal de la subestación'[39m[33m,[39m[32m'TABLERO'[39m][33m,[39m[33m...[39mq[33m.[39m[33mCOMO_IA[39m[33m.[39mmap(x[33m=>[39m[x])])[33m;[39m[36mconst[39m r[33m=[39m[36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'Foto del tablero con el candado puesto; se usa en el paso de verificación.'[39m)[33m;[39mconsole[33m.[39mlog(r[33m.[39mj[33m.[39mmap(i[33m=>[39mi[33m.[39mdescripcion[33m+[39m[32m' ['[39m[33m+[39mi[33m.[39metiquetas[33m.[39mjoin([32m' '[39m)[33m+[39m[32m']'[39m))[33m;[39mexpect(d(r)[[35m0[39m])[33m.[39mtoBe([32m'Tablero principal de la subestación'[39m)})
+     [90m    |[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                   [31m[1m^[22m[39m
+     [90m 12 |[39m   test([32m'DEF-222 «Trabajador usando un extintor» con 7 fotos de trabajadores más nuevas: la del extintor debe salir entre las 6'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(e[33m,[39m[[33mDOCE[39m[[35m0[39m][33m,[39m[33m...[39m[33mTRAB[39m[33m.[39mmap(x[33m=>[39m[x])])[33m;[39m[36mconst[39m r[33m=[39m[36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'Trabajador usando un extintor'[39m)[33m;[39mconsole[33m.[39mlog(d(r))[33m;[39mexpect(d(r))[33m.[39mtoContain([33mDOCE[39m[[35m0[39m][[35m0[39m])})
+     [90m 13 |[39m   test([32m'informativo: «Trabajador con extintor», una coincidencia cada una; el empate se resuelve por fecha'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(e[33m,[39m[[33mDOCE[39m[[35m0[39m][33m,[39m[33m...[39m[33mTRAB[39m[33m.[39mmap(x[33m=>[39m[x])])[33m;[39m[36mconst[39m r[33m=[39m[36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'Foto de un trabajador con un extintor'[39m)[33m;[39mconsole[33m.[39mlog([32m'sale la del extintor:'[39m[33m,[39md(r)[33m.[39mincludes([33mDOCE[39m[[35m0[39m][[35m0[39m]))[33m;[39mexpect(r[33m.[39mj)[33m.[39mtoHaveLength([35m6[39m)})
+     [90m 14 |[39m   test([32m'buscando «extintor» a mano sí sale primera'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(e[33m,[39m[[33mDOCE[39m[[35m0[39m][33m,[39m[33m...[39m[33mTRAB[39m[33m.[39mslice([35m0[39m[33m,[39m[35m6[39m)[33m.[39mmap(x[33m=>[39m[x])])[33m;[39mexpect(d([36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'extintor'[39m))[[35m0[39m])[33m.[39mtoBe([33mDOCE[39m[[35m0[39m][[35m0[39m])})[0m
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:11:451)
+
+  ● CP-1020 · la foto del objeto pedido frente a palabras comunes › DEF-222 «Trabajador usando un extintor» con 7 fotos de trabajadores más nuevas: la del extintor debe salir entre las 6
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "Extintor de polvo químico seco colgado en la pared"
+    Received array: ["Trabajador usando amoladora", "Trabajador usando respirador", "Trabajador usando escalera", "Trabajador usando taladro", "Trabajador usando guantes de cuero", "Trabajador usando casco y lentes"]
+
+    [0m [90m 10 |[39m describe([32m'CP-1020 · la foto del objeto pedido frente a palabras comunes'[39m[33m,[39m()[33m=>[39m{
+     [90m 11 |[39m   test([32m'DEF-222 descripciones como las de la IA: el tablero debe salir antes que fotos que solo comparten «usa» y «paso»'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(e[33m,[39m[[[32m'Tablero principal de la subestación'[39m[33m,[39m[32m'TABLERO'[39m][33m,[39m[33m...[39mq[33m.[39m[33mCOMO_IA[39m[33m.[39mmap(x[33m=>[39m[x])])[33m;[39m[36mconst[39m r[33m=[39m[36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'Foto del tablero con el candado puesto; se usa en el paso de verificación.'[39m)[33m;[39mconsole[33m.[39mlog(r[33m.[39mj[33m.[39mmap(i[33m=>[39mi[33m.[39mdescripcion[33m+[39m[32m' ['[39m[33m+[39mi[33m.[39metiquetas[33m.[39mjoin([32m' '[39m)[33m+[39m[32m']'[39m))[33m;[39mexpect(d(r)[[35m0[39m])[33m.[39mtoBe([32m'Tablero principal de la subestación'[39m)})
+    [31m[1m>[22m[39m[90m 12 |[39m   test([32m'DEF-222 «Trabajador usando un extintor» con 7 fotos de trabajadores más nuevas: la del extintor debe salir entre las 6'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(e[33m,[39m[[33mDOCE[39m[[35m0[39m][33m,[39m[33m...[39m[33mTRAB[39m[33m.[39mmap(x[33m=>[39m[x])])[33m;[39m[36mconst[39m r[33m=[39m[36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'Trabajador usando un extintor'[39m)[33m;[39mconsole[33m.[39mlog(d(r))[33m;[39mexpect(d(r))[33m.[39mtoContain([33mDOCE[39m[[35m0[39m][[35m0[39m])})
+     [90m    |[39m                                                                                                                                                                                                                                                                                                                      [31m[1m^[22m[39m
+     [90m 13 |[39m   test([32m'informativo: «Trabajador con extintor», una coincidencia cada una; el empate se resuelve por fecha'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(e[33m,[39m[[33mDOCE[39m[[35m0[39m][33m,[39m[33m...[39m[33mTRAB[39m[33m.[39mmap(x[33m=>[39m[x])])[33m;[39m[36mconst[39m r[33m=[39m[36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'Foto de un trabajador con un extintor'[39m)[33m;[39mconsole[33m.[39mlog([32m'sale la del extintor:'[39m[33m,[39md(r)[33m.[39mincludes([33mDOCE[39m[[35m0[39m][[35m0[39m]))[33m;[39mexpect(r[33m.[39mj)[33m.[39mtoHaveLength([35m6[39m)})
+     [90m 14 |[39m   test([32m'buscando «extintor» a mano sí sale primera'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(e[33m,[39m[[33mDOCE[39m[[35m0[39m][33m,[39m[33m...[39m[33mTRAB[39m[33m.[39mslice([35m0[39m[33m,[39m[35m6[39m)[33m.[39mmap(x[33m=>[39m[x])])[33m;[39mexpect(d([36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'extintor'[39m))[[35m0[39m])[33m.[39mtoBe([33mDOCE[39m[[35m0[39m][[35m0[39m])})
+     [90m 15 |[39m })[0m
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:12:310)
+
+  ● CP-1021 · formas de escribir › DEF-224 descripción de casi 300 caracteres: la palabra clave al final también cuenta
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Extintor de polvo químico seco colgado en la pared"
+    Received: "Escalera de tijera"
+
+    [0m [90m 18 |[39m   test[33m.[39meach([[[32m'SEÑALIZACION'[39m[33m,[39m[32m'Señalización de evacuación'[39m][33m,[39m[[32m'evacuacion'[39m[33m,[39m[32m'Señalización de evacuación'[39m][33m,[39m[[32m'EPP'[39m[33m,[39m[32m'Equipo de EPP completo'[39m][33m,[39m[[32m'epp'[39m[33m,[39m[32m'Equipo de EPP completo'[39m][33m,[39m[[32m'extintor'[39m[33m,[39m[32m'Extintores alineados'[39m][33m,[39m[[32m'EXTINTORES'[39m[33m,[39m[32m'Extintores alineados'[39m][33m,[39m[[32m'área'[39m[33m,[39m[32m'Área de tránsito'[39m][33m,[39m[[32m'bota dieléctrica'[39m[33m,[39m[32m'Botas dieléctricas'[39m][33m,[39m[[32m'andamios'[39m[33m,[39m[32m'Andamio certificado'[39m][33m,[39m[[32m'gases'[39m[33m,[39m[32m'Detector de gases en espacio confinado'[39m]])([32m'«%s» → primero «%s»'[39m[33m,[39m[36masync[39m(b[33m,[39mx)[33m=>[39m{expect(d([36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39mb))[[35m0[39m])[33m.[39mtoBe(x)})
+     [90m 19 |[39m   test[33m.[39meach([[[32m'gas'[39m[33m,[39m[32m'Detector de gases en espacio confinado'[39m][33m,[39m[[32m'luz'[39m[33m,[39m[32m'Luces de emergencia encendidas'[39m]])([32m'informativo OBS-162: plural de palabra corta «%s» → «%s»'[39m[33m,[39m[36masync[39m(b[33m,[39mx)[33m=>[39m{[36mconst[39m r[33m=[39md([36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39mb))[33m;[39mconsole[33m.[39mlog(b[33m,[39m[32m'→ primera:'[39m[33m,[39mr[[35m0[39m][33m,[39m[32m'· esperable:'[39m[33m,[39mx)[33m;[39mexpect(r[33m.[39mlength)[33m.[39mtoBe([35m6[39m)})
+    [31m[1m>[22m[39m[90m 20 |[39m   test([32m'DEF-224 descripción de casi 300 caracteres: la palabra clave al final también cuenta'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m z[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(z[33m,[39m[[33mDOCE[39m[[35m0[39m][33m,[39m[33m...[39m[33mDOCE[39m[33m.[39mfilter((_[33m,[39mi)[33m=>[39mi[33m%[39m[35m2[39m)[33m.[39mmap(x[33m=>[39mx)[33m,[39m[[32m'Andamio con baranda'[39m][33m,[39m[[32m'Escalera de tijera'[39m]])[33m;[39m[36mconst[39m t[33m=[39m[32m'Vista general del taller mecánico durante cambio de turno, personal reunido frente mesa trabajo, herramientas ordenadas, piso limpio, iluminación natural, ventanas abiertas, cartelera informativa actualizada, pasillo libre, puerta principal despejada; debe verse claramente el extintor'[39m[33m.[39mslice([35m0[39m[33m,[39m[35m300[39m)[33m;[39m[36mconst[39m r[33m=[39m[36mawait[39m sugerir(z[33m.[39m[33mK[39m[33m.[39msup[33m,[39mt)[33m;[39mconsole[33m.[39mlog(t[33m.[39mlength[33m,[39m[32m'caracteres →'[39m[33m,[39md(r))[33m;[39mexpect(d(r)[[35m0[39m])[33m.[39mtoBe([33mDOCE[39m[[35m0[39m][[35m0[39m])})
+     [90m    |[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      [31m[1m^[22m[39m
+     [90m 21 |[39m })
+     [90m 22 |[39m describe([32m'CP-1022 · bancos con pocas fotos'[39m[33m,[39m()[33m=>[39m{
+     [90m 23 |[39m   test[33m.[39meach([[[35m0[39m[33m,[39m[35m0[39m][33m,[39m[[35m1[39m[33m,[39m[35m1[39m][33m,[39m[[35m5[39m[33m,[39m[35m5[39m][33m,[39m[[35m6[39m[33m,[39m[35m6[39m][33m,[39m[[35m7[39m[33m,[39m[35m6[39m]])([32m'%i fotos → %i sugerencias'[39m[33m,[39m[36masync[39m(n[33m,[39mm)[33m=>[39m{[36mconst[39m e[33m=[39m[36mawait[39m empresa([[32m'sup'[39m])[33m;[39m[36mawait[39m llenar(e[33m,[39m[33mDOCE[39m[33m.[39mslice([35m0[39m[33m,[39mn))[33m;[39m[36mconst[39m r[33m=[39m[36mawait[39m sugerir(e[33m.[39m[33mK[39m[33m.[39msup[33m,[39m[32m'Extintor en la pared'[39m)[33m;[39mexpect([r[33m.[39ms[33m,[39mr[33m.[39mj[33m.[39mlength])[33m.[39mtoEqual([[35m200[39m[33m,[39mm])[33m;[39m[36mif[39m(n)expect(d(r)[[35m0[39m])[33m.[39mtoBe([33mDOCE[39m[[35m0[39m][[35m0[39m])})[0m
+
+      at Object.<anonymous> (qa_hu32_api1.test.cjs:20:646)
+
+Test Suites: 2 failed, 1 passed, 3 total
+Tests:       4 failed, 56 passed, 60 total
+Snapshots:   0 total
+Time:        88.627 s
+Ran all test suites.
+Test results written to: C:\Users\USUARIO\Desktop\proyectos\apolo\Apollo-SAAS\qa\apollo\03_Evidencias\HU34\R1-1dd323e\reg32\jest.json
