@@ -1,0 +1,7 @@
+$ pnpm turbo run build  ·  pnpm --filter api db:deploy  ·  playwright test -g Smoke   (dev 1dd323ef)
+client:build: ✓ built in 16.61s
+ Tasks:    8 successful, 8 total
+Cached:    6 cached, 8 total
+All migrations have been successfully applied.
+API http://localhost:5334/api/ 200 · web http://localhost:5334/ 200
+  ok  1 pestanas.spec.cjs:10:1 › Smoke · login en pantalla y editor en una pestaña nueva (5.6s)

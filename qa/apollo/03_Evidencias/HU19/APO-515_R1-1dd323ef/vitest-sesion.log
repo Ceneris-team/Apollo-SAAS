@@ -1,0 +1,14 @@
+$ npx vitest run src/shared/hooks --reporter=verbose   (dev 1dd323ef)
+
+ RUN  v5.1.2 C:/Users/USUARIO/Desktop/proyectos/apolo/Apollo-SAAS/apps/client
+
+ ✓ src/shared/hooks/useVigilanteSesion.test.tsx > recupera el usuario ADMINISTRADOR_EMPRESA en una pestaña sin sesión almacenada 99ms
+ ✓ src/shared/hooks/useVigilanteSesion.test.tsx > recupera el usuario SUPERVISOR en una pestaña sin sesión almacenada 87ms
+ ✓ src/shared/hooks/useVigilanteSesion.test.tsx > recupera el usuario TRABAJADOR en una pestaña sin sesión almacenada 76ms
+ ✓ src/shared/hooks/useVigilanteSesion.test.tsx > mantiene la carga mientras termina la redirección de una sesión inválida 81ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  12:09:54
+   Duration  12.52s (environment 83%, import 12%, tests 3%, transform 2%)
+

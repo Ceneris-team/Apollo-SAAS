@@ -1,0 +1,7 @@
+$ node vencimiento_real.cjs   (dev 1dd323ef, sin borrar cookies: se espera el vencimiento)
+sesiones abiertas: 4 · espera real de 5 min 10 s
+sesión 1 · a los 313 s · cookies que quedan: apollo_refresh · 2 pestaña(s) → login + abierta
+sesión 2 · a los 316 s · cookies que quedan: apollo_refresh · 2 pestaña(s) → login + login
+sesión 3 · a los 317 s · cookies que quedan: apollo_refresh · 2 pestaña(s) → login + login
+sesión 4 · a los 319 s · cookies que quedan: apollo_refresh · 1 pestaña(s) → abierta
+2 pestañas a la vez: 3 de 3 sesiones cerradas · 1 pestaña: control

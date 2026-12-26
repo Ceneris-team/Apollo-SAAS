@@ -1,0 +1,10 @@
+$ npx vitest run src/shared/hooks --config vitest.sin-arreglo.config.mjs   (dev 1dd323ef, sin la linea del arreglo, en memoria)
+ ✓ src/shared/hooks/useVigilanteSesion.test.tsx > recupera el usuario ADMINISTRADOR_EMPRESA en una pestaña sin sesión almacenada 90ms
+ ✓ src/shared/hooks/useVigilanteSesion.test.tsx > recupera el usuario SUPERVISOR en una pestaña sin sesión almacenada 76ms
+ ✓ src/shared/hooks/useVigilanteSesion.test.tsx > recupera el usuario TRABAJADOR en una pestaña sin sesión almacenada 78ms
+ × src/shared/hooks/useVigilanteSesion.test.tsx > mantiene la carga mientras termina la redirección de una sesión inválida 86ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/shared/hooks/useVigilanteSesion.test.tsx > mantiene la carga mientras termina la redirección de una sesión inválida
+AssertionError: expected { estado: 'error', usuario: null } to deeply equal { Object (estado, usuario) }
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)

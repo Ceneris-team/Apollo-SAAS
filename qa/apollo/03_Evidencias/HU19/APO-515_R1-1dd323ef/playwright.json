@@ -1,0 +1,1431 @@
+{
+  "config": {
+    "argv": [
+      "E:\\INGENIERIA DE SISTEMAS\\Programacion 1\\nodejs\\node.exe",
+      "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa/apollo/scripts/apo515/pw.config.cjs"
+    ],
+    "configFile": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pw.config.cjs",
+    "rootDir": "C:/Users/USUARIO/Desktop/proyectos/apolo/Apollo-SAAS/qa/apollo/scripts/apo515",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/USUARIO/AppData/Local/Temp/claude/s/830591378653/scratchpad/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/USUARIO/Desktop/proyectos/apolo/Apollo-SAAS/qa/apollo/scripts/apo515",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\claude\\s\\830591378653\\scratchpad\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "",
+        "testDir": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515",
+        "snapshotDir": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515",
+        "testIgnore": [],
+        "testMatch": "*.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "channel": "msedge",
+          "locale": "es-PE",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "actionTimeout": 10000,
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU19\\APO-515_R1-1dd323ef/playwright",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU19\\APO-515_R1-1dd323ef/playwright.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 3,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "pestanas.spec.cjs",
+      "file": "pestanas.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Smoke · login en pantalla y editor en una pestaña nueva",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5572,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:16:43.575Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-a1d52d6c06588fedd890",
+          "file": "pestanas.spec.cjs",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "CP-1051 · CA-01 · admin: URL pegada en pestaña nueva abre cápsulas, materiales, recorrido y capacitaciones",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8400,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "cápsulas · /admin/capacitaciones/51500000-0000-4000-8000-000000000201/capsulas",
+                      "duration": 2531
+                    },
+                    {
+                      "title": "materiales · /admin/capacitaciones/51500000-0000-4000-8000-000000000201/materiales",
+                      "duration": 1434
+                    },
+                    {
+                      "title": "recorrido · /admin/capacitaciones/51500000-0000-4000-8000-000000000201/recorrido",
+                      "duration": 1632
+                    },
+                    {
+                      "title": "capacitaciones · /admin/capacitaciones",
+                      "duration": 671
+                    }
+                  ],
+                  "startTime": "2026-12-25T17:16:43.853Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-2d77b131b796d38f5e7a",
+          "file": "pestanas.spec.cjs",
+          "line": 17,
+          "column": 3
+        },
+        {
+          "title": "CP-1052 · CA-01 · supervisor: URL pegada en pestaña nueva abre cápsulas, materiales, recorrido y capacitaciones",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 8764,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "cápsulas · /supervisor/capacitaciones/51500000-0000-4000-8000-000000000201/capsulas",
+                      "duration": 2439
+                    },
+                    {
+                      "title": "materiales · /supervisor/capacitaciones/51500000-0000-4000-8000-000000000201/materiales",
+                      "duration": 1653
+                    },
+                    {
+                      "title": "recorrido · /supervisor/capacitaciones/51500000-0000-4000-8000-000000000201/recorrido",
+                      "duration": 1217
+                    },
+                    {
+                      "title": "capacitaciones · /supervisor/capacitaciones",
+                      "duration": 941
+                    }
+                  ],
+                  "startTime": "2026-12-25T17:16:44.605Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-6380c58a622a9a06c946",
+          "file": "pestanas.spec.cjs",
+          "line": 17,
+          "column": 3
+        },
+        {
+          "title": "CP-1053 · CA-01 · admin: las demás páginas con control de acceso abren en pestaña nueva",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13926,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "imágenes · /admin/capacitaciones/51500000-0000-4000-8000-000000000201/imagenes",
+                      "duration": 1475
+                    },
+                    {
+                      "title": "preguntas · /admin/capacitaciones/51500000-0000-4000-8000-000000000201/preguntas",
+                      "duration": 1349
+                    },
+                    {
+                      "title": "nota · /admin/capacitaciones/51500000-0000-4000-8000-000000000201/nota",
+                      "duration": 1513
+                    },
+                    {
+                      "title": "revisión · /admin/capacitaciones/51500000-0000-4000-8000-000000000201/revision",
+                      "duration": 1338
+                    },
+                    {
+                      "title": "vista previa · /admin/capacitaciones/51500000-0000-4000-8000-000000000201/vista-previa",
+                      "duration": 1390
+                    },
+                    {
+                      "title": "resultados · /admin/capacitaciones/51500000-0000-4000-8000-000000000201/resultados",
+                      "duration": 1396
+                    },
+                    {
+                      "title": "matriz de puestos · /admin/capacitaciones/matriz-puestos",
+                      "duration": 1027
+                    },
+                    {
+                      "title": "usuarios · /admin/usuarios",
+                      "duration": 946
+                    },
+                    {
+                      "title": "firmas · /admin/firmas",
+                      "duration": 1070
+                    },
+                    {
+                      "title": "certificado · /admin/certificado",
+                      "duration": 1041
+                    },
+                    {
+                      "title": "inicio · /admin",
+                      "duration": 913
+                    }
+                  ],
+                  "startTime": "2026-12-25T17:16:49.658Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-96ce30f9feca06f843b0",
+          "file": "pestanas.spec.cjs",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "title": "CP-1053 · CA-01 · supervisor: las demás páginas con control de acceso abren en pestaña nueva",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10388,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "imágenes · /supervisor/capacitaciones/51500000-0000-4000-8000-000000000201/imagenes",
+                      "duration": 1335
+                    },
+                    {
+                      "title": "preguntas · /supervisor/capacitaciones/51500000-0000-4000-8000-000000000201/preguntas",
+                      "duration": 1570
+                    },
+                    {
+                      "title": "nota · /supervisor/capacitaciones/51500000-0000-4000-8000-000000000201/nota",
+                      "duration": 1438
+                    },
+                    {
+                      "title": "revisión · /supervisor/capacitaciones/51500000-0000-4000-8000-000000000201/revision",
+                      "duration": 1144
+                    },
+                    {
+                      "title": "vista previa · /supervisor/capacitaciones/51500000-0000-4000-8000-000000000201/vista-previa",
+                      "duration": 1487
+                    },
+                    {
+                      "title": "equipo · /supervisor/equipo",
+                      "duration": 1054
+                    },
+                    {
+                      "title": "archivos · /supervisor/archivos",
+                      "duration": 1111
+                    },
+                    {
+                      "title": "inicio · /supervisor",
+                      "duration": 911
+                    }
+                  ],
+                  "startTime": "2026-12-25T17:16:53.356Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-cb27f614407c1c2c92c0",
+          "file": "pestanas.spec.cjs",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "title": "CP-1054 · CA-01 · con red lenta se ve la carga y nunca «No tienes permiso»",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 14648,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:16:54.570Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-524daee2022b97fa9432",
+          "file": "pestanas.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-1055 · CA-01 · admin: con el acceso de 5 min vencido, una pestaña nueva renueva la sesión",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5956,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:03.595Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-ceaeb41ac95f90d11afc",
+          "file": "pestanas.spec.cjs",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "CP-1055 · CA-01 · supervisor: con el acceso de 5 min vencido, una pestaña nueva renueva la sesión",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:03.753Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-9b3fc9c8e33efc51c0a5",
+          "file": "pestanas.spec.cjs",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "CP-1055 · CA-01 · trabajador: certificado en pestaña nueva con acceso vigente (control)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 2068,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:09.228Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-df7ab5b725387762da20",
+          "file": "pestanas.spec.cjs",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "CP-1055 · CA-01 · trabajador: certificado en pestaña nueva con el acceso de 5 min vencido",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12071,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Inicia sesión para ver tu certificado')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByText('Inicia sesión para ver tu certificado') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Inicia sesión para ver tu certificado')\u001b[22m\n\u001b[2m    23 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Inicia sesión para ver tu certificado')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByText('Inicia sesión para ver tu certificado') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Inicia sesión para ver tu certificado')\u001b[22m\n\u001b[2m    23 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at certificado (C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs:33:198)",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs",
+                      "column": 198,
+                      "line": 33
+                    },
+                    "snippet": " \u001b[90m 31 |\u001b[39m     expect(v\u001b[33m.\u001b[39mmalos())\u001b[33m.\u001b[39mtoEqual([])})\n \u001b[90m 32 |\u001b[39m \u001b[36mconst\u001b[39m certificado\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m(context\u001b[33m,\u001b[39mvencido\u001b[33m,\u001b[39mev)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(context\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(vencido)\u001b[36mawait\u001b[39m vencerAcceso(context)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(context\u001b[33m,\u001b[39m\u001b[32m`/certificados/${sec.codigo}/documento`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m   \u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mgetByText(\u001b[35m/Inicia sesión para ver tu certificado|Descargar certificado/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mev)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mgetByText(\u001b[32m'Inicia sesión para ver tu certificado'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)}\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m test(\u001b[32m'CP-1055 · CA-01 · trabajador: certificado en pestaña nueva con acceso vigente (control)'\u001b[39m\u001b[33m,\u001b[39m({context})\u001b[33m=>\u001b[39mcertificado(context\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'EV-CP-1055-A_certificado-acceso-vigente'\u001b[39m))\n \u001b[90m 35 |\u001b[39m test(\u001b[32m'CP-1055 · CA-01 · trabajador: certificado en pestaña nueva con el acceso de 5 min vencido'\u001b[39m\u001b[33m,\u001b[39m({context})\u001b[33m=>\u001b[39mcertificado(context\u001b[33m,\u001b[39m\u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'EV-CP-1055-B_certificado-acceso-vencido'\u001b[39m))\n \u001b[90m 36 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs",
+                        "column": 198,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Inicia sesión para ver tu certificado')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByText('Inicia sesión para ver tu certificado') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Inicia sesión para ver tu certificado')\u001b[22m\n\u001b[2m    23 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  31 |     expect(v.malos()).toEqual([])})\n  32 | const certificado=async(context,vencido,ev)=>{await entrar(context,'trab');if(vencido)await vencerAcceso(context);const p=await abrir(context,`/certificados/${sec.codigo}/documento`)\n> 33 |   await expect(p.getByText(/Inicia sesión para ver tu certificado|Descargar certificado/).first()).toBeVisible();await foto(p,ev);await expect(p.getByText('Inicia sesión para ver tu certificado')).toHaveCount(0)}\n     |                                                                                                                                                                                                      ^\n  34 | test('CP-1055 · CA-01 · trabajador: certificado en pestaña nueva con acceso vigente (control)',({context})=>certificado(context,false,'EV-CP-1055-A_certificado-acceso-vigente'))\n  35 | test('CP-1055 · CA-01 · trabajador: certificado en pestaña nueva con el acceso de 5 min vencido',({context})=>certificado(context,true,'EV-CP-1055-B_certificado-acceso-vencido'))\n  36 |\n    at certificado (C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs:33:198)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:09.559Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\claude\\s\\830591378653\\scratchpad\\pw\\pestanas-CP-1055-·-CA-01-·-87e11--el-acceso-de-5-min-vencido\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs",
+                    "column": 198,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-ec3e619635cb3a803932",
+          "file": "pestanas.spec.cjs",
+          "line": 35,
+          "column": 1
+        },
+        {
+          "title": "CP-1057 · CA-02 · sin sesión, cada página lleva al login sin mostrar un error antes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 16243,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:10.043Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-d119250754667ded4948",
+          "file": "pestanas.spec.cjs",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "CP-1057 · CA-02 · con el cierre lento se mantiene la carga hasta el login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4046,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:11.307Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-9d7d87b38a5c08e08ac5",
+          "file": "pestanas.spec.cjs",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "CP-1058 · CA-02 · sesión vencida en el servidor: pestaña nueva y pestaña abierta van al login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 2743,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:15.362Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-1d2264528f9d98060d39",
+          "file": "pestanas.spec.cjs",
+          "line": 45,
+          "column": 3
+        },
+        {
+          "title": "CP-1058 · CA-02 · sesión revocada en el servidor: pestaña nueva y pestaña abierta van al login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 2740,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:18.115Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-abd93f1e17500b6a4f5f",
+          "file": "pestanas.spec.cjs",
+          "line": 45,
+          "column": 3
+        },
+        {
+          "title": "CP-1058 · CA-02 · cerrar sesión en una pestaña: la nueva y la que quedó abierta van al login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 18765,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:20.867Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-78c28cd4240180248bef",
+          "file": "pestanas.spec.cjs",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "CP-1059 · CA-03 · el trabajador no entra a ninguna URL de administrador o supervisor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25486,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:25.808Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-1b8b54f2e0debeb88434",
+          "file": "pestanas.spec.cjs",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "CP-1059 · CA-03 · con el acceso vencido el trabajador tampoco entra; supervisor y administrador van a su espacio",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6400,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:26.295Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-94b9b690e8586429960b",
+          "file": "pestanas.spec.cjs",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "CP-1060 · CA-03 · la empresa B no ve el curso de la empresa A al pegar su URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 26587,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:32.704Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-9db09a83553c2c4189d5",
+          "file": "pestanas.spec.cjs",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "CP-1061 · CA-01 · cambio de usuario en otra pestaña: manda la sesión vigente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 3956,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:39.642Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-3953d888d8067972c144",
+          "file": "pestanas.spec.cjs",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "CP-1061 · CA-01 · clave temporal: la pestaña nueva pide cambiarla",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:43.609Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-ee859b6796a46828faef",
+          "file": "pestanas.spec.cjs",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "CP-1061 · CA-02 · usuario desactivado: va al login con el motivo, sin mostrar otro error antes",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 2641,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"/admin/capacitaciones/51500000-0000-4000-8000-000000000201/capsulas → No se pudo verificar tu sesión\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"/admin/capacitaciones/51500000-0000-4000-8000-000000000201/capsulas → No se pudo verificar tu sesión\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at bloqueo (C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs:75:202)",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs",
+                      "column": 202,
+                      "line": 75
+                    },
+                    "snippet": " \u001b[90m 73 |\u001b[39m   \u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vigilar(context)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(context\u001b[33m,\u001b[39m\u001b[32m'temporal'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(context\u001b[33m,\u001b[39m\u001b[33mCURSO\u001b[39m(\u001b[32m'admin'\u001b[39m)\u001b[33m.\u001b[39mcápsulas)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForURL(\u001b[32m'**/cambiar-password'\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mmalos())\u001b[33m.\u001b[39mtoEqual([])})\n \u001b[90m 74 |\u001b[39m \u001b[36mconst\u001b[39m bloqueo\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m(context\u001b[33m,\u001b[39mu\u001b[33m,\u001b[39mq\u001b[33m,\u001b[39mdeshacer\u001b[33m,\u001b[39maviso)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vigilar(context)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(context\u001b[33m,\u001b[39mu)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(q)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 75 |\u001b[39m   \u001b[36mtry\u001b[39m{\u001b[36mconst\u001b[39m p\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(context\u001b[33m,\u001b[39m\u001b[33mCURSO\u001b[39m(\u001b[32m'admin'\u001b[39m)\u001b[33m.\u001b[39mcápsulas)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForURL(\u001b[32m'**/login'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mgetByText(aviso)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39m\u001b[32m`EV-CP-1061_${u}-login`\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mmalos())\u001b[33m.\u001b[39mtoEqual([])}\u001b[36mfinally\u001b[39m{\u001b[36mawait\u001b[39m sql(deshacer)}}\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 76 |\u001b[39m test(\u001b[32m'CP-1061 · CA-02 · usuario desactivado: va al login con el motivo, sin mostrar otro error antes'\u001b[39m\u001b[33m,\u001b[39m({context})\u001b[33m=>\u001b[39mbloqueo(context\u001b[33m,\u001b[39m\u001b[32m'baja'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m\"update usuarios set activo=false where usuario='baja'\"\u001b[39m\u001b[33m,\u001b[39m\u001b[32m\"update usuarios set activo=true where usuario='baja'\"\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/desactivado/i\u001b[39m))\n \u001b[90m 77 |\u001b[39m test(\u001b[32m'CP-1061 · CA-02 · empresa suspendida: va al login con el motivo, sin mostrar otro error antes'\u001b[39m\u001b[33m,\u001b[39m({context})\u001b[33m=>\u001b[39mbloqueo(context\u001b[33m,\u001b[39m\u001b[32m'admin.s'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`update empresas set estado='SUSPENDIDA' where id='${sec.S}'`\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`update empresas set estado='ACTIVA' where id='${sec.S}'`\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/suspendida/i\u001b[39m))\n \u001b[90m 78 |\u001b[39m test(\u001b[32m'CP-1061 · CA-01 · API caída: avisa, no dice «No tienes permiso» y Reintentar recupera la página'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({context})\u001b[33m=>\u001b[39m{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs",
+                        "column": 202,
+                        "line": 75
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"/admin/capacitaciones/51500000-0000-4000-8000-000000000201/capsulas → No se pudo verificar tu sesión\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  73 |   const v=await vigilar(context);await entrar(context,'temporal');const p=await abrir(context,CURSO('admin').cápsulas);await p.waitForURL('**/cambiar-password');expect(v.malos()).toEqual([])})\n  74 | const bloqueo=async(context,u,q,deshacer,aviso)=>{const v=await vigilar(context);await entrar(context,u);await sql(q)\n> 75 |   try{const p=await abrir(context,CURSO('admin').cápsulas);await p.waitForURL('**/login');await expect(p.getByText(aviso).first()).toBeVisible();await foto(p,`EV-CP-1061_${u}-login`);expect(v.malos()).toEqual([])}finally{await sql(deshacer)}}\n     |                                                                                                                                                                                                          ^\n  76 | test('CP-1061 · CA-02 · usuario desactivado: va al login con el motivo, sin mostrar otro error antes',({context})=>bloqueo(context,'baja',\"update usuarios set activo=false where usuario='baja'\",\"update usuarios set activo=true where usuario='baja'\",/desactivado/i))\n  77 | test('CP-1061 · CA-02 · empresa suspendida: va al login con el motivo, sin mostrar otro error antes',({context})=>bloqueo(context,'admin.s',`update empresas set estado='SUSPENDIDA' where id='${sec.S}'`,`update empresas set estado='ACTIVA' where id='${sec.S}'`,/suspendida/i))\n  78 | test('CP-1061 · CA-01 · API caída: avisa, no dice «No tienes permiso» y Reintentar recupera la página',async({context})=>{\n    at bloqueo (C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs:75:202)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:44.915Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\claude\\s\\830591378653\\scratchpad\\pw\\pestanas-CP-1061-·-CA-02-·-0c936-in-mostrar-otro-error-antes\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs",
+                    "column": 202,
+                    "line": 75
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-04bb444c692079bba985",
+          "file": "pestanas.spec.cjs",
+          "line": 76,
+          "column": 1
+        },
+        {
+          "title": "CP-1061 · CA-02 · empresa suspendida: va al login con el motivo, sin mostrar otro error antes",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 3889,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"/admin/capacitaciones/51500000-0000-4000-8000-000000000201/capsulas → No se pudo verificar tu sesión\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"/admin/capacitaciones/51500000-0000-4000-8000-000000000201/capsulas → No se pudo verificar tu sesión\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at bloqueo (C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs:75:202)",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs",
+                      "column": 202,
+                      "line": 75
+                    },
+                    "snippet": " \u001b[90m 73 |\u001b[39m   \u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vigilar(context)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(context\u001b[33m,\u001b[39m\u001b[32m'temporal'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(context\u001b[33m,\u001b[39m\u001b[33mCURSO\u001b[39m(\u001b[32m'admin'\u001b[39m)\u001b[33m.\u001b[39mcápsulas)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForURL(\u001b[32m'**/cambiar-password'\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mmalos())\u001b[33m.\u001b[39mtoEqual([])})\n \u001b[90m 74 |\u001b[39m \u001b[36mconst\u001b[39m bloqueo\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m(context\u001b[33m,\u001b[39mu\u001b[33m,\u001b[39mq\u001b[33m,\u001b[39mdeshacer\u001b[33m,\u001b[39maviso)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vigilar(context)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(context\u001b[33m,\u001b[39mu)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(q)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 75 |\u001b[39m   \u001b[36mtry\u001b[39m{\u001b[36mconst\u001b[39m p\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(context\u001b[33m,\u001b[39m\u001b[33mCURSO\u001b[39m(\u001b[32m'admin'\u001b[39m)\u001b[33m.\u001b[39mcápsulas)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForURL(\u001b[32m'**/login'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mgetByText(aviso)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39m\u001b[32m`EV-CP-1061_${u}-login`\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mmalos())\u001b[33m.\u001b[39mtoEqual([])}\u001b[36mfinally\u001b[39m{\u001b[36mawait\u001b[39m sql(deshacer)}}\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 76 |\u001b[39m test(\u001b[32m'CP-1061 · CA-02 · usuario desactivado: va al login con el motivo, sin mostrar otro error antes'\u001b[39m\u001b[33m,\u001b[39m({context})\u001b[33m=>\u001b[39mbloqueo(context\u001b[33m,\u001b[39m\u001b[32m'baja'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m\"update usuarios set activo=false where usuario='baja'\"\u001b[39m\u001b[33m,\u001b[39m\u001b[32m\"update usuarios set activo=true where usuario='baja'\"\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/desactivado/i\u001b[39m))\n \u001b[90m 77 |\u001b[39m test(\u001b[32m'CP-1061 · CA-02 · empresa suspendida: va al login con el motivo, sin mostrar otro error antes'\u001b[39m\u001b[33m,\u001b[39m({context})\u001b[33m=>\u001b[39mbloqueo(context\u001b[33m,\u001b[39m\u001b[32m'admin.s'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`update empresas set estado='SUSPENDIDA' where id='${sec.S}'`\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`update empresas set estado='ACTIVA' where id='${sec.S}'`\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/suspendida/i\u001b[39m))\n \u001b[90m 78 |\u001b[39m test(\u001b[32m'CP-1061 · CA-01 · API caída: avisa, no dice «No tienes permiso» y Reintentar recupera la página'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({context})\u001b[33m=>\u001b[39m{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs",
+                        "column": 202,
+                        "line": 75
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"/admin/capacitaciones/51500000-0000-4000-8000-000000000201/capsulas → No se pudo verificar tu sesión\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  73 |   const v=await vigilar(context);await entrar(context,'temporal');const p=await abrir(context,CURSO('admin').cápsulas);await p.waitForURL('**/cambiar-password');expect(v.malos()).toEqual([])})\n  74 | const bloqueo=async(context,u,q,deshacer,aviso)=>{const v=await vigilar(context);await entrar(context,u);await sql(q)\n> 75 |   try{const p=await abrir(context,CURSO('admin').cápsulas);await p.waitForURL('**/login');await expect(p.getByText(aviso).first()).toBeVisible();await foto(p,`EV-CP-1061_${u}-login`);expect(v.malos()).toEqual([])}finally{await sql(deshacer)}}\n     |                                                                                                                                                                                                          ^\n  76 | test('CP-1061 · CA-02 · usuario desactivado: va al login con el motivo, sin mostrar otro error antes',({context})=>bloqueo(context,'baja',\"update usuarios set activo=false where usuario='baja'\",\"update usuarios set activo=true where usuario='baja'\",/desactivado/i))\n  77 | test('CP-1061 · CA-02 · empresa suspendida: va al login con el motivo, sin mostrar otro error antes',({context})=>bloqueo(context,'admin.s',`update empresas set estado='SUSPENDIDA' where id='${sec.S}'`,`update empresas set estado='ACTIVA' where id='${sec.S}'`,/suspendida/i))\n  78 | test('CP-1061 · CA-01 · API caída: avisa, no dice «No tienes permiso» y Reintentar recupera la página',async({context})=>{\n    at bloqueo (C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs:75:202)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:51.189Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\claude\\s\\830591378653\\scratchpad\\pw\\pestanas-CP-1061-·-CA-02-·-aea3c-in-mostrar-otro-error-antes\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\pestanas.spec.cjs",
+                    "column": 202,
+                    "line": 75
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-fd20cbf4398cd81ef0f6",
+          "file": "pestanas.spec.cjs",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "CP-1061 · CA-01 · API caída: avisa, no dice «No tienes permiso» y Reintentar recupera la página",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3229,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:52.104Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-4c50627502fbdc1c9ea8",
+          "file": "pestanas.spec.cjs",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "CP-1062 · usabilidad · carga y login sin desborde y con teclado · laptop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "tras el login llega a",
+                  "description": "/admin"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8094,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   tras el login desde la URL pegada llega a: /admin\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:55.342Z",
+                  "annotations": [
+                    {
+                      "type": "tras el login llega a",
+                      "description": "/admin"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-2c795e294fa9d2d9b511",
+          "file": "pestanas.spec.cjs",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "CP-1062 · usabilidad · carga y login sin desborde y con teclado · celular 375",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "tras el login llega a",
+                  "description": "/admin"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 10004,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   tras el login desde la URL pegada llega a: /admin\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:58.254Z",
+                  "annotations": [
+                    {
+                      "type": "tras el login llega a",
+                      "description": "/admin"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "992e1d9fb182e430065f-ae829c3e634c9499019d",
+          "file": "pestanas.spec.cjs",
+          "line": 82,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "simultaneas.spec.cjs",
+      "file": "simultaneas.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1056 · CA-01 · control: 4 pestañas a la vez con el acceso vigente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 19124,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   4 pestañas · acceso vigente · intentos 5 · con la sesión cerrada 0 · abierta+abierta+abierta+abierta | abierta+abierta+abierta+abierta | abierta+abierta+abierta+abierta | abierta+abierta+abierta+abierta | abierta+abierta+abierta+abierta\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:17:59.307Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ef0a0173362a9940975-530be1f110f973ca84d3",
+          "file": "simultaneas.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-1056 · CA-01 · 2 pestañas a la vez con el acceso vencido (sesión de 30 min vigente)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 31692,
+                  "error": {
+                    "message": "Error: 8 de 10 intentos terminaron con la sesión cerrada\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m8\u001b[39m",
+                    "stack": "Error: 8 de 10 intentos terminaron con la sesión cerrada\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m8\u001b[39m\n    at serie (C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\simultaneas.spec.cjs:16:92)",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\simultaneas.spec.cjs",
+                      "column": 92,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m serie(browser\u001b[33m,\u001b[39mveces\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39mvencer\u001b[33m,\u001b[39mcaptura){\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<\u001b[39m\u001b[33mveces\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m)r\u001b[33m.\u001b[39mpush(\u001b[36mawait\u001b[39m intento(browser\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39mvencer\u001b[33m,\u001b[39mcaptura))\n \u001b[90m 15 |\u001b[39m   \u001b[36mconst\u001b[39m mal\u001b[33m=\u001b[39mr\u001b[33m.\u001b[39mfilter(x\u001b[33m=>\u001b[39m\u001b[33m!\u001b[39mx\u001b[33m.\u001b[39mok)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`   ${n} pestañas · acceso ${vencer?'vencido':'vigente'} · intentos ${veces} · con la sesión cerrada ${mal.length} · ${r.map(x=>x.e.join('+')+(x.viva?'':' [revocada]')).join(' | ')}`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m   expect(mal\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m`${mal.length} de ${veces} intentos terminaron con la sesión cerrada`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)}\n \u001b[90m    |\u001b[39m                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-1056 · CA-01 · control: 4 pestañas a la vez con el acceso vigente'\u001b[39m\u001b[33m,\u001b[39m({browser})\u001b[33m=>\u001b[39mserie(browser\u001b[33m,\u001b[39m\u001b[35m5\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m))\n \u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-1056 · CA-01 · 2 pestañas a la vez con el acceso vencido (sesión de 30 min vigente)'\u001b[39m\u001b[33m,\u001b[39m({browser})\u001b[33m=>\u001b[39mserie(browser\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m\u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'EV-CP-1056-A_dos-pestanas-login'\u001b[39m))\n \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1056 · CA-01 · 4 pestañas a la vez con el acceso vencido (navegador que restaura pestañas)'\u001b[39m\u001b[33m,\u001b[39m({browser})\u001b[33m=>\u001b[39mserie(browser\u001b[33m,\u001b[39m\u001b[35m5\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m\u001b[33m,\u001b[39m\u001b[36mtrue\u001b[39m))"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\simultaneas.spec.cjs",
+                        "column": 92,
+                        "line": 16
+                      },
+                      "message": "Error: 8 de 10 intentos terminaron con la sesión cerrada\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m8\u001b[39m\n\n  14 | async function serie(browser,veces,n,vencer,captura){const r=[];for(let i=0;i<veces;i++)r.push(await intento(browser,n,vencer,captura))\n  15 |   const mal=r.filter(x=>!x.ok);console.log(`   ${n} pestañas · acceso ${vencer?'vencido':'vigente'} · intentos ${veces} · con la sesión cerrada ${mal.length} · ${r.map(x=>x.e.join('+')+(x.viva?'':' [revocada]')).join(' | ')}`)\n> 16 |   expect(mal.length,`${mal.length} de ${veces} intentos terminaron con la sesión cerrada`).toBe(0)}\n     |                                                                                            ^\n  17 | test('CP-1056 · CA-01 · control: 4 pestañas a la vez con el acceso vigente',({browser})=>serie(browser,5,4,false))\n  18 | test('CP-1056 · CA-01 · 2 pestañas a la vez con el acceso vencido (sesión de 30 min vigente)',({browser})=>serie(browser,10,2,true,'EV-CP-1056-A_dos-pestanas-login'))\n  19 | test('CP-1056 · CA-01 · 4 pestañas a la vez con el acceso vencido (navegador que restaura pestañas)',({browser})=>serie(browser,5,4,true))\n    at serie (C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\simultaneas.spec.cjs:16:92)"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "   2 pestañas · acceso vencido · intentos 10 · con la sesión cerrada 8 · login+login [revocada] | login+login [revocada] | abierta+abierta | abierta+abierta | login+login [revocada] | login+login [revocada] | login+login [revocada] | login+login [revocada] | login+login [revocada] | login+login [revocada]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:18:03.456Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\claude\\s\\830591378653\\scratchpad\\pw\\simultaneas-CP-1056-·-CA-0-e1724-o-sesión-de-30-min-vigente-\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\simultaneas.spec.cjs",
+                    "column": 92,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7ef0a0173362a9940975-8cd3a0bf48484fc83960",
+          "file": "simultaneas.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-1056 · CA-01 · 4 pestañas a la vez con el acceso vencido (navegador que restaura pestañas)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 19975,
+                  "error": {
+                    "message": "Error: 5 de 5 intentos terminaron con la sesión cerrada\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m5\u001b[39m",
+                    "stack": "Error: 5 de 5 intentos terminaron con la sesión cerrada\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m5\u001b[39m\n    at serie (C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\simultaneas.spec.cjs:16:92)",
+                    "location": {
+                      "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\simultaneas.spec.cjs",
+                      "column": 92,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m serie(browser\u001b[33m,\u001b[39mveces\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39mvencer\u001b[33m,\u001b[39mcaptura){\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<\u001b[39m\u001b[33mveces\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m)r\u001b[33m.\u001b[39mpush(\u001b[36mawait\u001b[39m intento(browser\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39mvencer\u001b[33m,\u001b[39mcaptura))\n \u001b[90m 15 |\u001b[39m   \u001b[36mconst\u001b[39m mal\u001b[33m=\u001b[39mr\u001b[33m.\u001b[39mfilter(x\u001b[33m=>\u001b[39m\u001b[33m!\u001b[39mx\u001b[33m.\u001b[39mok)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`   ${n} pestañas · acceso ${vencer?'vencido':'vigente'} · intentos ${veces} · con la sesión cerrada ${mal.length} · ${r.map(x=>x.e.join('+')+(x.viva?'':' [revocada]')).join(' | ')}`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m   expect(mal\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m`${mal.length} de ${veces} intentos terminaron con la sesión cerrada`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)}\n \u001b[90m    |\u001b[39m                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-1056 · CA-01 · control: 4 pestañas a la vez con el acceso vigente'\u001b[39m\u001b[33m,\u001b[39m({browser})\u001b[33m=>\u001b[39mserie(browser\u001b[33m,\u001b[39m\u001b[35m5\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m))\n \u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-1056 · CA-01 · 2 pestañas a la vez con el acceso vencido (sesión de 30 min vigente)'\u001b[39m\u001b[33m,\u001b[39m({browser})\u001b[33m=>\u001b[39mserie(browser\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m\u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'EV-CP-1056-A_dos-pestanas-login'\u001b[39m))\n \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1056 · CA-01 · 4 pestañas a la vez con el acceso vencido (navegador que restaura pestañas)'\u001b[39m\u001b[33m,\u001b[39m({browser})\u001b[33m=>\u001b[39mserie(browser\u001b[33m,\u001b[39m\u001b[35m5\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m\u001b[33m,\u001b[39m\u001b[36mtrue\u001b[39m))"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\simultaneas.spec.cjs",
+                        "column": 92,
+                        "line": 16
+                      },
+                      "message": "Error: 5 de 5 intentos terminaron con la sesión cerrada\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m5\u001b[39m\n\n  14 | async function serie(browser,veces,n,vencer,captura){const r=[];for(let i=0;i<veces;i++)r.push(await intento(browser,n,vencer,captura))\n  15 |   const mal=r.filter(x=>!x.ok);console.log(`   ${n} pestañas · acceso ${vencer?'vencido':'vigente'} · intentos ${veces} · con la sesión cerrada ${mal.length} · ${r.map(x=>x.e.join('+')+(x.viva?'':' [revocada]')).join(' | ')}`)\n> 16 |   expect(mal.length,`${mal.length} de ${veces} intentos terminaron con la sesión cerrada`).toBe(0)}\n     |                                                                                            ^\n  17 | test('CP-1056 · CA-01 · control: 4 pestañas a la vez con el acceso vigente',({browser})=>serie(browser,5,4,false))\n  18 | test('CP-1056 · CA-01 · 2 pestañas a la vez con el acceso vencido (sesión de 30 min vigente)',({browser})=>serie(browser,10,2,true,'EV-CP-1056-A_dos-pestanas-login'))\n  19 | test('CP-1056 · CA-01 · 4 pestañas a la vez con el acceso vencido (navegador que restaura pestañas)',({browser})=>serie(browser,5,4,true))\n    at serie (C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\simultaneas.spec.cjs:16:92)"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "   4 pestañas · acceso vencido · intentos 5 · con la sesión cerrada 5 · login+login+login+login [revocada] | login+login+login+login [revocada] | login+login+login+login [revocada] | login+login+login+login [revocada] | login+login+login+login [revocada]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:18:10.381Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\claude\\s\\830591378653\\scratchpad\\pw\\simultaneas-CP-1056-·-CA-0-704dd-ador-que-restaura-pestañas-\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\USUARIO\\Desktop\\proyectos\\apolo\\Apollo-SAAS\\qa\\apollo\\scripts\\apo515\\simultaneas.spec.cjs",
+                    "column": 92,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7ef0a0173362a9940975-ac6a0766ba0411e8bc84",
+          "file": "simultaneas.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-1056 · CA-01 · Ctrl+clic en un enlace del editor con el acceso vencido",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 38051,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   Ctrl+clic · intentos 6 · con la sesión cerrada 0 · [nueva, original] [[\"abierta\",\"abierta\"],[\"abierta\",\"abierta\"],[\"abierta\",\"abierta\"],[\"abierta\",\"abierta\"],[\"abierta\",\"abierta\"],[\"abierta\",\"abierta\"]]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T17:18:18.444Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ef0a0173362a9940975-89ea66f11fa2638956d5",
+          "file": "simultaneas.spec.cjs",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-25T17:16:42.454Z",
+    "duration": 134337.33299999998,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}
