@@ -1,0 +1,470 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r3\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu27-r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu27-r3/pw-iphone15",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu27-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r3\\pw-iphone15",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iphone15",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu27-r3",
+        "testIgnore": [],
+        "testMatch": "ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5327",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "launchOptions": {
+            "executablePath": "C:\\Users\\Elliot\\AppData\\Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iphone15"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU27\\R3-ec9b6de\\playwright-iphone15-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU27\\R3-ec9b6de\\playwright-iphone15.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui.spec.cjs",
+      "file": "ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-911 generar desde la pantalla @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9875,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:28:09.975Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-2384bba9c3cf92d4ad49",
+          "file": "ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-912 y CP-918 lo editado se ve en la vista previa, con las consecuencias de cada opción al terminar @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15391,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:28:20.188Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-ec9d597e17976d0e8e63",
+          "file": "ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-915 DEF-188 escenario guardado: pide confirmación y cancelar conserva el escenario @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7241,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:28:35.605Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-c63fc7041b270a979494",
+          "file": "ui.spec.cjs",
+          "line": 21,
+          "column": 98
+        },
+        {
+          "title": "CP-915 DEF-188 escenario guardado: pide confirmación y aceptar lo reemplaza @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:28:42.865Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-ed1042b422f920b85830",
+          "file": "ui.spec.cjs",
+          "line": 21,
+          "column": 98
+        },
+        {
+          "title": "CP-1013 DEF-188 escenario nuevo escrito a mano y nunca guardado: generar pide confirmación @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "observado",
+                  "description": "diálogos: 1 · situación 1 ahora: QA: media hora de trabajo escrita a mano"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13002,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:28:51.743Z",
+                  "annotations": [
+                    {
+                      "type": "observado",
+                      "description": "diálogos: 1 · situación 1 ahora: QA: media hora de trabajo escrita a mano"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-d9c2732451cd1a3241c5",
+          "file": "ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-907e DEF-187 la pantalla explica el fallo de la IA y conserva el tema @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7711,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:29:04.757Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-05ea25f5f2d59a49f202",
+          "file": "ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-921 DEF-190 SUPERADMIN ve el juego en solo lectura, sin generar ni guardar @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8370,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:29:12.508Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-22386651157ede129d1a",
+          "file": "ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-1014 DEF-219 el trabajador ve la consecuencia solo después de confirmar @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11738,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:29:20.886Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-b6dcb8f7709c4534ac5d",
+          "file": "ui.spec.cjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "CP-919 sin desborde, axe WCAG A/AA y teclado @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12376,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:29:32.646Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-f76e9a6e4fedd51f6a18",
+          "file": "ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T18:28:07.777Z",
+    "duration": 97377.54199999999,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

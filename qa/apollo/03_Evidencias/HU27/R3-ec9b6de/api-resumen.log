@@ -1,0 +1,27 @@
+✔ CP-906 generación válida: situación, 2-4 opciones y consecuencia por opción
+✔ CP-909 usa el modelo de escenarios y registra su costo
+✔ CP-909b sin modelo de escenario usa el modelo base
+✔ CP-907a DEF-187 1 opción: error controlado, en español y sin guardar
+✔ CP-907b DEF-187 5 opciones: error controlado, en español y sin guardar
+✔ CP-908 DEF-187 opción sin consecuencia: error controlado, en español y sin guardar
+✔ CP-907d DEF-187 proveedor en 500: error controlado, en español y sin guardar
+✔ CP-907f DEF-187 respuesta que no es JSON: error controlado, en español y sin guardar
+✔ CP-907g DEF-187 AWS niega el acceso al modelo: error controlado, en español y sin guardar
+✔ CP-907h DEF-187 un fallo no altera el borrador que ya existía
+✔ CP-907c inválida y luego válida: se corrige en el reintento
+✔ CP-910 tema vacío, espacios, 1001, número o ausente → 400; 1000 → 201
+✔ CP-912/918 CA-02 lo editado llega a la vista previa: situación y opciones al abrir, las 3 consecuencias al confirmar
+✔ CP-913 consecuencia, opción o situación vacía → 400 en español
+✔ CP-914 en revisión: generar da 409 y no cambia nada
+✔ CP-916 sesión, rol, autoría y aislamiento entre empresas
+✔ CP-917 IA sin configurar: error controlado en español, sin borrador ni consumo
+✔ CP-921 DEF-190 SUPERADMIN no genera ni guarda (A y B): 403 en español, sin usar la IA ni escribir
+✔ CP-921b SUPERADMIN enviar y publicar el juego: sin error 500
+✔ CP-1014 DEF-219 el trabajador y la vista previa no reciben consecuencias ni la correcta antes de responder
+✔ CP-1015 regenerar no arrastra la foto real del escenario anterior
+✔ CP-1069 DEF-220 generar no arrastra «Solo texto»; guardar a mano conserva la foto y «Solo texto»
+✔ CP-1070 DEF-220 regenerar sobre un juego publicado crea un borrador sin la foto anterior y no toca lo publicado
+✔ CP-1016 trabajador: responde, se califica, ve la consecuencia de cada decisión y queda guardada al volver
+ℹ tests 24
+ℹ pass 24
+ℹ fail 0

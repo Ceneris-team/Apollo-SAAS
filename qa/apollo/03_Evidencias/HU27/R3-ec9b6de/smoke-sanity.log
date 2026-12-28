@@ -1,0 +1,6 @@
+PASA  Smoke · login de supervisor /supervisor
+PASA  Smoke · abre el editor del juego 
+PASA  Smoke · sin errores de página 
+PASA  Sanity · generar un escenario válido HTTP 201 decision_scenario
+PASA  Sanity · tema vacío rechazado HTTP 400 «Describe el escenario con entre 1 y 1000 caracteres.»
+PASA  Sanity · salida inválida ya no da 500 HTTP 502 «La IA no generó un escenario válido después de dos intentos. Revisa el tema y vuelve a intentarlo.»

@@ -1,0 +1,72 @@
+▶ HU-27 R3
+  ✔ CP-906 generación válida: situación, 2-4 opciones y consecuencia por opción (527.8296ms)
+  ℹ HTTP 201 DRAFT
+  ℹ 2 situaciones · 3 opciones, todas con consecuencia
+  ✔ CP-909 usa el modelo de escenarios y registra su costo (543.726ms)
+  ℹ qa.modelo-escenario-sonnet [{"operacion":"GENERAR_ESCENARIO","modelo":"qa.modelo-escenario-sonnet","empresa_id":"27270000-0000-4000-8000-000000000001","usuario_id":"27270000-0000-4000-8000-000000000102","c":0.0126}]
+  ✔ CP-909b sin modelo de escenario usa el modelo base (534.3607ms)
+  ℹ HTTP 201 qa.modelo-base-haiku
+  ✔ CP-907a DEF-187 1 opción: error controlado, en español y sin guardar (615.7839ms)
+  ℹ HTTP 502 «La IA no generó un escenario válido después de dos intentos. Revisa el tema y vuelve a intentarlo.» · llamadas 2
+  ✔ CP-907b DEF-187 5 opciones: error controlado, en español y sin guardar (635.9491ms)
+  ℹ HTTP 502 «La IA no generó un escenario válido después de dos intentos. Revisa el tema y vuelve a intentarlo.» · llamadas 2
+  ✔ CP-908 DEF-187 opción sin consecuencia: error controlado, en español y sin guardar (637.5801ms)
+  ℹ HTTP 502 «La IA no generó un escenario válido después de dos intentos. Revisa el tema y vuelve a intentarlo.» · llamadas 2
+  ✔ CP-907d DEF-187 proveedor en 500: error controlado, en español y sin guardar (130.1044ms)
+  ℹ HTTP 502 «No se pudo generar el escenario con la IA. Vuelve a intentarlo.» · llamadas 3
+  ✔ CP-907f DEF-187 respuesta que no es JSON: error controlado, en español y sin guardar (308.2344ms)
+  ℹ HTTP 502 «La IA no generó un escenario válido después de dos intentos. Revisa el tema y vuelve a intentarlo.» · llamadas 2
+  ✔ CP-907g DEF-187 AWS niega el acceso al modelo: error controlado, en español y sin guardar (64.6478ms)
+  ℹ HTTP 502 «No se pudo generar el escenario con la IA. Vuelve a intentarlo.» · llamadas 1
+  ✔ CP-907h DEF-187 un fallo no altera el borrador que ya existía (574.7585ms)
+  ✔ CP-907c inválida y luego válida: se corrige en el reintento (360.1463ms)
+  ℹ HTTP 201 llamadas 2
+  ✔ CP-910 tema vacío, espacios, 1001, número o ausente → 400; 1000 → 201 (425.0923ms)
+  ✔ CP-912/918 CA-02 lo editado llega a la vista previa: situación y opciones al abrir, las 3 consecuencias al confirmar (505.6998ms)
+  ℹ situación y 3 opciones al abrir; 3 consecuencias editadas al confirmar cada opción
+  ✔ CP-913 consecuencia, opción o situación vacía → 400 en español (351.4293ms)
+  ℹ HTTP 400 data.opciones.1.consecuencia · Cada opción del escenario debe tener una consecuencia.
+  ℹ HTTP 400 data.opciones.1.consecuencia · Cada opción del escenario debe tener una consecuencia.
+  ℹ HTTP 400 data.items.0.texto · El texto es obligatorio.
+  ℹ HTTP 400 data.opciones.0.texto · El texto es obligatorio.
+  ✔ CP-914 en revisión: generar da 409 y no cambia nada (481.7996ms)
+  ℹ HTTP 409 La revisión ya está en revisión o fue publicada.
+  ✔ CP-916 sesión, rol, autoría y aislamiento entre empresas (987.8443ms)
+  ℹ sin sesión → 401 Tu sesión no es válida o expiró. Inicia sesión nuevamente.
+  ℹ trabajador → 403 No tienes permiso para realizar esta acción
+  ℹ admin B en cápsula de A → 404 No se encontró la cápsula de juego.
+  ℹ supervisor no autor → 404 No se encontró la cápsula de juego.
+  ℹ admin A en cápsula de B → 404 No se encontró la cápsula de juego.
+  ℹ admin A → 201 
+  ✔ CP-917 IA sin configurar: error controlado en español, sin borrador ni consumo (91.9338ms)
+  ℹ HTTP 502 «La IA no está disponible en este momento. Vuelve a intentarlo más tarde.» (ronda 1: 503 «no está configurada»)
+  ✔ CP-921 DEF-190 SUPERADMIN no genera ni guarda (A y B): 403 en español, sin usar la IA ni escribir (793.8437ms)
+  ℹ generar HTTP 403 La generación de escenarios está disponible para administradores de empresa y supervisores.
+  ℹ guardar HTTP 403 La edición de juegos está disponible para administradores de empresa y supervisores.
+  ℹ generar HTTP 403 La generación de escenarios está disponible para administradores de empresa y supervisores.
+  ℹ guardar HTTP 403 La edición de juegos está disponible para administradores de empresa y supervisores.
+  ✔ CP-921b SUPERADMIN enviar y publicar el juego: sin error 500 (459.073ms)
+  ℹ enviar HTTP 409 La revisión ya cambió de estado.
+  ℹ publicar HTTP 409 La revisión ya cambió de estado.
+  ✔ CP-1014 DEF-219 el trabajador y la vista previa no reciben consecuencias ni la correcta antes de responder (573.0348ms)
+  ℹ trabajador campos por opción: id, texto
+  ℹ vista previa campos por opción: id, texto
+  ✔ CP-1015 regenerar no arrastra la foto real del escenario anterior (761.4715ms)
+  ℹ espacio nuevo: Foto de una escalera con un peldaño suelto. · conserva la foto anterior: false
+  ✔ CP-1069 DEF-220 generar no arrastra «Solo texto»; guardar a mano conserva la foto y «Solo texto» (979.8547ms)
+  ℹ guardar a mano conserva la foto
+  ℹ guardar a mano conserva «Solo texto»
+  ℹ tras generar: [{"id":"foto-1","descripcion":"Foto de una escalera con un peldaño suelto."}]
+  ✔ CP-1070 DEF-220 regenerar sobre un juego publicado crea un borrador sin la foto anterior y no toca lo publicado (565.9947ms)
+  ℹ PUBLISHED:{"foto-1":"/api/imagenes-banco/qa"} · DRAFT:{}
+  ✔ CP-1016 trabajador: responde, se califica, ve la consecuencia de cada decisión y queda guardada al volver (453.5449ms)
+  ℹ HTTP 201 puntaje 1/2 [["Usar el enchufe con cuidado","Puedes recibir una descarga eléctrica o provocar un incendio."],["Desconectar el equipo y avisar al supervisor","El equipo queda fuera de servicio y nadie se expone a una descarga."]]
+✔ HU-27 R3 (2316.3971ms)
+ℹ tests 24
+ℹ suites 1
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2679.421

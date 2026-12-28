@@ -1,0 +1,127 @@
+
+   • turbo 2.11.13
+   • Packages in scope: @apollo/game-templates, @apollo/schemas, @apollo/shared, @apollo/ui, api, client
+   • Running build in 6 packages
+   • Remote caching disabled
+
+@apollo/ui:build: cache hit, replaying logs 98110af0baf48603
+@apollo/ui:build: $ tsc -p tsconfig.json
+@apollo/schemas:build: cache hit, replaying logs a3415489e6871e45
+@apollo/schemas:build: $ tsc -p tsconfig.json
+@apollo/shared:build: cache miss, executing 5582bad14583e344
+@apollo/game-templates:build: cache hit, replaying logs 9cb3307908663bef
+@apollo/game-templates:build: $ tsc -p tsconfig.json
+@apollo/shared:build: $ tsc -p tsconfig.json
+client:build: cache miss, executing 7ae399624ca76f5b
+api:build: cache miss, executing 2894d79cbb9cd684
+client:build: $ tsc -b && vite build
+api:build: $ nest build
+client:build: [36mvite v6.4.6 [32mbuilding for production...[36m[39m
+client:build: transforming...
+client:build: [32m✓[39m 3147 modules transformed.
+client:build: rendering chunks...
+client:build: computing gzip size...
+client:build: [2mdist/[22m[32massets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2  [39m[1m[2m    8.35 kB[22m[1m[22m
+client:build: [2mdist/[22m[32mindex.html                                                      [39m[1m[2m   13.87 kB[22m[1m[22m[2m │ gzip:   5.02 kB[22m
+client:build: [2mdist/[22m[32massets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2   [39m[1m[2m   21.73 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-400-normal-C38fXH4l.woff2                    [39m[1m[2m   23.66 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-500-normal-Cerq10X2.woff2                    [39m[1m[2m   24.27 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-600-normal-LgqL8muc.woff2                    [39m[1m[2m   24.45 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2       [39m[1m[2m   27.35 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-400-normal-CyCys3Eg.woff                     [39m[1m[2m   30.70 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-600-normal-CiBQ2DWP.woff                     [39m[1m[2m   31.26 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-500-normal-BL9OpVg8.woff                     [39m[1m[2m   31.28 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/pdf.worker.min-yatZIOMy.mjs                              [39m[1m[2m1,375.84 kB[22m[1m[22m
+client:build: [2mdist/[22m[35massets/VisorDiapositivasPage-B8RZhK78.css                       [39m[1m[2m    0.92 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m
+client:build: [2mdist/[22m[35massets/JuegoTrabajadorPage-LqD_YzPk.css                         [39m[1m[2m    6.24 kB[22m[1m[22m[2m │ gzip:   1.60 kB[22m
+client:build: [2mdist/[22m[35massets/CapsulasCapacitacionModal-DHf97gzo.css                   [39m[1m[2m    9.85 kB[22m[1m[22m[2m │ gzip:   2.36 kB[22m
+client:build: [2mdist/[22m[35massets/index-C0rc8uFs.css                                       [39m[1m[2m  120.40 kB[22m[1m[22m[2m │ gzip:  23.53 kB[22m
+client:build: [2mdist/[22m[36massets/firmas.types-aM_ouU9f.js                                 [39m[1m[2m    0.07 kB[22m[1m[22m[2m │ gzip:   0.09 kB[22m
+client:build: [2mdist/[22m[36massets/tamano-CiTlBJF4.js                                       [39m[1m[2m    0.30 kB[22m[1m[22m[2m │ gzip:   0.22 kB[22m
+client:build: [2mdist/[22m[36massets/revisionCursoApi-CdWLl1AK.js                             [39m[1m[2m    0.43 kB[22m[1m[22m[2m │ gzip:   0.33 kB[22m
+client:build: [2mdist/[22m[36massets/revisionCursoConsultas-DJdRrso7.js                       [39m[1m[2m    0.49 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+client:build: [2mdist/[22m[36massets/motivo-rechazo-identidad-BmQ5VLyw.js                     [39m[1m[2m    0.50 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+client:build: [2mdist/[22m[36massets/TituloPagina-DZXa6UTv.js                                 [39m[1m[2m    0.50 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+client:build: [2mdist/[22m[36massets/respuestaApi-ByDz_w-i.js                                 [39m[1m[2m    0.54 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m
+client:build: [2mdist/[22m[36massets/TarjetaSoloTexto-DMfHJXcT.js                             [39m[1m[2m    0.70 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+client:build: [2mdist/[22m[36massets/reglasPassword-B579rJ3t.js                               [39m[1m[2m    1.03 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+client:build: [2mdist/[22m[36massets/descargarDesdeLista-DRSLdUgJ.js                          [39m[1m[2m    1.05 kB[22m[1m[22m[2m │ gzip:   0.66 kB[22m
+client:build: [2mdist/[22m[36massets/organizacionApi-BZIuCE9X.js                              [39m[1m[2m    1.15 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m
+client:build: [2mdist/[22m[36massets/ActionMenu-XCIkimMR.js                                   [39m[1m[2m    1.84 kB[22m[1m[22m[2m │ gzip:   0.89 kB[22m
+client:build: [2mdist/[22m[36massets/perfilApi-DZ5wldaN.js                                    [39m[1m[2m    1.91 kB[22m[1m[22m[2m │ gzip:   0.97 kB[22m
+client:build: [2mdist/[22m[36massets/PlazoCurso-DTx5i1i6.js                                   [39m[1m[2m    2.03 kB[22m[1m[22m[2m │ gzip:   1.13 kB[22m
+client:build: [2mdist/[22m[36massets/TrabajadorLayout-T-rOH6UE.js                             [39m[1m[2m    2.06 kB[22m[1m[22m[2m │ gzip:   1.03 kB[22m
+client:build: [2mdist/[22m[36massets/juegosApi-Cpl4tZ46.js                                    [39m[1m[2m    2.10 kB[22m[1m[22m[2m │ gzip:   1.06 kB[22m
+client:build: [2mdist/[22m[36massets/usuariosApi-BujJqx3P.js                                  [39m[1m[2m    2.25 kB[22m[1m[22m[2m │ gzip:   0.94 kB[22m
+client:build: [2mdist/[22m[36massets/AmpliarContenidoIa-B6prUM0L.js                           [39m[1m[2m    2.52 kB[22m[1m[22m[2m │ gzip:   1.26 kB[22m
+client:build: [2mdist/[22m[36massets/capsulas-Ctj27EkH.js                                     [39m[1m[2m    2.67 kB[22m[1m[22m[2m │ gzip:   1.21 kB[22m
+client:build: [2mdist/[22m[36massets/VideoConsultaPage-CblbzY2V.js                            [39m[1m[2m    2.71 kB[22m[1m[22m[2m │ gzip:   1.28 kB[22m
+client:build: [2mdist/[22m[36massets/CabeceraCapacitacion-18Nw-BG2.js                         [39m[1m[2m    2.96 kB[22m[1m[22m[2m │ gzip:   1.37 kB[22m
+client:build: [2mdist/[22m[36massets/DocumentViewer-B_QKB3Ft.js                               [39m[1m[2m    3.16 kB[22m[1m[22m[2m │ gzip:   1.49 kB[22m
+client:build: [2mdist/[22m[36massets/Dialogs-Bkh8Br6W.js                                      [39m[1m[2m    3.42 kB[22m[1m[22m[2m │ gzip:   1.47 kB[22m
+client:build: [2mdist/[22m[36massets/ReproductorPreguntas-DlY325IK.js                         [39m[1m[2m    3.46 kB[22m[1m[22m[2m │ gzip:   1.61 kB[22m
+client:build: [2mdist/[22m[36massets/firmasApi-DCEkbI-9.js                                    [39m[1m[2m    3.51 kB[22m[1m[22m[2m │ gzip:   1.69 kB[22m
+client:build: [2mdist/[22m[36massets/EditarUsuarioModal-DAF0v0av.js                           [39m[1m[2m    3.82 kB[22m[1m[22m[2m │ gzip:   1.63 kB[22m
+client:build: [2mdist/[22m[36massets/CambiarPasswordPage-DrlfINq6.js                          [39m[1m[2m    4.18 kB[22m[1m[22m[2m │ gzip:   1.70 kB[22m
+client:build: [2mdist/[22m[36massets/preguntas-ChBFMUCX.js                                    [39m[1m[2m    4.24 kB[22m[1m[22m[2m │ gzip:   1.79 kB[22m
+client:build: [2mdist/[22m[36massets/subidaMaterial-CW9n6hfG.js                               [39m[1m[2m    4.44 kB[22m[1m[22m[2m │ gzip:   2.15 kB[22m
+client:build: [2mdist/[22m[36massets/PantallaCursoPage-50F-Aqy5.js                            [39m[1m[2m    4.50 kB[22m[1m[22m[2m │ gzip:   2.06 kB[22m
+client:build: [2mdist/[22m[36massets/useHlsPlayback-DtNMLqhe.js                               [39m[1m[2m    4.75 kB[22m[1m[22m[2m │ gzip:   1.94 kB[22m
+client:build: [2mdist/[22m[36massets/TarjetaPregunta-BAsKiVaw.js                              [39m[1m[2m    4.77 kB[22m[1m[22m[2m │ gzip:   1.95 kB[22m
+client:build: [2mdist/[22m[36massets/CertificadoConfigPage-BPUcgbFq.js                        [39m[1m[2m    5.10 kB[22m[1m[22m[2m │ gzip:   2.41 kB[22m
+client:build: [2mdist/[22m[36massets/RecorridoPage-DmjvX9Tm.js                                [39m[1m[2m    5.85 kB[22m[1m[22m[2m │ gzip:   2.30 kB[22m
+client:build: [2mdist/[22m[36massets/EvaluacionPage-cTOxxNvw.js                               [39m[1m[2m    5.99 kB[22m[1m[22m[2m │ gzip:   2.45 kB[22m
+client:build: [2mdist/[22m[36massets/AdminDashboard-BzN8yHI_.js                               [39m[1m[2m    7.06 kB[22m[1m[22m[2m │ gzip:   2.41 kB[22m
+client:build: [2mdist/[22m[36massets/AdminLayout-DY67wXOn.js                                  [39m[1m[2m    7.26 kB[22m[1m[22m[2m │ gzip:   2.74 kB[22m
+client:build: [2mdist/[22m[36massets/DataDisplay-zfgYkmhP.js                                  [39m[1m[2m    7.46 kB[22m[1m[22m[2m │ gzip:   2.41 kB[22m
+client:build: [2mdist/[22m[36massets/Modal-BNm1f95_.js                                        [39m[1m[2m    7.69 kB[22m[1m[22m[2m │ gzip:   2.94 kB[22m
+client:build: [2mdist/[22m[36massets/ConfiguracionCertificado-DStOV5rb.js                     [39m[1m[2m    8.74 kB[22m[1m[22m[2m │ gzip:   3.38 kB[22m
+client:build: [2mdist/[22m[36massets/MatrizPuestosPage-BQ6VGsn_.js                            [39m[1m[2m    8.81 kB[22m[1m[22m[2m │ gzip:   3.56 kB[22m
+client:build: [2mdist/[22m[36massets/UploadsPage-8rO3VUOY.js                                  [39m[1m[2m    9.46 kB[22m[1m[22m[2m │ gzip:   3.89 kB[22m
+client:build: [2mdist/[22m[36massets/useQuery-B1Q6gpQ1.js                                     [39m[1m[2m    9.52 kB[22m[1m[22m[2m │ gzip:   3.41 kB[22m
+client:build: [2mdist/[22m[36massets/FirmasPage-BrBZBtkk.js                                   [39m[1m[2m   10.37 kB[22m[1m[22m[2m │ gzip:   4.03 kB[22m
+client:build: [2mdist/[22m[36massets/confetti.module-5PKC4vm3.js                              [39m[1m[2m   10.68 kB[22m[1m[22m[2m │ gzip:   4.28 kB[22m
+client:build: [2mdist/[22m[36massets/EspaciosPage-D5AkxTr4.js                                 [39m[1m[2m   11.21 kB[22m[1m[22m[2m │ gzip:   4.00 kB[22m
+client:build: [2mdist/[22m[36massets/SedesPage-Cz-sWT5P.js                                    [39m[1m[2m   11.58 kB[22m[1m[22m[2m │ gzip:   4.35 kB[22m
+client:build: [2mdist/[22m[36massets/VerificacionesPage-BxlI8xbP.js                           [39m[1m[2m   12.62 kB[22m[1m[22m[2m │ gzip:   4.80 kB[22m
+client:build: [2mdist/[22m[36massets/es-CR2O6Hwi.js                                           [39m[1m[2m   13.38 kB[22m[1m[22m[2m │ gzip:   5.32 kB[22m
+client:build: [2mdist/[22m[36massets/PesosNotaPage-BrWdc0YV.js                                [39m[1m[2m   13.64 kB[22m[1m[22m[2m │ gzip:   5.05 kB[22m
+client:build: [2mdist/[22m[36massets/AreasPuestosPage-rvIetxAi.js                             [39m[1m[2m   17.43 kB[22m[1m[22m[2m │ gzip:   5.65 kB[22m
+client:build: [2mdist/[22m[36massets/VideoTrabajador-DCsfiIPe.js                              [39m[1m[2m   18.26 kB[22m[1m[22m[2m │ gzip:   6.48 kB[22m
+client:build: [2mdist/[22m[36massets/CapacitacionesPage-CNZhvHOd.js                           [39m[1m[2m   19.52 kB[22m[1m[22m[2m │ gzip:   6.71 kB[22m
+client:build: [2mdist/[22m[36massets/MaterialesPage-ws6etxpS.js                               [39m[1m[2m   19.62 kB[22m[1m[22m[2m │ gzip:   5.85 kB[22m
+client:build: [2mdist/[22m[36massets/CursoModulosPage-D_NrEDeH.js                             [39m[1m[2m   19.68 kB[22m[1m[22m[2m │ gzip:   6.26 kB[22m
+client:build: [2mdist/[22m[36massets/VisorDiapositivasPage-DiiWS37P.js                        [39m[1m[2m   20.26 kB[22m[1m[22m[2m │ gzip:   7.39 kB[22m
+client:build: [2mdist/[22m[36massets/ImagenesJuegosPage-CSZ8Q-Ed.js                           [39m[1m[2m   20.56 kB[22m[1m[22m[2m │ gzip:   6.39 kB[22m
+client:build: [2mdist/[22m[36massets/MisCapacitacionesPage-6IZshvXD.js                        [39m[1m[2m   21.09 kB[22m[1m[22m[2m │ gzip:   6.00 kB[22m
+client:build: [2mdist/[22m[36massets/JuegoAutorPage-BckcHoIs.js                               [39m[1m[2m   23.46 kB[22m[1m[22m[2m │ gzip:   7.65 kB[22m
+client:build: [2mdist/[22m[36massets/CapsulasCapacitacionModal-DbHwGrcv.js                    [39m[1m[2m   26.18 kB[22m[1m[22m[2m │ gzip:   9.09 kB[22m
+client:build: [2mdist/[22m[36massets/JuegoTrabajadorPage-OR0LABYF.js                          [39m[1m[2m   29.68 kB[22m[1m[22m[2m │ gzip:   9.95 kB[22m
+client:build: [2mdist/[22m[36massets/index-Bsc5ejrl.js                                        [39m[1m[2m   29.83 kB[22m[1m[22m[2m │ gzip:  10.56 kB[22m
+client:build: [2mdist/[22m[36massets/CapsulasPage-DHsdmRpf.js                                 [39m[1m[2m   33.66 kB[22m[1m[22m[2m │ gzip:  11.24 kB[22m
+client:build: [2mdist/[22m[36massets/PerfilPage-C6QpuFwu.js                                   [39m[1m[2m   34.40 kB[22m[1m[22m[2m │ gzip:  10.61 kB[22m
+client:build: [2mdist/[22m[36massets/ResultadosCurso-BRFPIKE3.js                              [39m[1m[2m   35.50 kB[22m[1m[22m[2m │ gzip:  10.24 kB[22m
+client:build: [2mdist/[22m[36massets/MenuPerfil-BgoIGo0P.js                                   [39m[1m[2m   37.56 kB[22m[1m[22m[2m │ gzip:  12.19 kB[22m
+client:build: [2mdist/[22m[36massets/CertificadoPage-CCI0Qwg9.js                              [39m[1m[2m   41.04 kB[22m[1m[22m[2m │ gzip:  15.40 kB[22m
+client:build: [2mdist/[22m[36massets/PreguntasPage-BdTJ8Fpw.js                                [39m[1m[2m   41.89 kB[22m[1m[22m[2m │ gzip:  11.92 kB[22m
+client:build: [2mdist/[22m[36massets/EmpresasPage-WYjMlxSW.js                                 [39m[1m[2m   43.90 kB[22m[1m[22m[2m │ gzip:  13.48 kB[22m
+client:build: [2mdist/[22m[36massets/UsuariosPage-Bq6RKrER.js                                 [39m[1m[2m   49.70 kB[22m[1m[22m[2m │ gzip:  15.30 kB[22m
+client:build: [2mdist/[22m[36massets/iconos-DvGn8NIc.js                                       [39m[1m[2m   50.21 kB[22m[1m[22m[2m │ gzip:  16.41 kB[22m
+client:build: [2mdist/[22m[36massets/sortable.esm-B_uM8gHQ.js                                 [39m[1m[2m   50.58 kB[22m[1m[22m[2m │ gzip:  16.73 kB[22m
+client:build: [2mdist/[22m[36massets/index-CEBNB6qu.js                                        [39m[1m[2m   78.76 kB[22m[1m[22m[2m │ gzip:  19.97 kB[22m
+client:build: [2mdist/[22m[36massets/pdf.worker.min-C2rNBfL7.js                               [39m[1m[2m  364.11 kB[22m[1m[22m[2m │ gzip: 107.41 kB[22m
+client:build: [2mdist/[22m[36massets/index-C2MJsiFj.js                                        [39m[1m[2m  397.61 kB[22m[1m[22m[2m │ gzip: 125.60 kB[22m
+client:build: [2mdist/[22m[36massets/es-COko9gWv.js                                           [39m[1m[2m  438.02 kB[22m[1m[22m[2m │ gzip: 181.27 kB[22m
+client:build: [2mdist/[22m[36massets/esm-_Sh5xlo_.js                                          [39m[1m[2m  484.14 kB[22m[1m[22m[2m │ gzip: 163.30 kB[22m
+client:build: [2mdist/[22m[36massets/hls-C9EIuWUG.js                                          [39m[1m[33m  599.92 kB[39m[22m[2m │ gzip: 187.37 kB[22m
+client:build: [33m
+client:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+client:build: - Using dynamic import() to code-split the application
+client:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+client:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+client:build: [32m✓ built in 13.26s[39m
+
+ Tasks:    6 successful, 6 total
+Cached:    3 cached, 6 total
+  Time:    39.916s 
+
