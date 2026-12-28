@@ -4,6 +4,7 @@ import {
   destinoPorRol,
   obtenerUsuarioSesion,
   RUTA_CAMBIAR_PASSWORD,
+  seInicioRedireccionSesion,
   type UsuarioSesion,
 } from '../lib/sesion'
 
@@ -33,8 +34,7 @@ export function useVigilanteSesion() {
       ultimaRevision = Date.now()
       try {
         const respuesta = await apiFetch('/api/auth/me')
-        // apiFetch ya inició el cierre y la redirección al login.
-        if (respuesta.status === 401) return
+        if (seInicioRedireccionSesion(respuesta)) return
         if (!respuesta.ok) {
           if (!verificada && activa) setEstadoInicial('error')
           return

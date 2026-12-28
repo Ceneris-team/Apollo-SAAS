@@ -240,8 +240,11 @@ export default function CertificadoPage({
   useEffect(() => {
     if (!codigo) return
     const controller = new AbortController()
-    const solicitar = documento && obtenerUsuarioSesion() ? apiFetch : fetch
-    void solicitar(`/api${base}${documento ? '/documento' : ''}`, { signal: controller.signal })
+    const opciones = { signal: controller.signal }
+    const consulta = documento
+      ? apiFetch(`/api${base}/documento`, opciones, { redirigirSesion: false })
+      : fetch(`/api${base}`, opciones)
+    void consulta
       .then(async (respuesta) => {
         if (respuesta.status === 404) return { error: 'no-encontrado' } as const
         if (documento && respuesta.status === 401) return { error: 'sesion' } as const

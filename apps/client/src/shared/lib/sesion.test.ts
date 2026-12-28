@@ -83,3 +83,67 @@ test('DEF-183: si la sesión pedida desde el HTML había caducado, se renueva co
   ])
   expect(obtenerUsuarioSesion()?.id).toBe('u')
 })
+
+function simularTurnosEntrePestanas() {
+  let turno = Promise.resolve()
+  vi.stubGlobal('navigator', {
+    locks: {
+      request: (_nombre: string, operacion: () => Promise<unknown>) => {
+        const pendiente = turno.then(operacion)
+        turno = pendiente.then(
+          () => undefined,
+          () => undefined,
+        )
+        return pendiente
+      },
+    },
+  })
+}
+
+async function cargarPestanas(cantidad: number) {
+  const pestañas = []
+  for (let i = 0; i < cantidad; i += 1) {
+    vi.resetModules()
+    pestañas.push(await import('./sesion'))
+  }
+  return pestañas
+}
+
+test.each([2, 4])('DEF-235: %i pestañas comparten una renovación', async (cantidad) => {
+  simularTurnosEntrePestanas()
+  const pestañas = await cargarPestanas(cantidad)
+
+  let renovaciones = 0
+  red.mockImplementation(async (url: string) => {
+    if (url === '/api/auth/refresh') {
+      renovaciones += 1
+      return Response.json({}, { status: renovaciones === 1 ? 200 : 401 })
+    }
+    if (url === '/api/auth/logout') return new Promise<Response>(() => {})
+    return renovaciones === 1
+      ? Response.json(SESION)
+      : Response.json({}, { status: 401, headers: { 'X-Auth-Refresh': 'required' } })
+  })
+
+  const respuestas = await Promise.all(pestañas.map(({ apiFetch }) => apiFetch('/api/auth/me')))
+  expect(respuestas.map(({ status }) => status)).toEqual(Array<number>(cantidad).fill(200))
+  expect(renovaciones).toBe(1)
+  expect(red.mock.calls.map(([url]) => url)).not.toContain('/api/auth/logout')
+})
+
+test('DEF-235: si la renovación no es válida, ambas pestañas inician la redirección', async () => {
+  simularTurnosEntrePestanas()
+  const pestañas = await cargarPestanas(2)
+  red.mockImplementation(async (url: string) => {
+    if (url === '/api/auth/logout') return new Promise<Response>(() => {})
+    return Response.json({}, { status: 401, headers: { 'X-Auth-Refresh': 'required' } })
+  })
+
+  const redirecciones = await Promise.all(
+    pestañas.map(async ({ apiFetch, seInicioRedireccionSesion }) =>
+      seInicioRedireccionSesion(await apiFetch('/api/auth/me')),
+    ),
+  )
+  expect(redirecciones).toEqual([true, true])
+  expect(red.mock.calls.filter(([url]) => url === '/api/auth/logout')).toHaveLength(2)
+})

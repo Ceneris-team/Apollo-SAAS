@@ -33,11 +33,15 @@ test.each(['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'])(
   },
 )
 
-test('mantiene la carga mientras termina la redirección de una sesión inválida', async () => {
+test.each([
+  { status: 401, message: 'Tu sesión no es válida o expiró.' },
+  { status: 403, message: 'Tu usuario está desactivado.' },
+  { status: 403, message: 'Tu empresa está suspendida en la plataforma.' },
+])('mantiene la carga mientras redirige al login por $message', async ({ status, message }) => {
   const fetch = vi.fn((url: string) =>
     url === '/api/auth/logout'
       ? new Promise<Response>(() => {})
-      : Promise.resolve(Response.json({}, { status: 401 })),
+      : Promise.resolve(Response.json({ message }, { status })),
   )
   vi.stubGlobal('fetch', fetch)
   const { result } = renderHook(useVigilanteSesion)
@@ -50,4 +54,16 @@ test('mantiene la carga mientras termina la redirección de una sesión inválid
     )
   })
   expect(result.current).toEqual({ estado: 'verificando', usuario: null })
+})
+
+test.each([
+  ['error del servidor', () => Promise.resolve(Response.json({}, { status: 500 }))],
+  ['sin conexión', () => Promise.reject(new TypeError('Sin conexión'))],
+])('permite reintentar si hay %s', async (_caso, consultar) => {
+  const fetch = vi.fn(consultar)
+  vi.stubGlobal('fetch', fetch)
+  const { result } = renderHook(useVigilanteSesion)
+
+  await waitFor(() => expect(result.current.estado).toBe('error'))
+  expect(fetch).toHaveBeenCalledTimes(1)
 })

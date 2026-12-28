@@ -13,8 +13,13 @@ export const NOMBRE_ROL: Record<string, string> = {
   TRABAJADOR: 'Trabajador',
 }
 
-let refreshEnCurso: Promise<boolean> | null = null
+let refreshEnCurso: Promise<Response | undefined> | null = null
 let versionSesion = 0
+const respuestasConRedireccion = new WeakSet<Response>()
+
+export function seInicioRedireccionSesion(respuesta: Response) {
+  return respuestasConRedireccion.has(respuesta)
+}
 
 export interface UsuarioSesion {
   id: string
@@ -97,7 +102,7 @@ export function precargarApi(url: string, init: RequestInit = {}) {
   const previa = precargas.get(url)
   if (previa) return previa.respuesta
   // Un fallo aquí no es un error de la pantalla: se descarta y se pide de nuevo.
-  const respuesta = apiFetch(url, init, true)
+  const respuesta = apiFetch(url, init, { sinPrecarga: true })
   respuesta.catch(() => precargas.delete(url))
   precargas.set(url, { respuesta, en: Date.now() })
   return respuesta
@@ -126,7 +131,11 @@ function tomarPrecarga(url: string, init: RequestInit, sinPrecarga: boolean) {
 }
 
 /** Todas las peticiones protegidas usan la cookie HttpOnly emitida por el API. */
-export async function apiFetch(url: string, init: RequestInit = {}, sinPrecarga = false) {
+export async function apiFetch(
+  url: string,
+  init: RequestInit = {},
+  { sinPrecarga = false, redirigirSesion = true } = {},
+) {
   // DEF-230: una escritura (p. ej. guardar el avance) deja viejo lo precargado al abrir.
   if ((init.method ?? 'GET').toUpperCase() !== 'GET') precargas.clear()
   const precargada = await tomarPrecarga(url, init, sinPrecarga)?.catch(() => undefined)
@@ -136,8 +145,12 @@ export async function apiFetch(url: string, init: RequestInit = {}, sinPrecarga 
   let respuesta = precargada ?? (await fetch(url, { ...init, credentials: 'include' }))
 
   if (respuesta.status === 401 && respuesta.headers.get('X-Auth-Refresh') === 'required') {
-    const renovada = versionSolicitud < versionSesion || (await renovarSesion())
-    if (renovada) respuesta = await fetch(url, { ...init, credentials: 'include' })
+    const renovacion = versionSolicitud < versionSesion ? undefined : await renovarSesion()
+    if (versionSolicitud < versionSesion) {
+      respuesta = await fetch(url, { ...init, credentials: 'include' })
+    } else if (redirigirSesion && renovacion?.status === 403) {
+      respuesta = renovacion
+    }
   }
 
   if (url === '/api/auth/me' && respuesta.ok) {
@@ -152,13 +165,14 @@ export async function apiFetch(url: string, init: RequestInit = {}, sinPrecarga 
     }
   }
 
-  if (respuesta.status === 401 || respuesta.status === 403) {
+  if (redirigirSesion && (respuesta.status === 401 || respuesta.status === 403)) {
     const cuerpo = await respuesta
       .clone()
       .json()
       .catch(() => null)
     const mensaje: string = typeof cuerpo?.message === 'string' ? cuerpo.message : ''
     if (respuesta.status === 403 && /debes cambiar tu contraseña temporal/i.test(mensaje)) {
+      respuestasConRedireccion.add(respuesta)
       irACambiarPassword()
       return respuesta
     }
@@ -168,6 +182,7 @@ export async function apiFetch(url: string, init: RequestInit = {}, sinPrecarga 
       // quien entra por primera vez va al login sin aviso. Los bloqueos
       // (empresa suspendida, usuario desactivado) se avisan siempre.
       const teniaSesion = obtenerUsuarioSesion() !== null
+      respuestasConRedireccion.add(respuesta)
       cerrarSesion(bloqueo || teniaSesion ? mensaje || undefined : undefined)
     }
   }
@@ -176,14 +191,20 @@ export async function apiFetch(url: string, init: RequestInit = {}, sinPrecarga 
 
 function renovarSesion() {
   if (!refreshEnCurso) {
-    const renovar = () =>
-      fetch('/api/auth/refresh', { method: 'POST', credentials: 'include' }).then((respuesta) => {
-        if (!respuesta.ok) return false
-        versionSesion += 1
-        return true
+    const renovar = () => fetch('/api/auth/refresh', { method: 'POST', credentials: 'include' })
+    const coordinada = navigator.locks
+      ? navigator.locks.request('apollo-renovar-sesion', async () => {
+          // Una pestaña que ya obtuvo el turno pudo haber actualizado la cookie compartida.
+          const sesion = await fetch('/api/auth/me', { credentials: 'include', cache: 'no-store' })
+          return sesion.status === 401 ? renovar() : sesion
+        })
+      : renovar()
+    refreshEnCurso = coordinada
+      .then((respuesta) => {
+        if (respuesta.ok) versionSesion += 1
+        return respuesta
       })
-    refreshEnCurso = renovar()
-      .catch(() => false)
+      .catch(() => undefined)
       .finally(() => {
         refreshEnCurso = null
       })
