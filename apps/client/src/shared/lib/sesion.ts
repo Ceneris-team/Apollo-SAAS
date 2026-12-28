@@ -13,7 +13,7 @@ export const NOMBRE_ROL: Record<string, string> = {
   TRABAJADOR: 'Trabajador',
 }
 
-let refreshEnCurso: Promise<Response | undefined> | null = null
+let refreshEnCurso: Promise<Response> | null = null
 let versionSesion = 0
 const respuestasConRedireccion = new WeakSet<Response>()
 
@@ -148,7 +148,8 @@ export async function apiFetch(
     const renovacion = versionSolicitud < versionSesion ? undefined : await renovarSesion()
     if (versionSolicitud < versionSesion) {
       respuesta = await fetch(url, { ...init, credentials: 'include' })
-    } else if (redirigirSesion && renovacion?.status === 403) {
+    } else if (renovacion && renovacion.status !== 401) {
+      // Un error del servidor al renovar no invalida la sesión.
       respuesta = renovacion
     }
   }
@@ -165,7 +166,7 @@ export async function apiFetch(
     }
   }
 
-  if (redirigirSesion && (respuesta.status === 401 || respuesta.status === 403)) {
+  if (respuesta.status === 403 || (redirigirSesion && respuesta.status === 401)) {
     const cuerpo = await respuesta
       .clone()
       .json()
@@ -204,7 +205,6 @@ function renovarSesion() {
         if (respuesta.ok) versionSesion += 1
         return respuesta
       })
-      .catch(() => undefined)
       .finally(() => {
         refreshEnCurso = null
       })
