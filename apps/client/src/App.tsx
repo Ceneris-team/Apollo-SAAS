@@ -9,6 +9,7 @@ import {
   precargarCursoDelTrabajador,
   precargarPrimeraDiapositiva,
 } from './features/diapositivas/precargaVisor'
+import { paginaCurso } from './features/trabajador/cursoDirecto'
 import { CargaCertificado } from './features/certificados/CargaCertificado'
 import { ReporteVerificacionPage } from './features/espacios/ReporteVerificacionPage'
 
@@ -43,9 +44,6 @@ const MisCapacitacionesPage = lazy(() =>
   import('./features/trabajador/MisCapacitacionesPage').then((m) => ({
     default: m.MisCapacitacionesPage,
   })),
-)
-const CursoModulosPage = lazy(() =>
-  import('./features/trabajador/CursoModulosPage').then((m) => ({ default: m.CursoModulosPage })),
 )
 const CapacitacionesPage = lazy(() =>
   import('./features/admin/capacitaciones/CapacitacionesPage').then((m) => ({
@@ -198,6 +196,20 @@ function Ruta({ ruta }: { ruta: string }) {
     !guardada.debeCambiarPassword
   )
     return <VisorDiapositivasPage cursoId={consulta[1]} capsulaId={consulta[2]} />
+  /*
+   * DEF-183 (ronda 7): lo mismo sin «?consulta=1», que abre la cápsula dentro del curso.
+   * Misma clave y mismo sitio que abajo: al confirmarse la sesión no se vuelve a montar.
+   */
+  const directo = ruta.match(
+    /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
+  )
+  if (
+    directo &&
+    estado === 'verificando' &&
+    guardada?.role === 'TRABAJADOR' &&
+    !guardada.debeCambiarPassword
+  )
+    return <paginaCurso.Pagina key={ruta} cursoId={directo[1]} capsulaInicial={directo[2]} />
   if (estado === 'verificando') return <CargaPagina mensaje="Verificando tu sesión…" />
   if (estado === 'error')
     return (
@@ -245,7 +257,7 @@ function Ruta({ ruta }: { ruta: string }) {
   )
   if (cursoTrabajador)
     return (
-      <CursoModulosPage
+      <paginaCurso.Pagina
         key={ruta}
         cursoId={cursoTrabajador[1]}
         capsulaInicial={cursoTrabajador[2]}

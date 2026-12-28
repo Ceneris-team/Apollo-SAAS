@@ -230,6 +230,191 @@ describe('HU19: servicio de cápsulas', () => {
     ).resolves.toBeDefined();
   });
 
+  describe('DEF-114: solo valida los cortes que realmente cambian', () => {
+    const materialConTranscripcion = {
+      ...video,
+      metadatos: { duracionSegundos: 540 },
+      transcripcion: [
+        { inicioSeg: 240, finSeg: 260 },
+        { inicioSeg: 260, finSeg: 280 },
+        { inicioSeg: 500, finSeg: 520 },
+        { inicioSeg: 520, finSeg: 540 },
+      ],
+    };
+
+    beforeEach(() => {
+      db.materialCapacitacion.findFirst.mockResolvedValue(materialConTranscripcion);
+      db.capsula.findFirst.mockResolvedValue({
+        id: 'a',
+        tipo: 'VIDEO',
+        titulo: 'Cápsula previa',
+        materialId: 'video',
+        generadaPorIa: true,
+        contenido: { inicioSeg: 270, finSeg: 540 },
+      });
+      tx.capacitacion.updateMany.mockResolvedValue({ count: 1 });
+      tx.capsula.findMany.mockResolvedValue([
+        {
+          id: 'a',
+          titulo: 'Cápsula previa',
+          contenido: { inicioSeg: 270, finSeg: 540 },
+        },
+      ]);
+      tx.capsula.updateMany.mockResolvedValue({ count: 1 });
+    });
+
+    it('permite cambiar solo el título aunque el corte histórico esté dentro de una frase', async () => {
+      await expect(
+        servicio.actualizar(sesion, 'curso', 'a', {
+          titulo: 'Título editado',
+          inicioSeg: 270,
+          finSeg: 540,
+          version: 3,
+        }),
+      ).resolves.toBeDefined();
+      expect(db.materialCapacitacion.findFirst).toHaveBeenCalledTimes(1);
+    });
+
+    it('permite cambiar el otro borde sin volver a validar el corte histórico', async () => {
+      await expect(
+        servicio.actualizar(sesion, 'curso', 'a', {
+          inicioSeg: 270,
+          finSeg: 520,
+          version: 3,
+        }),
+      ).resolves.toBeDefined();
+      expect(db.materialCapacitacion.findFirst).toHaveBeenCalledTimes(2);
+      expect(tx.capsula.updateMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: { materialId: 'video', contenido: { inicioSeg: 270, finSeg: 520 } },
+        }),
+      );
+    });
+
+    it('sigue rechazando el borde modificado cuando cae en mitad de una frase', async () => {
+      await expect(
+        servicio.actualizar(sesion, 'curso', 'a', {
+          inicioSeg: 270,
+          finSeg: 513,
+          version: 3,
+        }),
+      ).rejects.toThrow('coincidir con el inicio o fin de una frase');
+      expect(db.$transaction).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('DEF-221: protege las preguntas de las cápsulas vecinas', () => {
+    const preguntas = new Map<string, { id: string; enunciado: string; segundo: number }[]>();
+
+    beforeEach(() => {
+      preguntas.clear();
+      db.materialCapacitacion.findFirst.mockResolvedValue({
+        ...video,
+        metadatos: { duracionSegundos: 540 },
+        transcripcion: [
+          { inicioSeg: 0, finSeg: 240 },
+          { inicioSeg: 240, finSeg: 280 },
+          { inicioSeg: 280, finSeg: 300 },
+          { inicioSeg: 300, finSeg: 540 },
+        ],
+      });
+      db.capsula.findFirst.mockImplementation(async ({ where }) => ({
+        id: where.id,
+        tipo: 'VIDEO',
+        titulo: where.id === 'c1' ? 'Primera cápsula' : 'Segunda cápsula',
+        materialId: 'video',
+        generadaPorIa: true,
+        contenido:
+          where.id === 'c1' ? { inicioSeg: 0, finSeg: 280 } : { inicioSeg: 280, finSeg: 540 },
+      }));
+      tx.capacitacion.updateMany.mockResolvedValue({ count: 1 });
+      tx.capsula.findMany.mockResolvedValue([
+        {
+          id: 'c1',
+          titulo: 'Primera cápsula',
+          contenido: { inicioSeg: 0, finSeg: 280 },
+        },
+        {
+          id: 'c2',
+          titulo: 'Segunda cápsula',
+          contenido: { inicioSeg: 280, finSeg: 540 },
+        },
+      ]);
+      tx.pregunta.findMany.mockImplementation(
+        async ({ where }) => preguntas.get(where.capsulaId) ?? [],
+      );
+      tx.capsula.update.mockResolvedValue({});
+      tx.capsula.updateMany.mockResolvedValue({ count: 1 });
+    });
+
+    it('rechaza mover el inicio si la pregunta de la cápsula anterior quedaría fuera', async () => {
+      preguntas.set('c1', [{ id: 'p1', enunciado: '¿Qué EPP corresponde?', segundo: 260 }]);
+      const error: unknown = await servicio
+        .actualizar(sesion, 'curso', 'c2', {
+          inicioSeg: 240,
+          finSeg: 540,
+          version: 3,
+        })
+        .catch((e: unknown) => e);
+      if (!(error instanceof ConflictException)) throw new Error('Se esperaba un conflicto 409.');
+      expect(error.getResponse()).toMatchObject({
+        codigo: 'PREGUNTAS_ANCLADAS',
+        capsulaId: 'c1',
+        capsulaTitulo: 'Primera cápsula',
+        preguntas: [{ id: 'p1', segundo: 260 }],
+      });
+      expect(tx.capsula.update).not.toHaveBeenCalled();
+      expect(tx.capsula.updateMany).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      [
+        'el último segundo válido del tramo anterior',
+        'c1',
+        239,
+        'c2',
+        { inicioSeg: 240, finSeg: 540 },
+      ],
+      ['la marca exacta de inicio del nuevo tramo', 'c2', 240, 'c1', { inicioSeg: 0, finSeg: 240 }],
+      ['una pregunta dentro del tramo anterior', 'c1', 200, 'c2', { inicioSeg: 240, finSeg: 540 }],
+    ])(
+      'permite guardar una pregunta en %s',
+      async (_caso, capsulaPregunta, segundo, capsulaEditar, cambios) => {
+        preguntas.set(capsulaPregunta, [{ id: 'p1', enunciado: 'Pregunta', segundo }]);
+        await expect(
+          servicio.actualizar(sesion, 'curso', capsulaEditar, {
+            ...cambios,
+            version: 3,
+          }),
+        ).resolves.toBeDefined();
+        expect(tx.capsula.update).toHaveBeenCalledWith(
+          expect.objectContaining({
+            where: { id: capsulaEditar === 'c2' ? 'c1' : 'c2' },
+          }),
+        );
+      },
+    );
+
+    it('rechaza mover el fin si la pregunta de la cápsula siguiente quedaría antes del tramo', async () => {
+      preguntas.set('c2', [{ id: 'p2', enunciado: '¿Qué debe hacerse?', segundo: 290 }]);
+      await expect(
+        servicio.actualizar(sesion, 'curso', 'c1', {
+          inicioSeg: 0,
+          finSeg: 300,
+          version: 3,
+        }),
+      ).rejects.toMatchObject({
+        response: expect.objectContaining({
+          codigo: 'PREGUNTAS_ANCLADAS',
+          capsulaId: 'c2',
+          capsulaTitulo: 'Segunda cápsula',
+        }),
+      });
+      expect(tx.capsula.update).not.toHaveBeenCalled();
+      expect(tx.capsula.updateMany).not.toHaveBeenCalled();
+    });
+  });
+
   it('HU-24: no permite cambiar el video de origen de una cápsula generada', async () => {
     db.capsula.findFirst.mockResolvedValue({
       id: 'a',

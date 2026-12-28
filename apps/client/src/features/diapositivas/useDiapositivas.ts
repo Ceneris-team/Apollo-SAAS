@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AnchoDiapositiva, DiapositivasDto } from '@apollo/shared/src/dtos/capsula.dto'
 import { capsulasApi } from '../admin/capacitaciones/capsulas'
+import { olvidarPrimeraRespuesta, primeraRespuesta } from './precargaVisor'
 
 /** DEF-42: los renders anteriores no tienen la versión de 5120 px. */
 export type Urls = Partial<Record<AnchoDiapositiva, string>>
@@ -20,22 +21,38 @@ const MARGEN_EXPIRACION_MS = 5 * 60_000
 const ESPERA_PROCESANDO_MS = 4000
 const ESPERA_MAX_MS = 30_000
 
+const sinUrls = ({
+  numero,
+  pagina,
+  ancho,
+  alto,
+  lqip,
+}: DiapositivasDto['diapositivas'][number]): Diapositiva => ({ numero, pagina, ancho, alto, lqip })
+
 /**
  * HU-20: carga las diapositivas de una cápsula por tramos. La primera petición
  * trae las dimensiones y vistas previas de todas y las URLs de las primeras; al
  * avanzar se piden las siguientes antes de necesitarlas.
  */
 export function useDiapositivas(cursoId: string, capsulaId: string) {
-  const [datos, setDatos] = useState<EstadoDiapositivas>({
-    estado: 'CARGANDO',
-    motivo: null,
-    titulo: '',
-    total: 0,
-    diapositivas: [],
-  })
-  const [urls, setUrls] = useState<Map<number, Urls>>(new Map())
+  // DEF-183: en un enlace directo la primera respuesta ya llegó antes de montar el visor.
+  const [inicial] = useState(() => primeraRespuesta(cursoId, capsulaId))
+  const [datos, setDatos] = useState<EstadoDiapositivas>(() =>
+    inicial
+      ? {
+          estado: inicial.estado,
+          motivo: inicial.motivo,
+          titulo: inicial.capsula.titulo,
+          total: inicial.total,
+          diapositivas: inicial.diapositivas.map(sinUrls),
+        }
+      : { estado: 'CARGANDO', motivo: null, titulo: '', total: 0, diapositivas: [] },
+  )
+  const [urls, setUrls] = useState<Map<number, Urls>>(
+    () => new Map(inicial?.diapositivas.flatMap((d) => (d.urls ? [[d.numero, d.urls]] : []))),
+  )
   const pedidos = useRef(new Set<number>())
-  const expira = useRef(0)
+  const expira = useRef(inicial?.expiraEn ? new Date(inicial.expiraEn).getTime() : 0)
   const montado = useRef(true)
   const ruta = `capsulas/${capsulaId}/diapositivas`
 
@@ -57,12 +74,9 @@ export function useDiapositivas(cursoId: string, capsulaId: string) {
             motivo: r.motivo,
             titulo: r.capsula.titulo,
             total: r.total,
-            diapositivas: r.diapositivas.map(({ numero, pagina, ancho, alto, lqip }) => ({
-              numero,
-              pagina,
-              ancho,
-              alto,
-              lqip: lqip ?? lqips.get(numero),
+            diapositivas: r.diapositivas.map((d) => ({
+              ...sinUrls(d),
+              lqip: d.lqip ?? lqips.get(d.numero),
             })),
           }
         })
@@ -95,11 +109,12 @@ export function useDiapositivas(cursoId: string, capsulaId: string) {
 
   useEffect(() => {
     montado.current = true
-    void pedir(1, 6)
+    olvidarPrimeraRespuesta(cursoId, capsulaId)
+    if (inicial?.capsula.id !== capsulaId) void pedir(1, 6)
     return () => {
       montado.current = false
     }
-  }, [pedir])
+  }, [pedir, inicial, cursoId, capsulaId])
 
   // Mientras el servidor genera las imágenes, volver a consultar hasta LISTO o ERROR.
   // DEF-18: si la respuesta sigue en PROCESANDO el estado no cambia y el efecto no se

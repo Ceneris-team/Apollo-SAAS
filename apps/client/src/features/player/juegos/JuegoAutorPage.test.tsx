@@ -244,6 +244,37 @@ test('DEF-188: pide confirmación antes de reemplazar un escenario editado', asy
   expect(juegoFetch).toHaveBeenCalledTimes(1)
 })
 
+test('DEF-188: conserva un escenario nuevo escrito si se cancela la generación', async () => {
+  vi.stubGlobal(
+    'confirm',
+    vi.fn(() => false),
+  )
+  vi.mocked(juegoFetch).mockResolvedValueOnce({ estadoCurso: 'DRAFT', revision: null })
+  render(<JuegoAutorPage cursoId="curso" capsulaId="capsula" puedePublicar />)
+  fireEvent.click(await screen.findByRole('button', { name: /Escenario de decisión/ }))
+  const situacion = screen.getByRole('textbox', { name: 'Texto de situación 1' })
+  fireEvent.change(situacion, { target: { value: 'Riesgo eléctrico sin controlar' } })
+  fireEvent.change(screen.getByRole('textbox', { name: 'Situación o tema para generar' }), {
+    target: { value: 'Un equipo con cables expuestos' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Generar escenario con IA' }))
+  expect(window.confirm).toHaveBeenCalledOnce()
+  expect(juegoFetch).toHaveBeenCalledTimes(1)
+  expect((situacion as HTMLInputElement).value).toBe('Riesgo eléctrico sin controlar')
+})
+
+test('DEF-190: SUPERADMIN no ve acciones de edición ni generación', async () => {
+  vi.mocked(juegoFetch).mockResolvedValueOnce({ estadoCurso: 'DRAFT', revision: null })
+  render(<JuegoAutorPage cursoId="curso" capsulaId="capsula" puedePublicar={false} plataforma />)
+  expect(
+    await screen.findByText(
+      'La edición de juegos está disponible para administradores de empresa y supervisores.',
+    ),
+  ).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Generar escenario con IA' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Guardar borrador' })).toBeNull()
+})
+
 test.each([2, 11])(
   'DEF-80: avisa en español al guardar %i pasos y no envía contenido inválido',
   async (total) => {

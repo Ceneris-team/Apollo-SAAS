@@ -729,7 +729,17 @@ export class JuegosService {
     });
   }
 
-  async guardar(s: UsuarioSesion, cursoId: string, capsulaId: string, input: unknown) {
+  async guardar(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    input: unknown,
+    opciones: { reiniciarEspaciosImagen?: boolean } = {},
+  ) {
+    if (s.rol === 'SUPERADMIN')
+      throw new ForbiddenException(
+        'La edición de juegos está disponible para administradores de empresa y supervisores.',
+      );
     const contenido = entrada(() => validarJuegoAutor(input));
     if (contenido.templateId === 'drag_drop_blocks') {
       contenido.data.steps = contenido.data.steps.map((step) => ({ ...step, id: randomUUID() }));
@@ -752,7 +762,23 @@ export class JuegosService {
         where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
       });
       if (activa) {
-        const contenidoFinal = conservarEspaciosYAssets(activa.contenido, contenido);
+        let contenidoFinal = contenido;
+        if (opciones.reiniciarEspaciosImagen) {
+          contenidoFinal = {
+            ...contenido,
+            assets: {},
+            ...(contenido.espaciosImagen
+              ? {
+                  espaciosImagen: contenido.espaciosImagen.map(({ id, descripcion }) => ({
+                    id,
+                    descripcion,
+                  })),
+                }
+              : {}),
+          };
+        } else {
+          contenidoFinal = conservarEspaciosYAssets(activa.contenido, contenido);
+        }
         const [actualizada] = await tx.juegoRevision.updateManyAndReturn({
           where: { ...where, id: activa.id, estado: 'DRAFT' },
           data: { contenido: contenidoFinal as Prisma.InputJsonValue },
@@ -777,6 +803,10 @@ export class JuegosService {
     capsulaId: string,
     temaEntrada: unknown,
   ) {
+    if (s.rol === 'SUPERADMIN')
+      throw new ForbiddenException(
+        'La generación de escenarios está disponible para administradores de empresa y supervisores.',
+      );
     if (!this.ai) throw new BadGatewayException('La generación de escenarios no está disponible.');
     const tema = typeof temaEntrada === 'string' ? temaEntrada.trim().replace(/\s+/g, ' ') : '';
     if (!tema || tema.length > 1000)
@@ -784,7 +814,7 @@ export class JuegosService {
 
     await this.capsulaAutor(s, cursoId, capsulaId);
     const curso = await this.prisma.capacitacion.findFirst({
-      where: s.rol === 'SUPERADMIN' ? { id: cursoId } : filtroCapacitacion(s, cursoId),
+      where: filtroCapacitacion(s, cursoId),
       select: { id: true, empresaId: true, titulo: true, descripcion: true, categoria: true },
     });
     if (!curso) throw new NotFoundException('No se encontró la capacitación.');
@@ -850,7 +880,7 @@ export class JuegosService {
     }
     if (contenido.templateId !== 'decision_scenario')
       throw new BadGatewayException('La IA no devolvió un escenario de decisión válido.');
-    return this.guardar(s, cursoId, capsulaId, contenido);
+    return this.guardar(s, cursoId, capsulaId, contenido, { reiniciarEspaciosImagen: true });
   }
 
   async cambiarEstado(

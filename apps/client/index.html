@@ -33,21 +33,28 @@
           /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
         )
         if (visor) {
-          // Los trozos de las pantallas del visor y del curso (vite.config.ts los
-          // escribe aquí al compilar): se piden junto con el paquete principal en vez
-          // de esperar a que arranque. En desarrollo la lista va vacía.
-          const adelantar = (href, rel, como) => {
-            const enlace = document.createElement('link')
-            enlace.rel = rel
-            if (como) enlace.as = como
-            enlace.crossOrigin = 'anonymous'
-            enlace.href = href
-            document.head.append(enlace)
+          // Con más de 5 minutos sin usar la app, el acceso ya venció y todas las consultas
+          // volvían con 401: recién la aplicación, ya descargada, renovaba la sesión y lo
+          // pedía otra vez (un segundo más). Se renueva aquí, una sola vez para todas.
+          // La renovación es de un solo uso y las pestañas la comparten: se pide con el mismo
+          // turno que usa `renovarSesion` (sesion.ts), también entre pestañas (DEF-235).
+          let renovacion
+          const renovar = () => {
+            const pedirla = () =>
+              fetch('/api/auth/refresh', { method: 'POST', credentials: 'include' })
+            renovacion ||= navigator.locks
+              ? navigator.locks.request('apollo-renovar-sesion', pedirla)
+              : pedirla()
+            return renovacion
           }
-          for (const trozo of window.__apolloTrozos || []) adelantar(trozo, 'modulepreload')
-          for (const hoja of window.__apolloHojas || []) adelantar(hoja, 'preload', 'style')
           const pedir = (ruta) => {
-            const respuesta = fetch(ruta, { credentials: 'include' })
+            const consultar = () => fetch(ruta, { credentials: 'include' })
+            const respuesta = consultar().then(async (r) => {
+              if (r.status !== 401 || r.headers.get('X-Auth-Refresh') !== 'required') return r
+              // Si no se pudo renovar, la aplicación recibe el 401 y decide como siempre.
+              const renovada = await renovar().catch(() => null)
+              return renovada && renovada.ok ? consultar() : r
+            })
             respuesta.catch(() => {})
             ;(window.__apolloPrecargas ||= {})[ruta] = respuesta
             return respuesta
@@ -55,13 +62,113 @@
           const diapositivas = pedir(
             `/api/capacitaciones/${visor[1]}/capsulas/${visor[2]}/diapositivas?desde=1&cantidad=6`,
           )
+          // La sesión también: en una pestaña nueva no hay usuario guardado y la
+          // aplicación no puede mostrar nada hasta saber quién es.
+          const consultas = [pedir('/api/auth/me')]
           // Sin «?consulta=1» la cápsula se abre dentro de la ventana del curso.
-          if (new URLSearchParams(window.location.search).get('consulta') !== '1') {
-            pedir('/api/mis-capacitaciones')
-            pedir(`/api/mis-capacitaciones/${visor[1]}/capsulas`)
+          const enCurso = new URLSearchParams(window.location.search).get('consulta') !== '1'
+          if (enCurso)
+            consultas.push(
+              pedir('/api/mis-capacitaciones'),
+              pedir(`/api/mis-capacitaciones/${visor[1]}/capsulas`),
+            )
+          // Los trozos de las pantallas del visor y del curso (vite.config.ts los
+          // escribe aquí al compilar): se piden junto con el paquete principal en vez
+          // de esperar a que arranque. En desarrollo la lista va vacía.
+          // Salen cuando la imagen ya está pedida (o al segundo): son una docena de archivos y,
+          // con pocas conexiones, los datos y la imagen hacían cola detrás de ellos.
+          let adelantados = false
+          const adelantarTrozos = () => {
+            if (adelantados) return
+            adelantados = true
+            const adelantar = (href, rel, como) => {
+              const enlace = document.createElement('link')
+              enlace.rel = rel
+              if (como) enlace.as = como
+              enlace.crossOrigin = 'anonymous'
+              enlace.href = href
+              document.head.append(enlace)
+            }
+            for (const trozo of window.__apolloTrozos || []) adelantar(trozo, 'modulepreload')
+            for (const hoja of window.__apolloHojas || []) adelantar(hoja, 'preload', 'style')
           }
-          diapositivas
-            .then((r) => (r.ok ? r.clone().json() : null))
+          setTimeout(adelantarTrozos, 1000)
+          const leer = (respuesta) => respuesta.then((r) => (r.ok ? r.clone().json() : null))
+          // ¿El visor va a abrir justo la primera diapositiva de esta cápsula? Mismas reglas que
+          // CursoModulosPage y CapsulasCapacitacionModal; ante la duda, no se adelanta nada.
+          const seAbre = Promise.all(consultas.map(leer))
+            .then(([usuario, mias, curso]) => {
+              if (!usuario || (usuario.role ?? usuario.rol) !== 'TRABAJADOR') return false
+              if (usuario.debeCambiarPassword) return false
+              if (!enCurso) return true
+              const mio = mias.capacitaciones.find((c) => c.id === visor[1])
+              const indice = curso.capsulas.findIndex((c) => c.id === visor[2])
+              if (!mio || mio.soloConsulta || !['PENDIENTE', 'EN_CURSO'].includes(mio.estado))
+                return false
+              if (indice < 0 || curso.puedeReintentar) return false
+              const punto = curso.puntoGuardado
+              const hechas = new Set([
+                ...(punto?.completadas ?? []),
+                ...(curso.juegosCompletados ?? []),
+                ...(curso.videosCompletados ?? []),
+              ])
+              return (
+                curso.capsulas.slice(0, indice).every((c) => hechas.has(c.id)) &&
+                (curso.opcionesReproductor?.permitirRetroceder !== false ||
+                  !hechas.has(visor[2])) &&
+                (punto?.posiciones?.[visor[2]]?.diapositiva ?? 1) <= 1
+              )
+            })
+            .catch(() => false)
+          /*
+           * La primera diapositiva se muestra en la propia pantalla de carga: con un celular
+           * lento, la aplicación tarda más en dibujarse que la imagen en llegar. Va encima de
+           * todo y se retira cuando el visor ya muestra la suya, cuando la persona toca la
+           * pantalla o, pase lo que pase, a los 3 s de haber arrancado la aplicación.
+           */
+          const mostrar = (imagen, total) => {
+            const raiz = document.getElementById('root')
+            // La aplicación ya se dibujó: no se le pone nada encima.
+            if (!raiz || !raiz.querySelector('.apollo-arranque')) return
+            const capa = document.createElement('div')
+            capa.className = 'apollo-primera'
+            const aviso = document.createElement('p')
+            aviso.setAttribute('role', 'status')
+            aviso.textContent = 'Abriendo el curso…'
+            imagen.alt = `Diapositiva 1 de ${total}`
+            capa.append(imagen, aviso)
+            const arranco = new MutationObserver(() => {
+              if (raiz.querySelector('.apollo-arranque')) return
+              arranco.disconnect()
+              setTimeout(quitar, 3000)
+            })
+            const alCargar = (e) => {
+              const img = e.target
+              if (!img.alt?.startsWith('Diapositiva ') || !img.closest('.visor-diapositivas'))
+                return
+              // El visor aparece con un fundido: retirarse antes se vería como un parpadeo.
+              const fundidos = [img, img.parentElement].flatMap((n) => n.getAnimations?.() ?? [])
+              Promise.allSettled(fundidos.map((a) => a.finished)).then(quitar)
+            }
+            const quitar = () => {
+              arranco.disconnect()
+              document.removeEventListener('load', alCargar, true)
+              document.removeEventListener('keydown', quitar, true)
+              capa.remove()
+            }
+            // «load» no burbujea: se escucha en la fase de captura.
+            document.addEventListener('load', alCargar, true)
+            document.addEventListener('keydown', quitar, true)
+            capa.addEventListener('pointerdown', quitar)
+            arranco.observe(raiz, { childList: true })
+            document.body.append(capa)
+            // Dos cuadros: al segundo, la diapositiva ya está en pantalla.
+            return new Promise((listo) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => listo())),
+            )
+          }
+          // La aplicación espera a esto antes de dibujarse (ver `prepararCursoDirecto`).
+          window.__apolloPrimera = leer(diapositivas)
             .then((datos) => {
               const hoja = datos && datos.estado === 'LISTO' && datos.diapositivas[0]
               if (!hoja || !hoja.urls) return
@@ -76,9 +183,25 @@
               const imagen = new Image()
               imagen.decoding = 'async'
               imagen.fetchPriority = 'high'
+              const lista = new Promise((bien, mal) => {
+                imagen.onload = bien
+                imagen.onerror = mal
+              })
+              lista.catch(() => {})
               imagen.src = hoja.urls[ancho]
+              adelantarTrozos()
+              return seAbre.then(
+                (si) =>
+                  si &&
+                  lista
+                    // Decodificada antes de mostrarla: si no, el fondo se ve un instante vacío.
+                    .then(() => imagen.decode?.())
+                    .then(() => mostrar(imagen, datos.total)),
+              )
             })
             .catch(() => {})
+            // Sin imagen que mostrar no hay nada que esperar.
+            .finally(adelantarTrozos)
         }
       }
     </script>
@@ -117,6 +240,29 @@
         border: 2px solid #8eb4f0;
         border-inline-end-color: currentColor;
         border-radius: 50%;
+      }
+      .apollo-primera {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        background: #0b1220;
+        color: #e8edf5;
+        font:
+          500 0.9rem system-ui,
+          sans-serif;
+      }
+      .apollo-primera > img {
+        width: 100%;
+        max-height: 80dvh;
+        object-fit: contain;
+      }
+      .apollo-primera > p {
+        margin: 0;
       }
       @media (prefers-reduced-motion: no-preference) {
         .apollo-arranque span {

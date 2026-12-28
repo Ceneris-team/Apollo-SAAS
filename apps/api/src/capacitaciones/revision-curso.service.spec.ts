@@ -102,7 +102,10 @@ test('identifica cada juego pendiente por su cápsula y dirige la evaluación al
     detallesPendientesCurso({
       ...curso,
       _count: { asignaciones: 1, asignacionesDirectas: 0 },
-      preguntas: [{ capsulaId: null }, { capsulaId: null }],
+      preguntas: [
+        { capsulaId: null, segundo: null },
+        { capsulaId: null, segundo: null },
+      ],
       capsulas: [
         { ...juego, id: 'juego-1' },
         { ...juego, id: 'juego-2' },
@@ -167,7 +170,10 @@ test('HU-52: bloquea publicar si los pesos de la nota ya no cuadran con las acti
     ...curso,
     _count: { asignaciones: 1, asignacionesDirectas: 0 },
     preguntasEvaluacion: 1,
-    preguntas: [{ capsulaId: null }, { capsulaId: null }],
+    preguntas: [
+      { capsulaId: null, segundo: null },
+      { capsulaId: null, segundo: null },
+    ],
     capsulas: [
       {
         id: 'p1',
@@ -189,7 +195,7 @@ test('HU-52: bloquea publicar si los pesos de la nota ya no cuadran con las acti
     pendientesCurso({
       ...base,
       pesosNota: { EVALUACION: 100 },
-      preguntas: [...base.preguntas, { capsulaId: 'p1' }],
+      preguntas: [...base.preguntas, { capsulaId: 'p1', segundo: null }],
     }),
   ).toEqual(['Pesos de la nota: Las actividades de la capacitación cambiaron: revisa los pesos.']);
 });
@@ -270,6 +276,38 @@ test('APO-133: bloquea publicar un curso con video sin transcodificar y permite 
   }
 });
 
+test.each([
+  ['antes del inicio', 239, true],
+  ['en el último segundo del fragmento', 479, false],
+  ['exactamente al inicio', 240, false],
+  ['después del fin', 480, true],
+  ['dentro del video', 320, false],
+])(
+  'DEF-221: detecta una pregunta anclada %s al revisar el video',
+  (_descripcion, segundo, fuera) => {
+    const pendientes = pendientesCurso({
+      ...curso,
+      _count: { asignaciones: 1, asignacionesDirectas: 0 },
+      preguntas: [{ capsulaId: 'video', segundo }],
+      capsulas: [
+        {
+          id: 'video',
+          titulo: 'Cápsula de video',
+          descripcion: null,
+          generadaPorIa: false,
+          _count: { preguntas: 1 },
+          tipo: 'VIDEO',
+          contenido: { inicioSeg: 240, finSeg: 480 },
+          material: { estado: 'LISTO', renderEstado: 'NO_APLICA', videoEstado: 'NO_APLICA' },
+          revisionesJuego: [],
+        },
+      ],
+    });
+    const aviso = '«Cápsula de video»: tiene una pregunta anclada fuera del fragmento del video.';
+    expect(pendientes.includes(aviso)).toBe(fuera);
+  },
+);
+
 describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
   const supervisor = {
     id: 'autor',
@@ -329,8 +367,8 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
       const { servicio, tx, resumen } = montar(estado);
       resumen.preguntasEvaluacion = cantidad;
       resumen.preguntas = [
-        ...Array.from({ length: total }, () => ({ capsulaId: null })),
-        { capsulaId: 'pantalla' },
+        ...Array.from({ length: total }, () => ({ capsulaId: null, segundo: null })),
+        { capsulaId: 'pantalla', segundo: null },
       ];
       expect((await servicio.consultar(admin, 'curso')).faltantes).toEqual(
         expect.arrayContaining([expect.stringMatching(aviso)]),
@@ -364,6 +402,37 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
     expect(tx.notificacion.createMany).not.toHaveBeenCalled();
   });
 
+  test('DEF-221: no publica si una pregunta quedó fuera del fragmento de video', async () => {
+    const { servicio, tx, resumen } = montar('IN_REVIEW');
+    Object.assign(resumen, {
+      _count: { asignaciones: 1, asignacionesDirectas: 0 },
+      preguntas: [{ capsulaId: 'video', segundo: 260 }],
+      capsulas: [
+        {
+          id: 'video',
+          titulo: 'Cápsula de video',
+          descripcion: null,
+          generadaPorIa: false,
+          _count: { preguntas: 1 },
+          tipo: 'VIDEO',
+          contenido: { inicioSeg: 0, finSeg: 240 },
+          material: { estado: 'LISTO', renderEstado: 'NO_APLICA', videoEstado: 'NO_APLICA' },
+          revisionesJuego: [],
+        },
+      ],
+    });
+
+    await expect(servicio.transicion(admin, 'curso', 'publicar')).rejects.toMatchObject({
+      status: 400,
+      response: {
+        message: expect.arrayContaining([
+          '«Cápsula de video»: tiene una pregunta anclada fuera del fragmento del video.',
+        ]),
+      },
+    });
+    expect(tx.capacitacion.update).not.toHaveBeenCalled();
+  });
+
   test('CA1: al enviar a revisión guarda la fecha y avisa a los administradores activos', async () => {
     const { servicio, tx } = montar('DRAFT');
     const r = await servicio.transicion(supervisor, 'curso', 'enviar');
@@ -386,7 +455,10 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
   test('DEF-186: el supervisor envía a revisión aunque falte configurar la evaluación', async () => {
     const { servicio, tx, resumen } = montar('DRAFT');
     resumen.preguntasEvaluacion = null;
-    resumen.preguntas = [{ capsulaId: null }, { capsulaId: null }];
+    resumen.preguntas = [
+      { capsulaId: null, segundo: null },
+      { capsulaId: null, segundo: null },
+    ];
 
     const vista = await servicio.consultar(supervisor, 'curso');
     expect(vista.faltantes).not.toEqual(

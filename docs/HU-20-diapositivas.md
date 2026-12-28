@@ -271,3 +271,22 @@ cuando arrancaba la aplicación) y la primera imagen termina de bajar a los **2,
 > El banco es sensible a lo que esté haciendo la máquina: con otros procesos
 > compilando al mismo tiempo, los mismos commits miden entre 3,4 y 5,9 s. Las cifras
 > de arriba son de una ventana con la máquina libre; conviene medir igual.
+
+## Correcciones de la ronda 7 de QA
+
+- **DEF-183 (CA1).** En el enlace directo ya no se pintan «Verificando tu sesión…» ni
+  «Cargando…»: con un trabajador guardado se muestra el curso mientras se comprueba la
+  sesión, y `main.tsx` espera (máx. 1,5 s) a tener la pantalla descargada. `index.html`
+  pide también `/api/auth/me`, porque una **pestaña nueva** no tiene usuario guardado.
+  El curso de detrás se dibuja después de la diapositiva, no antes.
+- **DEF-230.** Cualquier petición que no sea GET vacía lo precargado al abrir: al cerrar
+  el módulo, el avance se vuelve a pedir a la API.
+- **DEF-231.** El aviso «Gira el celular» se oculta en horizontal (`landscape:hidden`).
+
+**Medición de DEF-183 (28/12/2026).** 4G lento (1,6 Mbps, 150 ms), 375 × 812 ×2, CPU 4×,
+sin caché, 7 intentos por caso, alternando las dos versiones en la misma corrida:
+
+| Enlace directo | dev `1dd323e` | Con el arreglo |
+|---|---|---|
+| Misma pestaña | mediana 3036 ms, 3/7 bajo 3 s | mediana 2593 ms, máx. 2810, **7/7** |
+| Pestaña nueva | mediana 2965 ms, 5/7 bajo 3 s | mediana 2461 ms, máx. 2869, **7/7** |
