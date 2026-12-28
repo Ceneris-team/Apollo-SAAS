@@ -147,3 +147,43 @@ test('DEF-235: si la renovación no es válida, ambas pestañas inician la redir
   expect(redirecciones).toEqual([true, true])
   expect(red.mock.calls.filter(([url]) => url === '/api/auth/logout')).toHaveLength(2)
 })
+
+test.each([
+  ['/api/auth/me', true],
+  ['/api/auth/me', false],
+  ['/api/auth/refresh', true],
+  ['/api/auth/refresh', false],
+] as const)(
+  'DEF-239: %s con fallo de red %s permite reintentar sin cerrar la sesión',
+  async (ruta, sinRed) => {
+    simularTurnosEntrePestanas()
+    const { apiFetch, seInicioRedireccionSesion } = await import('./sesion')
+    let falloPendiente = true
+    let renovada = false
+    red.mockImplementation(async (url: string) => {
+      if (url === '/api/auth/logout') return new Promise<Response>(() => {})
+      if (url === ruta && falloPendiente) {
+        falloPendiente = false
+        if (sinRed) throw new TypeError('Failed to fetch')
+        return new Response(null, { status: 500 })
+      }
+      if (url === '/api/auth/refresh') {
+        renovada = true
+        return Response.json({})
+      }
+      if (renovada) return Response.json(SESION)
+      return new Response(null, { status: 401, headers: { 'X-Auth-Refresh': 'required' } })
+    })
+
+    const abrir = () => apiFetch(CURSO)
+    if (sinRed) {
+      await expect(abrir()).rejects.toThrow(TypeError)
+    } else {
+      const respuesta = await abrir()
+      expect(respuesta.status).toBe(500)
+      expect(seInicioRedireccionSesion(respuesta)).toBe(false)
+    }
+    expect(red.mock.calls.map(([url]) => url)).not.toContain('/api/auth/logout')
+    expect((await abrir()).status).toBe(200)
+  },
+)

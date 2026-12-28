@@ -1,14 +1,15 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { toDataURL } from 'qrcode'
-import { afterEach, expect, test, vi } from 'vitest'
-import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { apiFetch, obtenerUsuarioSesion, seInicioRedireccionSesion } from '../../shared/lib/sesion'
 import CertificadoPage from './CertificadoPage'
 import { imprimirPdf } from './imprimirPdf'
 
 vi.mock('../../shared/lib/sesion', () => ({
   apiFetch: vi.fn(),
   obtenerUsuarioSesion: vi.fn(),
+  seInicioRedireccionSesion: vi.fn(),
 }))
 vi.mock('./useCelebrarCertificado', () => ({ useCelebrarCertificado: vi.fn() }))
 vi.mock('qrcode', () => ({ toDataURL: vi.fn().mockResolvedValue('data:image/png;base64,AA==') }))
@@ -53,11 +54,59 @@ const respuestaJson = (cuerpo: unknown, status = 200) =>
     headers: { 'Content-Type': 'application/json' },
   })
 
+beforeEach(() => {
+  vi.mocked(toDataURL).mockResolvedValue('data:image/png;base64,AA==')
+})
+
 afterEach(() => {
   cleanup()
+  sessionStorage.clear()
   vi.unstubAllGlobals()
   vi.resetAllMocks()
   vi.restoreAllMocks()
+})
+
+describe('DEF-238: certificado con una cuenta bloqueada o clave temporal', () => {
+  const casos = [
+    ['Tu usuario está desactivado.', true],
+    ['Tu empresa está suspendida en la plataforma.', true],
+    ['Debes cambiar tu contraseña temporal antes de continuar.', false],
+  ] as const
+
+  test.each(
+    casos.flatMap(([message, login]) =>
+      [true, false].flatMap((guardado) =>
+        [true, false].map((alRenovar) => ({ message, login, guardado, alRenovar })),
+      ),
+    ),
+  )(
+    '$message usuario guardado $guardado, al renovar $alRenovar',
+    async ({ message, login, guardado, alRenovar }) => {
+      const sesion =
+        await vi.importActual<typeof import('../../shared/lib/sesion')>('../../shared/lib/sesion')
+      vi.mocked(apiFetch).mockImplementation(sesion.apiFetch)
+      vi.mocked(seInicioRedireccionSesion).mockImplementation(sesion.seInicioRedireccionSesion)
+      if (guardado) {
+        sesion.guardarUsuarioSesion(trabajador)
+        vi.mocked(obtenerUsuarioSesion).mockReturnValue(trabajador)
+      }
+
+      const red = vi.fn(async (url: string) => {
+        if (url === '/api/auth/logout') return new Promise<Response>(() => {})
+        if (alRenovar && url.endsWith('/documento'))
+          return new Response(null, { status: 401, headers: { 'X-Auth-Refresh': 'required' } })
+        return respuestaJson({ message }, 403)
+      })
+      vi.stubGlobal('fetch', red)
+      render(<CertificadoPage codigo="demo" documento />)
+
+      await waitFor(() => expect(seInicioRedireccionSesion).toHaveReturnedWith(true))
+      expect(screen.getByRole('status').textContent).toContain('Cargando certificado')
+      expect(screen.queryByText('No se pudo consultar el certificado.')).toBeNull()
+      expect(sessionStorage.getItem('avisoLogin')).toBe(login ? message : null)
+      expect(red.mock.calls.map(([url]) => url).includes('/api/auth/logout')).toBe(login)
+    },
+  )
 })
 
 test('permite volver a Mis capacitaciones desde un certificado reemplazado (tarjeta local)', async () => {

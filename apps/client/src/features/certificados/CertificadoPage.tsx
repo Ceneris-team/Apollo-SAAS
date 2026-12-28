@@ -11,7 +11,7 @@ import {
 import { toDataURL } from 'qrcode'
 import { GlobalWorkerOptions, getDocument, type RenderTask } from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
-import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
+import { apiFetch, obtenerUsuarioSesion, seInicioRedireccionSesion } from '../../shared/lib/sesion'
 import {
   CertificadoEnPreparacion,
   descargarCertificado,
@@ -246,13 +246,14 @@ export default function CertificadoPage({
       : fetch(`/api${base}`, opciones)
     void consulta
       .then(async (respuesta) => {
+        if (documento && seInicioRedireccionSesion(respuesta)) return
         if (respuesta.status === 404) return { error: 'no-encontrado' } as const
         if (documento && respuesta.status === 401) return { error: 'sesion' } as const
         if (!respuesta.ok) throw new Error('No se pudo consultar.')
         return { resultado: (await respuesta.json()) as Verificacion | Documento }
       })
       .then((datos) => {
-        if (!controller.signal.aborted) setConsulta(datos)
+        if (datos && !controller.signal.aborted) setConsulta(datos)
       })
       .catch(() => {
         if (!controller.signal.aborted) setConsulta({ error: 'conexion' })
