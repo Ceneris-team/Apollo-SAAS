@@ -128,11 +128,17 @@ function conservarEspaciosYAssets<
   // de los espacios de imagen; siempre prevalece la última foto o estado guardado en el borrador.
   const espaciosFinales = espaciosBase.map((espacio) => {
     const previo = mapaAnteriores.get(espacio.id);
+    if (!previo) return espacio;
+    // DEF-233: un escenario regenerado puede reutilizar el ID para pedir otra foto.
+    if (previo.descripcion !== espacio.descripcion) {
+      delete assetsFinales[espacio.id];
+      return { id: espacio.id, descripcion: espacio.descripcion };
+    }
     if (Object.hasOwn(assetsAnteriores, espacio.id)) {
       assetsFinales[espacio.id] = assetsAnteriores[espacio.id];
       return { id: espacio.id, descripcion: espacio.descripcion };
     }
-    if (previo?.soloTexto === true) {
+    if (previo.soloTexto === true) {
       delete assetsFinales[espacio.id];
       return { id: espacio.id, descripcion: espacio.descripcion, soloTexto: true };
     }
