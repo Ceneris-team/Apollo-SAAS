@@ -177,6 +177,48 @@ export function CapsulaModal({
   const valido = !Object.values(errores).some(Boolean)
   const mostrar = (campo: keyof typeof errores) => (enviado ? errores[campo] : '') || undefined
 
+  function mostrarConflictoPreguntas(e: ErrorApi) {
+    const datos = e.datos
+    const conflicto =
+      datos && typeof datos === 'object' ? (datos as Record<string, unknown>) : undefined
+    const preguntas = Array.isArray(conflicto?.preguntas)
+      ? conflicto.preguntas.filter(
+          (pregunta): pregunta is { id: string; enunciado: string; segundo: number } =>
+            !!pregunta &&
+            typeof pregunta === 'object' &&
+            'id' in pregunta &&
+            typeof pregunta.id === 'string' &&
+            'enunciado' in pregunta &&
+            typeof pregunta.enunciado === 'string' &&
+            'segundo' in pregunta &&
+            typeof pregunta.segundo === 'number',
+        )
+      : []
+    if (
+      capsula?.generadaPorIa &&
+      typeof conflicto?.capsulaTitulo === 'string' &&
+      conflicto.capsulaId !== capsula.id
+    ) {
+      const pregunta = preguntas[0]
+      setError(
+        `No se guardó porque ${pregunta ? `la pregunta «${pregunta.enunciado}» ` : 'una pregunta '}` +
+          `de la cápsula «${conflicto.capsulaTitulo}» quedaría fuera de su fragmento. Ajusta el corte para conservarla.`,
+      )
+      setAncladas(null)
+      return
+    }
+    if (capsula?.generadaPorIa) {
+      setError(
+        'Esta cápsula fue generada y debe conservar su pregunta de control. Ajusta el corte o mueve la pregunta sin desanclarla.',
+      )
+      setAncladas(null)
+    } else if (preguntas.length) {
+      setAncladas(preguntas)
+    } else {
+      setError('No se pudieron leer las preguntas asociadas al video.')
+    }
+  }
+
   async function guardar() {
     setEnviado(true)
     setError('')
@@ -204,22 +246,7 @@ export function CapsulaModal({
       onGuardado(r, !capsula)
     } catch (e) {
       if (e instanceof ErrorApi && e.code === 'PREGUNTAS_ANCLADAS') {
-        if (capsula?.generadaPorIa) {
-          setError(
-            'Esta cápsula fue generada y debe conservar su pregunta de control. Ajusta el corte o mueve la pregunta sin desanclarla.',
-          )
-          setAncladas(null)
-        } else {
-          const datos = e.datos
-          if (
-            datos &&
-            typeof datos === 'object' &&
-            'preguntas' in datos &&
-            Array.isArray(datos.preguntas)
-          )
-            setAncladas(datos.preguntas as { id: string; enunciado: string; segundo: number }[])
-          else setError('No se pudieron leer las preguntas asociadas al video.')
-        }
+        mostrarConflictoPreguntas(e)
       } else if (e instanceof ErrorApi && e.status === 409) onConflicto(e)
       else {
         const detalle = e instanceof Error ? e.message : 'No se pudo guardar la cápsula.'
