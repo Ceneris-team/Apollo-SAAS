@@ -1,0 +1,1324 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa_hu24_ui.config.cjs",
+      "--project",
+      "Laptop · Edge"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r4",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/989769913041/scratchpad/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r4_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/989769913041/scratchpad/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7 · Edge",
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r4_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/989769913041/scratchpad/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r4_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4",
+        "testIgnore": [],
+        "testMatch": "qa_hu24_r4_ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "baseURL": "http://localhost:8641",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop · Edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU24/R4-ec9b6de/playwright-html-laptop",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU24/R4-ec9b6de/playwright-resultados-laptop.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu24_r4_ui.spec.cjs",
+      "file": "qa_hu24_r4_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-620 · generar desde la pantalla muestra las cápsulas en orden",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16072,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:13:59.063Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp620-generando",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-620-·-gen-bb91f-estra-las-cápsulas-en-orden-Laptop-·-Edge\\attachments\\cp620-generando-9b2f0965db0a7582d11533c4eb4da4c5cf49f55c.png"
+                    },
+                    {
+                      "name": "cp620-generadas",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-620-·-gen-bb91f-estra-las-cápsulas-en-orden-Laptop-·-Edge\\attachments\\cp620-generadas-4b1a83a90ce6bbd8cc131b7809fbe1461c320e47.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-bc3a78461d9551d81054",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-629 · mover el fin, guardar y recargar conserva el corte",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14516,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:14:16.163Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp629-guardado",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-629-·-mov-06dd6--recargar-conserva-el-corte-Laptop-·-Edge\\attachments\\cp629-guardado-de51341c5918630aa7068e044d657b46ce33dfa7.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-c72c0a409fbd842a665e",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-630 · los cortes inválidos se avisan junto al campo y no se guardan",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9384,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:14:30.926Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-ce084290fec6636a230c",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-631 · acortar la primera cápsula ajusta la vecina (DEF-111)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5609,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:14:40.362Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-ajustada",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-631-·-aco-e6a7a-a-ajusta-la-vecina-DEF-111--Laptop-·-Edge\\attachments\\cp631-vecina-ajustada-ad074e001918441b093a48ee63579e363f0eb706.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-7171e54315dd9b9fc045",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4204,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:14:45.978Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-invalida",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-631-·-si--0baf2-min-se-avisa-y-no-se-guarda-Laptop-·-Edge\\attachments\\cp631-vecina-invalida-f15a359d7867d7cd198e3069cb39a3bdfd149a9d.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-fc29537917a8cdad8d97",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7432,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:14:50.187Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-mitad-frase",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-625-·-un--4ee94-n-un-mensaje-claro-DEF-114--Laptop-·-Edge\\attachments\\cp625-mitad-frase-9282e22e13e00ea86385385b8a46a1c1d2b2f288.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-883bd08f4a7c4e3663a4",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5900,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:14:57.623Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-generar-rechazado",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-625-·-si--52b79--y-pide-reintentar-DEF-114--Laptop-·-Edge\\attachments\\cp625-generar-rechazado-27029da23f2c28de666336e2a4105d0281fb45ab.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-7651e68cb769377321b8",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5905,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:15:03.527Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-editar-otro-borde",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-625-·-una-2ce5e-r-en-su-otro-borde-DEF-114--Laptop-·-Edge\\attachments\\cp625-editar-otro-borde-74a323016fda1d65305e3005975fa0a77ce0cc68.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-b1c7f91e2d5bea3283a0",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:15:09.434Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-editar-titulo",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-625-·-a-u-d6a61-iar-solo-el-título-DEF-114--Laptop-·-Edge\\attachments\\cp625-editar-titulo-42ff9b3e35f0276775221eaba9c225120f35d4c9.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-c552cd1e0ea12842ae74",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3844,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:15:17.151Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mensaje",
+                      "contentType": "text/plain",
+                      "body": "RXN0YSBjw6Fwc3VsYSBmdWUgZ2VuZXJhZGEgeSBkZWJlIGNvbnNlcnZhciBzdSBwcmVndW50YSBkZSBjb250cm9sLiBBanVzdGEgZWwgY29ydGUgbyBtdWV2ZSBsYSBwcmVndW50YSBzaW4gZGVzYW5jbGFybGEu"
+                    },
+                    {
+                      "name": "cp632-aviso",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-632-·-si--ccef9-y-dice-cómo-seguir-DEF-194--Laptop-·-Edge\\attachments\\cp632-aviso-fbc5b664e46f410c0607455b0e6d0309bc613353.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-6ba6208d8ceb78e076f8",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2878,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:15:21.000Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-7afa03ec7d1747abe7f0",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4857,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:15:23.881Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rótulos",
+                      "contentType": "text/plain",
+                      "body": "WwogIlTDrXR1bG8iLAogIlJlc3VtZW4iLAogIk1hdGVyaWFsIiwKICJJbmljaW8iLAogIkZpbiIKXQ=="
+                    },
+                    {
+                      "name": "cp632-resumen",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-632-·-el--8f32c-»-y-es-obligatorio-DEF-113--Laptop-·-Edge\\attachments\\cp632-resumen-d40dd8f83ce864c6429f4cd4be55539494b06b29.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-d07fa7f7dfec41694f74",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10256,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:15:28.742Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp633-decimales",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-633-·-un--61b8a-ecimales-se-guarda-DEF-115--Laptop-·-Edge\\attachments\\cp633-decimales-04b584b46db92c40593cb599a59247bdcf818431.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-f4e873e81b463e72fde1",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "CP-624 · un video de 5:30 explica por qué no se puede dividir",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7116,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:15:39.015Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp624-no-divisible",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-624-·-un--0f98b-por-qué-no-se-puede-dividir-Laptop-·-Edge\\attachments\\cp624-no-divisible-265abb37a8b77c839495474826ca547e0fe4c24c.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-d52ce19c000884a9792c",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · sin créditos, la pantalla dice que faltan créditos (DEF-116)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:15:46.273Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJzdGF0dXNDb2RlIjo0MDksImVycm9yIjoiQ29uZmxpY3QiLCJjb2RpZ28iOiJMSU1JVEVfQUxDQU5aQURPIiwibWVzc2FnZSI6IlR1IGVtcHJlc2Egbm8gdGllbmUgY3LDqWRpdG9zIGRlIElBIHN1ZmljaWVudGVzOiBxdWVkYW4gMCBkZSAwIGVuIGVzdGUgcGVyaW9kbyB5IGxhIG9wZXJhY2nDs24gY3Vlc3RhIDEwMC4iLCJyZWN1cnNvIjoiQ1JFRElUT1NfSUEiLCJ1c28iOjEzMDAsImxpbWl0ZSI6MH0="
+                    },
+                    {
+                      "name": "cp635-sin-creditos",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-635-·-sin-618e3-ue-faltan-créditos-DEF-116--Laptop-·-Edge\\attachments\\cp635-sin-creditos-555896fd26b5cade09b39794e4ef512bc1a30561.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-3560040b258602476b98",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · si la IA falla, el mensaje dice qué hacer y se puede reintentar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15174,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:15:52.558Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-fallo-ia",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-635-·-si--b19bc-hacer-y-se-puede-reintentar-Laptop-·-Edge\\attachments\\cp635-fallo-ia-df441623e305164d2d2e45150dab4b1958f34ab8.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-22b511bf84545d250948",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · sin transcripción (PROCESANDO), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10860,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:16:07.780Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-procesando",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-635-·-sin-587c4-ice-su-estado-real-DEF-117--Laptop-·-Edge\\attachments\\cp635-transcripcion-procesando-3ae74c41d7d88dd887ab5a44f7273823cbb0ae38.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-d57705569b876bae1cfe",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · sin transcripción (ERROR), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9875,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:16:18.797Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-635-·-sin-90dd6-ice-su-estado-real-DEF-117--Laptop-·-Edge\\attachments\\cp635-transcripcion-error-e8bc25dc014c6aa8da97f3884d9b398ce63dd004.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-f470d545200e9a5f95ff",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · sin transcripción (NO_APLICA), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7803,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:16:28.715Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-sin",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-635-·-sin-25454-ice-su-estado-real-DEF-117--Laptop-·-Edge\\attachments\\cp635-transcripcion-sin-e40606cfd2303b3c7b2f0a6840e126b5eb900a34.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-ae26411c9a2f56793057",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · el editor se usa con teclado y no se desborda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5447,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:16:36.654Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-2d4d95815bf1dc0a7f01",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · la duración del editor se muestra en m:ss y no contradice el error (DEF-118)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12100,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:16:42.107Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "duración mostrada para 2:45",
+                      "contentType": "text/plain",
+                      "body": "RHVyYWNpw7NuOiAyOjQ1IMK3IFZpZGVvIGRlIDk6MDA="
+                    },
+                    {
+                      "name": "cp635-duracion",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-635-·-la--c5c94-ontradice-el-error-DEF-118--Laptop-·-Edge\\attachments\\cp635-duracion-f83d67d2a38640821007a8ff4ecd4e211f554708.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-1327af29e2a61278241f",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · contraste del recorrido y del editor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10856,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:16:54.483Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-contraste",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-635-·-contraste-del-recorrido-y-del-editor-Laptop-·-Edge\\attachments\\cp635-contraste-f7fe82bfa839a0453ada952d9208c9b79d6a568f.png"
+                    },
+                    {
+                      "name": "textos bajo AA",
+                      "contentType": "text/plain",
+                      "body": "ewogInJlY29ycmlkbyI6IFtdLAogImVkaXRvciI6IFtdCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-53dbc9538ae8ebcf4422",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "CP-941 · mover el inicio de la segunda dejando fuera la pregunta de la primera: el editor dice cuál es y no guarda (DEF-221)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9684,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:17:05.512Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mensaje",
+                      "contentType": "text/plain",
+                      "body": "Tm8gc2UgZ3VhcmTDsyBwb3JxdWUgbGEgcHJlZ3VudGEgwqvCv1F1w6kgY29udHJvbCBjb3JyZXNwb25kZSBhIGxhIHBhcnRlIDE/wrsgZGUgbGEgY8OhcHN1bGEgwqtQYXJ0ZSAxOiB0cmFiYWpvIGVuIGFsdHVyYcK7IHF1ZWRhcsOtYSBmdWVyYSBkZSBzdSBmcmFnbWVudG8uIEFqdXN0YSBlbCBjb3J0ZSBwYXJhIGNvbnNlcnZhcmxhLg=="
+                    },
+                    {
+                      "name": "cp941-aviso-vecina",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-941-·-mov-30645-uál-es-y-no-guarda-DEF-221--Laptop-·-Edge\\attachments\\cp941-aviso-vecina-876fddf52a776a4d1f027c7202ba92137e1575a5.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-0a36c6973042be1e4a62",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "CP-941 · mover el fin de la primera dejando fuera la pregunta de la segunda: el editor dice cuál es y no guarda (DEF-221)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:17:15.210Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-ffc2c2683fd0e916e9bc",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "CP-1017 · tras el intento rechazado, el trabajador responde (4:20) y termina la cápsula 1 (DEF-221)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 41229,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:17:22.927Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp1017-trabajador-termina",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-1017-·-tr-bf7cc-rmina-la-cápsula-1-DEF-221--Laptop-·-Edge\\attachments\\cp1017-trabajador-termina-b6e476f080d3f2fdfb8802cea8d4c1e5ecb6527f.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-18fdd04b07a37237341b",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "CP-1017 · control: con la pregunta dentro (3:55) y el corte movido a 4:00, responde y termina la cápsula 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25591,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:18:04.249Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-d2e286230c0d1c983bd6",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "CP-1076 · una cápsula dañada antes del arreglo se repara desde el editor (4:40)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12553,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:18:29.845Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mensaje al cambiar solo el título",
+                      "contentType": "text/plain",
+                      "body": "RXN0YSBjw6Fwc3VsYSBmdWUgZ2VuZXJhZGEgeSBkZWJlIGNvbnNlcnZhciBzdSBwcmVndW50YSBkZSBjb250cm9sLiBBanVzdGEgZWwgY29ydGUgbyBtdWV2ZSBsYSBwcmVndW50YSBzaW4gZGVzYW5jbGFybGEu"
+                    },
+                    {
+                      "name": "cp1076-titulo-danada",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-1076-·-un-05c10-epara-desde-el-editor-4-40--Laptop-·-Edge\\attachments\\cp1076-titulo-danada-51e75d27c9b2d321dd4004bea3f8ff18311fc215.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-961a0b1dc333506ed300",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "CP-1078 · la primera cápsula, ya completa, crece de 4:40 a 5:00 desde la segunda: el trabajador debe ver lo nuevo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21949,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_r4_ui.spec.cjs:70:252",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_r4_ui.spec.cjs",
+                      "column": 252,
+                      "line": 70
+                    },
+                    "snippet": " \u001b[90m 68 |\u001b[39m   expect((\u001b[36mawait\u001b[39m pide(tr\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`../mis-capacitaciones/${x.c}/capsulas/${c1.id}/preguntas/${q.id}/respuesta`\u001b[39m\u001b[33m,\u001b[39m { clave\u001b[33m:\u001b[39m require(\u001b[32m'crypto'\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m,\u001b[39m opciones\u001b[33m:\u001b[39m [q\u001b[33m.\u001b[39mopciones\u001b[33m.\u001b[39mfind(o \u001b[33m=>\u001b[39m o\u001b[33m.\u001b[39mcorrecta)\u001b[33m.\u001b[39mid] }))\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m pide(tr\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`../mis-capacitaciones/${x.c}/capsulas/${c1.id}/avance`\u001b[39m\u001b[33m,\u001b[39m { segundo\u001b[33m:\u001b[39m \u001b[35m280\u001b[39m }))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mcompletada)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\n \u001b[90m 69 |\u001b[39m   expect((\u001b[36mawait\u001b[39m pide(a\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mc \u001b[33m+\u001b[39m \u001b[32m'/revision/modo'\u001b[39m\u001b[33m,\u001b[39m { modo\u001b[33m:\u001b[39m \u001b[32m'demo'\u001b[39m }))\u001b[33m.\u001b[39mmsg)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Inicio'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'5:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cápsula actualizada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoEqual([\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m300\u001b[39m])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m pide(a\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mc \u001b[33m+\u001b[39m \u001b[32m'/revision/enviar'\u001b[39m\u001b[33m,\u001b[39m {})\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m pide(a\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mc \u001b[33m+\u001b[39m \u001b[32m'/revision/publicar'\u001b[39m\u001b[33m,\u001b[39m {}))\u001b[33m.\u001b[39mmsg)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 70 |\u001b[39m   \u001b[36mawait\u001b[39m entraTrabajador(page\u001b[33m,\u001b[39m x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m2500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp1078-trabajador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'avance guardado de la cápsula 1 (0:00–5:00)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m avance(c1) \u001b[33m??\u001b[39m \u001b[32m'sin avance'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m avance(c1))\u001b[33m?.\u001b[39mcompleta \u001b[33m??\u001b[39m \u001b[36mfalse\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 71 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_r4_ui.spec.cjs",
+                        "column": 252,
+                        "line": 70
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  68 |   expect((await pide(tr, 'POST', `../mis-capacitaciones/${x.c}/capsulas/${c1.id}/preguntas/${q.id}/respuesta`, { clave: require('crypto').randomUUID(), opciones: [q.opciones.find(o => o.correcta).id] })).s).toBe(200); expect((await pide(tr, 'POST', `../mis-capacitaciones/${x.c}/capsulas/${c1.id}/avance`, { segundo: 280 })).j.completada).toBe(true)\n  69 |   expect((await pide(a, 'POST', x.c + '/revision/modo', { modo: 'demo' })).msg).toBe(''); await page.reload(); const d = await editar(page, 2); await d.getByLabel('Inicio').fill('5:00'); await guardar(d); await expect(page.getByText('Cápsula actualizada')).toBeVisible(); expect((await tramos(x.c))[0]).toEqual([0, 300]); await pide(a, 'POST', x.c + '/revision/enviar', {}); expect((await pide(a, 'POST', x.c + '/revision/publicar', {})).msg).toBe('')\n> 70 |   await entraTrabajador(page, x); await page.waitForTimeout(2500); await foto(page, t, 'cp1078-trabajador'); await nota(t, 'avance guardado de la cápsula 1 (0:00–5:00)', await avance(c1) ?? 'sin avance'); expect((await avance(c1))?.completa ?? false).toBe(false) })\n     |                                                                                                                                                                                                                                                            ^\n  71 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_r4_ui.spec.cjs:70:252"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:18:42.409Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp1078-trabajador",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-1078-·-la-2a871-rabajador-debe-ver-lo-nuevo-Laptop-·-Edge\\attachments\\cp1078-trabajador-a996b567cb383b51fac71ec174ac7ac32b2d495f.png"
+                    },
+                    {
+                      "name": "avance guardado de la cápsula 1 (0:00–5:00)",
+                      "contentType": "text/plain",
+                      "body": "ewogInNlZyI6IDI4MCwKICJjb21wbGV0YSI6IHRydWUKfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\pw-laptop\\qa_hu24_r4_ui-CP-1078-·-la-2a871-rabajador-debe-ver-lo-nuevo-Laptop-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_r4_ui.spec.cjs",
+                    "column": 252,
+                    "line": 70
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-f3ba409c9ec5e13ed1d5",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 67,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T19:13:57.242Z",
+    "duration": 328121.143,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

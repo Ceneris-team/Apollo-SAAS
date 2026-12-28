@@ -1,0 +1,1239 @@
+{
+  "config": {
+    "argv": [],
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/989769913041/scratchpad/pw-ios1",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r4_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/989769913041/scratchpad/pw-ios2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r4_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [],
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU24/R4-ec9b6de/playwright-html-iphone",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU24/R4-ec9b6de/playwright-resultados-iphone.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24-r4",
+    "quiet": false,
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu24_r4_ui.spec.cjs",
+      "file": "qa_hu24_r4_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-620 · generar desde la pantalla muestra las cápsulas en orden",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10254,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:19:52.274Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp620-generando",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\e1613388c590ccb002212513a739572239ac0950.png"
+                    },
+                    {
+                      "name": "cp620-generadas",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\dec2274d5bf47eb8c54a6234e7ed763bbea36bc6.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-a7a6a3d43a38f05b1dee",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-629 · mover el fin, guardar y recargar conserva el corte",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14641,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:02.752Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp629-guardado",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\bb9c5f8b6a1fcb8115e0ae7308772b039ec30c55.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-1d31527203e818a568ce",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-630 · los cortes inválidos se avisan junto al campo y no se guardan",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12935,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:17.482Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-57914395bccf5074f5cc",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-631 · acortar la primera cápsula ajusta la vecina (DEF-111)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13490,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:30.429Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-ajustada",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\8a40e509d253002181bf2654103a2ef1a4402760.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-06ee42663ad17ecbe2e9",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9292,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:43.939Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-invalida",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\2c278e829dc2f3360ef87c45e66d20e9b5576ea2.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-663591822f6df6e35b21",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:53.247Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-mitad-frase",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\d0bf5a32ae8ffdd506caef18990be9640fc96930.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-64db5a75361c6a8f4947",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · si la IA corta a mitad de frase, la pantalla no guarda cápsulas y pide reintentar (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8161,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:05.280Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-generar-rechazado",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\7f52786e6d71dea88e0eb98c121738c3b5284fb1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-d02351f55135772ea88f",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · una cápsula generada antes del arreglo se puede editar en su otro borde (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:13.450Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-editar-otro-borde",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\6f8de59078f8037996da58e8cb929bf1897a9e1a.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-9612605aeb63e96f764d",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · a una cápsula generada antes del arreglo se le puede cambiar solo el título (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8057,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:22.255Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-editar-titulo",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\80485a0b9ca8a359743ea9b56ef125a864db3feb.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-f40c2e2bcf6f21f75fd5",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · si el corte deja fuera la pregunta, el editor no ofrece «Desanclar» y dice cómo seguir (DEF-194)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:30.320Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mensaje",
+                      "contentType": "text/plain",
+                      "body": "RXN0YSBjw6Fwc3VsYSBmdWUgZ2VuZXJhZGEgeSBkZWJlIGNvbnNlcnZhciBzdSBwcmVndW50YSBkZSBjb250cm9sLiBBanVzdGEgZWwgY29ydGUgbyBtdWV2ZSBsYSBwcmVndW50YSBzaW4gZGVzYW5jbGFybGEu"
+                    },
+                    {
+                      "name": "cp632-aviso",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\87b27250a6ec1c539d5d5b41bb2fee8e386487d0.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-07606a976fd093510175",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · siguiendo el mensaje (ajustar el corte) la cápsula se guarda y conserva su pregunta (DEF-194)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3886,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:35.673Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-546b63ac077ef63423b0",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4913,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:39.563Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rótulos",
+                      "contentType": "text/plain",
+                      "body": "WwogIlTDrXR1bG8iLAogIlJlc3VtZW4iLAogIk1hdGVyaWFsIiwKICJJbmljaW8iLAogIkZpbiIKXQ=="
+                    },
+                    {
+                      "name": "cp632-resumen",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\dcbb1a33b8158e3af7418af8953e14ee5e6098d7.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-d73d3d364ed0ddc284fd",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4769,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:44.479Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp633-decimales",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\98067c1b44e70ade7d999e6e6b50d1b293872cf7.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-8764a7eb393a7cfea465",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "CP-624 · un video de 5:30 explica por qué no se puede dividir",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3161,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:49.251Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp624-no-divisible",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\2979f20f5cdd18214534fe7c0323d2a738d3e9af.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-8ae1575590a7114d3329",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · sin créditos, la pantalla dice que faltan créditos (DEF-116)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9370,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:19:52.233Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJzdGF0dXNDb2RlIjo0MDksImVycm9yIjoiQ29uZmxpY3QiLCJjb2RpZ28iOiJMSU1JVEVfQUxDQU5aQURPIiwibWVzc2FnZSI6IlR1IGVtcHJlc2Egbm8gdGllbmUgY3LDqWRpdG9zIGRlIElBIHN1ZmljaWVudGVzOiBxdWVkYW4gMCBkZSAwIGVuIGVzdGUgcGVyaW9kbyB5IGxhIG9wZXJhY2nDs24gY3Vlc3RhIDEwMC4iLCJyZWN1cnNvIjoiQ1JFRElUT1NfSUEiLCJ1c28iOjEwMCwibGltaXRlIjowfQ=="
+                    },
+                    {
+                      "name": "cp635-sin-creditos",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\c1a587a2e954565a7922cd55b260dc986e533d73.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-7b8f947ea749c35ecad7",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · si la IA falla, el mensaje dice qué hacer y se puede reintentar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8820,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:01.869Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-fallo-ia",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\39645f749dc3a8c3f4d14b1205eb03c37d654224.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-0ffe204e0069455e5a12",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · sin transcripción (PROCESANDO), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8071,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:10.708Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-procesando",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\66b28c0974d42a92723bf5ec042d06327806b960.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-b48de43113b4074d48fb",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · sin transcripción (ERROR), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8906,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:18.793Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\86ca3d028f0cdd3a4aced4d376163b03ecb511dc.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-983d3b5b0c20073ee70c",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · sin transcripción (NO_APLICA), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5471,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:27.734Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-sin",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\df27ba048907bdf004304832227d768050b68601.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-d04029583f8dc47cbb98",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 32,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · el editor se usa con teclado y no se desborda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9729,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:33.212Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-522684884b05c859cce8",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · la duración del editor se muestra en m:ss y no contradice el error (DEF-118)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10135,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:42.951Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "duración mostrada para 2:45",
+                      "contentType": "text/plain",
+                      "body": "RHVyYWNpw7NuOiAyOjQ1IMK3IFZpZGVvIGRlIDk6MDA="
+                    },
+                    {
+                      "name": "cp635-duracion",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\142cda0ec0a275cffa4b1ed2cf2129126a23e4ae.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-abdcd1dc79a2367b801b",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · contraste del recorrido y del editor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13739,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:20:53.110Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-contraste",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\b789abf25f7f877f65080df49c3d7df19bf0d12e.png"
+                    },
+                    {
+                      "name": "textos bajo AA",
+                      "contentType": "text/plain",
+                      "body": "ewogInJlY29ycmlkbyI6IFtdLAogImVkaXRvciI6IFtdCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-4cc0ae2716e7f707a256",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "CP-941 · mover el inicio de la segunda dejando fuera la pregunta de la primera: el editor dice cuál es y no guarda (DEF-221)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:06.855Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mensaje",
+                      "contentType": "text/plain",
+                      "body": "Tm8gc2UgZ3VhcmTDsyBwb3JxdWUgbGEgcHJlZ3VudGEgwqvCv1F1w6kgY29udHJvbCBjb3JyZXNwb25kZSBhIGxhIHBhcnRlIDE/wrsgZGUgbGEgY8OhcHN1bGEgwqtQYXJ0ZSAxOiB0cmFiYWpvIGVuIGFsdHVyYcK7IHF1ZWRhcsOtYSBmdWVyYSBkZSBzdSBmcmFnbWVudG8uIEFqdXN0YSBlbCBjb3J0ZSBwYXJhIGNvbnNlcnZhcmxhLg=="
+                    },
+                    {
+                      "name": "cp941-aviso-vecina",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\52239ce0e92eaec34e1b5826e1d1bdeb97ee6eb8.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-5cdda05e93bec326e235",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "CP-941 · mover el fin de la primera dejando fuera la pregunta de la segunda: el editor dice cuál es y no guarda (DEF-221)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5382,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:18.148Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-7f09173defd64c824bfc",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "CP-1017 · tras el intento rechazado, el trabajador responde (4:20) y termina la cápsula 1 (DEF-221)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34427,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:23.535Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp1017-trabajador-termina",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\8831674a23e46cdaff008f44c5a8ca8786ae8ee3.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-0ac8e2b3fad0c5db3e98",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "CP-1017 · control: con la pregunta dentro (3:55) y el corte movido a 4:00, responde y termina la cápsula 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13616,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:21:57.965Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-24678c39b1313f04c3f7",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "CP-1076 · una cápsula dañada antes del arreglo se repara desde el editor (4:40)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5076,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:22:11.584Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mensaje al cambiar solo el título",
+                      "contentType": "text/plain",
+                      "body": "RXN0YSBjw6Fwc3VsYSBmdWUgZ2VuZXJhZGEgeSBkZWJlIGNvbnNlcnZhciBzdSBwcmVndW50YSBkZSBjb250cm9sLiBBanVzdGEgZWwgY29ydGUgbyBtdWV2ZSBsYSBwcmVndW50YSBzaW4gZGVzYW5jbGFybGEu"
+                    },
+                    {
+                      "name": "cp1076-titulo-danada",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\e5af418740490d797e3ca33ecd6f6f34b5f73703.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-18daf30ab1f41f2cf68c",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "CP-1078 · la primera cápsula, ya completa, crece de 4:40 a 5:00 desde la segunda: el trabajador debe ver lo nuevo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8856,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_r4_ui.spec.cjs:70:252",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_r4_ui.spec.cjs",
+                      "column": 252,
+                      "line": 70
+                    },
+                    "snippet": " \u001b[90m 68 |\u001b[39m   expect((\u001b[36mawait\u001b[39m pide(tr\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`../mis-capacitaciones/${x.c}/capsulas/${c1.id}/preguntas/${q.id}/respuesta`\u001b[39m\u001b[33m,\u001b[39m { clave\u001b[33m:\u001b[39m require(\u001b[32m'crypto'\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m,\u001b[39m opciones\u001b[33m:\u001b[39m [q\u001b[33m.\u001b[39mopciones\u001b[33m.\u001b[39mfind(o \u001b[33m=>\u001b[39m o\u001b[33m.\u001b[39mcorrecta)\u001b[33m.\u001b[39mid] }))\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m pide(tr\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`../mis-capacitaciones/${x.c}/capsulas/${c1.id}/avance`\u001b[39m\u001b[33m,\u001b[39m { segundo\u001b[33m:\u001b[39m \u001b[35m280\u001b[39m }))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mcompletada)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\n \u001b[90m 69 |\u001b[39m   expect((\u001b[36mawait\u001b[39m pide(a\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mc \u001b[33m+\u001b[39m \u001b[32m'/revision/modo'\u001b[39m\u001b[33m,\u001b[39m { modo\u001b[33m:\u001b[39m \u001b[32m'demo'\u001b[39m }))\u001b[33m.\u001b[39mmsg)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Inicio'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'5:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cápsula actualizada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoEqual([\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m300\u001b[39m])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m pide(a\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mc \u001b[33m+\u001b[39m \u001b[32m'/revision/enviar'\u001b[39m\u001b[33m,\u001b[39m {})\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m pide(a\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mc \u001b[33m+\u001b[39m \u001b[32m'/revision/publicar'\u001b[39m\u001b[33m,\u001b[39m {}))\u001b[33m.\u001b[39mmsg)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 70 |\u001b[39m   \u001b[36mawait\u001b[39m entraTrabajador(page\u001b[33m,\u001b[39m x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m2500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp1078-trabajador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'avance guardado de la cápsula 1 (0:00–5:00)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m avance(c1) \u001b[33m??\u001b[39m \u001b[32m'sin avance'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m avance(c1))\u001b[33m?.\u001b[39mcompleta \u001b[33m??\u001b[39m \u001b[36mfalse\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 71 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_r4_ui.spec.cjs",
+                        "column": 252,
+                        "line": 70
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  68 |   expect((await pide(tr, 'POST', `../mis-capacitaciones/${x.c}/capsulas/${c1.id}/preguntas/${q.id}/respuesta`, { clave: require('crypto').randomUUID(), opciones: [q.opciones.find(o => o.correcta).id] })).s).toBe(200); expect((await pide(tr, 'POST', `../mis-capacitaciones/${x.c}/capsulas/${c1.id}/avance`, { segundo: 280 })).j.completada).toBe(true)\n  69 |   expect((await pide(a, 'POST', x.c + '/revision/modo', { modo: 'demo' })).msg).toBe(''); await page.reload(); const d = await editar(page, 2); await d.getByLabel('Inicio').fill('5:00'); await guardar(d); await expect(page.getByText('Cápsula actualizada')).toBeVisible(); expect((await tramos(x.c))[0]).toEqual([0, 300]); await pide(a, 'POST', x.c + '/revision/enviar', {}); expect((await pide(a, 'POST', x.c + '/revision/publicar', {})).msg).toBe('')\n> 70 |   await entraTrabajador(page, x); await page.waitForTimeout(2500); await foto(page, t, 'cp1078-trabajador'); await nota(t, 'avance guardado de la cápsula 1 (0:00–5:00)', await avance(c1) ?? 'sin avance'); expect((await avance(c1))?.completa ?? false).toBe(false) })\n     |                                                                                                                                                                                                                                                            ^\n  71 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_r4_ui.spec.cjs:70:252"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:22:16.663Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp1078-trabajador",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\693d06df7a8cb0fd1ad3aa93ca113b0e68e7a436.png"
+                    },
+                    {
+                      "name": "avance guardado de la cápsula 1 (0:00–5:00)",
+                      "contentType": "text/plain",
+                      "body": "ewogInNlZyI6IDI4MCwKICJjb21wbGV0YSI6IHRydWUKfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\989769913041\\scratchpad\\blob\\resources\\0e77590c8acf0d41b1913b907c7b51bdb915721e.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24-r4\\qa_hu24_r4_ui.spec.cjs",
+                    "column": 252,
+                    "line": 70
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "66a1835715b1e6806cd2-7c6c139e04454fd05a33",
+          "file": "qa_hu24_r4_ui.spec.cjs",
+          "line": 67,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T19:19:50.982Z",
+    "duration": 154607.67602539062,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
