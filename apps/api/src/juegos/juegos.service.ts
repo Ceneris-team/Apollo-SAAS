@@ -49,7 +49,7 @@ import { parsearRecorteOpcional, procesarImagenJuego } from './imagenes-banco';
 import {
   extraerEtiquetasImagen,
   LIMITE_SUGERENCIAS_BANCO,
-  sugerirImagenesPorEtiquetas,
+  sugerirImagenesConCoincidencia,
 } from './etiquetas-banco';
 
 const ESPACIO_IMAGEN_ID_REGEX = /^foto-[a-z0-9-]+$/;
@@ -128,11 +128,17 @@ function conservarEspaciosYAssets<
   // de los espacios de imagen; siempre prevalece la última foto o estado guardado en el borrador.
   const espaciosFinales = espaciosBase.map((espacio) => {
     const previo = mapaAnteriores.get(espacio.id);
+    if (!previo) return espacio;
+    // DEF-233: un escenario regenerado puede reutilizar el ID para pedir otra foto.
+    if (previo.descripcion !== espacio.descripcion) {
+      delete assetsFinales[espacio.id];
+      return { id: espacio.id, descripcion: espacio.descripcion };
+    }
     if (Object.hasOwn(assetsAnteriores, espacio.id)) {
       assetsFinales[espacio.id] = assetsAnteriores[espacio.id];
       return { id: espacio.id, descripcion: espacio.descripcion };
     }
-    if (previo?.soloTexto === true) {
+    if (previo.soloTexto === true) {
       delete assetsFinales[espacio.id];
       return { id: espacio.id, descripcion: espacio.descripcion, soloTexto: true };
     }
@@ -365,7 +371,9 @@ export class JuegosService {
           nombreOriginal: procesada.nombreOriginal,
           etiquetasPrevias: guardada.etiquetas,
         });
-        const actualizarEtiquetas = etiquetasEnriquecidas.length > guardada.etiquetas.length;
+        const actualizarEtiquetas =
+          etiquetasEnriquecidas.length !== guardada.etiquetas.length ||
+          etiquetasEnriquecidas.some((etiqueta, i) => etiqueta !== guardada.etiquetas[i]);
         if (actualizarEtiquetas) {
           guardada = await tx.imagenBanco.update({
             where: { id: guardada.id },
@@ -631,11 +639,14 @@ export class JuegosService {
         : undefined;
 
     if (textoConsulta) {
-      return sugerirImagenesPorEtiquetas(
+      return sugerirImagenesConCoincidencia(
         registros,
         textoConsulta,
         topeValido ?? LIMITE_SUGERENCIAS_BANCO,
-      ).map(aImagenBancoDto);
+      ).map(({ imagen, coincidencia }) => ({
+        ...aImagenBancoDto(imagen),
+        coincidencia,
+      }));
     }
 
     const seleccion = topeValido ? registros.slice(0, topeValido) : registros;

@@ -1002,6 +1002,41 @@ test('DEF-205: guardar borrador desde otra pestaña conserva las fotos y espacio
   );
 });
 
+test('DEF-233: guardar espacios con una descripción nueva deja pendientes los identificadores reutilizados', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const foto = '/api/imagenes-banco/11111111-1111-4111-8111-111111111111';
+  const espaciosImagen = [
+    { id: 'foto-1', descripcion: 'Escalera sin barandas' },
+    { id: 'foto-2', descripcion: 'Guantes dieléctricos' },
+    { id: 'foto-3', descripcion: 'Casco de seguridad' },
+    { id: 'foto-4', descripcion: 'Protección auditiva' },
+  ];
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: {
+      ...contenido,
+      espaciosImagen: [
+        { id: 'foto-1', descripcion: 'Tablero eléctrico', soloTexto: true },
+        { id: 'foto-2', descripcion: 'Lentes de seguridad' },
+        espaciosImagen[2],
+      ],
+      assets: { 'foto-2': foto, 'foto-3': foto, 'foto-4': foto },
+    },
+  });
+
+  await juegos.guardar(admin, 'curso', 'capsula', {
+    ...contenido,
+    espaciosImagen,
+    assets: { 'foto-2': foto },
+  });
+
+  expect(db.juegoRevision.updateManyAndReturn.mock.calls[0][0].data.contenido).toEqual(
+    expect.objectContaining({ espaciosImagen, assets: { 'foto-3': foto } }),
+  );
+});
+
 test('DEF-207: subir la misma foto en dos espacios reutiliza el registro del banco sin duplicarlo', async () => {
   const { servicio: juegos, db } = servicio();
   const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };

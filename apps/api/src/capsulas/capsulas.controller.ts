@@ -117,6 +117,26 @@ export class CapsulasController {
     }
     return resultado;
   }
+  @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR')
+  @Get('materiales/:materialId/video')
+  async videoPorMaterial(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('materialId', ParseUUIDPipe) materialId: string,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const resultado = await this.videoServicio.obtenerPorMaterial(s, c, materialId);
+    if ('cookies' in resultado && resultado.cookies) {
+      for (const [nombre, valor] of Object.entries(resultado.cookies))
+        response.append(
+          'Set-Cookie',
+          `${nombre}=${valor}; Path=${resultado.cookiePath}; Max-Age=3600; Secure; HttpOnly; SameSite=Lax`,
+        );
+      const { cookies: _cookies, cookiePath: _cookiePath, ...dto } = resultado;
+      return dto;
+    }
+    return resultado;
+  }
   @Get('recorrido')
   recorrido(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string) {
     return this.servicio.recorrido(s, c);

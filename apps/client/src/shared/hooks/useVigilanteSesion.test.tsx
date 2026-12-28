@@ -67,3 +67,36 @@ test.each([
   await waitFor(() => expect(result.current.estado).toBe('error'))
   expect(fetch).toHaveBeenCalledTimes(1)
 })
+
+test.each([true, false])(
+  'DEF-239: permite recargar después de una falla de renovación (sin red: %s)',
+  async (sinRed) => {
+    let renovada = false
+    const fetch = vi.fn(async (url: string) => {
+      if (url === '/api/auth/logout') return new Promise<Response>(() => {})
+      if (url === '/api/auth/refresh') {
+        if (renovada) return Response.json({})
+        if (sinRed) throw new TypeError('Failed to fetch')
+        return new Response(null, { status: 500 })
+      }
+      return renovada
+        ? Response.json({
+            id: 'usuario',
+            username: 'demo',
+            role: 'TRABAJADOR',
+            tenantId: 'empresa',
+            debeCambiarPassword: false,
+          })
+        : new Response(null, { status: 401, headers: { 'X-Auth-Refresh': 'required' } })
+    })
+    vi.stubGlobal('fetch', fetch)
+    const intento = renderHook(useVigilanteSesion)
+    await waitFor(() => expect(intento.result.current.estado).toBe('error'))
+    intento.unmount()
+
+    renovada = true
+    const reintento = renderHook(useVigilanteSesion)
+    await waitFor(() => expect(reintento.result.current.estado).toBe('lista'))
+    expect(fetch.mock.calls.map(([url]) => url)).not.toContain('/api/auth/logout')
+  },
+)

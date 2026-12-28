@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
-import type { VideoCapsulaDto } from '@apollo/shared/src/dtos/capsula.dto'
+import type { VideoCapsulaDto, VideoMaterialDto } from '@apollo/shared/src/dtos/capsula.dto'
 import { materialApi } from '../admin/capacitaciones/subidaMaterial'
 
 export interface Marca {
@@ -65,6 +65,47 @@ export function useVideoCapsula(cursoId: string, capsulaId: string | null) {
       clearTimeout(renovar)
     }
   }, [cursoId, capsulaId])
+  return { video, error }
+}
+
+/** Video de origen por material, incluso cuando la pregunta está suelta en el banco. */
+export function useVideoMaterial(cursoId: string, materialId: string | null) {
+  const [video, setVideo] = useState<VideoMaterialDto | null>(null)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    if (!materialId) {
+      setVideo(null)
+      setError('')
+      return
+    }
+    let vivo = true
+    let renovar: ReturnType<typeof setTimeout> | undefined
+    const cargar = async () => {
+      try {
+        const v = await materialApi<VideoMaterialDto>(
+          `/api/capacitaciones/${cursoId}/materiales/${materialId}/video`,
+        )
+        if (!vivo) return
+        setVideo(v)
+        setError('')
+        const espera =
+          v.estado === 'PROCESANDO'
+            ? 5000
+            : v.expiraEn
+              ? Math.max(60_000, new Date(v.expiraEn).getTime() - Date.now() - 5 * 60_000)
+              : 0
+        if (espera) renovar = setTimeout(() => void cargar(), espera)
+      } catch (e) {
+        if (vivo) setError(e instanceof Error ? e.message : 'No se pudo cargar el video.')
+      }
+    }
+    setVideo(null)
+    void cargar()
+    return () => {
+      vivo = false
+      clearTimeout(renovar)
+    }
+  }, [cursoId, materialId])
   return { video, error }
 }
 

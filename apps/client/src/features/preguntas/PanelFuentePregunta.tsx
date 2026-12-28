@@ -4,7 +4,7 @@ import type { FuentePreguntaDetalleDto, PreguntaDto } from '@apollo/shared/src/d
 import { cn } from '../../shared/lib/cn'
 import { preguntasApi, tiempoCorto } from './preguntas'
 import { useHlsPlayback } from './useHlsPlayback'
-import { useVideoCapsula } from './useVideoConPreguntas'
+import { useVideoCapsula, useVideoMaterial } from './useVideoConPreguntas'
 
 /**
  * HU-25: panel de evidencia de la pregunta (única tarjeta marino `--strong` de la vista).
@@ -48,7 +48,12 @@ export function PanelFuentePregunta({
   }, [cursoId, pregunta.id])
 
   const videoCapsulaId = fuente?.tipo === 'VIDEO' ? (fuente.capsula?.id ?? null) : null
-  const { video, error: errorVideo } = useVideoCapsula(cursoId, videoCapsulaId)
+  const videoMaterialId =
+    fuente?.tipo === 'VIDEO' && fuente.video?.materialDisponible ? fuente.video.materialId : null
+  const conCapsula = useVideoCapsula(cursoId, videoCapsulaId)
+  const porMaterial = useVideoMaterial(cursoId, videoCapsulaId ? null : videoMaterialId)
+  const video = videoCapsulaId ? conCapsula.video : porMaterial.video
+  const errorVideo = videoCapsulaId ? conCapsula.error : porMaterial.error
   const videoRef = useRef<HTMLVideoElement>(null)
   const reproduccion = useHlsPlayback(
     videoRef,
@@ -127,14 +132,16 @@ export function PanelFuentePregunta({
               <Video className="size-4 text-[var(--highlight)]" aria-hidden />
               <span className="text-sm font-semibold">{fuente.etiqueta}</span>
             </div>
-            <button
-              type="button"
-              onClick={() => saltarAlMinuto(fuente.video!.inicioSeg)}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-medium text-white transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--highlight)]"
-            >
-              <Play className="size-3.5" aria-hidden />
-              Ir al minuto {tiempoCorto(fuente.video.inicioSeg)}
-            </button>
+            {video?.estado === 'LISTO' && (
+              <button
+                type="button"
+                onClick={() => saltarAlMinuto(fuente.video!.inicioSeg)}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-medium text-white transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--highlight)]"
+              >
+                <Play className="size-3.5" aria-hidden />
+                Ir al minuto {tiempoCorto(fuente.video.inicioSeg)}
+              </button>
+            )}
           </div>
 
           {fuente.capsula && (
@@ -155,7 +162,13 @@ export function PanelFuentePregunta({
             </div>
           ) : (
             <div className="flex aspect-video w-full items-center justify-center rounded-[14px] bg-white/10 px-4 text-center text-xs text-[var(--strong-muted)]">
-              {errorVideo || reproduccion.error || 'Cargando fragmento de video…'}
+              {errorVideo ||
+                reproduccion.error ||
+                (video?.estado === 'ERROR'
+                  ? video.motivo || 'No se pudo procesar este video.'
+                  : video?.estado === 'PROCESANDO' || !fuente.video.materialDisponible
+                    ? 'El video de origen no está disponible para reproducirse.'
+                    : 'Cargando fragmento de video…')}
             </div>
           )}
 

@@ -161,6 +161,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'CapsulasController.video': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
   },
+  'CapsulasController.videoPorMaterial': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
+  },
   'CapsulasController.recorrido': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },

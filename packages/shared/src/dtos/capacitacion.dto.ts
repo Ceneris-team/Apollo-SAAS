@@ -130,6 +130,8 @@ export interface ImagenBancoDto {
   anchoMovil?: number
   altoMovil?: number
   bytesMovil?: number
+  /** DEF-223: indica si la imagen coincidió con la búsqueda (`q`); omitido al listar sin búsqueda. */
+  coincidencia?: boolean
   creadoEn: string
 }
 

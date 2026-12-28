@@ -470,57 +470,6 @@ export class PreguntasService {
     const opciones = opcionesValidadas(dto);
     return this.mutar(s, cursoId, dto.version, async (tx) => {
       const ancla = await this.anclaje(tx, cursoId, dto, id);
-      const existente = await tx.pregunta.findFirst({
-        where: { id, capacitacionId: cursoId },
-        include: { capsula: true },
-      });
-
-      let fuenteActualizada: Prisma.InputJsonValue | undefined;
-      if (
-        existente &&
-        existente.origen === 'IA' &&
-        ancla.capsulaId !== existente.capsulaId &&
-        existente.capsula
-      ) {
-        const guardada = leerFuenteGuardada(existente.fuente);
-        if (guardada?.tipo === 'VIDEO') {
-          fuenteActualizada = {
-            ...guardada,
-            ...(guardada.capsulaId ? {} : { capsulaId: existente.capsula.id }),
-            ...(!guardada.materialId && existente.capsula.materialId
-              ? { materialId: existente.capsula.materialId }
-              : {}),
-          } as unknown as Prisma.InputJsonValue;
-        } else if (guardada?.tipo === 'DIAPOSITIVA') {
-          fuenteActualizada = {
-            ...guardada,
-            ...(guardada.capsulaId ? {} : { capsulaId: existente.capsula.id }),
-          } as unknown as Prisma.InputJsonValue;
-        } else if (existente.capsula.tipo === 'VIDEO') {
-          const frag = (existente.capsula.contenido ?? {}) as Partial<Fragmento>;
-          const inicio = existente.segundo ?? frag.inicioSeg ?? 0;
-          fuenteActualizada = {
-            tipo: 'VIDEO',
-            inicioSeg: inicio,
-            finSeg: frag.finSeg ?? inicio,
-            capsulaId: existente.capsula.id,
-            ...(existente.capsula.materialId ? { materialId: existente.capsula.materialId } : {}),
-          } as unknown as Prisma.InputJsonValue;
-        } else if (existente.capsula.tipo === 'DIAPOSITIVAS' && existente.capsula.materialId) {
-          const cont = (existente.capsula.contenido ?? {}) as {
-            desde?: number;
-            hasta?: number | null;
-          };
-          fuenteActualizada = {
-            tipo: 'DIAPOSITIVA',
-            materialId: existente.capsula.materialId,
-            capsulaId: existente.capsula.id,
-            desde: cont.desde ?? 1,
-            hasta: cont.hasta ?? null,
-          } as unknown as Prisma.InputJsonValue;
-        }
-      }
-
       const r = await tx.pregunta.updateMany({
         where: { id, capacitacionId: cursoId },
         data: {
@@ -530,7 +479,6 @@ export class PreguntasService {
           explicacion: dto.explicacion,
           editadaPorHumano: true,
           revisada: false,
-          ...(fuenteActualizada ? { fuente: fuenteActualizada } : {}),
           ...ancla,
         },
       });
@@ -683,6 +631,7 @@ export class PreguntasService {
         capsula: capsulaFuente ? { id: capsulaFuente.id, titulo: capsulaFuente.titulo } : null,
         video: {
           materialId: materialId ?? '',
+          materialDisponible: !!materialFuente,
           inicioSeg,
           finSeg,
           segundo: p.segundo,

@@ -17,6 +17,7 @@ export interface SelectorBancoImagenesProps {
   imagenActualUrl?: string
   onSeleccionada: (respuesta: RespuestaSubidaImagenJuegoDto) => void
   onCerrar: () => void
+  onAsignandoChange?: (asignando: boolean) => void
 }
 
 const LIMITE_SUGERENCIAS = 6
@@ -29,6 +30,7 @@ export function SelectorBancoImagenes({
   imagenActualUrl,
   onSeleccionada,
   onCerrar,
+  onAsignandoChange,
 }: SelectorBancoImagenesProps) {
   const inputBusquedaId = useId()
   const [consultaInput, setConsultaInput] = useState('')
@@ -37,6 +39,17 @@ export function SelectorBancoImagenes({
   const [cargando, setCargando] = useState(true)
   const [asignandoId, setAsignandoId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+
+  // DEF-225: informar al contenedor para bloquear otras acciones (ej. "Solo texto") durante la asignación.
+  useEffect(() => {
+    onAsignandoChange?.(asignandoId !== null)
+  }, [asignandoId, onAsignandoChange])
+
+  useEffect(() => {
+    return () => {
+      onAsignandoChange?.(false)
+    }
+  }, [onAsignandoChange])
 
   const cargarSugerencias = useCallback(async (texto: string, signal?: AbortSignal) => {
     setCargando(true)
@@ -92,6 +105,74 @@ export function SelectorBancoImagenes({
     }
   }
 
+  // DEF-223: distinguir las fotos que realmente coinciden por etiquetas de otras fotos del banco.
+  const coincidentes = imagenes.filter((img) => img.coincidencia !== false)
+  const otras = imagenes.filter((img) => img.coincidencia === false)
+  const esBusquedaManual = consultaActiva !== descripcion
+  const sinCoincidencias = !cargando && imagenes.length > 0 && coincidentes.length === 0
+
+  function renderListaImagenes(lista: ImagenBancoDto[]) {
+    return (
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {lista.map((imagen) => {
+          const esActual = imagenActualUrl === imagen.url
+          const asignandoEsta = asignandoId === imagen.id
+          return (
+            <li
+              key={imagen.id}
+              className="flex min-w-0 flex-col justify-between overflow-hidden rounded-ds-control border border-ds-border bg-ds-surface-subtle/30"
+            >
+              <div className="aspect-[4/3] w-full overflow-hidden bg-ds-surface">
+                <img
+                  src={imagen.url}
+                  srcSet={srcSetImagenBanco(imagen.url)}
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  alt={imagen.descripcion ?? imagen.nombreOriginal}
+                  className="size-full object-cover"
+                />
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-2.5">
+                <div className="min-w-0 space-y-1">
+                  <p
+                    className="truncate text-xs font-medium text-ds-text"
+                    title={imagen.descripcion ?? imagen.nombreOriginal}
+                  >
+                    {imagen.descripcion ?? imagen.nombreOriginal}
+                  </p>
+                  {imagen.etiquetas.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      {imagen.etiquetas.slice(0, 4).map((etiqueta) => (
+                        <span
+                          key={etiqueta}
+                          className="rounded border border-ds-border bg-ds-surface px-1.5 py-0.5 text-[10px] text-ds-text-secondary"
+                        >
+                          {etiqueta}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <Button
+                  type="button"
+                  variante={esActual ? 'outline' : 'primary'}
+                  className="w-full text-xs"
+                  disabled={asignandoId !== null}
+                  onClick={() => void elegirImagen(imagen)}
+                >
+                  {asignandoEsta
+                    ? 'Asignando…'
+                    : esActual
+                      ? 'Asignada actualmente'
+                      : 'Usar esta imagen'}
+                </Button>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+    )
+  }
+
   return (
     <section
       aria-label="Banco de imágenes de la empresa"
@@ -104,7 +185,9 @@ export function SelectorBancoImagenes({
             <span>Elegir del banco de tu empresa</span>
           </div>
           <p className="mt-0.5 text-xs text-ds-text-secondary">
-            Se sugieren hasta 6 imágenes más parecidas según sus etiquetas.
+            {sinCoincidencias
+              ? 'No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda.'
+              : 'Se sugieren hasta 6 imágenes más parecidas según sus etiquetas.'}
           </p>
         </div>
         <Button
@@ -136,7 +219,7 @@ export function SelectorBancoImagenes({
           <Search aria-hidden className="size-4" />
           Buscar
         </Button>
-        {consultaActiva !== descripcion && (
+        {esBusquedaManual && (
           <Button
             type="button"
             variante="ghost"
@@ -175,63 +258,27 @@ export function SelectorBancoImagenes({
       )}
 
       {!cargando && imagenes.length > 0 && (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {imagenes.map((imagen) => {
-            const esActual = imagenActualUrl === imagen.url
-            const asignandoEsta = asignandoId === imagen.id
-            return (
-              <li
-                key={imagen.id}
-                className="flex min-w-0 flex-col justify-between overflow-hidden rounded-ds-control border border-ds-border bg-ds-surface-subtle/30"
-              >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-ds-surface">
-                  <img
-                    src={imagen.url}
-                    srcSet={srcSetImagenBanco(imagen.url)}
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                    alt={imagen.descripcion ?? imagen.nombreOriginal}
-                    className="size-full object-cover"
-                  />
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-2.5">
-                  <div className="min-w-0 space-y-1">
-                    <p
-                      className="truncate text-xs font-medium text-ds-text"
-                      title={imagen.descripcion ?? imagen.nombreOriginal}
-                    >
-                      {imagen.descripcion ?? imagen.nombreOriginal}
-                    </p>
-                    {imagen.etiquetas.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
-                        {imagen.etiquetas.slice(0, 4).map((etiqueta) => (
-                          <span
-                            key={etiqueta}
-                            className="rounded bg-ds-surface px-1.5 py-0.5 text-[10px] text-ds-text-secondary border border-ds-border"
-                          >
-                            {etiqueta}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <Button
-                    type="button"
-                    variante={esActual ? 'outline' : 'primary'}
-                    className="w-full text-xs"
-                    disabled={asignandoId !== null}
-                    onClick={() => void elegirImagen(imagen)}
-                  >
-                    {asignandoEsta
-                      ? 'Asignando…'
-                      : esActual
-                        ? 'Asignada actualmente'
-                        : 'Usar esta imagen'}
-                  </Button>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
+        <div className="space-y-3">
+          {sinCoincidencias && (
+            <p
+              role="status"
+              className="rounded-ds-control border border-dashed border-ds-border bg-ds-surface-subtle/40 px-3 py-2 text-xs text-ds-text-secondary"
+            >
+              {esBusquedaManual
+                ? `No encontramos fotos parecidas a “${consultaActiva}”.`
+                : 'No encontramos fotos parecidas a la descripción de este espacio.'}
+            </p>
+          )}
+
+          {coincidentes.length > 0 && renderListaImagenes(coincidentes)}
+
+          {otras.length > 0 && (
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-ds-text-secondary">Otras fotos del banco</p>
+              {renderListaImagenes(otras)}
+            </div>
+          )}
+        </div>
       )}
     </section>
   )

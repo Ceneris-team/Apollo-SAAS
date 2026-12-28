@@ -52,6 +52,13 @@ function formatearPeso(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
+function mensajeErrorImagen(error: unknown, respaldo: string) {
+  if (error instanceof TypeError) {
+    return 'Sin conexión. Comprueba tu conexión de red y vuelve a intentarlo.'
+  }
+  return error instanceof Error ? error.message : respaldo
+}
+
 export function CargaImagenEspacio({
   cursoId,
   juegoId,
@@ -73,9 +80,10 @@ export function CargaImagenEspacio({
   const [arrastrando, setArrastrando] = useState(false)
   const [subiendo, setSubiendo] = useState(false)
   const [marcandoSoloTexto, setMarcandoSoloTexto] = useState(false)
+  const [asignandoDelBanco, setAsignandoDelBanco] = useState(false)
   const [bancoAbierto, setBancoAbierto] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const ocupado = subiendo || marcandoSoloTexto
+  const ocupado = subiendo || marcandoSoloTexto || asignandoDelBanco
   const soloLectura = Boolean(soloLecturaMotivo)
   const deshabilitado = ocupado || soloLectura
 
@@ -167,7 +175,7 @@ export function CargaImagenEspacio({
       setArchivo(null)
       onSubidaExitosa(respuesta)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudo subir la imagen.')
+      setError(mensajeErrorImagen(e, 'No se pudo subir la imagen.'))
     } finally {
       setSubiendo(false)
     }
@@ -186,7 +194,7 @@ export function CargaImagenEspacio({
       setArchivo(null)
       onMarcadoSoloTexto(respuesta)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudo marcar el espacio como solo texto.')
+      setError(mensajeErrorImagen(e, 'No se pudo marcar el espacio como solo texto.'))
     } finally {
       setMarcandoSoloTexto(false)
     }
@@ -217,7 +225,7 @@ export function CargaImagenEspacio({
               className={vistaPrevia && recorte ? 'absolute max-w-none' : 'size-full object-cover'}
             />
           ) : soloTexto ? (
-            <TarjetaSoloTexto descripcion={descripcion} />
+            <TarjetaSoloTexto descripcion={descripcion} miniatura />
           ) : (
             <div className="flex size-full flex-col items-center justify-center gap-1 text-ds-text-secondary">
               <ImagePlus aria-hidden className="size-5" />
@@ -352,6 +360,7 @@ export function CargaImagenEspacio({
             onSubidaExitosa(respuesta)
           }}
           onCerrar={() => setBancoAbierto(false)}
+          onAsignandoChange={setAsignandoDelBanco}
         />
       )}
 

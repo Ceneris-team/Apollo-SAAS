@@ -2,6 +2,7 @@ import {
   extraerEtiquetasImagen,
   LIMITE_SUGERENCIAS_BANCO,
   normalizarTextoEtiquetas,
+  sugerirImagenesConCoincidencia,
   sugerirImagenesPorEtiquetas,
   type CandidatoImagenBanco,
 } from './etiquetas-banco';
@@ -13,14 +14,14 @@ describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas'
     ).toEqual(['senalizacion', 'electrica', 'tablero', 'candado', 'rojo']);
   });
 
-  it('extrae etiquetas combinando descripción, nombre de archivo sin extensión y previas', () => {
+  it('DEF-226: extrae etiquetas legibles con tildes/ñ y descarta códigos de cámara del nombre de archivo', () => {
     expect(
       extraerEtiquetasImagen({
-        descripcion: 'Guantes dieléctricos aislantes',
-        nombreOriginal: 'WhatsApp Image_guantes_aislantes.webp',
-        etiquetasPrevias: ['epp', 'guantes'],
+        descripcion: 'Guantes dieléctricos aislantes para protección contra riesgo químico',
+        nombreOriginal: 'PXL_20261223_DSC0045_Screenshot_IMG20261223_guantes_aislantes.webp',
+        etiquetasPrevias: ['epp', 'guantes', 'quimico', 'pxl', 'dsc'],
       }),
-    ).toEqual(['epp', 'guantes', 'dielectricos', 'aislantes']);
+    ).toEqual(['epp', 'guantes', 'químico', 'dieléctricos', 'aislantes', 'protección', 'riesgo']);
   });
 
   it('sugiere exactamente las 6 imágenes más parecidas ordenadas por relevancia de etiquetas', () => {
@@ -37,21 +38,21 @@ describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas'
         id: 'img-2',
         nombreOriginal: 'tablero-candado.webp',
         descripcion: 'Tablero eléctrico principal con candado',
-        etiquetas: ['tablero', 'electrico', 'principal', 'candado'],
+        etiquetas: ['tablero', 'eléctrico', 'principal', 'candado'],
         creadoEn: new Date(base + 2000),
       },
       {
         id: 'img-3',
         nombreOriginal: 'casco.webp',
         descripcion: 'Casco dieléctrico',
-        etiquetas: ['casco', 'dielectrico'],
+        etiquetas: ['casco', 'dieléctrico'],
         creadoEn: new Date(base + 3000),
       },
       {
         id: 'img-4',
         nombreOriginal: 'tablero-simple.webp',
         descripcion: 'Tablero eléctrico abierto',
-        etiquetas: ['tablero', 'electrico', 'abierto'],
+        etiquetas: ['tablero', 'eléctrico', 'abierto'],
         creadoEn: new Date(base + 4000),
       },
       {
@@ -87,7 +88,7 @@ describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas'
         id: 'img-9',
         nombreOriginal: 'arnes.webp',
         descripcion: 'Arnés de altura',
-        etiquetas: ['arnes', 'altura'],
+        etiquetas: ['arnés', 'altura'],
         creadoEn: new Date(base + 9000),
       },
     ];
@@ -98,9 +99,177 @@ describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas'
     );
 
     expect(sugeridas).toHaveLength(LIMITE_SUGERENCIAS_BANCO);
-    // img-2 coincide en tablero + electrico + candado (3 exactas = 9 pts)
     expect(sugeridas[0].id).toBe('img-2');
-    // img-4 (tablero + electrico = 6 pts) e img-5 (candado + bloqueo = 6 pts) van en 2° y 3° lugar
     expect(new Set([sugeridas[1].id, sugeridas[2].id])).toEqual(new Set(['img-4', 'img-5']));
+  });
+
+  it('DEF-222: ignora palabras de relleno de descripciones IA y prioriza el objeto pedido frente a frases repetidas', () => {
+    const base = new Date('2026-12-24T10:00:00Z').getTime();
+    const banco: CandidatoImagenBanco[] = [
+      {
+        id: 'tablero-real',
+        nombreOriginal: 'tablero.webp',
+        descripcion: 'Tablero principal de la subestación',
+        etiquetas: ['tablero', 'principal', 'subestación'],
+        creadoEn: new Date(base + 1000),
+      },
+      ...['manguera', 'montacargas', 'lentes', 'botas', 'arnés', 'escalera'].map((objeto, i) => ({
+        id: `relleno-${i}`,
+        nombreOriginal: `${objeto}.webp`,
+        descripcion: `${objeto} industrial; se usa en el paso de verificación`,
+        etiquetas: [objeto, 'industrial', 'usa', 'paso', 'verificación'],
+        creadoEn: new Date(base + 2000 + i * 1000),
+      })),
+    ];
+
+    const sugeridas = sugerirImagenesPorEtiquetas(
+      banco,
+      'Foto del tablero con el candado puesto; se usa en el paso de verificación',
+    );
+
+    expect(sugeridas[0].id).toBe('tablero-real');
+  });
+
+  it('DEF-222 y OBS-162: con IDF la palabra específica (extintor) gana sobre una repetida (trabajador) aunque sea más antigua', () => {
+    const base = new Date('2026-12-24T10:00:00Z').getTime();
+    const banco: CandidatoImagenBanco[] = [
+      {
+        id: 'extintor-pqs',
+        nombreOriginal: 'extintor.webp',
+        descripcion: 'Extintor de polvo químico seco colgado en la pared',
+        etiquetas: ['extintor', 'polvo', 'químico', 'seco', 'colgado', 'pared'],
+        creadoEn: new Date(base + 1000),
+      },
+      ...[
+        'amoladora',
+        'respirador',
+        'escalera',
+        'taladro',
+        'soldadora',
+        'carretilla',
+        'compresor',
+      ].map((herramienta, i) => ({
+        id: `trabajador-${i}`,
+        nombreOriginal: `trabajador-${herramienta}.webp`,
+        descripcion: `Trabajador usando ${herramienta} en taller`,
+        etiquetas: ['trabajador', herramienta, 'taller'],
+        creadoEn: new Date(base + 2000 + i * 1000),
+      })),
+    ];
+
+    const sugeridas = sugerirImagenesPorEtiquetas(banco, 'Trabajador usando un extintor');
+
+    expect(sugeridas[0].id).toBe('extintor-pqs');
+  });
+
+  it('OBS-162: relaciona plurales cortos de 3 letras (gas/gases, luz/luces)', () => {
+    const base = new Date('2026-12-24T10:00:00Z').getTime();
+    const banco: CandidatoImagenBanco[] = [
+      {
+        id: 'gases',
+        nombreOriginal: 'detector.webp',
+        descripcion: 'Detector de gases tóxicos',
+        etiquetas: ['detector', 'gases', 'tóxicos'],
+        creadoEn: new Date(base + 1000),
+      },
+      {
+        id: 'luces',
+        nombreOriginal: 'emergencia.webp',
+        descripcion: 'Luces de emergencia en pasillo',
+        etiquetas: ['luces', 'emergencia', 'pasillo'],
+        creadoEn: new Date(base + 2000),
+      },
+      {
+        id: 'otra',
+        nombreOriginal: 'cono.webp',
+        descripcion: 'Cono vial reflectivo',
+        etiquetas: ['cono', 'vial', 'reflectivo'],
+        creadoEn: new Date(base + 3000),
+      },
+    ];
+
+    const paraGas = sugerirImagenesConCoincidencia(banco, 'Fuga de gas en tubería');
+    expect(paraGas[0]).toMatchObject({ imagen: { id: 'gases' }, coincidencia: true });
+
+    const paraLuz = sugerirImagenesConCoincidencia(banco, 'Verificar luz de salida');
+    expect(paraLuz[0]).toMatchObject({ imagen: { id: 'luces' }, coincidencia: true });
+  });
+
+  it('DEF-223: marca coincidencia=false cuando ninguna imagen coincide con la búsqueda', () => {
+    const base = new Date('2026-12-24T10:00:00Z').getTime();
+    const banco: CandidatoImagenBanco[] = [
+      {
+        id: 'casco',
+        nombreOriginal: 'casco.webp',
+        descripcion: 'Casco dieléctrico amarillo',
+        etiquetas: ['casco', 'dieléctrico', 'amarillo'],
+        creadoEn: new Date(base + 1000),
+      },
+      {
+        id: 'botas',
+        nombreOriginal: 'botas.webp',
+        descripcion: 'Botas con punta de acero',
+        etiquetas: ['botas', 'punta', 'acero'],
+        creadoEn: new Date(base + 2000),
+      },
+    ];
+
+    const resultado = sugerirImagenesConCoincidencia(banco, 'volcán');
+    expect(resultado).toHaveLength(2);
+    expect(resultado.every((item) => item.coincidencia === false)).toBe(true);
+  });
+
+  it('DEF-224: procesa descripciones largas de hasta 300 caracteres sin cortar a 20 palabras y conserva etiquetas al reutilizar en 6 espacios', () => {
+    const base = new Date('2026-12-24T10:00:00Z').getTime();
+    const descripcionLarga =
+      'Área industrial ventilada con señalización amarilla, barandas metálicas, piso antideslizante, pasillo libre, iluminación uniforme, cabina cerrada, puerta abierta, panel limpio, zona segura, almacén ordenado, ruta marcada, techo alto, estantería metálica, muro gris, control visual y extintor.';
+    expect(descripcionLarga.length).toBeGreaterThanOrEqual(280);
+
+    const tokens = normalizarTextoEtiquetas(descripcionLarga);
+    expect(tokens.length).toBeGreaterThan(20);
+    expect(tokens).toContain('extintor');
+
+    const banco: CandidatoImagenBanco[] = [
+      {
+        id: 'extintor-final',
+        nombreOriginal: 'extintor.webp',
+        descripcion: 'Extintor rojo portátil',
+        etiquetas: ['extintor', 'rojo', 'portátil'],
+        creadoEn: new Date(base + 1000),
+      },
+      {
+        id: 'otra-nueva',
+        nombreOriginal: 'casco.webp',
+        descripcion: 'Casco blanco de ingeniero',
+        etiquetas: ['casco', 'blanco', 'ingeniero'],
+        creadoEn: new Date(base + 2000),
+      },
+    ];
+
+    const sugeridas = sugerirImagenesPorEtiquetas(banco, descripcionLarga);
+    expect(sugeridas[0].id).toBe('extintor-final');
+
+    // Reutilizar una misma imagen en 6 espacios con distintas etiquetas conserva las de todos.
+    let acumuladas: string[] = [];
+    const espacios = [
+      'Andamio tubular metálico certificado exterior',
+      'Baranda perimetral rodapié plataforma segura',
+      'Línea vida retráctil anclaje estructural',
+      'Arnés cuerpo completo mosquetón doble',
+      'Inspección previa tarjeta verde vigente',
+      'Rescate altura polea descensor térmico',
+    ];
+    for (const descripcion of espacios) {
+      acumuladas = extraerEtiquetasImagen({
+        descripcion,
+        nombreOriginal: 'PXL_20261224_altura.webp',
+        etiquetasPrevias: acumuladas,
+      });
+    }
+    expect(acumuladas.length).toBeGreaterThan(25);
+    expect(acumuladas).toContain('andamio');
+    expect(acumuladas).toContain('rescate');
+    expect(acumuladas).toContain('térmico');
+    expect(acumuladas).not.toContain('pxl');
   });
 });
