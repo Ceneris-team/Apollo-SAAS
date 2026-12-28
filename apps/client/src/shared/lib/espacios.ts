@@ -4,6 +4,7 @@ import {
   BookOpen,
   Building2,
   CloudUpload,
+  Coins,
   GraduationCap,
   House,
   Layers,
@@ -33,6 +34,7 @@ export const NAVEGACION: Record<Rol, Seccion[]> = {
       items: [
         { etiqueta: 'Inicio', href: INICIO.SUPERADMIN, Icono: House, exacto: true },
         { etiqueta: 'Empresas', href: '/superadmin/empresas', Icono: Building2 },
+        { etiqueta: 'Consumo', href: '/superadmin/consumo', Icono: Coins },
         { etiqueta: 'Firmas', href: '/superadmin/firmas', Icono: Signature },
       ],
     },

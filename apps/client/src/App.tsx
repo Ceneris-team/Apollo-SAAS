@@ -108,6 +108,9 @@ const VerificacionesPage = lazy(() =>
 const EmpresasPage = lazy(() =>
   import('./features/superadmin/empresas/EmpresasPage').then((m) => ({ default: m.EmpresasPage })),
 )
+const ConsumoPage = lazy(() =>
+  import('./features/superadmin/consumo/ConsumoPage').then((m) => ({ default: m.ConsumoPage })),
+)
 const GestionCursoPage = lazy(() =>
   import('./features/admin/capacitaciones/ResultadosCurso').then((m) => ({
     default: m.GestionCursoPage,
@@ -359,6 +362,8 @@ function Ruta({ ruta }: { ruta: string }) {
       return <SuperadminInicio />
     case '/superadmin/empresas':
       return <EmpresasPage />
+    case '/superadmin/consumo':
+      return <ConsumoPage />
     case '/superadmin/firmas':
       return <FirmasPage key="superadmin" rol="SUPERADMIN" />
     case '/trabajador':
