@@ -1,6 +1,7 @@
 import type { IconoJuego, Juego } from '@apollo/schemas'
 import { Link2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { srcSetImagenBanco } from '../../../../shared/lib/imagenBanco'
 import { asignacionesGuardadas } from '../interaccion/asignaciones'
 import { EtiquetaJuego } from '../components/EtiquetaJuego'
 import { Destino, Elemento, ZonaJuego } from '../interaccion'
@@ -21,6 +22,8 @@ function ContenidoPieza({ pieza, etiqueta }: { pieza: Pieza; etiqueta: string })
     <span className="grid min-w-0 gap-2 text-center">
       <img
         src={pieza.url}
+        srcSet={srcSetImagenBanco(pieza.url)}
+        sizes="(max-width: 639px) 10rem, 10rem"
         alt=""
         draggable={false}
         className="mx-auto h-24 w-full max-w-40 rounded-ds-control bg-ds-bg object-contain sm:h-32"

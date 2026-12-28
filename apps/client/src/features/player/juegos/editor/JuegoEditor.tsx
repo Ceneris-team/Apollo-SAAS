@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { ArrowDown, ArrowUp, Check, Plus, Trash2 } from 'lucide-react'
 import { iconosJuego, puntajeMaximoJuego } from '@apollo/schemas'
+import { srcSetImagenBanco } from '../../../../shared/lib/imagenBanco'
 import { Button } from '../../../../shared/components/ui/Button'
 import { claseControl } from '../../../../shared/components/ui/estilos'
 import {
@@ -89,6 +90,8 @@ function ImagenPieza({
         <img
           key={url}
           src={url}
+          srcSet={srcSetImagenBanco(url)}
+          sizes="(max-width: 639px) 100vw, 24rem"
           alt={elemento.texto || 'Vista previa de la imagen'}
           referrerPolicy="no-referrer"
           className="h-24 w-full rounded-ds-control border border-ds-border bg-ds-bg object-contain"

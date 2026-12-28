@@ -115,6 +115,7 @@ export interface RespuestaSoloTextoImagenJuegoDto {
 export interface ImagenBancoDto {
   id: string
   url: string
+  urlMovil?: string
   nombreOriginal: string
   descripcion: string | null
   etiquetas: string[]
@@ -122,6 +123,9 @@ export interface ImagenBancoDto {
   ancho: number
   alto: number
   bytes: number
+  anchoMovil?: number
+  altoMovil?: number
+  bytesMovil?: number
   creadoEn: string
 }
 

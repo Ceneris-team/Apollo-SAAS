@@ -734,6 +734,9 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
     ancho: 960,
     alto: 720,
     bytes: 1234,
+    anchoMovil: 480,
+    altoMovil: 360,
+    bytesMovil: 456,
     creadoEn,
   });
 
@@ -759,6 +762,7 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
     imagen: {
       id: imagenId,
       url: `/api/imagenes-banco/${imagenId}`,
+      urlMovil: `/api/imagenes-banco/${imagenId}?tamano=movil`,
       nombreOriginal: 'tablero.png',
       descripcion: 'Tablero eléctrico bloqueado',
       etiquetas: ['tablero', 'electrico', 'bloqueado'],
@@ -766,6 +770,9 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
       ancho: 960,
       alto: 720,
       bytes: 1234,
+      anchoMovil: 480,
+      altoMovil: 360,
+      bytesMovil: 456,
       creadoEn: creadoEn.toISOString(),
     },
   });
@@ -779,6 +786,11 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
           formato: 'webp',
           ancho: 960,
           alto: 720,
+          anchoMovil: 480,
+          altoMovil: 360,
+          bytesMovil: expect.any(Number),
+          contenidoMovil: expect.any(Uint8Array),
+          contenido: expect.any(Uint8Array),
         }),
       ],
     }),
@@ -822,6 +834,17 @@ test('HU-31: rechaza subir imagen si el espacio no existe o la revisión está e
   ).rejects.toMatchObject({ status: 404 });
 
   expect(db.imagenBanco.createMany).not.toHaveBeenCalled();
+});
+
+test('HT-21: sirve la variante móvil del banco y conserva compatibilidad con imágenes antiguas', async () => {
+  const { servicio: juegos, db } = servicio();
+  const pc = Buffer.from('imagen-pc');
+  const movil = Buffer.from('imagen-movil');
+  db.imagenBanco.findFirst.mockResolvedValueOnce({ contenido: pc, contenidoMovil: movil });
+  await expect(juegos.obtenerImagenBanco(sesion, clave, 'movil')).resolves.toEqual(movil);
+
+  db.imagenBanco.findFirst.mockResolvedValueOnce({ contenido: pc, contenidoMovil: null });
+  await expect(juegos.obtenerImagenBanco(sesion, clave, 'movil')).resolves.toEqual(pc);
 });
 
 test('HU-34: marca un espacio como solo texto, lo quita de pendientes y permite revertirlo subiendo imagen', async () => {
