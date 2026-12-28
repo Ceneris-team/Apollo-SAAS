@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 [laptop] › qa\apollo\scripts\hu57-r3\ui.spec.cjs:6:1 › CP-1121 · Elegir dos firmantes de 110 caracteres, guardar y ver la vista previa (4.7s)
+  ok 2 [android] › qa\apollo\scripts\hu57-r3\ui.spec.cjs:6:1 › CP-1121 · Elegir dos firmantes de 110 caracteres, guardar y ver la vista previa (4.6s)
+  ok 3 [iphone] › qa\apollo\scripts\hu57-r3\ui.spec.cjs:6:1 › CP-1121 · Elegir dos firmantes de 110 caracteres, guardar y ver la vista previa (4.7s)
+
+  3 passed (18.8s)

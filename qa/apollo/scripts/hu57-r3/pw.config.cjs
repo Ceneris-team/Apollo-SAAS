@@ -1,0 +1,4 @@
+// QA HU-57 R3: laptop (Edge), Android emulado (Edge) e iPhone emulado (WebKit). Uno a la vez: comparten empresa.
+const {defineConfig,devices}=require('../../../../apps/api/node_modules/playwright/test'),path=require('path'),R=path.resolve(__dirname,'../../../..'),c={baseURL:'http://localhost:5357',locale:'es-PE',timezoneId:'America/Lima'}
+module.exports=defineConfig({testDir:__dirname,testMatch:'ui.spec.cjs',workers:1,timeout:60000,expect:{timeout:15000},outputDir:R+'/qa/apollo/_local/hu57-r3/pw',reporter:[['list'],['html',{outputFolder:R+'/qa/apollo/03_Evidencias/HU57/R3-00fa738/playwright-html',open:'never'}]],
+ projects:[{name:'laptop',use:{...c,channel:'msedge',viewport:{width:1366,height:768}}},{name:'android',use:{...devices['Pixel 7'],...c,channel:'msedge'}},{name:'iphone',use:{...devices['iPhone 15'],...c,launchOptions:{executablePath:process.env.QA_WEBKIT}}}]})

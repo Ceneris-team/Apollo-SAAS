@@ -1,0 +1,6 @@
+// QA HU-57 R3 · ¿la vista previa sale centrada en el recuadro? Captura normal (sin página completa), varios tamaños, con ventana visible u oculta. Uso: node marco.cjs [visible]
+const L=require('./lib.cjs'),{chromium}=require('module').createRequire(L.R+'/apps/api/package.json')('playwright'),v=process.argv[2]==='visible'
+;(async()=>{const u='admin.a',a=await L.firmante(u,L.N.slice(0,110).trim(),L.C.slice(0,110).trim());await L.elegir(u,[a]);const b=await chromium.launch({channel:'msedge',headless:!v})
+ for(const[w,h]of[[1366,768],[1920,1080]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.request.post('http://localhost:5357/api/auth/login',{data:{subdominio:'qa-hu57r3-a',usuario:u,password:L.sec.clave}});await p.goto('http://localhost:5357/admin/certificado');const m=p.getByTitle('Vista previa del certificado');await m.waitFor();await p.waitForTimeout(3500);await m.screenshot({path:`${L.T}/marco-${v?'visible':'oculta'}-${w}-a.png`})
+  await p.getByRole('button',{name:'Actualizar'}).click();await p.waitForTimeout(3500);await m.screenshot({path:`${L.T}/marco-${v?'visible':'oculta'}-${w}-b.png`});await p.close()}
+ await b.close();await L.elegir(u,[]);await L.pedir(u,'DELETE','/firmas/'+a);console.log('ok')})().catch(e=>{console.error(e);process.exit(1)})

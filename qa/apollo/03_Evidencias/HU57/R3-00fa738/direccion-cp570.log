@@ -1,0 +1,6 @@
+FALLA CP-570 · CERTIFICADOS_URL_BASE y PUBLIC_APP_URL públicas y distintas · QR → https://app.apollo.test · debía ser https://certificados.apollo.test
+FALLA CP-570 · CERTIFICADOS_URL_BASE pública y PUBLIC_APP_URL local · QR → http://localhost:5357 · debía ser https://certificados.apollo.test
+FALLA CP-570 · solo CERTIFICADOS_URL_BASE · sin PDF en 63 s · ERROR tras 5 intentos: Configura PUBLIC_APP_URL para generar certificados.
+PASA  CP-570 · solo PUBLIC_APP_URL (lo que define el despliegue) · QR → https://app.apollo.test · debía ser https://app.apollo.test
+
+1 de 4 comprobaciones pasan

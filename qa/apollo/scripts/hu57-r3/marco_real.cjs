@@ -1,0 +1,6 @@
+// QA HU-57 R3 · control de marco.cjs con Edge visible y sin tamaño emulado (viewport null): lo que ve una persona. Uso: node marco_real.cjs visible
+const L=require('./lib.cjs'),{chromium}=require('module').createRequire(L.R+'/apps/api/package.json')('playwright'),v=process.argv[2]==='visible'
+;(async()=>{const u='admin.a',a=await L.firmante(u,L.N.slice(0,110).trim(),L.C.slice(0,110).trim());await L.elegir(u,[a]);const b=await chromium.launch({channel:'msedge',headless:!v,args:['--window-size=1500,900']})
+ for(const[w,h]of[['real',0]]){const p=await b.newPage({viewport:null});await p.request.post('http://localhost:5357/api/auth/login',{data:{subdominio:'qa-hu57r3-a',usuario:u,password:L.sec.clave}});await p.goto('http://localhost:5357/admin/certificado');const m=p.getByTitle('Vista previa del certificado');await m.waitFor();await p.waitForTimeout(3500);await m.screenshot({path:`${L.T}/marco-${v?'visible':'oculta'}-${w}-a.png`})
+  await p.getByRole('button',{name:'Actualizar'}).click();await p.waitForTimeout(3500);await m.screenshot({path:`${L.T}/marco-${v?'visible':'oculta'}-${w}-b.png`});await p.close()}
+ await b.close();await L.elegir(u,[]);await L.pedir(u,'DELETE','/firmas/'+a);console.log('ok')})().catch(e=>{console.error(e);process.exit(1)})
