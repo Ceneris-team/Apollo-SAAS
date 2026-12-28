@@ -1,0 +1,9 @@
+// QA APO-516 R1: a = API sin S3 (3516/5516) · b = API con S3 local y conversor de PPT (3517/5517) · c = regresión de pantalla HU-19 (3518/5518). Uso: node arrancar.cjs a b c
+const {spawn}=require('child_process'),fs=require('fs'),path=require('path'),R=path.resolve(__dirname,'../../../..'),L=R+'/qa/apollo/_local/apo516',P={a:16,b:17,c:18},pids={}
+const s3=require(R+'/qa/apollo/_local/hu20-s3/s3.json').identities[0].credentials[0]
+for(const k of process.argv.slice(2)){const T=`${L}/${k}`,s=require(T+'/apo516.json'),api='35'+P[k],web='55'+P[k]
+ const go=(n,a,cwd,env)=>{const f=fs.openSync(`${T}/${n}.log`,'w'),p=spawn(process.execPath,a,{cwd,env:{...process.env,...env},detached:true,windowsHide:true,stdio:['ignore',f,f]});p.unref();pids[k+n]=p.pid}
+ const nube=k==='b'?{AWS_ACCESS_KEY_ID:s3.accessKey,AWS_SECRET_ACCESS_KEY:s3.secretKey,AWS_ENDPOINT_URL_S3:'http://127.0.0.1:4566',S3_ENDPOINT:'http://127.0.0.1:4566',S3_FORCE_PATH_STYLE:'true',S3_MATERIALES_BUCKET:'apollo-qa-hu20',MATERIALES_WORKER:'true',RENDER_WORKER:'true',PATH:process.env.PATH+';C:\\Program Files\\LibreOffice\\program'}:{AWS_ACCESS_KEY_ID:'qa-falso',AWS_SECRET_ACCESS_KEY:'qa-falso',S3_MATERIALES_BUCKET:'',MATERIALES_WORKER:'false',RENDER_WORKER:'false'}
+ go('api',['dist/main.js'],R+'/apps/api',{DATABASE_URL:s.run,JWT_ACCESS_SECRET:s.jwt,PORT:api,LOG_LEVEL:'warn',PUBLIC_APP_URL:`http://localhost:${web}`,AWS_REGION:'us-east-1',SQS_WORKER_ENABLED:'false',VIDEO_HLS_WORKER:'false',TRANSCRIBE_WORKER:'false',CERTIFICADOS_WORKER:'false',S3_IDENTIDAD_BUCKET:'',SENTRY_DSN:'',CAPACITACION_IA_URL:'',...nube})
+ go('web',['node_modules/vite/bin/vite.js','preview','--port',web,'--strictPort','--outDir',L+'/dist'],R+'/apps/client',{APOLLO_API_URL:`http://127.0.0.1:${api}`})}
+fs.writeFileSync(L+'/pids.json',JSON.stringify(pids));console.log(pids)
