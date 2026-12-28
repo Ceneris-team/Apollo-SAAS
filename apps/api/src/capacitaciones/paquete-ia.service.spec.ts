@@ -420,4 +420,137 @@ describe('PaqueteIaService', () => {
       );
     },
   );
+
+  it('DEF-228: guarda el materialId de cada pregunta de video al ampliar el banco', async () => {
+    const materialVideo2 = 'c4bd0085-d10b-4021-9ced-790db9150c86';
+    const materialSlide = '81debe35-a18c-40ee-b916-138d7bec1a84';
+    const materiales = [
+      {
+        id: MATERIAL_ID,
+        extension: 'mp4',
+        nombre: 'Altura.mp4',
+        estado: 'LISTO',
+        renderEstado: 'NO_APLICA',
+        render: null,
+        transcripcionEstado: 'LISTO',
+        transcripcion: [{ inicioSeg: 0, finSeg: 30, texto: 'Revisa el arnés de altura.' }],
+        metadatos: { duracionSegundos: 300 },
+      },
+      {
+        id: materialVideo2,
+        extension: 'mp4',
+        nombre: 'Escaleras.mp4',
+        estado: 'LISTO',
+        renderEstado: 'NO_APLICA',
+        render: null,
+        transcripcionEstado: 'LISTO',
+        transcripcion: [{ inicioSeg: 60, finSeg: 90, texto: 'Asegura la escalera.' }],
+        metadatos: { duracionSegundos: 300 },
+      },
+      {
+        id: materialSlide,
+        extension: 'pdf',
+        nombre: 'Anclajes.pdf',
+        estado: 'LISTO',
+        renderEstado: 'LISTO',
+        render: { prefijo: 'empresa/material/anclajes/', paginas: 2 },
+        transcripcionEstado: 'NO_APLICA',
+        transcripcion: null,
+        metadatos: { paginas: 2 },
+      },
+    ];
+    const porMaterial = new Map(materiales.map((material) => [material.id, material]));
+    const { servicio, db, tx, processors, ai, almacen } = crearServicio();
+    db.materialCapacitacion.findMany.mockResolvedValue(materiales);
+    tx.materialCapacitacion.findFirst.mockImplementation(
+      async ({ where }) => porMaterial.get(where.id) ?? null,
+    );
+    almacen.existe.mockResolvedValue(100);
+    almacen.descargar.mockImplementation(async (_key, ruta) => {
+      await writeFile(ruta, JSON.stringify({ paginas: ['Tema inicial.', 'Punto de anclaje.'] }));
+    });
+    const question = (id: string, sourceReference: object, videoSecond?: number) => ({
+      id,
+      type: 'OPCION_UNICA',
+      questionText: `Pregunta ${id}`,
+      options: [
+        { id: 'a', text: 'Primera opción' },
+        { id: 'b', text: 'Segunda opción' },
+      ],
+      correctOptionIds: ['a'],
+      explanation: 'La fuente confirma la respuesta.',
+      ...(videoSecond === undefined ? {} : { videoSecond }),
+      sourceReference,
+    });
+    ai.completar.mockResolvedValue(
+      JSON.stringify({
+        resumen: 'Resumen del material.',
+        capsulas: [
+          {
+            materialId: MATERIAL_ID,
+            titulo: 'Altura',
+            resumen: 'Uso del arnés.',
+            video: { inicioSeg: 0, finSeg: 180 },
+            preguntas: [
+              question('p-altura', { videoTimestampStart: 0, videoTimestampEnd: 30 }, 10),
+            ],
+          },
+          {
+            materialId: materialVideo2,
+            titulo: 'Escaleras',
+            resumen: 'Aseguramiento de la escalera.',
+            video: { inicioSeg: 60, finSeg: 240 },
+            preguntas: [
+              question('p-escaleras', { videoTimestampStart: 60, videoTimestampEnd: 90 }, 70),
+            ],
+          },
+          {
+            materialId: materialSlide,
+            titulo: 'Anclajes',
+            resumen: 'Puntos de anclaje.',
+            diapositivas: { desde: 1, hasta: 2 },
+            preguntas: [question('p-anclajes', { slideNumber: 2 })],
+          },
+        ],
+        escenarios: [],
+        juegos: [],
+      }),
+    );
+
+    let procesador: JobProcessor | undefined;
+    (processors.register as jest.Mock).mockImplementation(
+      (_tipo: string, handler: JobProcessor) => {
+        procesador = handler;
+      },
+    );
+    servicio.onModuleInit();
+    await procesador?.(
+      {
+        generacionId: GENERACION_ID,
+        empresaId: EMPRESA_ID,
+        capacitacionId: CURSO_ID,
+        usuarioId: USUARIO_ID,
+        modo: 'PREGUNTAS',
+      },
+      { jobId: GENERACION_ID, attempt: 1 },
+    );
+
+    expect(tx.pregunta.create.mock.calls.map(([entrada]) => entrada.data.fuente)).toEqual([
+      {
+        tipo: 'VIDEO',
+        materialId: MATERIAL_ID,
+        inicioSeg: 0,
+        finSeg: 30,
+        texto: 'Revisa el arnés de altura.',
+      },
+      {
+        tipo: 'VIDEO',
+        materialId: materialVideo2,
+        inicioSeg: 60,
+        finSeg: 90,
+        texto: 'Asegura la escalera.',
+      },
+      { tipo: 'DIAPOSITIVA', materialId: materialSlide, numero: 2 },
+    ]);
+  });
 });

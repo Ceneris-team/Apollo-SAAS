@@ -199,6 +199,7 @@ describe('HU-24: generación de cápsulas desde transcripción', () => {
         tipo: 'OPCION_UNICA',
         origen: 'IA',
         segundo: 100,
+        fuente: expect.objectContaining({ tipo: 'VIDEO', materialId: 'video' }),
       }),
     );
     expect(resultado.capsulas).toHaveLength(2);
