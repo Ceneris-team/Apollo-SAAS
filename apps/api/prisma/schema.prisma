@@ -1050,7 +1050,7 @@ model SesionJuegoTemporizado {
   @@map("sesiones_juego_temporizado")
 }
 
-/// HU-31: imágenes optimizadas en WebP del banco de imágenes de la empresa.
+/// HU-31 / HT-21: variantes WebP para escritorio y móvil en el banco de imágenes de la empresa.
 model ImagenBanco {
   id             String   @id @default(uuid()) @db.Uuid
   empresaId      String   @map("empresa_id") @db.Uuid
@@ -1062,8 +1062,12 @@ model ImagenBanco {
   ancho          Int
   alto           Int
   bytes          Int
+  anchoMovil     Int?    @map("ancho_movil")
+  altoMovil      Int?    @map("alto_movil")
+  bytesMovil     Int?    @map("bytes_movil")
   sha256         String   @db.Char(64)
   contenido      Bytes
+  contenidoMovil Bytes?  @map("contenido_movil")
   creadoEn       DateTime @default(now()) @map("creado_en") @db.Timestamptz(6)
 
   empresa   Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
@@ -1385,6 +1389,7 @@ enum TipoEventoAprendizaje {
   RESPUESTA_PREGUNTA
   JUEGO_TERMINADO
   CURSO_CALIFICADO
+  CURSO_APROBADO_HISTORICO
 }
 
 /// Registro inmutable con identificadores históricos del contenido.

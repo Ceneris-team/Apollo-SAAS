@@ -4,6 +4,7 @@ import type {
   ImagenBancoDto,
   RespuestaSubidaImagenJuegoDto,
 } from '@apollo/shared/src/dtos/capacitacion.dto'
+import { srcSetImagenBanco } from '../../../shared/lib/imagenBanco'
 import { Button } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { asignarImagenBancoApi, buscarImagenesBancoApi } from './imagenesJuegosApi'
@@ -186,6 +187,8 @@ export function SelectorBancoImagenes({
                 <div className="aspect-[4/3] w-full overflow-hidden bg-ds-surface">
                   <img
                     src={imagen.url}
+                    srcSet={srcSetImagenBanco(imagen.url)}
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     alt={imagen.descripcion ?? imagen.nombreOriginal}
                     className="size-full object-cover"
                   />

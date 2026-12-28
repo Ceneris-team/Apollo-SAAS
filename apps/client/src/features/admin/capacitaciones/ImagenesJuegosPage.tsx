@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Image } from 'lucide-react'
+import { Image, Lock } from 'lucide-react'
 import type {
   ImagenesJuegosDto,
   RespuestaSoloTextoImagenJuegoDto,
@@ -82,6 +82,15 @@ export function ImagenesJuegosPage({
         <h2 id="imagenes-juegos" className="text-lg font-semibold text-ds-text">
           Imágenes de los juegos
         </h2>
+        {data?.motivoSoloLectura && (
+          <p
+            role="status"
+            className="mt-3 flex items-start gap-2 rounded-ds-control border border-ds-border bg-ds-surface-subtle px-3 py-2.5 text-sm text-ds-text-secondary"
+          >
+            <Lock aria-hidden className="mt-0.5 size-4 shrink-0 text-ds-text-secondary" />
+            <span>{data.motivoSoloLectura}</span>
+          </p>
+        )}
         {isPending && <EmptyState titulo="Cargando imágenes solicitadas…" />}
         {error && (
           <div className="mt-4 grid justify-items-start gap-3">
@@ -97,7 +106,16 @@ export function ImagenesJuegosPage({
         {!!data?.imagenes.length && (
           <ul className="mt-4 grid grid-cols-1 gap-3">
             {data.imagenes.map(
-              ({ id, descripcion, juegoId, juegoTitulo, completada, imagenUrl, soloTexto }) => (
+              ({
+                id,
+                descripcion,
+                juegoId,
+                juegoTitulo,
+                completada,
+                imagenUrl,
+                soloTexto,
+                motivoSoloLectura,
+              }) => (
                 <li
                   key={`${juegoId}:${id}`}
                   className="min-w-0 rounded-ds-control border border-ds-border p-4"
@@ -125,6 +143,7 @@ export function ImagenesJuegosPage({
                     completada={completada}
                     imagenUrl={imagenUrl}
                     soloTexto={soloTexto}
+                    soloLecturaMotivo={motivoSoloLectura ?? data.motivoSoloLectura}
                     onSubidaExitosa={registrarImagenSubida}
                     onMarcadoSoloTexto={registrarSoloTexto}
                   />

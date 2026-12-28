@@ -63,6 +63,9 @@ function aImagenBancoDto(registro: {
   ancho: number;
   alto: number;
   bytes: number;
+  bytesMovil?: number | null;
+  anchoMovil?: number | null;
+  altoMovil?: number | null;
   creadoEn: Date;
 }): ImagenBancoDto {
   const etiquetas =
@@ -75,6 +78,14 @@ function aImagenBancoDto(registro: {
   return {
     id: registro.id,
     url: `/api/imagenes-banco/${registro.id}`,
+    ...(registro.bytesMovil != null
+      ? {
+          urlMovil: `/api/imagenes-banco/${registro.id}?tamano=movil`,
+          anchoMovil: registro.anchoMovil ?? 480,
+          altoMovil: registro.altoMovil ?? 360,
+          bytesMovil: registro.bytesMovil,
+        }
+      : {}),
     nombreOriginal: registro.nombreOriginal,
     descripcion: registro.descripcion,
     etiquetas,
@@ -191,6 +202,7 @@ export class JuegosService {
       where: s.rol === 'SUPERADMIN' ? { id: cursoId } : filtroCapacitacion(s, cursoId),
       select: {
         titulo: true,
+        estado: true,
         capsulas: {
           where: { tipo: 'JUEGO' },
           orderBy: [{ orden: 'asc' }, { id: 'asc' }],
@@ -201,7 +213,7 @@ export class JuegosService {
               // El enum ordena DRAFT e IN_REVIEW antes de PUBLISHED.
               orderBy: [{ estado: 'asc' }, { publicadoEn: 'desc' }, { id: 'desc' }],
               take: 1,
-              select: { contenido: true },
+              select: { contenido: true, estado: true },
             },
           },
         },
@@ -209,10 +221,23 @@ export class JuegosService {
     });
     if (!curso) throw new NotFoundException('No se encontró la capacitación.');
 
+    // OBS-151: informar motivo de solo lectura cuando el curso no admite cambios.
+    const motivoCurso =
+      curso.estado === 'IN_REVIEW'
+        ? 'Devuelve la capacitación a borrador para modificar las imágenes de los juegos.'
+        : s.rol === 'SUPERVISOR' && curso.estado === 'PUBLISHED'
+          ? 'No puedes modificar las imágenes de una capacitación publicada. Pide al administrador que la devuelva a revisión.'
+          : undefined;
+
     const imagenes = curso.capsulas.flatMap(
       ({ id: juegoId, titulo: juegoTitulo, revisionesJuego }) => {
-        const resultado = gameContractSchema.safeParse(revisionesJuego[0]?.contenido);
+        const revision = revisionesJuego[0];
+        const resultado = gameContractSchema.safeParse(revision?.contenido);
         if (!resultado.success) return [];
+        const motivoJuego =
+          !motivoCurso && revision?.estado === 'IN_REVIEW'
+            ? 'La revisión del juego está en revisión. Devuélvela a borrador para modificar sus imágenes.'
+            : undefined;
         const { espaciosImagen = [], assets } = resultado.data;
         return espaciosImagen.map(({ id, descripcion, soloTexto }) => {
           const tieneImagen = !!assets && Object.hasOwn(assets, id);
@@ -226,11 +251,16 @@ export class JuegosService {
             completada,
             ...(tieneImagen && assets ? { imagenUrl: assets[id] } : {}),
             ...(esSoloTexto ? { soloTexto: true } : {}),
+            ...(motivoJuego ? { motivoSoloLectura: motivoJuego } : {}),
           };
         });
       },
     );
-    return { titulo: curso.titulo, imagenes };
+    return {
+      titulo: curso.titulo,
+      ...(motivoCurso ? { motivoSoloLectura: motivoCurso } : {}),
+      imagenes,
+    };
   }
 
   /**
@@ -294,6 +324,9 @@ export class JuegosService {
         ancho: true,
         alto: true,
         bytes: true,
+        bytesMovil: true,
+        anchoMovil: true,
+        altoMovil: true,
         creadoEn: true,
       } as const;
       const etiquetasIniciales = extraerEtiquetasImagen({
@@ -312,8 +345,12 @@ export class JuegosService {
             ancho: procesada.ancho,
             alto: procesada.alto,
             bytes: procesada.bytes,
+            anchoMovil: procesada.anchoMovil,
+            altoMovil: procesada.altoMovil,
+            bytesMovil: procesada.bytesMovil,
             sha256: procesada.sha256,
             contenido: procesada.contenido,
+            contenidoMovil: procesada.contenidoMovil,
           },
         ],
         skipDuplicates: true,
@@ -328,7 +365,8 @@ export class JuegosService {
           nombreOriginal: procesada.nombreOriginal,
           etiquetasPrevias: guardada.etiquetas,
         });
-        if (etiquetasEnriquecidas.length > guardada.etiquetas.length) {
+        const actualizarEtiquetas = etiquetasEnriquecidas.length > guardada.etiquetas.length;
+        if (actualizarEtiquetas) {
           guardada = await tx.imagenBanco.update({
             where: { id: guardada.id },
             data: { etiquetas: etiquetasEnriquecidas },
@@ -516,6 +554,9 @@ export class JuegosService {
           ancho: true,
           alto: true,
           bytes: true,
+          bytesMovil: true,
+          anchoMovil: true,
+          altoMovil: true,
           creadoEn: true,
         },
       });
@@ -577,6 +618,9 @@ export class JuegosService {
         ancho: true,
         alto: true,
         bytes: true,
+        bytesMovil: true,
+        anchoMovil: true,
+        altoMovil: true,
         creadoEn: true,
       },
     });
@@ -598,14 +642,20 @@ export class JuegosService {
     return seleccion.map(aImagenBancoDto);
   }
 
-  async obtenerImagenBanco(s: UsuarioSesion, imagenId: string): Promise<Buffer> {
+  async obtenerImagenBanco(
+    s: UsuarioSesion,
+    imagenId: string,
+    tamano: 'movil' | 'pc' = 'pc',
+  ): Promise<Buffer> {
     if (!s.empresaId) throw new ForbiddenException();
     const registro = await this.prisma.imagenBanco.findFirst({
       where: { id: imagenId, empresaId: s.empresaId },
-      select: { contenido: true },
+      select: { contenido: true, contenidoMovil: true },
     });
     if (!registro) throw new NotFoundException('No se encontró la imagen solicitada.');
-    return Buffer.from(registro.contenido);
+    const contenido =
+      tamano === 'movil' ? (registro.contenidoMovil ?? registro.contenido) : registro.contenido;
+    return Buffer.from(contenido);
   }
 
   private async capsulaAutor(s: UsuarioSesion, cursoId: string, capsulaId: string) {

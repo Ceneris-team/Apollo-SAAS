@@ -3,6 +3,9 @@ import sharp from 'sharp';
 import {
   IMAGEN_JUEGO_ALTO,
   IMAGEN_JUEGO_ANCHO,
+  IMAGEN_JUEGO_ALTO_MOVIL,
+  IMAGEN_JUEGO_ANCHO_MOVIL,
+  MAX_IMAGEN_JUEGO_VARIANTE_BYTES,
   MAX_IMAGEN_JUEGO_BYTES,
   MSJ_IMAGEN_FORMATO,
   MSJ_IMAGEN_INVALIDA,
@@ -43,12 +46,21 @@ describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
       expect(resultado.ancho).toBe(IMAGEN_JUEGO_ANCHO);
       expect(resultado.alto).toBe(IMAGEN_JUEGO_ALTO);
       expect(resultado.bytes).toBe(resultado.contenido.length);
+      expect(resultado.bytes).toBeLessThan(MAX_IMAGEN_JUEGO_VARIANTE_BYTES);
+      expect(resultado.anchoMovil).toBe(IMAGEN_JUEGO_ANCHO_MOVIL);
+      expect(resultado.altoMovil).toBe(IMAGEN_JUEGO_ALTO_MOVIL);
+      expect(resultado.bytesMovil).toBe(resultado.contenidoMovil.length);
+      expect(resultado.bytesMovil).toBeLessThan(MAX_IMAGEN_JUEGO_VARIANTE_BYTES);
       expect(resultado.sha256).toMatch(/^[a-f0-9]{64}$/);
 
       const meta = await sharp(Buffer.from(resultado.contenido)).metadata();
       expect(meta.format).toBe('webp');
       expect(meta.width).toBe(IMAGEN_JUEGO_ANCHO);
       expect(meta.height).toBe(IMAGEN_JUEGO_ALTO);
+      const metaMovil = await sharp(Buffer.from(resultado.contenidoMovil)).metadata();
+      expect(metaMovil.format).toBe('webp');
+      expect(metaMovil.width).toBe(IMAGEN_JUEGO_ANCHO_MOVIL);
+      expect(metaMovil.height).toBe(IMAGEN_JUEGO_ALTO_MOVIL);
     },
   );
 
@@ -157,6 +169,39 @@ describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
     expect(resultado.formato).toBe('webp');
     expect(resultado.ancho).toBe(IMAGEN_JUEGO_ANCHO);
     expect(resultado.alto).toBe(IMAGEN_JUEGO_ALTO);
+    expect(resultado.bytes).toBeLessThan(MAX_IMAGEN_JUEGO_VARIANTE_BYTES);
+    expect(resultado.bytesMovil).toBeLessThan(MAX_IMAGEN_JUEGO_VARIANTE_BYTES);
+  });
+
+  it('OBS-158: procesa en cola secuencial varias imágenes grandes en paralelo sin fallar ni corromper resultados', async () => {
+    const fotos = await Promise.all(
+      [
+        { r: 220, g: 30, b: 30 },
+        { r: 30, g: 220, b: 30 },
+        { r: 30, g: 30, b: 220 },
+      ].map((background) =>
+        sharp({ create: { width: 4000, height: 3000, channels: 3, background } })
+          .jpeg({ progressive: true, quality: 60 })
+          .toBuffer(),
+      ),
+    );
+
+    const resultados = await Promise.all(
+      fotos.map((buffer, i) =>
+        procesarImagenJuego(
+          { buffer, originalname: `progresiva-${i}.jpg` },
+          { x: 0.1, y: 0.1, ancho: 0.8, alto: 0.8 },
+        ),
+      ),
+    );
+
+    expect(resultados).toHaveLength(3);
+    for (const r of resultados) {
+      expect(r.formato).toBe('webp');
+      expect(r.ancho).toBe(IMAGEN_JUEGO_ANCHO);
+      expect(r.alto).toBe(IMAGEN_JUEGO_ALTO);
+    }
+    expect(new Set(resultados.map((r) => r.sha256)).size).toBe(3);
   });
 
   it('traduce al español los errores 413 y 400 de Multer y conserva los BadRequest propios', () => {

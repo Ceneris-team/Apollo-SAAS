@@ -36,6 +36,7 @@ export interface CargaImagenEspacioProps {
   completada: boolean
   imagenUrl?: string
   soloTexto?: boolean
+  soloLecturaMotivo?: string
   onSubidaExitosa: (respuesta: RespuestaSubidaImagenJuegoDto) => void
   onMarcadoSoloTexto?: (respuesta: RespuestaSoloTextoImagenJuegoDto) => void
 }
@@ -59,6 +60,7 @@ export function CargaImagenEspacio({
   completada,
   imagenUrl,
   soloTexto = false,
+  soloLecturaMotivo,
   onSubidaExitosa,
   onMarcadoSoloTexto,
 }: CargaImagenEspacioProps) {
@@ -74,6 +76,8 @@ export function CargaImagenEspacio({
   const [bancoAbierto, setBancoAbierto] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const ocupado = subiendo || marcandoSoloTexto
+  const soloLectura = Boolean(soloLecturaMotivo)
+  const deshabilitado = ocupado || soloLectura
 
   useEffect(() => {
     if (!archivo) {
@@ -101,7 +105,7 @@ export function CargaImagenEspacio({
   }, [dimensiones, ajuste])
 
   function procesarSeleccion(candidato: File | null | undefined) {
-    if (!candidato) return
+    if (!candidato || soloLectura) return
     const problema = validarArchivoImagenJuego(candidato)
     if (problema) {
       setError(problema)
@@ -120,7 +124,7 @@ export function CargaImagenEspacio({
 
   function alArrastrarSobre(evento: DragEvent<HTMLDivElement>) {
     evento.preventDefault()
-    if (!subiendo) setArrastrando(true)
+    if (!deshabilitado) setArrastrando(true)
   }
 
   function alSalirArrastre(evento: DragEvent<HTMLDivElement>) {
@@ -131,7 +135,7 @@ export function CargaImagenEspacio({
   function alSoltar(evento: DragEvent<HTMLDivElement>) {
     evento.preventDefault()
     setArrastrando(false)
-    if (subiendo) return
+    if (deshabilitado) return
     procesarSeleccion(evento.dataTransfer.files?.[0])
   }
 
@@ -229,7 +233,7 @@ export function CargaImagenEspacio({
             type="file"
             accept={ACCEPT_IMAGEN_JUEGO}
             onChange={alCambiarArchivo}
-            disabled={ocupado}
+            disabled={deshabilitado}
             aria-label={`Seleccionar imagen para ${descripcion}`}
             className="sr-only"
           />
@@ -271,7 +275,9 @@ export function CargaImagenEspacio({
             </div>
           ) : (
             <div className="space-y-2">
-              {soloTexto ? (
+              {soloLecturaMotivo ? (
+                <p className="text-xs text-ds-text-secondary">{soloLecturaMotivo}</p>
+              ) : soloTexto ? (
                 <p className="text-xs text-ds-text-secondary">
                   Este espacio se mostrará con diseño de tarjeta solo texto. Puedes revertirlo en
                   cualquier momento subiendo una imagen.
@@ -289,7 +295,7 @@ export function CargaImagenEspacio({
                 <Button
                   type="button"
                   variante={completada ? 'outline' : 'primary'}
-                  disabled={ocupado}
+                  disabled={deshabilitado}
                   onClick={() => inputRef.current?.click()}
                 >
                   <Upload aria-hidden className="size-4" />
@@ -298,7 +304,7 @@ export function CargaImagenEspacio({
                 <Button
                   type="button"
                   variante="outline"
-                  disabled={ocupado}
+                  disabled={deshabilitado}
                   onClick={() => setBancoAbierto((abierto) => !abierto)}
                 >
                   <Images aria-hidden className="size-4" />
@@ -308,7 +314,7 @@ export function CargaImagenEspacio({
                   <Button
                     type="button"
                     variante="outline"
-                    disabled={ocupado}
+                    disabled={deshabilitado}
                     onClick={() => void marcarSoloTexto()}
                   >
                     <FileText aria-hidden className="size-4" />

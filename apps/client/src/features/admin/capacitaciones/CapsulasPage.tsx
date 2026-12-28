@@ -608,7 +608,7 @@ function TarjetaCapsula({
   return (
     <div
       className={cn(
-        'flex items-center gap-3 rounded-ds-card border bg-ds-surface px-3 py-3 transition-shadow',
+        'flex flex-wrap items-center gap-3 rounded-ds-card border bg-ds-surface px-3 py-3 transition-shadow',
         flotando
           ? 'cursor-grabbing border-ds-accent shadow-ds-modal ring-2 ring-ds-accent/20'
           : 'border-ds-border hover:border-ds-input-border',
@@ -631,7 +631,7 @@ function TarjetaCapsula({
       >
         <Icono />
       </span>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-[8rem] flex-[1_1_8rem]">
         <p className="truncate text-sm font-medium text-ds-text">{capsula.titulo}</p>
         <p className="mt-0.5 truncate text-xs text-ds-text-secondary">
           <span className="font-medium">{tipo.nombre}</span> · {resumen(capsula)}

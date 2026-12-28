@@ -1,4 +1,5 @@
 import type { GameContract } from '@apollo/schemas'
+import { srcSetImagenBanco } from '../../../../shared/lib/imagenBanco'
 import { TarjetaSoloTexto } from '../../../admin/capacitaciones/TarjetaSoloTexto'
 
 function tarjetasVisualesJuego(activity: GameContract) {
@@ -62,6 +63,8 @@ export function TarjetasVisualesJuego({ activity }: { activity: GameContract }) 
             {tarjeta.imagenUrl ? (
               <img
                 src={tarjeta.imagenUrl}
+                srcSet={srcSetImagenBanco(tarjeta.imagenUrl)}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                 alt={tarjeta.descripcion}
                 className="size-full object-cover"
               />

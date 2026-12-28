@@ -749,6 +749,7 @@ export class PaqueteIaService implements OnModuleInit {
               : '';
             fuentePregunta = {
               tipo: 'VIDEO',
+              materialId: propuesta.materialId,
               inicioSeg: srcInicio,
               finSeg: srcFin,
               ...(textoFuente ? { texto: textoFuente } : {}),

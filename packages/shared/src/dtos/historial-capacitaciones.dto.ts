@@ -1,13 +1,28 @@
 import type { EstadoReporteFormacion } from './reporte-formacion.dto.js'
 
+/** Resultado registrado al aprobar; los datos no dependen del curso vigente. */
+export interface AprobacionHistoricaDto {
+  titulo: string
+  nota: number | null
+  notaMinima: number | null
+  version: string | null
+  aprobadoEn: string
+  completadoEn: string
+  iniciadoEn: string | null
+  asignadaEn: string | null
+  intentosUsados: number | null
+  intentosMaximos: number | null
+}
+
 export interface HistorialCapacitacionDto {
   id: string
   titulo: string
   estado: EstadoReporteFormacion
   avance: number
   nota: number | null
-  intentosUsados: number
-  intentosMaximos: number
+  intentosUsados: number | null
+  intentosMaximos: number | null
+  aprobaciones?: AprobacionHistoricaDto[]
   evaluaciones: { id: string; fecha: string; nota: number | null }[]
   asignadaEn: string | null
   iniciadoEn: string | null

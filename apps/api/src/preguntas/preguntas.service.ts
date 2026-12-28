@@ -74,15 +74,6 @@ interface FuenteGuardadaDiapositiva {
 
 type FuenteGuardada = FuenteGuardadaVideo | FuenteGuardadaDiapositiva;
 
-interface CapsulaResumen {
-  id: string;
-  tipo: string;
-  titulo: string;
-  orden: number;
-  materialId: string | null;
-  contenido: Prisma.JsonValue;
-}
-
 interface SegmentoTranscripcion {
   inicioSeg: number;
   finSeg: number;
@@ -134,10 +125,7 @@ function leerSegmentos(raw: Prisma.JsonValue | null | undefined): SegmentoTransc
   return out;
 }
 
-function resolverFuenteResumen(
-  p: Pregunta,
-  capsula?: CapsulaResumen | null,
-): FuentePreguntaResumenDto {
+function resolverFuenteResumen(p: Pregunta): FuentePreguntaResumenDto {
   if (p.origen !== 'IA') {
     return {
       tipo: 'MANUAL',
@@ -146,7 +134,7 @@ function resolverFuenteResumen(
     };
   }
   const guardada = leerFuenteGuardada(p.fuente);
-  if (guardada?.tipo === 'VIDEO') {
+  if (guardada?.tipo === 'VIDEO' && guardada.materialId) {
     const momento = guardada.inicioSeg;
     return {
       tipo: 'VIDEO',
@@ -183,33 +171,6 @@ function resolverFuenteResumen(
       aproximada: true,
     };
   }
-  if (capsula?.tipo === 'VIDEO') {
-    const f = capsula.contenido as unknown as Fragmento;
-    const momento = p.segundo ?? f?.inicioSeg ?? 0;
-    return {
-      tipo: 'VIDEO',
-      etiqueta: `Minuto ${formatoTiempo(momento)}`,
-      capsulaId: p.capsulaId,
-      segundo: p.segundo,
-      inicioSeg: f?.inicioSeg ?? null,
-      finSeg: f?.finSeg ?? null,
-      aproximada: true,
-    };
-  }
-  if (capsula?.tipo === 'DIAPOSITIVAS' && capsula.materialId) {
-    const c = (capsula.contenido ?? {}) as { desde?: number; hasta?: number | null };
-    const desde = c.desde ?? 1;
-    const hasta = c.hasta ?? null;
-    return {
-      tipo: 'DIAPOSITIVA',
-      etiqueta: hasta ? `Diapositivas ${desde}–${hasta}` : `Desde diapositiva ${desde}`,
-      capsulaId: p.capsulaId,
-      materialId: capsula.materialId,
-      desde,
-      hasta,
-      aproximada: true,
-    };
-  }
   return {
     tipo: 'IA_SIN_FUENTE',
     etiqueta: 'Sin fuente registrada',
@@ -234,7 +195,7 @@ function opcionesValidadas(dto: GuardarPreguntaDto) {
   return opciones;
 }
 
-function publica(p: Pregunta, capsula?: CapsulaResumen | null) {
+function publica(p: Pregunta) {
   return {
     id: p.id,
     tipo: p.tipo,
@@ -246,7 +207,7 @@ function publica(p: Pregunta, capsula?: CapsulaResumen | null) {
     segundo: p.segundo,
     orden: p.orden,
     actualizadoEn: p.actualizadoEn,
-    fuente: resolverFuenteResumen(p, capsula),
+    fuente: resolverFuenteResumen(p),
     regeneraciones: p.regeneraciones ?? 0,
     editadaPorHumano: p.editadaPorHumano ?? false,
     revisada: p.revisada ?? false,
@@ -394,7 +355,6 @@ export class PreguntasService {
         include: { material: { select: { id: true, nombre: true } } },
       }),
     ]);
-    const mapaCapsulas = new Map<string, CapsulaResumen>(capsulas.map((c) => [c.id, c]));
     const ia = this.estadoIa();
     return {
       capacitacion: {
@@ -411,9 +371,7 @@ export class PreguntasService {
         minOpciones: MIN_OPCIONES,
         maxOpciones: MAX_OPCIONES,
       },
-      preguntas: preguntas.map((p) =>
-        publica(p, p.capsulaId ? mapaCapsulas.get(p.capsulaId) : null),
-      ),
+      preguntas: preguntas.map((p) => publica(p)),
       capsulasPantalla: capsulas
         .filter((c) => c.tipo === 'DIAPOSITIVAS' && !c.materialId && esPantalla(c.contenido))
         .map(({ id, titulo, orden }) => ({ id, titulo, orden })),
@@ -648,7 +606,7 @@ export class PreguntasService {
     });
     if (!p) throw new NotFoundException('Pregunta no encontrada.');
     const guardada = leerFuenteGuardada(p.fuente);
-    const resumen = resolverFuenteResumen(p, p.capsula);
+    const resumen = resolverFuenteResumen(p);
     const capsulaInfo = p.capsula ? { id: p.capsula.id, titulo: p.capsula.titulo } : null;
 
     if (resumen.tipo === 'VIDEO') {
@@ -678,35 +636,38 @@ export class PreguntasService {
       let capsulaFuente = coincideCapsulaActual ? p.capsula : null;
       if (!capsulaFuente) {
         const selectMat = { id: true, renderEstado: true, render: true, transcripcion: true };
-        const capsulasVideo = await this.db.capsula.findMany({
-          where: { capacitacionId: cursoId, tipo: 'VIDEO' },
-          include: { material: { select: selectMat } },
-        });
+        const materialId = resumen.materialId;
+        const capsulasVideo = materialId
+          ? await this.db.capsula.findMany({
+              where: { capacitacionId: cursoId, tipo: 'VIDEO', materialId },
+              include: { material: { select: selectMat } },
+            })
+          : [];
         capsulaFuente =
           (guardada?.tipo === 'VIDEO' && guardada.capsulaId
             ? capsulasVideo.find((c) => c.id === guardada.capsulaId)
             : null) ??
           capsulasVideo.find((c) => {
-            if (
-              guardada?.tipo === 'VIDEO' &&
-              guardada.materialId &&
-              c.materialId !== guardada.materialId
-            ) {
-              return false;
-            }
             const f = leerFrag(c);
             return !!f && finSeg > f.inicioSeg && inicioSeg < f.finSeg;
           }) ??
-          (guardada?.tipo === 'VIDEO' && guardada.materialId
-            ? capsulasVideo.find((c) => c.materialId === guardada.materialId)
-            : null) ??
-          p.capsula;
+          capsulasVideo[0] ??
+          null;
       }
 
       const frag = leerFrag(capsulaFuente);
       const capInicio = frag ? Math.min(frag.inicioSeg, inicioSeg) : inicioSeg;
       const capFin = frag ? Math.max(frag.finSeg, finSeg) : finSeg;
-      const todos = leerSegmentos(capsulaFuente?.material?.transcripcion);
+      const materialId = resumen.materialId;
+      const materialFuente =
+        capsulaFuente?.material ??
+        (materialId
+          ? await this.db.materialCapacitacion.findFirst({
+              where: { id: materialId, capacitacionId: cursoId },
+              select: { id: true, renderEstado: true, render: true, transcripcion: true },
+            })
+          : null);
+      const todos = leerSegmentos(materialFuente?.transcripcion);
       const segmentos = todos
         .filter((seg) => seg.finSeg > capInicio && seg.inicioSeg < capFin)
         .map((seg) => ({
@@ -719,11 +680,9 @@ export class PreguntasService {
         tipo: 'VIDEO',
         etiqueta: resumen.etiqueta,
         aproximada: resumen.aproximada,
-        capsula: capsulaFuente
-          ? { id: capsulaFuente.id, titulo: capsulaFuente.titulo }
-          : capsulaInfo,
+        capsula: capsulaFuente ? { id: capsulaFuente.id, titulo: capsulaFuente.titulo } : null,
         video: {
-          materialId: capsulaFuente?.materialId ?? resumen.materialId ?? '',
+          materialId: materialId ?? '',
           inicioSeg,
           finSeg,
           segundo: p.segundo,
@@ -874,7 +833,7 @@ export class PreguntasService {
     if (p.origen !== 'IA') {
       throw new BadRequestException('Solo se pueden regenerar preguntas generadas por la IA.');
     }
-    const resumen = resolverFuenteResumen(p, p.capsula);
+    const resumen = resolverFuenteResumen(p);
     if (resumen.tipo === 'MANUAL' || resumen.tipo === 'IA_SIN_FUENTE') {
       throw new BadRequestException('Esta pregunta no tiene una fuente asociada para regenerar.');
     }

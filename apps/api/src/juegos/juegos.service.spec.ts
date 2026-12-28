@@ -734,6 +734,9 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
     ancho: 960,
     alto: 720,
     bytes: 1234,
+    anchoMovil: 480,
+    altoMovil: 360,
+    bytesMovil: 456,
     creadoEn,
   });
 
@@ -759,6 +762,7 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
     imagen: {
       id: imagenId,
       url: `/api/imagenes-banco/${imagenId}`,
+      urlMovil: `/api/imagenes-banco/${imagenId}?tamano=movil`,
       nombreOriginal: 'tablero.png',
       descripcion: 'Tablero eléctrico bloqueado',
       etiquetas: ['tablero', 'electrico', 'bloqueado'],
@@ -766,6 +770,9 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
       ancho: 960,
       alto: 720,
       bytes: 1234,
+      anchoMovil: 480,
+      altoMovil: 360,
+      bytesMovil: 456,
       creadoEn: creadoEn.toISOString(),
     },
   });
@@ -779,6 +786,11 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
           formato: 'webp',
           ancho: 960,
           alto: 720,
+          anchoMovil: 480,
+          altoMovil: 360,
+          bytesMovil: expect.any(Number),
+          contenidoMovil: expect.any(Uint8Array),
+          contenido: expect.any(Uint8Array),
         }),
       ],
     }),
@@ -822,6 +834,17 @@ test('HU-31: rechaza subir imagen si el espacio no existe o la revisión está e
   ).rejects.toMatchObject({ status: 404 });
 
   expect(db.imagenBanco.createMany).not.toHaveBeenCalled();
+});
+
+test('HT-21: sirve la variante móvil del banco y conserva compatibilidad con imágenes antiguas', async () => {
+  const { servicio: juegos, db } = servicio();
+  const pc = Buffer.from('imagen-pc');
+  const movil = Buffer.from('imagen-movil');
+  db.imagenBanco.findFirst.mockResolvedValueOnce({ contenido: pc, contenidoMovil: movil });
+  await expect(juegos.obtenerImagenBanco(sesion, clave, 'movil')).resolves.toEqual(movil);
+
+  db.imagenBanco.findFirst.mockResolvedValueOnce({ contenido: pc, contenidoMovil: null });
+  await expect(juegos.obtenerImagenBanco(sesion, clave, 'movil')).resolves.toEqual(pc);
 });
 
 test('HU-34: marca un espacio como solo texto, lo quita de pendientes y permite revertirlo subiendo imagen', async () => {
@@ -1148,4 +1171,45 @@ test('HU-32: asigna una imagen existente del banco al espacio, revierte solo tex
   await expect(
     juegos.asignarImagenBancoEspacio(admin, 'curso', 'capsula', 'foto-tablero', 'no-uuid'),
   ).rejects.toMatchObject({ status: 400 });
+});
+
+test('OBS-151: imagenesDelCurso informa motivoSoloLectura si el curso está publicado para supervisor o en revisión', async () => {
+  const { servicio: juegos, db } = servicio();
+  const supervisor: UsuarioSesion = { ...sesion, id: 'sup-1', rol: 'SUPERVISOR' };
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const contenidoEspacio = {
+    ...contenido,
+    espaciosImagen: [{ id: 'foto-1', descripcion: 'Tablero eléctrico' }],
+  };
+
+  // Curso PUBLISHED para supervisor -> motivoSoloLectura a nivel de curso.
+  db.capacitacion.findFirst.mockResolvedValueOnce({
+    titulo: 'Seguridad',
+    estado: 'PUBLISHED',
+    capsulas: [
+      {
+        id: 'capsula',
+        titulo: 'Ordenar',
+        revisionesJuego: [{ contenido: contenidoEspacio, estado: 'PUBLISHED' }],
+      },
+    ],
+  });
+  const paraSup = await juegos.imagenesDelCurso(supervisor, 'curso');
+  expect(paraSup.motivoSoloLectura).toContain('capacitación publicada');
+
+  // Curso DRAFT con revisión del juego en IN_REVIEW para admin -> motivoSoloLectura a nivel de espacio.
+  db.capacitacion.findFirst.mockResolvedValueOnce({
+    titulo: 'Seguridad',
+    estado: 'DRAFT',
+    capsulas: [
+      {
+        id: 'capsula',
+        titulo: 'Ordenar',
+        revisionesJuego: [{ contenido: contenidoEspacio, estado: 'IN_REVIEW' }],
+      },
+    ],
+  });
+  const paraAdmin = await juegos.imagenesDelCurso(admin, 'curso');
+  expect(paraAdmin.motivoSoloLectura).toBeUndefined();
+  expect(paraAdmin.imagenes[0]?.motivoSoloLectura).toContain('en revisión');
 });
