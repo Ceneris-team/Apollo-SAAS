@@ -124,3 +124,6 @@ export interface VideoCapsulaDto {
   finSeg: number
   expiraEn: string | null
 }
+
+/** HU-25: reproducción de una fuente de video que no pertenece a una cápsula. */
+export type VideoMaterialDto = Omit<VideoCapsulaDto, 'capsula'> & { capsula: null }
