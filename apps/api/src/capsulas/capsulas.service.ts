@@ -40,6 +40,14 @@ function corteValido(corte: number, limites: number[]) {
   );
 }
 
+function corteCambio(anterior: number | undefined, nuevo: number) {
+  return (
+    anterior === undefined ||
+    !Number.isFinite(anterior) ||
+    Math.abs(redondear(anterior) - redondear(nuevo)) > TOLERANCIA_CORTE_SEG
+  );
+}
+
 const conMaterial = { material: { select: { id: true, nombre: true, extension: true } } } as const;
 type CapsulaConMaterial = Prisma.CapsulaGetPayload<{ include: typeof conMaterial }>;
 type Tx = Prisma.TransactionClient;
@@ -77,6 +85,7 @@ async function resguardarPreguntas(
   cursoId: string,
   fueraDe: (segundo: number | null) => boolean,
   desanclar = false,
+  capsulaTitulo?: string,
 ) {
   const ancladas = await tx.pregunta.findMany({
     where: { capsulaId },
@@ -86,13 +95,16 @@ async function resguardarPreguntas(
   const afectadas = ancladas.filter((p) => fueraDe(p.segundo));
   if (!afectadas.length) return;
   if (!desanclar) {
+    const nombreCapsula = capsulaTitulo ? ` de la cápsula «${capsulaTitulo}»` : '';
     throw new ConflictException({
       statusCode: 409,
       codigo: 'PREGUNTAS_ANCLADAS',
       message:
         afectadas.length === 1
-          ? 'Una pregunta quedaría fuera de la cápsula. Desánclala para continuar.'
-          : `${afectadas.length} preguntas quedarían fuera de la cápsula. Desánclalas para continuar.`,
+          ? `Una pregunta quedaría fuera${nombreCapsula}.`
+          : `${afectadas.length} preguntas quedarían fuera${nombreCapsula}.`,
+      capsulaId,
+      ...(capsulaTitulo ? { capsulaTitulo } : {}),
       preguntas: afectadas,
     });
   }
@@ -255,12 +267,17 @@ export class CapsulasService {
       ...base,
       ...rango(dto),
     });
-    const rangoModificado = dto.inicioSeg !== undefined || dto.finSeg !== undefined;
+    const previo = actual.contenido as Partial<Fragmento>;
+    const nuevo = contenido as Fragmento;
+    const cambioInicio =
+      dto.inicioSeg !== undefined && corteCambio(previo.inicioSeg, nuevo.inicioSeg);
+    const cambioFin = dto.finSeg !== undefined && corteCambio(previo.finSeg, nuevo.finSeg);
+    const rangoModificado = cambioInicio || cambioFin;
     if (
       actual.generadaPorIa &&
       actual.tipo === 'VIDEO' &&
       rangoModificado &&
-      !duracionCapsulaIaValida((contenido as Fragmento).inicioSeg, (contenido as Fragmento).finSeg)
+      !duracionCapsulaIaValida(nuevo.inicioSeg, nuevo.finSeg)
     ) {
       throw new BadRequestException('Una cápsula generada debe durar entre 3:00 y 5:00 minutos.');
     }
@@ -285,11 +302,13 @@ export class CapsulasService {
           ...(Number.isFinite(duracion) ? [duracion] : []),
         ].filter(Number.isFinite);
       }
-      const nuevo = contenido as Fragmento;
+      const cortesModificados = [
+        ...(cambioInicio ? [nuevo.inicioSeg] : []),
+        ...(cambioFin ? [nuevo.finSeg] : []),
+      ];
       if (
         limitesTranscripcion &&
-        (!corteValido(nuevo.inicioSeg, limitesTranscripcion) ||
-          !corteValido(nuevo.finSeg, limitesTranscripcion))
+        cortesModificados.some((corte) => !corteValido(corte, limitesTranscripcion!))
       )
         throw new BadRequestException(
           'Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.',
@@ -305,11 +324,10 @@ export class CapsulasService {
             generadaPorIa: true,
           },
           orderBy: { orden: 'asc' },
-          select: { id: true, contenido: true },
+          select: { id: true, titulo: true, contenido: true },
         });
         const indice = vecinas.findIndex((capsula) => capsula.id === id);
-        const nuevo = contenido as Fragmento;
-        if (dto.inicioSeg !== undefined && indice > 0) {
+        if (cambioInicio && indice > 0) {
           const anterior = vecinas[indice - 1].contenido as Partial<Fragmento>;
           const finAnterior = redondear(nuevo.inicioSeg);
           const inicioAnterior = redondear(Number(anterior.inicioSeg));
@@ -317,12 +335,22 @@ export class CapsulasService {
             throw new ConflictException(
               'El ajuste dejaría a la cápsula anterior fuera del límite de 3 a 5 minutos.',
             );
+          await resguardarPreguntas(
+            tx,
+            vecinas[indice - 1].id,
+            cursoId,
+            (seg) =>
+              seg !== null &&
+              !dentroDelFragmento(seg, { inicioSeg: inicioAnterior, finSeg: finAnterior }),
+            false,
+            vecinas[indice - 1].titulo,
+          );
           await tx.capsula.update({
             where: { id: vecinas[indice - 1].id },
             data: { contenido: { inicioSeg: inicioAnterior, finSeg: finAnterior } },
           });
         }
-        if (dto.finSeg !== undefined && indice >= 0 && indice < vecinas.length - 1) {
+        if (cambioFin && indice >= 0 && indice < vecinas.length - 1) {
           const vecinaSiguiente = vecinas[indice + 1];
           if (vecinaSiguiente?.contenido) {
             const siguiente = vecinaSiguiente.contenido as Partial<Fragmento>;
@@ -333,6 +361,19 @@ export class CapsulasService {
                 throw new ConflictException(
                   'El ajuste dejaría a la cápsula siguiente fuera del límite de 3 a 5 minutos.',
                 );
+              await resguardarPreguntas(
+                tx,
+                vecinaSiguiente.id,
+                cursoId,
+                (seg) =>
+                  seg !== null &&
+                  !dentroDelFragmento(seg, {
+                    inicioSeg: inicioSiguiente,
+                    finSeg: finSiguiente,
+                  }),
+                false,
+                vecinaSiguiente.titulo,
+              );
               await tx.capsula.update({
                 where: { id: vecinaSiguiente.id },
                 data: { contenido: { inicioSeg: inicioSiguiente, finSeg: finSiguiente } },
@@ -361,6 +402,7 @@ export class CapsulasService {
           cursoId,
           (seg) => seg !== null && (!mismoMaterial || !dentroDelFragmento(seg, nuevo)),
           dto.desanclarPreguntas,
+          actual.titulo,
         );
         // HU-45: lo visto era de otro archivo u otro tramo; el avance validado ya no
         // corresponde al video nuevo y hay que volver a verlo.
@@ -390,7 +432,7 @@ export class CapsulasService {
         throw new ConflictException(
           'Una cápsula generada conserva su pregunta de control y no puede eliminarse desde este editor.',
         );
-      await resguardarPreguntas(tx, id, cursoId, () => true, desanclarPreguntas);
+      await resguardarPreguntas(tx, id, cursoId, () => true, desanclarPreguntas, capsula.titulo);
       await tx.capsula.delete({ where: { id } });
       // Compacta el recorrido para que el orden siga siendo 1..n.
       await tx.capsula.updateMany({

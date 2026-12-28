@@ -18,6 +18,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { palabrasNombre } from '../usuarios/dto/buscar-usuarios.dto';
 import { ESTADOS_EDITABLES, filtroCapacitacion } from './acceso';
 import { actividadesCalificables, errorPesos, leerPesos } from './pesos-nota';
+import { dentroDelFragmento } from '../preguntas/politica';
 
 const persona = { id: true, nombres: true, apellidos: true, usuario: true } as const;
 
@@ -45,7 +46,7 @@ const datosRevision = {
   creadoPor: { select: { ...persona, rol: true } },
   _count: { select: { asignaciones: true, asignacionesDirectas: true } },
   pesosNota: true,
-  preguntas: { select: { capsulaId: true } },
+  preguntas: { select: { capsulaId: true, segundo: true } },
   capsulas: {
     orderBy: { orden: 'asc' },
     select: {
@@ -125,6 +126,22 @@ export function detallesPendientesCurso(curso: CursoRevision): PendienteRevision
       agregar('agrega un resumen obligatorio.');
     if (capsula.generadaPorIa && capsula.tipo === 'VIDEO' && capsula._count.preguntas < 1)
       agregar('agrega una pregunta de control.', 'pregunta-control');
+    if (capsula.tipo === 'VIDEO') {
+      const fragmento = capsula.contenido as { inicioSeg?: number; finSeg?: number } | null;
+      const preguntasFuera = curso.preguntas.some(
+        (pregunta) =>
+          pregunta.capsulaId === capsula.id &&
+          pregunta.segundo !== null &&
+          (fragmento?.inicioSeg === undefined ||
+            fragmento.finSeg === undefined ||
+            !dentroDelFragmento(pregunta.segundo, {
+              inicioSeg: fragmento.inicioSeg,
+              finSeg: fragmento.finSeg,
+            })),
+      );
+      if (preguntasFuera)
+        agregar('tiene una pregunta anclada fuera del fragmento del video.', 'pregunta-control');
+    }
     if (capsula.tipo === 'JUEGO') {
       const revision = capsula.revisionesJuego[0];
       if (!revision) {

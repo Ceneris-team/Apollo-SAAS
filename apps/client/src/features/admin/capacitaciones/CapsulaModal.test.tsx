@@ -1,10 +1,19 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { CapsulasDto, MaterialParaCapsulaDto } from '@apollo/shared/src/dtos/capsula.dto'
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
+import { capsulasApi, ErrorApi } from './capsulas'
 import { CapsulaModal } from './CapsulaModal'
 
-afterEach(cleanup)
+vi.mock('./capsulas', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./capsulas')>()),
+  capsulasApi: vi.fn(),
+}))
+
+afterEach(() => {
+  cleanup()
+  vi.clearAllMocks()
+})
 
 function material(extension: string, paginas: number | null): MaterialParaCapsulaDto {
   return {
@@ -108,4 +117,53 @@ test('DEF-194: una cápsula generada no ofrece desanclar su pregunta', () => {
   )
   expect(screen.queryByText(/Desanclar y guardar/i)).toBeNull()
   expect(screen.getByRole('button', { name: 'Guardar cambios' })).toBeTruthy()
+})
+
+test('DEF-221: explica qué pregunta de la cápsula vecina impide mover el corte', async () => {
+  const m: MaterialParaCapsulaDto = {
+    id: 'm-video',
+    nombre: 'Video.mp4',
+    extension: 'mp4',
+    metadatos: { duracionSegundos: 600 },
+    transcripcionDisponible: true,
+  }
+  const capsula: import('@apollo/shared/src/dtos/capsula.dto').CapsulaDto = {
+    id: 'capsula-generada',
+    tipo: 'VIDEO',
+    generadaPorIa: true,
+    titulo: 'Segunda cápsula',
+    descripcion: 'Resumen',
+    orden: 2,
+    contenido: { inicioSeg: 240, finSeg: 540 },
+    material: { id: 'm-video', nombre: 'Video.mp4', extension: 'mp4' },
+    actualizadoEn: '2026-12-23T12:00:00.000Z',
+  }
+  vi.mocked(capsulasApi).mockRejectedValueOnce(
+    new ErrorApi(
+      'Una pregunta quedaría fuera de la cápsula «Primera cápsula».',
+      409,
+      'PREGUNTAS_ANCLADAS',
+      {
+        capsulaId: 'capsula-vecina',
+        capsulaTitulo: 'Primera cápsula',
+        preguntas: [{ id: 'pregunta', enunciado: '¿Qué EPP corresponde?', segundo: 260 }],
+      },
+    ),
+  )
+  render(
+    <CapsulaModal
+      cursoId="c1"
+      datos={{ ...datos([m]), capsulas: [capsula] }}
+      capsula={capsula}
+      onCerrar={() => {}}
+      onGuardado={() => {}}
+      onConflicto={() => {}}
+    />,
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar cambios' }))
+  expect(
+    await screen.findByText(
+      'No se guardó porque la pregunta «¿Qué EPP corresponde?» de la cápsula «Primera cápsula» quedaría fuera de su fragmento. Ajusta el corte para conservarla.',
+    ),
+  ).toBeTruthy()
 })
