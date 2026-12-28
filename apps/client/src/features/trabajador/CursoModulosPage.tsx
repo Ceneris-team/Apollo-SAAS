@@ -13,6 +13,7 @@ import {
 import type {
   CapsulasDeMiCapacitacionDto,
   MiCapacitacionDto,
+  MisCapacitacionesDto,
 } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayout'
 import { Button } from '../../shared/components/ui/Button'
@@ -21,6 +22,7 @@ import { CargaContenido, CargaPagina } from '../../shared/components/ui/Carga'
 import { cn } from '../../shared/lib/cn'
 import { apiFetch } from '../../shared/lib/sesion'
 import { cargarMisCapacitaciones, nota, rutaCursoTrabajador } from './misCapacitaciones'
+import { datosCurso } from './cursoDirecto'
 import { PlazoCurso } from './PlazoCurso'
 import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 import { EnlaceIdentidadCertificado } from './EnlaceIdentidadCertificado'
@@ -63,6 +65,27 @@ function modulosCompletados(
   return pendiente < 0 ? total : pendiente
 }
 
+/** Curso y paso con los que se abre la pantalla. */
+function puntoDePartida(
+  cursoId: string,
+  recorrido: CapsulasDeMiCapacitacionDto,
+  mias: MisCapacitacionesDto,
+) {
+  const curso = mias.capacitaciones.find((c) => c.id === cursoId) ?? null
+  const hechos = modulosCompletados(recorrido, curso)
+  // HU-47 CA2: abre el módulo donde quedó, aunque haya sido en otro dispositivo.
+  const guardado = recorrido.capsulas.findIndex(
+    ({ id }) => id === recorrido.puntoGuardado?.seccionId,
+  )
+  const paso: Paso =
+    guardado !== -1 && (curso?.soloConsulta || guardado <= hechos)
+      ? { tipo: 'modulo', indice: guardado }
+      : recorrido.capsulas.length && hechos < recorrido.capsulas.length
+        ? { tipo: 'modulo', indice: hechos }
+        : { tipo: 'final' }
+  return { cursoId, recorrido, curso, paso }
+}
+
 const permiteAvanzar = (curso: MiCapacitacionDto | null) =>
   !!curso && !curso.soloConsulta && (curso.estado === 'PENDIENTE' || curso.estado === 'EN_CURSO')
 
@@ -78,10 +101,19 @@ export function CursoModulosPage({
   cursoId: string
   capsulaInicial?: string
 }) {
-  const [curso, setCurso] = useState<MiCapacitacionDto | null>(null)
-  const [recorrido, setRecorrido] = useState<CapsulasDeMiCapacitacionDto | null>(null)
+  // DEF-183: en un enlace directo los datos del curso ya llegaron antes de montar la pantalla.
+  const [inicial] = useState(() => {
+    const datos = datosCurso.actual
+    return capsulaInicial && datos?.cursoId === cursoId
+      ? puntoDePartida(cursoId, datos.recorrido, datos.mias)
+      : undefined
+  })
+  const [curso, setCurso] = useState<MiCapacitacionDto | null>(inicial?.curso ?? null)
+  const [recorrido, setRecorrido] = useState<CapsulasDeMiCapacitacionDto | null>(
+    inicial?.recorrido ?? null,
+  )
   const [error, setError] = useState('')
-  const [paso, setPaso] = useState<Paso | null>(null)
+  const [paso, setPaso] = useState<Paso | null>(inicial?.paso ?? null)
   const [indiceAbierto, setIndiceAbierto] = useState(false)
   const [reproductor, setReproductor] = useState<{ capsulaId?: string } | null>(
     capsulaInicial ? { capsulaId: capsulaInicial } : null,
@@ -136,6 +168,8 @@ export function CursoModulosPage({
   }, [fondoVisible, recorrido, curso, capsulaInicial])
 
   useEffect(() => {
+    datosCurso.actual = undefined
+    if (inicial?.cursoId === cursoId && recarga === 0) return
     let activo = true
     void (async () => {
       try {
@@ -146,20 +180,10 @@ export function CursoModulosPage({
         const cuerpo = await r.json().catch(() => null)
         if (!activo) return
         if (!r.ok) throw new Error(cuerpo?.message || 'No se pudo abrir la capacitación.')
-        const datos = cuerpo as CapsulasDeMiCapacitacionDto
-        const encontrado = mias.capacitaciones.find((c) => c.id === cursoId) ?? null
-        setRecorrido(datos)
-        setCurso(encontrado)
-        const hechos = modulosCompletados(datos, encontrado)
-        // HU-47 CA2: abre el módulo donde quedó, aunque haya sido en otro dispositivo.
-        const guardado = datos.capsulas.findIndex(({ id }) => id === datos.puntoGuardado?.seccionId)
-        setPaso(
-          guardado !== -1 && (encontrado?.soloConsulta || guardado <= hechos)
-            ? { tipo: 'modulo', indice: guardado }
-            : datos.capsulas.length && hechos < datos.capsulas.length
-              ? { tipo: 'modulo', indice: hechos }
-              : { tipo: 'final' },
-        )
+        const punto = puntoDePartida(cursoId, cuerpo as CapsulasDeMiCapacitacionDto, mias)
+        setRecorrido(punto.recorrido)
+        setCurso(punto.curso)
+        setPaso(punto.paso)
       } catch (e) {
         if (activo) setError(e instanceof Error ? e.message : 'No se pudo abrir la capacitación.')
       }
@@ -167,7 +191,7 @@ export function CursoModulosPage({
     return () => {
       activo = false
     }
-  }, [cursoId, recarga])
+  }, [cursoId, recarga, inicial])
 
   if (error)
     return (

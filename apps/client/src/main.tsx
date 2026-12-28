@@ -59,11 +59,9 @@ function montar() {
  * mucho 1,5 s) a tener su pantalla descargada. Sin `await` en el módulo: esa pantalla
  * importa este mismo paquete y las dos se quedarían esperándose.
  */
-if (
-  /^\/trabajador\/capacitaciones\/[0-9a-f-]{36}\/capsulas\/[0-9a-f-]{36}\/diapositivas$/i.test(
-    window.location.pathname,
-  ) &&
-  new URLSearchParams(window.location.search).get('consulta') !== '1'
+const cursoDirecto = window.location.pathname.match(
+  /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/[0-9a-f-]{36}\/diapositivas$/i,
 )
-  void prepararCursoDirecto().then(montar)
+if (cursoDirecto && new URLSearchParams(window.location.search).get('consulta') !== '1')
+  void prepararCursoDirecto(cursoDirecto[1]).then(montar)
 else montar()
