@@ -395,6 +395,47 @@ test('la vista previa del autor proyecta y corrige sin abrir una transacción de
   );
 });
 
+test('HU-27: la vista previa solo devuelve consecuencias después de confirmar respuestas', async () => {
+  const escenario = {
+    templateId: 'decision_scenario',
+    version: '1.1',
+    config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+    data: {
+      opciones: [
+        { id: 'detener', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
+        { id: 'continuar', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+      ],
+      items: [
+        {
+          id: 'situacion',
+          texto: 'Hay un peligro activo.',
+          opcionesIds: ['detener', 'continuar'],
+          correctaId: 'detener',
+          explanation: 'Primero se controla el peligro.',
+        },
+      ],
+    },
+  };
+  const { servicio: juegos, db } = servicio();
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+  db.juegoRevision.findFirst.mockResolvedValue({ id: revisionId, contenido: escenario } as never);
+
+  const vistaPrevia = await juegos.vistaPrevia(autor, 'curso', 'capsula', revisionId);
+  expect(JSON.stringify(vistaPrevia)).not.toContain('consecuencia');
+
+  const { resultado } = await juegos.corregirVistaPrevia(autor, 'curso', 'capsula', revisionId, [
+    { itemId: 'situacion', opcionId: 'continuar' },
+  ]);
+  expect(resultado.consequences).toEqual([
+    {
+      itemId: 'situacion',
+      item: 'Hay un peligro activo.',
+      userAnswer: 'Continuar',
+      consequence: 'Aumenta el riesgo.',
+    },
+  ]);
+});
+
 test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
   const ai = {
     completar: jest.fn().mockResolvedValue(
@@ -424,6 +465,13 @@ test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
     ),
   };
   const { servicio: juegos, db } = servicio(ai);
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    contenido: {
+      espaciosImagen: [{ id: 'foto-1', descripcion: 'Foto anterior de una escalera.' }],
+      assets: { 'foto-1': '/api/imagenes-banco/imagen-anterior' },
+    },
+  } as never);
   const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
 
   await expect(
@@ -447,6 +495,11 @@ test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
       },
     }),
   );
+  const contenidoGuardado = db.juegoRevision.updateManyAndReturn.mock.calls[0][0].data.contenido;
+  expect(contenidoGuardado.assets).toEqual({});
+  expect(contenidoGuardado.espaciosImagen).toEqual([
+    { id: 'foto-1', descripcion: 'Foto de un enchufe dañado para ilustrar la situación.' },
+  ]);
 });
 
 test('el contexto de autor conserva el estado del curso aunque no haya una revisión de juego', async () => {
@@ -500,35 +553,20 @@ test('DEF-187: convierte una salida inválida o fallo del proveedor en error con
   });
 });
 
-test('DEF-190: permite generar escenarios a SUPERADMIN', async () => {
+test('DEF-190: restringe generación y guardado de SUPERADMIN antes de cobrar o escribir', async () => {
   const ai = {
-    completar: jest.fn().mockResolvedValue(
-      JSON.stringify({
-        templateId: 'decision_scenario',
-        version: '1.1',
-        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
-        data: {
-          opciones: [
-            { id: 'a', texto: 'Detener', consecuencia: 'Evita el riesgo.' },
-            { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
-          ],
-          items: [
-            {
-              id: 'i',
-              texto: 'Hay un peligro.',
-              opcionesIds: ['a', 'b'],
-              correctaId: 'a',
-              explanation: 'Se detiene la tarea.',
-            },
-          ],
-        },
-      }),
-    ),
+    completar: jest.fn(),
   };
-  const { servicio: juegos } = servicio(ai);
+  const { servicio: juegos, db } = servicio(ai);
   await expect(
     juegos.generarEscenario({ ...sesion, rol: 'SUPERADMIN' }, 'curso', 'capsula', 'Peligro'),
-  ).resolves.toBeDefined();
+  ).rejects.toMatchObject({ status: 403 });
+  await expect(
+    juegos.guardar({ ...sesion, rol: 'SUPERADMIN' }, 'curso', 'capsula', null),
+  ).rejects.toMatchObject({ status: 403 });
+  expect(ai.completar).not.toHaveBeenCalled();
+  expect(db.juegoRevision.create).not.toHaveBeenCalled();
+  expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
 });
 
 test('abre en vista previa una revisión publicada cuando no queda un borrador activo', async () => {

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
 import fixtures from '../../../../../../worker/fixtures/plantillas-juego.json'
 import { GameEngine } from './GameEngine'
@@ -254,33 +255,56 @@ test.each([
   expect(onComplete).toHaveBeenCalledExactlyOnceWith([{ itemId: 'paso', opcionId: 'b' }])
 })
 
-test('DEF-189: muestra la consecuencia de la opción elegida en el escenario', async () => {
-  render(
-    <GameEngine
-      onComplete={vi.fn()}
-      payload={{
-        templateId: 'decision_scenario',
-        version: '1.1',
-        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
-        data: {
-          opciones: [
-            { id: 'a', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
-            { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
-          ],
-          items: [
-            {
-              id: 'situacion',
-              texto: 'Hay un peligro activo.',
-              opcionesIds: ['a', 'b'],
-            },
-          ],
-        },
-      }}
-    />,
-  )
-  fireEvent.click(screen.getByRole('radio', { name: 'Detener' }))
-  expect(screen.getByRole('status').textContent).toContain('Se evita la exposición.')
-})
+test.each([
+  ['correcta', 'a', 'Se evita la exposición.'],
+  ['incorrecta', 'b', 'Aumenta el riesgo.'],
+])(
+  'DEF-219: en %s no revela la consecuencia hasta confirmar, incluyendo al cambiar de opción',
+  async (_resultado, opcionId, consecuencia) => {
+    const contenido: GameContract = {
+      templateId: 'decision_scenario',
+      version: '1.1',
+      config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+      data: {
+        opciones: [
+          { id: 'a', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
+          { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+        ],
+        items: [
+          {
+            id: 'situacion',
+            texto: 'Hay un peligro activo.',
+            opcionesIds: ['a', 'b'],
+            correctaId: 'a',
+            explanation: 'Se detiene la tarea.',
+          },
+        ],
+      },
+    }
+    function EscenarioConfirmado() {
+      const [resultado, setResultado] = useState<ReturnType<typeof evaluateGame> | null>(null)
+      return resultado ? (
+        <GameReview result={resultado} />
+      ) : (
+        <GameEngine
+          payload={publicEvaluationContent(contenido)}
+          onComplete={(respuesta) => setResultado(evaluateGame(contenido, respuesta))}
+        />
+      )
+    }
+
+    expect(JSON.stringify(publicEvaluationContent(contenido))).not.toContain('consecuencia')
+    render(<EscenarioConfirmado />)
+    fireEvent.click(screen.getByRole('radio', { name: 'Detener' }))
+    expect(screen.queryByText('Consecuencia:')).toBeNull()
+    fireEvent.click(screen.getByRole('radio', { name: 'Continuar' }))
+    expect(screen.queryByText('Consecuencia:')).toBeNull()
+    fireEvent.click(screen.getByRole('radio', { name: opcionId === 'a' ? 'Detener' : 'Continuar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar respuesta' }))
+    expect(await screen.findByText(consecuencia)).toBeTruthy()
+    expect(screen.getByRole('list', { name: 'Consecuencias de las decisiones' })).toBeTruthy()
+  },
+)
 
 test('muestra solo los errores devueltos con su respuesta y explicación', () => {
   const privado = normalizeEvaluationContent({

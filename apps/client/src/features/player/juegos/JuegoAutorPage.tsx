@@ -67,6 +67,22 @@ function errorEditor(error: z.ZodError) {
   )
 }
 
+function tieneTextoEscrito(valor: unknown): boolean {
+  if (Array.isArray(valor)) return valor.some(tieneTextoEscrito)
+  if (!valor || typeof valor !== 'object') return false
+  return Object.entries(valor).some(([clave, campo]) => {
+    if (
+      ['texto', 'title', 'explanation', 'consecuencia'].includes(clave) &&
+      typeof campo === 'string'
+    ) {
+      const texto = campo.trim()
+      if (texto && !(clave === 'texto' && ['verdadero', 'falso'].includes(texto.toLowerCase())))
+        return true
+    }
+    return tieneTextoEscrito(campo)
+  })
+}
+
 export default function JuegoAutorPage({
   cursoId,
   capsulaId,
@@ -157,22 +173,13 @@ export default function JuegoAutorPage({
 
   async function generarEscenario() {
     if (soloLectura || ocupado || generandoEscenario) return
-    if (
-      juego &&
-      revision &&
-      JSON.stringify(juego) !== guardado &&
-      !window.confirm(
-        'La generación reemplazará los cambios del escenario que no has guardado. ¿Continuar?',
-      )
-    )
-      return
-    if (
-      juego &&
-      revision &&
-      JSON.stringify(juego) === guardado &&
-      !window.confirm('La generación reemplazará el escenario actual. ¿Continuar?')
-    )
-      return
+    if (juego && (revision || tieneTextoEscrito(juego))) {
+      const textoConfirmacion =
+        JSON.stringify(juego) !== guardado
+          ? 'La generación reemplazará los cambios del escenario que no has guardado. ¿Continuar?'
+          : 'La generación reemplazará el escenario actual. ¿Continuar?'
+      if (!window.confirm(textoConfirmacion)) return
+    }
     setGenerandoEscenario(true)
     setError('')
     setMensaje('')
@@ -204,9 +211,11 @@ export default function JuegoAutorPage({
       : estadoCurso === 'PUBLISHED' && !puedePublicar && !plataforma
         ? 'La capacitación está publicada. Solicita al administrador que la devuelva a borrador para editar el juego.'
         : ''
-  const soloLectura = Boolean(bloqueoCurso) || revision?.estado === 'IN_REVIEW'
+  const soloLectura = plataforma || Boolean(bloqueoCurso) || revision?.estado === 'IN_REVIEW'
   const motivoLectura =
-    bloqueoCurso ||
+    (plataforma
+      ? 'La edición de juegos está disponible para administradores de empresa y supervisores.'
+      : bloqueoCurso) ||
     (revision?.estado === 'IN_REVIEW'
       ? 'El juego está en revisión. Sus datos están bloqueados hasta que se resuelva la revisión.'
       : '')

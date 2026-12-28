@@ -90,12 +90,20 @@ export interface GameReviewItem {
   explanation: string
 }
 
+export type GameConsequence = {
+  itemId: string
+  item: string
+  userAnswer: string
+  consequence: string
+}
+
 export interface EvaluatedGame {
   score: number
   maxScore: number
   passed: boolean
   answers: string[] | { lastPage: number } | RespuestaSeleccion
   review: GameReviewItem[]
+  consequences?: GameConsequence[]
   pasos?: { id: string; texto: string }[]
 }
 
@@ -471,7 +479,7 @@ export function evaluateGame(input: GameContract, submitted: unknown): Evaluated
   }
   const content = parseSeleccionReproducible(input)
   const answer = seleccionGame.answerSchema(content).parse(submitted)
-  return outcome(
+  const resultado = outcome(
     content.config,
     seleccionGame.score(content, answer),
     content.data.items.length,
@@ -479,6 +487,33 @@ export function evaluateGame(input: GameContract, submitted: unknown): Evaluated
     seleccionGame.review(content, answer),
     answer.every(({ opcionId }) => opcionId !== null),
   )
+  if (content.templateId !== 'decision_scenario') return resultado
+  const opciones = new Map(
+    content.data.opciones.map(({ id, texto, consecuencia }) => [
+      id,
+      {
+        texto,
+        consecuencia,
+      },
+    ]),
+  )
+  const seleccionadas = new Map(answer.map(({ itemId, opcionId }) => [itemId, opcionId]))
+  return {
+    ...resultado,
+    consequences: content.data.items.map(({ id, texto, correctaId, explanation }) => {
+      const elegida = seleccionadas.get(id)
+      const consecuencia =
+        opciones.get(elegida ?? '')?.consecuencia ??
+        opciones.get(correctaId)?.consecuencia ??
+        explanation
+      return {
+        itemId: id,
+        item: texto,
+        userAnswer: elegida ? (opciones.get(elegida)?.texto ?? 'Sin respuesta') : 'Sin respuesta',
+        consequence: consecuencia,
+      }
+    }),
+  }
 }
 
 function outcome(

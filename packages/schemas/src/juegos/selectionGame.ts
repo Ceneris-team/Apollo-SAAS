@@ -280,12 +280,11 @@ export const seleccionGame = {
       data: {
         ...(data.segundos === undefined ? {} : { segundos: data.segundos }),
         opciones: mezclar(
-          data.opciones.map(({ id, texto, icono, imagenUrl, consecuencia }) => ({
+          data.opciones.map(({ id, texto, icono, imagenUrl }) => ({
             id,
             texto,
             ...(icono && { icono }),
             ...(imagenUrl && { imagenUrl }),
-            ...(consecuencia && { consecuencia }),
           })),
         ),
         // DEF-166: el escenario se juega paso a paso, así que su orden no se mezcla;
