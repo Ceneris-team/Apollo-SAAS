@@ -211,3 +211,14 @@ test('DEF-160: si el navegador rechaza la pantalla completa, se cae al respaldo'
   fireEvent.click(screen.getByRole('button', { name: 'Pantalla completa' }))
   await waitFor(() => expect(raiz().dataset.completa).toBe('css'))
 })
+
+test('DEF-231: el aviso de girar sale en vertical y el CSS lo oculta en horizontal', async () => {
+  vi.stubGlobal('matchMedia', (consulta: string) => ({
+    matches: /orientation: portrait/.test(consulta),
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }))
+  visor()
+  const texto = await screen.findByText('Gira el celular para ver la diapositiva más grande.')
+  expect(texto.closest('[role="status"]')!.classList.contains('landscape:hidden')).toBe(true)
+})

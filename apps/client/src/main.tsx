@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import { AppProviders } from './app/providers'
 import { obtenerUsuarioSesion } from './shared/lib/sesion'
+import { prepararCursoDirecto } from './features/trabajador/cursoDirecto'
 import { aplicarTema } from './shared/lib/tema'
 import { ErrorInesperado } from './shared/components/ErrorInesperado'
 // Fuentes servidas desde el propio bundle (sin dependencias remotas): Plus Jakarta Sans
@@ -37,16 +38,32 @@ class LimiteDeError extends Component<{ children: ReactNode }, { fallo: boolean 
   }
 }
 
-// HT-25: estos manejadores cubren los errores que React no deja llegar a ningún boundary.
-createRoot(document.getElementById('root')!, {
-  onUncaughtError: (error) => reportarError(error),
-  onRecoverableError: (error) => reportarError(error),
-}).render(
-  <StrictMode>
-    <LimiteDeError>
-      <AppProviders>
-        <App />
-      </AppProviders>
-    </LimiteDeError>
-  </StrictMode>,
+function montar() {
+  // HT-25: estos manejadores cubren los errores que React no deja llegar a ningún boundary.
+  createRoot(document.getElementById('root')!, {
+    onUncaughtError: (error) => reportarError(error),
+    onRecoverableError: (error) => reportarError(error),
+  }).render(
+    <StrictMode>
+      <LimiteDeError>
+        <AppProviders>
+          <App />
+        </AppProviders>
+      </LimiteDeError>
+    </StrictMode>,
+  )
+}
+
+/*
+ * DEF-183: el enlace directo a una cápsula de diapositivas dentro del curso espera (como
+ * mucho 1,5 s) a tener su pantalla descargada. Sin `await` en el módulo: esa pantalla
+ * importa este mismo paquete y las dos se quedarían esperándose.
+ */
+if (
+  /^\/trabajador\/capacitaciones\/[0-9a-f-]{36}\/capsulas\/[0-9a-f-]{36}\/diapositivas$/i.test(
+    window.location.pathname,
+  ) &&
+  new URLSearchParams(window.location.search).get('consulta') !== '1'
 )
+  void prepararCursoDirecto().then(montar)
+else montar()

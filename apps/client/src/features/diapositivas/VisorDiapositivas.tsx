@@ -691,10 +691,11 @@ export function VisorDiapositivas({
             <ChevronRight />
           </button>
 
+          {/* DEF-231: el aviso se decide al cambiar de diapositiva; al girar lo oculta el CSS. */}
           {avisoGiro && (
             <div
               role="status"
-              className="absolute inset-x-3 top-3 flex items-center gap-3 rounded-ds-card bg-black/70 px-3 py-2.5 text-sm backdrop-blur"
+              className="absolute inset-x-3 top-3 flex items-center gap-3 rounded-ds-card bg-black/70 px-3 py-2.5 text-sm backdrop-blur landscape:hidden"
             >
               <RotateCw className="size-5 shrink-0 text-accent-on-dark" aria-hidden />
               <p className="flex-1">Gira el celular para ver la diapositiva más grande.</p>

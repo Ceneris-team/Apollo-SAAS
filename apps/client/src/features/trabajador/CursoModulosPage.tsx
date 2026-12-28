@@ -17,7 +17,7 @@ import type {
 import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayout'
 import { Button } from '../../shared/components/ui/Button'
 import { Alerta } from '../../shared/components/ui/Field'
-import { CargaContenido } from '../../shared/components/ui/Carga'
+import { CargaContenido, CargaPagina } from '../../shared/components/ui/Carga'
 import { cn } from '../../shared/lib/cn'
 import { apiFetch } from '../../shared/lib/sesion'
 import { cargarMisCapacitaciones, nota, rutaCursoTrabajador } from './misCapacitaciones'
@@ -63,6 +63,9 @@ function modulosCompletados(
   return pendiente < 0 ? total : pendiente
 }
 
+const permiteAvanzar = (curso: MiCapacitacionDto | null) =>
+  !!curso && !curso.soloConsulta && (curso.estado === 'PENDIENTE' || curso.estado === 'EN_CURSO')
+
 /**
  * Vista del curso por módulos (decisión de diseño: cápsula = módulo). El índice lateral
  * muestra cada cápsula del recorrido como «Módulo n» en el orden guardado y cierra con la
@@ -90,25 +93,47 @@ export function CursoModulosPage({
    * DEF-183 (HU-20 · CA1): con un enlace directo a una cápsula, el curso abre el
    * reproductor encima y lo que queda detrás no se ve. Dibujarlo le quita tiempo de
    * procesador a la primera diapositiva, que es lo que el trabajador está esperando,
-   * así que espera a que el navegador tenga un hueco (o a que se cierre el
-   * reproductor).
+   * así que espera a que la diapositiva esté pintada (ronda 7: con solo esperar un
+   * hueco del navegador, el fondo se colaba antes que ella) o a que se cierre el
+   * reproductor. Las demás cápsulas esperan un hueco, y todo tiene un tope de 4 s.
    */
   const [fondoVisible, setFondoVisible] = useState(!capsulaInicial)
 
   useEffect(() => {
-    if (fondoVisible) return
+    if (fondoVisible || !recorrido) return
     const ventana = window as Window & {
       requestIdleCallback?: (cb: () => void, opciones?: { timeout: number }) => number
       cancelIdleCallback?: (id: number) => void
     }
     const mostrar = () => setFondoVisible(true)
-    if (!ventana.requestIdleCallback) {
-      const t = window.setTimeout(mostrar, 1500)
-      return () => window.clearTimeout(t)
+    let hueco: number | undefined
+    let espera: number | undefined
+    const enUnHueco = () => {
+      window.clearTimeout(espera)
+      if (ventana.requestIdleCallback)
+        hueco = ventana.requestIdleCallback(mostrar, { timeout: 4000 })
+      else espera = window.setTimeout(mostrar, 1500)
     }
-    const id = ventana.requestIdleCallback(mostrar, { timeout: 4000 })
-    return () => ventana.cancelIdleCallback?.(id)
-  }, [fondoVisible])
+    const alCargarImagen = (e: Event) => {
+      if (!(e.target instanceof HTMLImageElement) || !e.target.alt.startsWith('Diapositiva '))
+        return
+      document.removeEventListener('load', alCargarImagen, true)
+      enUnHueco()
+    }
+    const abreDiapositivas =
+      permiteAvanzar(curso) &&
+      recorrido.capsulas.some((k) => k.id === capsulaInicial && k.tipo === 'DIAPOSITIVAS')
+    if (abreDiapositivas) {
+      // «load» no burbujea: se escucha en la fase de captura.
+      document.addEventListener('load', alCargarImagen, true)
+      espera = window.setTimeout(mostrar, 4000)
+    } else enUnHueco()
+    return () => {
+      document.removeEventListener('load', alCargarImagen, true)
+      window.clearTimeout(espera)
+      if (hueco !== undefined) ventana.cancelIdleCallback?.(hueco)
+    }
+  }, [fondoVisible, recorrido, curso, capsulaInicial])
 
   useEffect(() => {
     let activo = true
@@ -154,6 +179,9 @@ export function CursoModulosPage({
       </TrabajadorLayout>
     )
 
+  // DEF-183: en un enlace directo no se monta el marco solo para avisar de la carga.
+  if ((!recorrido || !paso) && capsulaInicial)
+    return <CargaPagina mensaje="Cargando la capacitación…" />
   if (!recorrido || !paso)
     return (
       <TrabajadorLayout>
@@ -166,8 +194,7 @@ export function CursoModulosPage({
   const hechos = modulosCompletados(recorrido, curso)
   const porcentaje = total ? Math.round((hechos * 100) / total) : 0
   const aprobada = curso?.estado === 'APROBADA'
-  const puedeAvanzar =
-    !!curso && !curso.soloConsulta && (curso.estado === 'PENDIENTE' || curso.estado === 'EN_CURSO')
+  const puedeAvanzar = permiteAvanzar(curso)
   function bloqueado(p: Paso) {
     return puedeAvanzar && (p.tipo === 'final' ? hechos < total : p.indice > hechos)
   }
