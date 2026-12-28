@@ -42,9 +42,20 @@ Con las migraciones aplicadas y la conexión a PostgreSQL configurada en `apps/a
 pnpm --filter api seed:demo
 ```
 
-Inicia sesión en la empresa `minera-demo` con los accesos que imprime el script. La empresa incluye dos sedes, un administrador, dos trabajadores, dos cursos publicados con juegos y dos firmas de muestra. Con `operario.demo`, abre **Mis capacitaciones** y aprueba **Práctica rápida de bloqueo** para descargar el certificado con ambos firmantes.
+Inicia sesión en la empresa `minera-demo` con los accesos que imprime el script. La empresa incluye dos sedes, un administrador, dos trabajadores, dos cursos publicados con juegos y dos firmas de muestra. `operario.demo` tiene una identidad verificada **ficticia** (DNI de prueba `00000000`, imágenes sintéticas y verificación del administrador demo). Abre **Mis capacitaciones** y aprueba **Práctica rápida de bloqueo** para emitir el certificado con ambos firmantes. `tecnico.demo` comienza sin verificación para demostrar la retención de certificados (HU-62).
 
-Al repetir el comando, se restauran los cursos y las cuentas iniciales, se reinician los avances de demostración sin certificado y se conservan los certificados emitidos y se generan nuevas contraseñas. Los datos son ficticios.
+Al repetir el comando sin opciones, se restauran los dos cursos originales y las cuentas iniciales, se limpian las sesiones de juego temporizadas abiertas o respondidas, los intentos de juego y los avances sin aprobación histórica o certificado. Se conservan las aprobaciones registradas, los certificados emitidos, los eventos inmutables y los datos agregados manualmente fuera de los cursos restaurados. Se generan nuevas contraseñas para las tres cuentas demo.
+
+Para crear un par de cursos nuevos sin modificar los recorridos ni el avance de los cursos de una demo anterior, utiliza un lote con nombre único:
+
+```sh
+pnpm --filter api seed:demo -- --lote qa-r2
+pnpm --filter api seed:demo -- --lote qa-r3
+```
+
+Cada lote añade dos cursos publicados con títulos identificados y IDs independientes. Repetir el **mismo** lote restaura únicamente sus cursos; no duplica filas. El lote admite hasta 40 letras minúsculas, números y guiones. Las cuentas y los catálogos de la empresa demo son compartidos entre lotes. Usa un lote nuevo para preparar una demo desde cero sin perder aprobaciones previas.
+
+**Solo datos ficticios:** no se deben subir documentos ni fotos reales a estas cuentas. Si `operario.demo` tiene un envío externo de identidad que ya no es válido, el script se detiene antes de sobreescribir sus archivos; resuélvelo desde el flujo autorizado de identidad.
 
 ## Docker Compose
 
