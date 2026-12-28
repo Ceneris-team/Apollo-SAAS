@@ -10,7 +10,10 @@ vi.mock('./features/trabajador/CursoModulosPage', () => ({
     return <p>Curso con {capsulaInicial}</p>
   },
 }))
-vi.mock('./features/diapositivas/VisorDiapositivasPage', () => ({ default: () => <p>Visor</p> }))
+vi.mock('./features/diapositivas/VisorDiapositivasPage', () => ({
+  default: () => <p>Visor</p>,
+  VisorDiapositivasPage: () => <p>Visor</p>,
+}))
 
 const CURSO = '11111111-1111-4111-8111-111111111111'
 const CAPSULA = '22222222-2222-4222-8222-222222222222'
@@ -53,7 +56,7 @@ async function abrir(guardado?: object) {
   if (guardado) sessionStorage.setItem('apollo-usuario-sesion', JSON.stringify(guardado))
   // Igual que main.tsx: la pantalla del curso ya está descargada cuando se monta la app.
   const { prepararCursoDirecto } = await import('./features/trabajador/cursoDirecto')
-  await prepararCursoDirecto()
+  await prepararCursoDirecto(CURSO)
   const { default: App } = await import('./App')
   return render(<App />)
 }
