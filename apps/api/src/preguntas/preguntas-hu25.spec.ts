@@ -165,11 +165,9 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
     });
     expect(res.preguntas[0].revisada).toBe(true);
     expect(res.preguntas[1].fuente).toMatchObject({
-      tipo: 'DIAPOSITIVA',
-      etiqueta: 'Diapositivas 5–10',
-      desde: 5,
-      hasta: 10,
-      aproximada: true,
+      tipo: 'IA_SIN_FUENTE',
+      etiqueta: 'Sin fuente registrada',
+      capsulaId: 'cap-slide',
     });
   });
 
@@ -202,6 +200,51 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
     });
   });
 
+  it.each(['VIDEO', 'DIAPOSITIVAS'] as const)(
+    'DEF-229: no deduce el origen de una pregunta IA ubicada en una cápsula %s',
+    async (tipo) => {
+      const materialId = tipo === 'VIDEO' ? 'mat-vid' : 'mat-pdf';
+      const capsulaId = tipo === 'VIDEO' ? 'cap-vid' : 'cap-slide';
+      db.capsula.findMany.mockResolvedValueOnce([
+        {
+          id: capsulaId,
+          tipo,
+          titulo: 'Manual de anclajes',
+          orden: 1,
+          materialId,
+          contenido: tipo === 'VIDEO' ? { inicioSeg: 0, finSeg: 60 } : { desde: 1, hasta: 3 },
+          material: { id: materialId, nombre: tipo === 'VIDEO' ? 'Altura.mp4' : 'Manual.pdf' },
+        },
+      ]);
+      db.pregunta.findMany.mockResolvedValueOnce([
+        {
+          id: 'p-ia-ubicada',
+          tipo: 'OPCION_UNICA',
+          origen: 'IA',
+          enunciado: '¿Qué debes revisar?',
+          opciones: [{ id: 'a', texto: 'El equipo', correcta: true }],
+          explicacion: 'Revisa el equipo.',
+          capsulaId,
+          segundo: tipo === 'VIDEO' ? 10 : null,
+          orden: 1,
+          actualizadoEn: new Date('2026-12-15T10:00:00Z'),
+          fuente: null,
+          regeneraciones: 0,
+          editadaPorHumano: false,
+          revisada: false,
+        },
+      ]);
+
+      const res = await servicio.listar(sesion, 'curso-1');
+
+      expect(res.preguntas[0].fuente).toMatchObject({
+        tipo: 'IA_SIN_FUENTE',
+        etiqueta: 'Sin fuente registrada',
+        capsulaId,
+      });
+    },
+  );
+
   it('fuente devuelve segmentos resaltados para VIDEO y URL firmada para DIAPOSITIVA', async () => {
     db.pregunta.findFirst.mockResolvedValueOnce({
       id: 'p-vid',
@@ -210,6 +253,7 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
       segundo: 45,
       fuente: {
         tipo: 'VIDEO',
+        materialId: 'mat-vid',
         inicioSeg: 30,
         finSeg: 50,
         texto: 'Revisa el mosquetón antes de subir.',
@@ -279,6 +323,132 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
     });
   });
 
+  it('DEF-228: resuelve el video citado aunque la pregunta esté en otra cápsula del mismo minuto', async () => {
+    db.pregunta.findFirst.mockResolvedValueOnce({
+      id: 'p-escaleras',
+      origen: 'IA',
+      capsulaId: 'cap-altura',
+      segundo: 10,
+      fuente: {
+        tipo: 'VIDEO',
+        materialId: 'mat-escaleras',
+        inicioSeg: 10,
+        finSeg: 20,
+        texto: 'Frase de escaleras.',
+      },
+      capsula: {
+        id: 'cap-altura',
+        tipo: 'VIDEO',
+        titulo: 'Altura',
+        materialId: 'mat-altura',
+        contenido: { inicioSeg: 0, finSeg: 60 },
+        material: {
+          id: 'mat-altura',
+          renderEstado: 'NO_APLICA',
+          render: null,
+          transcripcion: [{ inicioSeg: 10, finSeg: 20, texto: 'Frase de altura.' }],
+        },
+      },
+    });
+    db.capsula.findMany.mockResolvedValueOnce([
+      {
+        id: 'cap-escaleras',
+        tipo: 'VIDEO',
+        titulo: 'Escaleras',
+        materialId: 'mat-escaleras',
+        contenido: { inicioSeg: 0, finSeg: 60 },
+        material: {
+          id: 'mat-escaleras',
+          renderEstado: 'NO_APLICA',
+          render: null,
+          transcripcion: [{ inicioSeg: 10, finSeg: 20, texto: 'Frase de escaleras.' }],
+        },
+      },
+    ]);
+
+    const res = await servicio.fuente(sesion, 'curso-1', 'p-escaleras');
+
+    expect(db.capsula.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { capacitacionId: 'curso-1', tipo: 'VIDEO', materialId: 'mat-escaleras' },
+      }),
+    );
+    expect(res.capsula).toEqual({ id: 'cap-escaleras', titulo: 'Escaleras' });
+    expect(res.video).toMatchObject({
+      materialId: 'mat-escaleras',
+      segmentos: [{ texto: 'Frase de escaleras.', resaltado: true }],
+    });
+  });
+
+  it('DEF-228: conserva la fuente de video por material aunque la pregunta no tenga cápsula', async () => {
+    db.pregunta.findFirst.mockResolvedValueOnce({
+      id: 'p-sin-capsula',
+      origen: 'IA',
+      capsulaId: null,
+      segundo: null,
+      fuente: {
+        tipo: 'VIDEO',
+        materialId: 'mat-escaleras',
+        inicioSeg: 10,
+        finSeg: 20,
+        texto: 'Frase de escaleras.',
+      },
+      capsula: null,
+    });
+    db.capsula.findMany.mockResolvedValueOnce([]);
+    db.materialCapacitacion.findFirst.mockResolvedValueOnce({
+      id: 'mat-escaleras',
+      renderEstado: 'NO_APLICA',
+      render: null,
+      transcripcion: [{ inicioSeg: 10, finSeg: 20, texto: 'Frase de escaleras.' }],
+    });
+
+    const res = await servicio.fuente(sesion, 'curso-1', 'p-sin-capsula');
+
+    expect(db.materialCapacitacion.findFirst).toHaveBeenCalledWith({
+      where: { id: 'mat-escaleras', capacitacionId: 'curso-1' },
+      select: { id: true, renderEstado: true, render: true, transcripcion: true },
+    });
+    expect(res).toMatchObject({
+      tipo: 'VIDEO',
+      capsula: null,
+      video: {
+        materialId: 'mat-escaleras',
+        segmentos: [{ texto: 'Frase de escaleras.', resaltado: true }],
+      },
+    });
+  });
+
+  it('DEF-228: no asigna un video a una pregunta antigua sin materialId verificable', async () => {
+    db.pregunta.findFirst.mockResolvedValueOnce({
+      id: 'p-antigua',
+      origen: 'IA',
+      capsulaId: 'cap-altura',
+      segundo: 10,
+      fuente: { tipo: 'VIDEO', inicioSeg: 10, finSeg: 20 },
+      capsula: {
+        id: 'cap-altura',
+        tipo: 'VIDEO',
+        titulo: 'Altura',
+        materialId: 'mat-altura',
+        contenido: { inicioSeg: 0, finSeg: 60 },
+        material: {
+          id: 'mat-altura',
+          renderEstado: 'NO_APLICA',
+          render: null,
+          transcripcion: [{ inicioSeg: 10, finSeg: 20, texto: 'Frase de altura.' }],
+        },
+      },
+    });
+
+    await expect(servicio.fuente(sesion, 'curso-1', 'p-antigua')).resolves.toMatchObject({
+      tipo: 'IA_SIN_FUENTE',
+      etiqueta: 'Sin fuente registrada',
+    });
+    expect(db.capsula.findMany).not.toHaveBeenCalled();
+    expect(db.materialCapacitacion.findFirst).not.toHaveBeenCalled();
+  });
+
   it('regenerar consume créditos, reemplaza solo esa pregunta y conserva orden y anclaje', async () => {
     db.pregunta.findFirst.mockResolvedValue({
       id: 'p-1',
@@ -289,6 +459,7 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
       orden: 2,
       fuente: {
         tipo: 'VIDEO',
+        materialId: 'mat-vid',
         inicioSeg: 30,
         finSeg: 50,
         texto: 'Revisa el mosquetón antes de subir.',
@@ -384,7 +555,13 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
       origen: 'IA',
       enunciado: 'Vieja',
       capsulaId: 'cap-vid',
-      fuente: { tipo: 'VIDEO', inicioSeg: 0, finSeg: 30, texto: 'Texto fuente' },
+      fuente: {
+        tipo: 'VIDEO',
+        materialId: 'mat-vid',
+        inicioSeg: 0,
+        finSeg: 30,
+        texto: 'Texto fuente',
+      },
       capsula: null,
     });
     ai.completar.mockRejectedValue(new Error('timeout'));
@@ -394,6 +571,34 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
     );
     expect(creditos.devolver).toHaveBeenCalledWith('mov-1');
   });
+
+  it.each(['VIDEO', 'DIAPOSITIVAS'] as const)(
+    'DEF-229: no regenera una pregunta IA sin fuente dentro de una cápsula %s ni consume recursos',
+    async (tipo) => {
+      db.pregunta.findFirst.mockResolvedValueOnce({
+        id: 'p-sin-fuente',
+        origen: 'IA',
+        enunciado: 'Pregunta sin fuente.',
+        capsulaId: 'cap-ubicada',
+        segundo: tipo === 'VIDEO' ? 10 : null,
+        fuente: null,
+        capsula: {
+          id: 'cap-ubicada',
+          tipo,
+          titulo: 'Manual de anclajes',
+          materialId: tipo === 'VIDEO' ? 'mat-vid' : 'mat-pdf',
+          contenido: tipo === 'VIDEO' ? { inicioSeg: 0, finSeg: 60 } : { desde: 1, hasta: 3 },
+        },
+      });
+
+      await expect(
+        servicio.regenerar(sesion, 'curso-1', 'p-sin-fuente', { version: 3 }),
+      ).rejects.toThrow('Esta pregunta no tiene una fuente asociada para regenerar.');
+      expect(creditos.consumir).not.toHaveBeenCalled();
+      expect(ai.completar).not.toHaveBeenCalled();
+      expect(tx.pregunta.updateMany).not.toHaveBeenCalled();
+    },
+  );
 
   it('revisar actualiza la marca de revisión de la pregunta', async () => {
     db.pregunta.updateMany.mockResolvedValue({ count: 1 });
@@ -429,7 +634,13 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
         segundo: 48,
         orden: 1,
         actualizadoEn: new Date('2026-12-15T10:00:00Z'),
-        fuente: { tipo: 'VIDEO', inicioSeg: 10, finSeg: 20, texto: 'Revisa el arnés.' },
+        fuente: {
+          tipo: 'VIDEO',
+          materialId: 'mat-vid',
+          inicioSeg: 10,
+          finSeg: 20,
+          texto: 'Revisa el arnés.',
+        },
         regeneraciones: 0,
         editadaPorHumano: false,
         revisada: false,
@@ -495,7 +706,13 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
       origen: 'IA',
       capsulaId: 'cap-vid-2',
       segundo: 150,
-      fuente: { tipo: 'VIDEO', inicioSeg: 10, finSeg: 20, texto: 'Frase origen.' },
+      fuente: {
+        tipo: 'VIDEO',
+        materialId: 'mat-vid',
+        inicioSeg: 10,
+        finSeg: 20,
+        texto: 'Frase origen.',
+      },
       capsula: {
         id: 'cap-vid-2',
         tipo: 'VIDEO',
@@ -544,7 +761,13 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
       enunciado: 'Original',
       capsulaId: 'cap-vid',
       segundo: 45,
-      fuente: { tipo: 'VIDEO', inicioSeg: 10, finSeg: 20, texto: 'Texto fuente.' },
+      fuente: {
+        tipo: 'VIDEO',
+        materialId: 'mat-vid',
+        inicioSeg: 10,
+        finSeg: 20,
+        texto: 'Texto fuente.',
+      },
       capsula: null,
     });
     db.pregunta.findMany.mockResolvedValueOnce([]);
@@ -577,7 +800,13 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
       enunciado: 'El arnés debe revisarse cada año.',
       capsulaId: 'cap-vid',
       segundo: 30,
-      fuente: { tipo: 'VIDEO', inicioSeg: 10, finSeg: 20, texto: 'Revisar antes de cada uso.' },
+      fuente: {
+        tipo: 'VIDEO',
+        materialId: 'mat-vid',
+        inicioSeg: 10,
+        finSeg: 20,
+        texto: 'Revisar antes de cada uso.',
+      },
       capsula: null,
     });
     db.pregunta.findMany.mockResolvedValueOnce([]);

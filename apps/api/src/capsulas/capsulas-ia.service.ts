@@ -408,6 +408,7 @@ export class CapsulasIaService {
               orden: totalPreguntas + indice + 1,
               fuente: {
                 tipo: 'VIDEO',
+                materialId: material.id,
                 inicioSeg: srcInicio,
                 finSeg: srcFin,
                 ...(textoFuente ? { texto: textoFuente } : {}),
