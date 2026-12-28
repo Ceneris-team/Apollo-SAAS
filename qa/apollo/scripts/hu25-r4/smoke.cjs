@@ -1,0 +1,8 @@
+const q=require('./lib.cjs'),{chromium}=require(q.R+'/apps/api/node_modules/playwright/test')
+;(async()=>{let ok=true;const v=(n,c,x='')=>{ok&&=!!c;console.log(c?'PASA ':'FALLA',n,x)},A='http://127.0.0.1:'+(3325+q.K)+'/api'
+const w=await fetch(q.WEB);v('Smoke · web responde',w.ok,'HTTP '+w.status);const b=await chromium.launch({channel:'msedge'}),p=await b.newPage({viewport:{width:1440,height:900}}),err=[];p.on('pageerror',e=>err.push(e.message))
+await q.entrar(p);v('Smoke · inicio de sesión del supervisor',true,new URL(p.url()).pathname);await q.banco(p);v('Smoke · abre Preguntas',await q.lista(p).locator('li').count()===8,'8 preguntas');v('Smoke · sin errores de página',!err.length,err.join('|'));await p.screenshot({path:q.EV+'/smoke-preguntas.png'})
+const ck=(await p.context().cookies()).map(c=>c.name+'='+c.value).join('; '),pide=async(m,u,d)=>{const r=await fetch(`${A}/capacitaciones/${q.id(201)}/preguntas${u}`,{method:m,headers:{cookie:ck,origin:q.WEB,'content-type':'application/json'},body:d&&JSON.stringify(d)});return{s:r.status,j:await r.json()}}
+const f=await pide('GET',`/${q.id(606)}/fuente`);v('Sanity · la fuente de una pregunta de IA sin origen responde',f.s===200,`HTTP ${f.s} ${JSON.stringify(f.j)}`)
+const g=await pide('GET',`/${q.id(601)}/fuente`);v('Sanity · la fuente de una pregunta de video responde',g.s===200&&g.j.tipo==='VIDEO',`HTTP ${g.s} ${g.j.etiqueta}`)
+const x=await pide('PUT',`/${q.id(606)}`,{tipo:'OPCION_UNICA',enunciado:'',opciones:[],version:1});v('Sanity · edición inválida rechazada',x.s===400,`HTTP ${x.s} ${JSON.stringify(x.j.message)}`);await b.close();process.exit(ok?0:1)})().catch(e=>{console.error('FALLA',e.message);process.exit(1)})

@@ -1,0 +1,650 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r4",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/hu25r4-pw-laptop-android",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/hu25r4-pw-laptop-android",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "android",
+        "name": "android",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "ui.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4",
+        "testIgnore": [],
+        "testMatch": "ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "locale": "es-PE",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "android",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4",
+        "testIgnore": [],
+        "testMatch": "ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "locale": "es-PE",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "android"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R4-84f64c2\\playwright-laptop-android",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R4-84f64c2\\playwright-laptop-android.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui.spec.cjs",
+      "file": "ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-884 (DEF-171) · pregunta de IA sin fuente: la API dice IA_SIN_FUENTE y el panel, «Generada por IA» @esc @movil",
+          "ok": true,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2169,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   respuesta de la API: {\"tipo\":\"IA_SIN_FUENTE\",\"etiqueta\":\"Sin fuente registrada\",\"capsula\":null}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:36.660Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiSUFfU0lOX0ZVRU5URSIsImV0aXF1ZXRhIjoiU2luIGZ1ZW50ZSByZWdpc3RyYWRhIiwiY2Fwc3VsYSI6bnVsbH0="
+                    },
+                    {
+                      "name": "05-ia-sin-fuente",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-884-DEF-171-·-pregun-47b55-«Generada-por-IA»-esc-movil-laptop\\attachments\\05-ia-sin-fuente-fd44947d610c351e2093fc96be50b3a223370792.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android",
+              "projectName": "android",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2429,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   respuesta de la API: {\"tipo\":\"IA_SIN_FUENTE\",\"etiqueta\":\"Sin fuente registrada\",\"capsula\":null}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:52.050Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiSUFfU0lOX0ZVRU5URSIsImV0aXF1ZXRhIjoiU2luIGZ1ZW50ZSByZWdpc3RyYWRhIiwiY2Fwc3VsYSI6bnVsbH0="
+                    },
+                    {
+                      "name": "05-ia-sin-fuente",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-884-DEF-171-·-pregun-47b55-«Generada-por-IA»-esc-movil-android\\attachments\\05-ia-sin-fuente-1b2698e4508bb93b663dda6b695102344d50e2a3.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-41a783754357f82cb024",
+          "file": "ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-1035 · video HLS con el reproductor nuevo: «Ir al minuto» reproduce desde 0:10 @esc @mse",
+          "ok": true,
+          "tags": [
+            "esc",
+            "mse"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2699,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   video HLS: {\"t\":10.3789,\"listo\":4,\"pausado\":false,\"src\":\"blob:http://localhost:5527/3833e55b-4ac6-48d8-b4f9-2d5764a67\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:40.743Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video HLS",
+                      "contentType": "text/plain",
+                      "body": "eyJ0IjoxMC4zNzg5LCJsaXN0byI6NCwicGF1c2FkbyI6ZmFsc2UsInNyYyI6ImJsb2I6aHR0cDovL2xvY2FsaG9zdDo1NTI3LzM4MzNlNTViLTRhYzYtNDhkOC1iNGY5LTJkNTc2NGE2NyJ9"
+                    },
+                    {
+                      "name": "08-video-hls",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1035-·-video-HLS-con-1a59f-eproduce-desde-0-10-esc-mse-laptop\\attachments\\08-video-hls-319f154dcd09b1b0369a33bd37f03d6680e52136.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android",
+              "projectName": "android",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3149,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   video HLS: {\"t\":10.3687,\"listo\":4,\"pausado\":false,\"src\":\"blob:http://localhost:5527/a18d8068-8f43-4481-b35f-fcb907bc3\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:56.208Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video HLS",
+                      "contentType": "text/plain",
+                      "body": "eyJ0IjoxMC4zNjg3LCJsaXN0byI6NCwicGF1c2FkbyI6ZmFsc2UsInNyYyI6ImJsb2I6aHR0cDovL2xvY2FsaG9zdDo1NTI3L2ExOGQ4MDY4LThmNDMtNDQ4MS1iMzVmLWZjYjkwN2JjMyJ9"
+                    },
+                    {
+                      "name": "08-video-hls",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1035-·-video-HLS-con-1a59f-eproduce-desde-0-10-esc-mse-android\\attachments\\08-video-hls-f6a5b28a3ade3104ece363867ab07961b3a77766.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-c12751ccb7d0b5b25b42",
+          "file": "ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-894 y CP-898 · sin desborde, abre el detalle y su fuente; Esc lo cierra @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2478,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:43.445Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "19-lista",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-894-y-CP-898-·-sin-d-0294d--fuente-Esc-lo-cierra-movil-laptop\\attachments\\19-lista-a17b318ea43af6b4e2c9fa72138f0ff3e4b81588.png"
+                    },
+                    {
+                      "name": "20-detalle",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-894-y-CP-898-·-sin-d-0294d--fuente-Esc-lo-cierra-movil-laptop\\attachments\\20-detalle-4b4f1c5fbb4e086be4acffa866c2e8c865033499.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android",
+              "projectName": "android",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2705,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:59.360Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "19-lista",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-894-y-CP-898-·-sin-d-0294d--fuente-Esc-lo-cierra-movil-android\\attachments\\19-lista-678106446011c23ef23ac7ac68b6def44dcdd23f.png"
+                    },
+                    {
+                      "name": "20-detalle",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-894-y-CP-898-·-sin-d-0294d--fuente-Esc-lo-cierra-movil-android\\attachments\\20-detalle-ff5292d70483cf2f098d96a78a831b8311b368aa.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-0e497d358a5b3ceff3bc",
+          "file": "ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-1080 · mover dos veces una pregunta de IA sin fuente no le atribuye un origen @esc @movil",
+          "ok": false,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5134,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"sin fuente registrada\"\u001b[39m\nReceived string:    \u001b[31m\"Pregunta 6\u001b[39m\n\u001b[31mIA\u001b[39m\n\u001b[31mMarcar revisada\u001b[39m\n\u001b[31mEditar\u001b[39m\n\u001b[31mRegenerar\u001b[39m\n\u001b[31mEliminar\u001b[39m\n\u001b[31mPregunta\u001b[39m\n\u001b[31mFuente\u001b[39m\n\u001b[31mDiapositivas 1–3\u001b[39m\n\u001b[31mVer en cápsulas·\u001b[39m\n\u001b[31mCápsula: Manual de anclajes·\u001b[39m\n\u001b[31mFuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"sin fuente registrada\"\u001b[39m\nReceived string:    \u001b[31m\"Pregunta 6\u001b[39m\n\u001b[31mIA\u001b[39m\n\u001b[31mMarcar revisada\u001b[39m\n\u001b[31mEditar\u001b[39m\n\u001b[31mRegenerar\u001b[39m\n\u001b[31mEliminar\u001b[39m\n\u001b[31mPregunta\u001b[39m\n\u001b[31mFuente\u001b[39m\n\u001b[31mDiapositivas 1–3\u001b[39m\n\u001b[31mVer en cápsulas·\u001b[39m\n\u001b[31mCápsula: Manual de anclajes·\u001b[39m\n\u001b[31mFuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs:32:908",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs",
+                      "column": 908,
+                      "line": 32
+                    },
+                    "snippet": " \u001b[90m 30 |\u001b[39m test(\u001b[32m'CP-897 · sin IA configurada: «Regenerar» deshabilitado y mensaje sin nombres técnicos @sinia'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m item(p\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Regenerar'\u001b[39m}))\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'mensaje'\u001b[39m\u001b[33m,\u001b[39m(x\u001b[33m.\u001b[39mmatch(\u001b[35m/La regeneración.*$/m\u001b[39m)\u001b[33m||\u001b[39m[\u001b[32m''\u001b[39m])[\u001b[35m0\u001b[39m])\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/no está disponible/i\u001b[39m)\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/AI_GATEWAY|_MODEL_|_USD_/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'21-sin-ia'\u001b[39m)})\n \u001b[90m 31 |\u001b[39m \u001b[36mconst\u001b[39m ubicar\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m(p\u001b[33m,\u001b[39mdestino)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Editar'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'radio'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'En una diapositiva o pantalla'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m s\u001b[33m=\u001b[39mpanel(p)\u001b[33m.\u001b[39mlocator(\u001b[32m'select'\u001b[39m)\u001b[33m.\u001b[39mfilter({has\u001b[33m:\u001b[39mp\u001b[33m.\u001b[39mlocator(\u001b[32m'option'\u001b[39m\u001b[33m,\u001b[39m{hasText\u001b[33m:\u001b[39mdestino})})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m s\u001b[33m.\u001b[39mselectOption({label\u001b[33m:\u001b[39m(\u001b[36mawait\u001b[39m s\u001b[33m.\u001b[39mlocator(\u001b[32m'option'\u001b[39m\u001b[33m,\u001b[39m{hasText\u001b[33m:\u001b[39mdestino})\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mtrim()})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Guardar/\u001b[39m})\u001b[33m.\u001b[39mclick()}\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m test(\u001b[32m'CP-1080 · mover dos veces una pregunta de IA sin fuente no le atribuye un origen @esc @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m item(p\u001b[33m,\u001b[39m\u001b[32m'IA por tema'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ubicar(p\u001b[33m,\u001b[39m\u001b[32m'Manual de anclajes'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpsql(\u001b[32m`select capsula_id from preguntas where id='${id(606)}'`\u001b[39m))\u001b[33m.\u001b[39mtoBe(id(\u001b[35m504\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ubicar(p\u001b[33m,\u001b[39m\u001b[32m'Manual del arnés'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpsql(\u001b[32m`select capsula_id from preguntas where id='${id(606)}'`\u001b[39m))\u001b[33m.\u001b[39mtoBe(id(\u001b[35m503\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Fuente'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'fuente guardada'\u001b[39m\u001b[33m,\u001b[39mpsql(\u001b[32m`select coalesce(fuente::text,'null') from preguntas where id='${id(606)}'`\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'panel Fuente'\u001b[39m\u001b[33m,\u001b[39mx\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'22-sin-fuente-movida-dos-veces'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m h\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Regenerar'\u001b[39m})\u001b[33m.\u001b[39misEnabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'Regenerar habilitado'\u001b[39m\u001b[33m,\u001b[39mh)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'22b-regenerar'\u001b[39m)\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mtoContain(\u001b[32m'sin fuente registrada'\u001b[39m)\u001b[33m;\u001b[39mexpect(h)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m test(\u001b[32m'CP-1082 · pregunta de video antigua: dice «sin fuente registrada» y «Regenerar» explica por qué no @esc'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m item(p\u001b[33m,\u001b[39m\u001b[32m'Antigua de video'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Fuente'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Generada por IA · sin fuente registrada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'23-video-antigua'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Regenerar'\u001b[39m}))\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByText(\u001b[35m/no tiene una fuente asociada/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m 34 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs",
+                        "column": 908,
+                        "line": 32
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"sin fuente registrada\"\u001b[39m\nReceived string:    \u001b[31m\"Pregunta 6\u001b[39m\n\u001b[31mIA\u001b[39m\n\u001b[31mMarcar revisada\u001b[39m\n\u001b[31mEditar\u001b[39m\n\u001b[31mRegenerar\u001b[39m\n\u001b[31mEliminar\u001b[39m\n\u001b[31mPregunta\u001b[39m\n\u001b[31mFuente\u001b[39m\n\u001b[31mDiapositivas 1–3\u001b[39m\n\u001b[31mVer en cápsulas·\u001b[39m\n\u001b[31mCápsula: Manual de anclajes·\u001b[39m\n\u001b[31mFuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\"\u001b[39m\n\n  30 | test('CP-897 · sin IA configurada: «Regenerar» deshabilitado y mensaje sin nombres técnicos @sinia',async({page:p},t)=>{await item(p,'¿Qué se revisa antes').click();await tab(p,'Pregunta');await expect(panel(p).getByRole('button',{name:'Regenerar'})).toBeDisabled();const x=await panel(p).innerText();await nota(t,'mensaje',(x.match(/La regeneración.*$/m)||[''])[0]);expect(x).toMatch(/no está disponible/i);expect(x).not.toMatch(/AI_GATEWAY|_MODEL_|_USD_/);await foto(p,t,'21-sin-ia')})\n  31 | const ubicar=async(p,destino)=>{await tab(p,'Pregunta');await panel(p).getByRole('button',{name:'Editar',exact:true}).click();await panel(p).getByRole('radio',{name:'En una diapositiva o pantalla'}).click();const s=panel(p).locator('select').filter({has:p.locator('option',{hasText:destino})});await s.selectOption({label:(await s.locator('option',{hasText:destino}).innerText()).trim()});await panel(p).getByRole('button',{name:/Guardar/}).click()}\n> 32 | test('CP-1080 · mover dos veces una pregunta de IA sin fuente no le atribuye un origen @esc @movil',async({page:p},t)=>{await item(p,'IA por tema').click();await ubicar(p,'Manual de anclajes');await expect.poll(()=>psql(`select capsula_id from preguntas where id='${id(606)}'`)).toBe(id(504));await ubicar(p,'Manual del arnés');await expect.poll(()=>psql(`select capsula_id from preguntas where id='${id(606)}'`)).toBe(id(503));await tab(p,'Fuente');await p.waitForTimeout(1500);const x=await panel(p).innerText();await nota(t,'fuente guardada',psql(`select coalesce(fuente::text,'null') from preguntas where id='${id(606)}'`));await nota(t,'panel Fuente',x.replace(/\\s+/g,' '));await foto(p,t,'22-sin-fuente-movida-dos-veces');await tab(p,'Pregunta');const h=await panel(p).getByRole('button',{name:'Regenerar'}).isEnabled();await nota(t,'Regenerar habilitado',h);await foto(p,t,'22b-regenerar');expect(x).toContain('sin fuente registrada');expect(h).toBe(false)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^\n  33 | test('CP-1082 · pregunta de video antigua: dice «sin fuente registrada» y «Regenerar» explica por qué no @esc',async({page:p},t)=>{await item(p,'Antigua de video').click();await tab(p,'Fuente');await expect(panel(p).getByText('Generada por IA · sin fuente registrada')).toBeVisible();await foto(p,t,'23-video-antigua');await tab(p,'Pregunta');await expect(panel(p).getByRole('button',{name:'Regenerar'})).toBeDisabled();await expect(panel(p).getByText(/no tiene una fuente asociada/)).toBeVisible()})\n  34 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs:32:908"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "   fuente guardada: {\"tipo\": \"DIAPOSITIVA\", \"desde\": 1, \"hasta\": 3, \"capsulaId\": \"25250000-0000-4000-8000-000000000504\", \"materialId\": \"25250000-0000-4000-8000-000000000304\"}\n"
+                    },
+                    {
+                      "text": "   panel Fuente: Pregunta 6 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositivas 1–3 Ver en cápsulas Cápsula: Manual de anclajes Fuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\n"
+                    },
+                    {
+                      "text": "   Regenerar habilitado: true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:45.926Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente guardada",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjogIkRJQVBPU0lUSVZBIiwgImRlc2RlIjogMSwgImhhc3RhIjogMywgImNhcHN1bGFJZCI6ICIyNTI1MDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDA1MDQiLCAibWF0ZXJpYWxJZCI6ICIyNTI1MDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAzMDQifQ=="
+                    },
+                    {
+                      "name": "panel Fuente",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgNiBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgRGlhcG9zaXRpdmFzIDHigJMzIFZlciBlbiBjw6Fwc3VsYXMgQ8OhcHN1bGE6IE1hbnVhbCBkZSBhbmNsYWplcyBGdWVudGUgYXByb3hpbWFkYTogZXN0YSBwcmVndW50YSBwcm92aWVuZSBkZWwgcmFuZ28gZGUgZGlhcG9zaXRpdmFzIDHigJMzLg=="
+                    },
+                    {
+                      "name": "22-sin-fuente-movida-dos-veces",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-laptop\\attachments\\22-sin-fuente-movida-dos-veces-e6d4148040af04fff07edf8bf46adbd1d7058708.png"
+                    },
+                    {
+                      "name": "Regenerar habilitado",
+                      "contentType": "text/plain",
+                      "body": "dHJ1ZQ=="
+                    },
+                    {
+                      "name": "22b-regenerar",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-laptop\\attachments\\22b-regenerar-6c303e04a16d2e48e90afe15b56c98a32c7b1a08.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-laptop\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs",
+                    "column": 908,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android",
+              "projectName": "android",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9196,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"sin fuente registrada\"\u001b[39m\nReceived string:    \u001b[31m\"Volver a la lista\u001b[39m\n\u001b[31mPregunta 6\u001b[39m\n\u001b[31mIA\u001b[39m\n\u001b[31mMarcar revisada\u001b[39m\n\u001b[31mEditar\u001b[39m\n\u001b[31mRegenerar\u001b[39m\n\u001b[31mEliminar\u001b[39m\n\u001b[31mPregunta\u001b[39m\n\u001b[31mFuente\u001b[39m\n\u001b[31mDiapositivas 1–3\u001b[39m\n\u001b[31mVer en cápsulas·\u001b[39m\n\u001b[31mCápsula: Manual de anclajes·\u001b[39m\n\u001b[31mFuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"sin fuente registrada\"\u001b[39m\nReceived string:    \u001b[31m\"Volver a la lista\u001b[39m\n\u001b[31mPregunta 6\u001b[39m\n\u001b[31mIA\u001b[39m\n\u001b[31mMarcar revisada\u001b[39m\n\u001b[31mEditar\u001b[39m\n\u001b[31mRegenerar\u001b[39m\n\u001b[31mEliminar\u001b[39m\n\u001b[31mPregunta\u001b[39m\n\u001b[31mFuente\u001b[39m\n\u001b[31mDiapositivas 1–3\u001b[39m\n\u001b[31mVer en cápsulas·\u001b[39m\n\u001b[31mCápsula: Manual de anclajes·\u001b[39m\n\u001b[31mFuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs:32:908",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs",
+                      "column": 908,
+                      "line": 32
+                    },
+                    "snippet": " \u001b[90m 30 |\u001b[39m test(\u001b[32m'CP-897 · sin IA configurada: «Regenerar» deshabilitado y mensaje sin nombres técnicos @sinia'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m item(p\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Regenerar'\u001b[39m}))\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'mensaje'\u001b[39m\u001b[33m,\u001b[39m(x\u001b[33m.\u001b[39mmatch(\u001b[35m/La regeneración.*$/m\u001b[39m)\u001b[33m||\u001b[39m[\u001b[32m''\u001b[39m])[\u001b[35m0\u001b[39m])\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/no está disponible/i\u001b[39m)\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/AI_GATEWAY|_MODEL_|_USD_/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'21-sin-ia'\u001b[39m)})\n \u001b[90m 31 |\u001b[39m \u001b[36mconst\u001b[39m ubicar\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m(p\u001b[33m,\u001b[39mdestino)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Editar'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'radio'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'En una diapositiva o pantalla'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m s\u001b[33m=\u001b[39mpanel(p)\u001b[33m.\u001b[39mlocator(\u001b[32m'select'\u001b[39m)\u001b[33m.\u001b[39mfilter({has\u001b[33m:\u001b[39mp\u001b[33m.\u001b[39mlocator(\u001b[32m'option'\u001b[39m\u001b[33m,\u001b[39m{hasText\u001b[33m:\u001b[39mdestino})})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m s\u001b[33m.\u001b[39mselectOption({label\u001b[33m:\u001b[39m(\u001b[36mawait\u001b[39m s\u001b[33m.\u001b[39mlocator(\u001b[32m'option'\u001b[39m\u001b[33m,\u001b[39m{hasText\u001b[33m:\u001b[39mdestino})\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mtrim()})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Guardar/\u001b[39m})\u001b[33m.\u001b[39mclick()}\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m test(\u001b[32m'CP-1080 · mover dos veces una pregunta de IA sin fuente no le atribuye un origen @esc @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m item(p\u001b[33m,\u001b[39m\u001b[32m'IA por tema'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ubicar(p\u001b[33m,\u001b[39m\u001b[32m'Manual de anclajes'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpsql(\u001b[32m`select capsula_id from preguntas where id='${id(606)}'`\u001b[39m))\u001b[33m.\u001b[39mtoBe(id(\u001b[35m504\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ubicar(p\u001b[33m,\u001b[39m\u001b[32m'Manual del arnés'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpsql(\u001b[32m`select capsula_id from preguntas where id='${id(606)}'`\u001b[39m))\u001b[33m.\u001b[39mtoBe(id(\u001b[35m503\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Fuente'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'fuente guardada'\u001b[39m\u001b[33m,\u001b[39mpsql(\u001b[32m`select coalesce(fuente::text,'null') from preguntas where id='${id(606)}'`\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'panel Fuente'\u001b[39m\u001b[33m,\u001b[39mx\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'22-sin-fuente-movida-dos-veces'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m h\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Regenerar'\u001b[39m})\u001b[33m.\u001b[39misEnabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'Regenerar habilitado'\u001b[39m\u001b[33m,\u001b[39mh)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'22b-regenerar'\u001b[39m)\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mtoContain(\u001b[32m'sin fuente registrada'\u001b[39m)\u001b[33m;\u001b[39mexpect(h)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m test(\u001b[32m'CP-1082 · pregunta de video antigua: dice «sin fuente registrada» y «Regenerar» explica por qué no @esc'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m item(p\u001b[33m,\u001b[39m\u001b[32m'Antigua de video'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Fuente'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Generada por IA · sin fuente registrada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'23-video-antigua'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Regenerar'\u001b[39m}))\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByText(\u001b[35m/no tiene una fuente asociada/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m 34 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs",
+                        "column": 908,
+                        "line": 32
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"sin fuente registrada\"\u001b[39m\nReceived string:    \u001b[31m\"Volver a la lista\u001b[39m\n\u001b[31mPregunta 6\u001b[39m\n\u001b[31mIA\u001b[39m\n\u001b[31mMarcar revisada\u001b[39m\n\u001b[31mEditar\u001b[39m\n\u001b[31mRegenerar\u001b[39m\n\u001b[31mEliminar\u001b[39m\n\u001b[31mPregunta\u001b[39m\n\u001b[31mFuente\u001b[39m\n\u001b[31mDiapositivas 1–3\u001b[39m\n\u001b[31mVer en cápsulas·\u001b[39m\n\u001b[31mCápsula: Manual de anclajes·\u001b[39m\n\u001b[31mFuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\"\u001b[39m\n\n  30 | test('CP-897 · sin IA configurada: «Regenerar» deshabilitado y mensaje sin nombres técnicos @sinia',async({page:p},t)=>{await item(p,'¿Qué se revisa antes').click();await tab(p,'Pregunta');await expect(panel(p).getByRole('button',{name:'Regenerar'})).toBeDisabled();const x=await panel(p).innerText();await nota(t,'mensaje',(x.match(/La regeneración.*$/m)||[''])[0]);expect(x).toMatch(/no está disponible/i);expect(x).not.toMatch(/AI_GATEWAY|_MODEL_|_USD_/);await foto(p,t,'21-sin-ia')})\n  31 | const ubicar=async(p,destino)=>{await tab(p,'Pregunta');await panel(p).getByRole('button',{name:'Editar',exact:true}).click();await panel(p).getByRole('radio',{name:'En una diapositiva o pantalla'}).click();const s=panel(p).locator('select').filter({has:p.locator('option',{hasText:destino})});await s.selectOption({label:(await s.locator('option',{hasText:destino}).innerText()).trim()});await panel(p).getByRole('button',{name:/Guardar/}).click()}\n> 32 | test('CP-1080 · mover dos veces una pregunta de IA sin fuente no le atribuye un origen @esc @movil',async({page:p},t)=>{await item(p,'IA por tema').click();await ubicar(p,'Manual de anclajes');await expect.poll(()=>psql(`select capsula_id from preguntas where id='${id(606)}'`)).toBe(id(504));await ubicar(p,'Manual del arnés');await expect.poll(()=>psql(`select capsula_id from preguntas where id='${id(606)}'`)).toBe(id(503));await tab(p,'Fuente');await p.waitForTimeout(1500);const x=await panel(p).innerText();await nota(t,'fuente guardada',psql(`select coalesce(fuente::text,'null') from preguntas where id='${id(606)}'`));await nota(t,'panel Fuente',x.replace(/\\s+/g,' '));await foto(p,t,'22-sin-fuente-movida-dos-veces');await tab(p,'Pregunta');const h=await panel(p).getByRole('button',{name:'Regenerar'}).isEnabled();await nota(t,'Regenerar habilitado',h);await foto(p,t,'22b-regenerar');expect(x).toContain('sin fuente registrada');expect(h).toBe(false)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^\n  33 | test('CP-1082 · pregunta de video antigua: dice «sin fuente registrada» y «Regenerar» explica por qué no @esc',async({page:p},t)=>{await item(p,'Antigua de video').click();await tab(p,'Fuente');await expect(panel(p).getByText('Generada por IA · sin fuente registrada')).toBeVisible();await foto(p,t,'23-video-antigua');await tab(p,'Pregunta');await expect(panel(p).getByRole('button',{name:'Regenerar'})).toBeDisabled();await expect(panel(p).getByText(/no tiene una fuente asociada/)).toBeVisible()})\n  34 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs:32:908"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "   fuente guardada: {\"tipo\": \"DIAPOSITIVA\", \"desde\": 1, \"hasta\": 3, \"capsulaId\": \"25250000-0000-4000-8000-000000000504\", \"materialId\": \"25250000-0000-4000-8000-000000000304\"}\n"
+                    },
+                    {
+                      "text": "   panel Fuente: Volver a la lista Pregunta 6 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositivas 1–3 Ver en cápsulas Cápsula: Manual de anclajes Fuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\n"
+                    },
+                    {
+                      "text": "   Regenerar habilitado: true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:48:02.070Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente guardada",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjogIkRJQVBPU0lUSVZBIiwgImRlc2RlIjogMSwgImhhc3RhIjogMywgImNhcHN1bGFJZCI6ICIyNTI1MDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDA1MDQiLCAibWF0ZXJpYWxJZCI6ICIyNTI1MDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAzMDQifQ=="
+                    },
+                    {
+                      "name": "panel Fuente",
+                      "contentType": "text/plain",
+                      "body": "Vm9sdmVyIGEgbGEgbGlzdGEgUHJlZ3VudGEgNiBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgRGlhcG9zaXRpdmFzIDHigJMzIFZlciBlbiBjw6Fwc3VsYXMgQ8OhcHN1bGE6IE1hbnVhbCBkZSBhbmNsYWplcyBGdWVudGUgYXByb3hpbWFkYTogZXN0YSBwcmVndW50YSBwcm92aWVuZSBkZWwgcmFuZ28gZGUgZGlhcG9zaXRpdmFzIDHigJMzLg=="
+                    },
+                    {
+                      "name": "22-sin-fuente-movida-dos-veces",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-android\\attachments\\22-sin-fuente-movida-dos-veces-f358039848d67b27a08029d04cd8aa73997dbe0e.png"
+                    },
+                    {
+                      "name": "Regenerar habilitado",
+                      "contentType": "text/plain",
+                      "body": "dHJ1ZQ=="
+                    },
+                    {
+                      "name": "22b-regenerar",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-android\\attachments\\22b-regenerar-321b142f6a0d59d2443d673ac1597915668b8ba6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-android\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-android\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-laptop-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-android\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs",
+                    "column": 908,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-cbdfb8994e5f7f662926",
+          "file": "ui.spec.cjs",
+          "line": 32,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T19:47:36.000Z",
+    "duration": 35696.329,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

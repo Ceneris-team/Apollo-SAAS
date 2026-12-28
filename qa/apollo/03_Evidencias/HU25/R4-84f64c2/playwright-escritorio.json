@@ -1,0 +1,1022 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r4",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/hu25r4-pw-escritorio",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "escritorio",
+        "name": "escritorio",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "ui.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "escritorio",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4",
+        "testIgnore": [],
+        "testMatch": "ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "locale": "es-PE",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "escritorio"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R4-84f64c2\\playwright-escritorio",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R4-84f64c2\\playwright-escritorio.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui.spec.cjs",
+      "file": "ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-879 y CP-882 · fuente de video: muestra 0:10 y «Ir al minuto» reproduce desde ahí @esc @ios",
+          "ok": true,
+          "tags": [
+            "esc",
+            "ios"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4090,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   video: {\"t\":11.5099,\"listo\":4,\"pausado\":false,\"src\":\"http://127.0.0.1:4566/apollo-qa-hu25-r4/empresas/25250000-00\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:46:37.631Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "01-lista",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-879-y-CP-882-·-fuent-6f415-reproduce-desde-ahí-esc-ios-escritorio\\attachments\\01-lista-338c1d5503aa3a564d1f58fe935ec5e7aee30959.png"
+                    },
+                    {
+                      "name": "02-fuente-video",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-879-y-CP-882-·-fuent-6f415-reproduce-desde-ahí-esc-ios-escritorio\\attachments\\02-fuente-video-83d93bd3aaaede71625cf01ba73a2cd7773ada82.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "text/plain",
+                      "body": "eyJ0IjoxMS41MDk5LCJsaXN0byI6NCwicGF1c2FkbyI6ZmFsc2UsInNyYyI6Imh0dHA6Ly8xMjcuMC4wLjE6NDU2Ni9hcG9sbG8tcWEtaHUyNS1yNC9lbXByZXNhcy8yNTI1MDAwMC0wMCJ9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-32da79bac617d7c455c6",
+          "file": "ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-880 · fuente de diapositiva: carga la 2 de 5 @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2267,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:46:42.587Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "03-fuente-diapositiva",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-880-·-fuente-de-diapositiva-carga-la-2-de-5-esc-escritorio\\attachments\\03-fuente-diapositiva-89b57d29aaad0698004612f4188acd050881daf9.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-790e4a1a2b05c93b3906",
+          "file": "ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-881 · pregunta de diapositivas anterior a HU-25: fuente aproximada @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2156,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:46:44.859Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "04-fuente-antigua",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-881-·-pregunta-de-di-c3ffc-HU-25-fuente-aproximada-esc-escritorio\\attachments\\04-fuente-antigua-ca32a6283246f7310130cc61ba492b4f3880fa39.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-c6784751e1a1c544962b",
+          "file": "ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-884 (DEF-171) · pregunta de IA sin fuente: la API dice IA_SIN_FUENTE y el panel, «Generada por IA» @esc @movil",
+          "ok": true,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2010,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   respuesta de la API: {\"tipo\":\"IA_SIN_FUENTE\",\"etiqueta\":\"Sin fuente registrada\",\"capsula\":null}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:46:47.030Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiSUFfU0lOX0ZVRU5URSIsImV0aXF1ZXRhIjoiU2luIGZ1ZW50ZSByZWdpc3RyYWRhIiwiY2Fwc3VsYSI6bnVsbH0="
+                    },
+                    {
+                      "name": "05-ia-sin-fuente",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-884-DEF-171-·-pregun-47b55-«Generada-por-IA»-esc-movil-escritorio\\attachments\\05-ia-sin-fuente-fbf1f1701f26cba827022abbf036dadb027cc19b.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-1b4913f9f06418d4674d",
+          "file": "ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-1033 · sin fuente, «Regenerar» está deshabilitado y dice por qué @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1923,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:46:49.044Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "06-sin-fuente-regenerar",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1033-·-sin-fuente-«R-123e9-bilitado-y-dice-por-qué-esc-escritorio\\attachments\\06-sin-fuente-regenerar-af029673771b8077d6577e39f9086ce0715d91a3.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-501227d691d488cceffb",
+          "file": "ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-1034 · la pregunta escrita a mano sigue diciendo «Escrita a mano» @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1941,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:46:50.969Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "07-manual",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1034-·-la-pregunta-e-c49d9-ciendo-«Escrita-a-mano»-esc-escritorio\\attachments\\07-manual-a4018239b5e46168e88235c97261e409afeda652.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-baf005548f0e122aa3de",
+          "file": "ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-1035 · video HLS con el reproductor nuevo: «Ir al minuto» reproduce desde 0:10 @esc @mse",
+          "ok": true,
+          "tags": [
+            "esc",
+            "mse"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2766,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   video HLS: {\"t\":10.3628,\"listo\":4,\"pausado\":false,\"src\":\"blob:http://localhost:5526/8ed42161-f1e4-4653-b09f-bc26b84f2\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:46:52.914Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video HLS",
+                      "contentType": "text/plain",
+                      "body": "eyJ0IjoxMC4zNjI4LCJsaXN0byI6NCwicGF1c2FkbyI6ZmFsc2UsInNyYyI6ImJsb2I6aHR0cDovL2xvY2FsaG9zdDo1NTI2LzhlZDQyMTYxLWYxZTQtNDY1My1iMDlmLWJjMjZiODRmMiJ9"
+                    },
+                    {
+                      "name": "08-video-hls",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1035-·-video-HLS-con-1a59f-eproduce-desde-0-10-esc-mse-escritorio\\attachments\\08-video-hls-6507f44cf25895dddfbe7bd6d6e77f8073370271.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-5f04be934d9b8019532c",
+          "file": "ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-1036 · ubicar una pregunta de IA sin fuente en una cápsula no le atribuye un origen @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4311,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   panel Fuente: Pregunta 6 IA Marcar revisada Editar Regenerar Eliminar Esta pregunta no tiene una fuente asociada. Pregunta Fuente Generada por IA · sin fuente registrada Esta pregunta fue creada por la IA, pero no tiene una diapositiva ni un minuto de video de origen registrado.\n"
+                    },
+                    {
+                      "text": "   Regenerar habilitado: false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:46:55.684Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "panel Fuente",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgNiBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBFc3RhIHByZWd1bnRhIG5vIHRpZW5lIHVuYSBmdWVudGUgYXNvY2lhZGEuIFByZWd1bnRhIEZ1ZW50ZSBHZW5lcmFkYSBwb3IgSUEgwrcgc2luIGZ1ZW50ZSByZWdpc3RyYWRhIEVzdGEgcHJlZ3VudGEgZnVlIGNyZWFkYSBwb3IgbGEgSUEsIHBlcm8gbm8gdGllbmUgdW5hIGRpYXBvc2l0aXZhIG5pIHVuIG1pbnV0byBkZSB2aWRlbyBkZSBvcmlnZW4gcmVnaXN0cmFkby4="
+                    },
+                    {
+                      "name": "09-sin-fuente-ubicada",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1036-·-ubicar-una-pr-53914-o-le-atribuye-un-origen-esc-escritorio\\attachments\\09-sin-fuente-ubicada-9931b4bbe852ce02834da4967a9e2b07671b9afa.png"
+                    },
+                    {
+                      "name": "Regenerar habilitado",
+                      "contentType": "text/plain",
+                      "body": "ZmFsc2U="
+                    },
+                    {
+                      "name": "09b-sin-fuente-ubicada-regenerar",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1036-·-ubicar-una-pr-53914-o-le-atribuye-un-origen-esc-escritorio\\attachments\\09b-sin-fuente-ubicada-regenerar-fe2c9624386e17047e056f222ca385b8f9b565d7.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-409b3bbb95bbf689f1b6",
+          "file": "ui.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "CP-899 · pregunta de video sin momento: «Video (sin minuto asignado)» @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1748,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:46:59.998Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "10-chip",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-899-·-pregunta-de-vi-895b8-o-sin-minuto-asignado-»-esc-escritorio\\attachments\\10-chip-9a32c1da83254e4013c82c5eedc64458bc3bf66f.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-b6e5e94d5a5a05036daf",
+          "file": "ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-883 y CP-885 · editar y mover la pregunta conserva su diapositiva de origen @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:01.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "11-editar",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-883-y-CP-885-·-edita-42c49-u-diapositiva-de-origen-esc-escritorio\\attachments\\11-editar-5b522b797f950ec1813fa1be568ca4c6ec256371.png"
+                    },
+                    {
+                      "name": "12-fuente-tras-mover",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-883-y-CP-885-·-edita-42c49-u-diapositiva-de-origen-esc-escritorio\\attachments\\12-fuente-tras-mover-49bdd28a09758fe62a02e31218b8bdb4043b0eb5.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-6155c9a18e9ecf4c27f0",
+          "file": "ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-893 · la lista se usa con teclado @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2734,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:04.582Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "13-teclado",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-893-·-la-lista-se-usa-con-teclado-esc-escritorio\\attachments\\13-teclado-35303cec2300788b725bb094a99ffa6b3aa1031f.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-5849973249c5d7c8d591",
+          "file": "ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-887 y CP-889 · regenerar, comparar y volver a la anterior @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3672,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:07.318Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "14-comparacion",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-887-y-CP-889-·-regen-20254--y-volver-a-la-anterior-esc-escritorio\\attachments\\14-comparacion-7ba56f2f19705af3984801ac7339acbed0b60d52.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-76e0a6930af66a0ff6cf",
+          "file": "ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-886 · eliminar pide confirmación y quita solo una @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2067,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:10.993Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "15-confirmar-eliminar",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-886-·-eliminar-pide-confirmación-y-quita-solo-una-esc-escritorio\\attachments\\15-confirmar-eliminar-c1ad19d9d6bff747376d6b3c24c9526d86b627cd.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-a49a4174c48c5a1b9a80",
+          "file": "ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-895 y CP-902 · filtro de IA y contador de revisadas; editar la deja sin revisar @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3065,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:13.062Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "16-revisadas",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-895-y-CP-902-·-filtr-bdde3-tar-la-deja-sin-revisar-esc-escritorio\\attachments\\16-revisadas-cbffe0443728577b4c3798f389ca7d6c30d5ca1f.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-bbad734718548965c348",
+          "file": "ui.spec.cjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "CP-892 · publicada: aviso «Modo lectura» y sin acciones que cambien algo @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2933,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   aviso: Modo lectura: la capacitación está en estado Publicada. Solicita al administrador que devuelva la capacitación a Borrador.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:16.130Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "aviso",
+                      "contentType": "text/plain",
+                      "body": "TW9kbyBsZWN0dXJhOiBsYSBjYXBhY2l0YWNpw7NuIGVzdMOhIGVuIGVzdGFkbyBQdWJsaWNhZGEuIFNvbGljaXRhIGFsIGFkbWluaXN0cmFkb3IgcXVlIGRldnVlbHZhIGxhIGNhcGFjaXRhY2nDs24gYSBCb3JyYWRvci4="
+                    },
+                    {
+                      "name": "17-modo-lectura",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-892-·-publicada-avis-6b638-ciones-que-cambien-algo-esc-escritorio\\attachments\\17-modo-lectura-760db3970175fb723c80bc05a6d239f5e5b4d783.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-2eaf8b87e72cbd0f18be",
+          "file": "ui.spec.cjs",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "Avisos nuevos · guardar sin enunciado explica el error en español @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2079,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:19.065Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "18-aviso-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-Avisos-nuevos-·-guardar-6b127-ica-el-error-en-español-esc-escritorio\\attachments\\18-aviso-error-e7901f498904955b81980d0157ec5a4f69bf9433.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-e82ecdd125c8de0ca3d3",
+          "file": "ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-1080 · mover dos veces una pregunta de IA sin fuente no le atribuye un origen @esc @movil",
+          "ok": false,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5181,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"sin fuente registrada\"\u001b[39m\nReceived string:    \u001b[31m\"Pregunta 6\u001b[39m\n\u001b[31mIA\u001b[39m\n\u001b[31mMarcar revisada\u001b[39m\n\u001b[31mEditar\u001b[39m\n\u001b[31mRegenerar\u001b[39m\n\u001b[31mEliminar\u001b[39m\n\u001b[31mPregunta\u001b[39m\n\u001b[31mFuente\u001b[39m\n\u001b[31mDiapositivas 1–3\u001b[39m\n\u001b[31mVer en cápsulas·\u001b[39m\n\u001b[31mCápsula: Manual de anclajes·\u001b[39m\n\u001b[31mFuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"sin fuente registrada\"\u001b[39m\nReceived string:    \u001b[31m\"Pregunta 6\u001b[39m\n\u001b[31mIA\u001b[39m\n\u001b[31mMarcar revisada\u001b[39m\n\u001b[31mEditar\u001b[39m\n\u001b[31mRegenerar\u001b[39m\n\u001b[31mEliminar\u001b[39m\n\u001b[31mPregunta\u001b[39m\n\u001b[31mFuente\u001b[39m\n\u001b[31mDiapositivas 1–3\u001b[39m\n\u001b[31mVer en cápsulas·\u001b[39m\n\u001b[31mCápsula: Manual de anclajes·\u001b[39m\n\u001b[31mFuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs:32:908",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs",
+                      "column": 908,
+                      "line": 32
+                    },
+                    "snippet": " \u001b[90m 30 |\u001b[39m test(\u001b[32m'CP-897 · sin IA configurada: «Regenerar» deshabilitado y mensaje sin nombres técnicos @sinia'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m item(p\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Regenerar'\u001b[39m}))\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'mensaje'\u001b[39m\u001b[33m,\u001b[39m(x\u001b[33m.\u001b[39mmatch(\u001b[35m/La regeneración.*$/m\u001b[39m)\u001b[33m||\u001b[39m[\u001b[32m''\u001b[39m])[\u001b[35m0\u001b[39m])\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/no está disponible/i\u001b[39m)\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/AI_GATEWAY|_MODEL_|_USD_/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'21-sin-ia'\u001b[39m)})\n \u001b[90m 31 |\u001b[39m \u001b[36mconst\u001b[39m ubicar\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m(p\u001b[33m,\u001b[39mdestino)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Editar'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'radio'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'En una diapositiva o pantalla'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m s\u001b[33m=\u001b[39mpanel(p)\u001b[33m.\u001b[39mlocator(\u001b[32m'select'\u001b[39m)\u001b[33m.\u001b[39mfilter({has\u001b[33m:\u001b[39mp\u001b[33m.\u001b[39mlocator(\u001b[32m'option'\u001b[39m\u001b[33m,\u001b[39m{hasText\u001b[33m:\u001b[39mdestino})})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m s\u001b[33m.\u001b[39mselectOption({label\u001b[33m:\u001b[39m(\u001b[36mawait\u001b[39m s\u001b[33m.\u001b[39mlocator(\u001b[32m'option'\u001b[39m\u001b[33m,\u001b[39m{hasText\u001b[33m:\u001b[39mdestino})\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mtrim()})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Guardar/\u001b[39m})\u001b[33m.\u001b[39mclick()}\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m test(\u001b[32m'CP-1080 · mover dos veces una pregunta de IA sin fuente no le atribuye un origen @esc @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m item(p\u001b[33m,\u001b[39m\u001b[32m'IA por tema'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ubicar(p\u001b[33m,\u001b[39m\u001b[32m'Manual de anclajes'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpsql(\u001b[32m`select capsula_id from preguntas where id='${id(606)}'`\u001b[39m))\u001b[33m.\u001b[39mtoBe(id(\u001b[35m504\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ubicar(p\u001b[33m,\u001b[39m\u001b[32m'Manual del arnés'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpsql(\u001b[32m`select capsula_id from preguntas where id='${id(606)}'`\u001b[39m))\u001b[33m.\u001b[39mtoBe(id(\u001b[35m503\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Fuente'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'fuente guardada'\u001b[39m\u001b[33m,\u001b[39mpsql(\u001b[32m`select coalesce(fuente::text,'null') from preguntas where id='${id(606)}'`\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'panel Fuente'\u001b[39m\u001b[33m,\u001b[39mx\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'22-sin-fuente-movida-dos-veces'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m h\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Regenerar'\u001b[39m})\u001b[33m.\u001b[39misEnabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'Regenerar habilitado'\u001b[39m\u001b[33m,\u001b[39mh)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'22b-regenerar'\u001b[39m)\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mtoContain(\u001b[32m'sin fuente registrada'\u001b[39m)\u001b[33m;\u001b[39mexpect(h)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m test(\u001b[32m'CP-1082 · pregunta de video antigua: dice «sin fuente registrada» y «Regenerar» explica por qué no @esc'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m item(p\u001b[33m,\u001b[39m\u001b[32m'Antigua de video'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Fuente'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByText(\u001b[32m'Generada por IA · sin fuente registrada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'23-video-antigua'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m tab(p\u001b[33m,\u001b[39m\u001b[32m'Pregunta'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Regenerar'\u001b[39m}))\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(panel(p)\u001b[33m.\u001b[39mgetByText(\u001b[35m/no tiene una fuente asociada/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m 34 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs",
+                        "column": 908,
+                        "line": 32
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"sin fuente registrada\"\u001b[39m\nReceived string:    \u001b[31m\"Pregunta 6\u001b[39m\n\u001b[31mIA\u001b[39m\n\u001b[31mMarcar revisada\u001b[39m\n\u001b[31mEditar\u001b[39m\n\u001b[31mRegenerar\u001b[39m\n\u001b[31mEliminar\u001b[39m\n\u001b[31mPregunta\u001b[39m\n\u001b[31mFuente\u001b[39m\n\u001b[31mDiapositivas 1–3\u001b[39m\n\u001b[31mVer en cápsulas·\u001b[39m\n\u001b[31mCápsula: Manual de anclajes·\u001b[39m\n\u001b[31mFuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\"\u001b[39m\n\n  30 | test('CP-897 · sin IA configurada: «Regenerar» deshabilitado y mensaje sin nombres técnicos @sinia',async({page:p},t)=>{await item(p,'¿Qué se revisa antes').click();await tab(p,'Pregunta');await expect(panel(p).getByRole('button',{name:'Regenerar'})).toBeDisabled();const x=await panel(p).innerText();await nota(t,'mensaje',(x.match(/La regeneración.*$/m)||[''])[0]);expect(x).toMatch(/no está disponible/i);expect(x).not.toMatch(/AI_GATEWAY|_MODEL_|_USD_/);await foto(p,t,'21-sin-ia')})\n  31 | const ubicar=async(p,destino)=>{await tab(p,'Pregunta');await panel(p).getByRole('button',{name:'Editar',exact:true}).click();await panel(p).getByRole('radio',{name:'En una diapositiva o pantalla'}).click();const s=panel(p).locator('select').filter({has:p.locator('option',{hasText:destino})});await s.selectOption({label:(await s.locator('option',{hasText:destino}).innerText()).trim()});await panel(p).getByRole('button',{name:/Guardar/}).click()}\n> 32 | test('CP-1080 · mover dos veces una pregunta de IA sin fuente no le atribuye un origen @esc @movil',async({page:p},t)=>{await item(p,'IA por tema').click();await ubicar(p,'Manual de anclajes');await expect.poll(()=>psql(`select capsula_id from preguntas where id='${id(606)}'`)).toBe(id(504));await ubicar(p,'Manual del arnés');await expect.poll(()=>psql(`select capsula_id from preguntas where id='${id(606)}'`)).toBe(id(503));await tab(p,'Fuente');await p.waitForTimeout(1500);const x=await panel(p).innerText();await nota(t,'fuente guardada',psql(`select coalesce(fuente::text,'null') from preguntas where id='${id(606)}'`));await nota(t,'panel Fuente',x.replace(/\\s+/g,' '));await foto(p,t,'22-sin-fuente-movida-dos-veces');await tab(p,'Pregunta');const h=await panel(p).getByRole('button',{name:'Regenerar'}).isEnabled();await nota(t,'Regenerar habilitado',h);await foto(p,t,'22b-regenerar');expect(x).toContain('sin fuente registrada');expect(h).toBe(false)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^\n  33 | test('CP-1082 · pregunta de video antigua: dice «sin fuente registrada» y «Regenerar» explica por qué no @esc',async({page:p},t)=>{await item(p,'Antigua de video').click();await tab(p,'Fuente');await expect(panel(p).getByText('Generada por IA · sin fuente registrada')).toBeVisible();await foto(p,t,'23-video-antigua');await tab(p,'Pregunta');await expect(panel(p).getByRole('button',{name:'Regenerar'})).toBeDisabled();await expect(panel(p).getByText(/no tiene una fuente asociada/)).toBeVisible()})\n  34 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs:32:908"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "   fuente guardada: {\"tipo\": \"DIAPOSITIVA\", \"desde\": 1, \"hasta\": 3, \"capsulaId\": \"25250000-0000-4000-8000-000000000504\", \"materialId\": \"25250000-0000-4000-8000-000000000304\"}\n"
+                    },
+                    {
+                      "text": "   panel Fuente: Pregunta 6 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositivas 1–3 Ver en cápsulas Cápsula: Manual de anclajes Fuente aproximada: esta pregunta proviene del rango de diapositivas 1–3.\n"
+                    },
+                    {
+                      "text": "   Regenerar habilitado: true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:21.148Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente guardada",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjogIkRJQVBPU0lUSVZBIiwgImRlc2RlIjogMSwgImhhc3RhIjogMywgImNhcHN1bGFJZCI6ICIyNTI1MDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDA1MDQiLCAibWF0ZXJpYWxJZCI6ICIyNTI1MDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAzMDQifQ=="
+                    },
+                    {
+                      "name": "panel Fuente",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgNiBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgRGlhcG9zaXRpdmFzIDHigJMzIFZlciBlbiBjw6Fwc3VsYXMgQ8OhcHN1bGE6IE1hbnVhbCBkZSBhbmNsYWplcyBGdWVudGUgYXByb3hpbWFkYTogZXN0YSBwcmVndW50YSBwcm92aWVuZSBkZWwgcmFuZ28gZGUgZGlhcG9zaXRpdmFzIDHigJMzLg=="
+                    },
+                    {
+                      "name": "22-sin-fuente-movida-dos-veces",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-escritorio\\attachments\\22-sin-fuente-movida-dos-veces-df130086a1d26d0d7ce3b8861aceddf5406c3e23.png"
+                    },
+                    {
+                      "name": "Regenerar habilitado",
+                      "contentType": "text/plain",
+                      "body": "dHJ1ZQ=="
+                    },
+                    {
+                      "name": "22b-regenerar",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-escritorio\\attachments\\22b-regenerar-cef468f291b225a45cbf05181f862a749e96cd9f.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-escritorio\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-escritorio\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-escritorio\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r4\\ui.spec.cjs",
+                    "column": 908,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-d0fc2329252243287010",
+          "file": "ui.spec.cjs",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "CP-1082 · pregunta de video antigua: dice «sin fuente registrada» y «Regenerar» explica por qué no @esc",
+          "ok": true,
+          "tags": [
+            "esc"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T19:47:27.353Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "23-video-antigua",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r4-pw-escritorio\\ui-CP-1082-·-pregunta-de-v-72e7e-rar»-explica-por-qué-no-esc-escritorio\\attachments\\23-video-antigua-4c61feea627e76333e1f50fff92ba43c3894dc7f.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-93ca3204190c3d4dc6c3",
+          "file": "ui.spec.cjs",
+          "line": 33,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T19:46:37.208Z",
+    "duration": 54268.766,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
