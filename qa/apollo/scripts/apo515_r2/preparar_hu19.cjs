@@ -1,0 +1,8 @@
+// QA APO-515 R2: datos de HU-19 (fixture de la ronda 2) en la copia «c» y su API/web (3138/5338) con la web de dev.
+const fs=require('fs'),path=require('path'),{spawn}=require('child_process'),R=path.resolve(__dirname,'../../../..'),L=R+'/qa/apollo/_local/apo515-r2',T=L+'/c',b=require(R+'/qa/apollo/_local/base/apo515_r2_c.json'),{Client}=require('module').createRequire(R+'/apps/api/package.json')('pg')
+;(async()=>{fs.mkdirSync(T,{recursive:true});const c=new Client({connectionString:b.admin});await c.connect();await c.query(fs.readFileSync(R+'/qa/apollo/scripts/preparar_hu19_r2_fixture.sql','utf8').replaceAll(':su',"'super.qa'").replace(/^\\.*$/gm,''));await c.end()
+ fs.writeFileSync(T+'/apo515.json',JSON.stringify({run:b.run,jwt:require('crypto').randomBytes(32).toString('hex')}));fs.writeFileSync(T+'/.env.qa.ui',`QA_UI_PASSWORD="${b.clave}"\n`)
+ fs.writeFileSync(T+'/hu19.mjs',fs.readFileSync(R+'/qa/apollo/scripts/verificar_hu19_r5_regresion_navegador.mjs','utf8').replaceAll(':5173',':5338'))
+ const p=JSON.parse(fs.readFileSync(L+'/pids.json')),go=(n,a,cwd,env)=>{const f=fs.openSync(`${T}/${n}.log`,'w'),x=spawn(process.execPath,a,{cwd,env:{...process.env,...env},detached:true,windowsHide:true,stdio:['ignore',f,f]});x.unref();p['c'+n]=x.pid}
+ go('api',[__dirname+'/api.cjs'],R+'/apps/api',{QA_TMP:T,QA_API:'3138',QA_WEB:'http://localhost:5338'});go('web',['node_modules/vite/bin/vite.js','preview','--port','5338','--strictPort','--outDir',L+'/dist-r2'],R+'/apps/client',{APOLLO_API_URL:'http://127.0.0.1:3138'})
+ fs.writeFileSync(L+'/pids.json',JSON.stringify(p));console.log(p)})().catch(e=>{console.error(e.message);process.exit(1)})

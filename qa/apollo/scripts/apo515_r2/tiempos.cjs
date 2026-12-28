@@ -1,0 +1,5 @@
+// QA APO-515 R2 · ¿cuánto tarda en abrir el editor? dev (5334) y ronda 1 (5336), una pestaña, equipo sin otra carga.
+const {chromium}=require('../../../../apps/api/node_modules/playwright'),L=require('path').resolve(__dirname,'../../_local/apo515-r2');(async()=>{const b=await chromium.launch({channel:'msedge'}),t={}
+for(let i=0;i<6;i++)for(const [k,w] of [['a',5334],['b',5336]])for(const v of ['vigente','vencido']){const s=require(`${L}/${k}/apo515.json`),c=await b.newContext({baseURL:`http://localhost:${w}`});await c.request.post('/api/auth/login',{data:{usuario:'admin',password:s.clave,subdominio:'qa-apo515-a'}});if(v==='vencido')await c.clearCookies({name:'apollo_access'})
+ const p=await c.newPage(),t0=Date.now();await p.goto(`/admin/capacitaciones/${s.curso}/capsulas`);await p.getByText('Trabajo en altura QA').first().waitFor({timeout:30000});(t[`${k==='a'?'dev':'ronda 1'} · ${v}`]??=[]).push(Date.now()-t0);await c.close()}
+for(const k in t)console.log(k,'mediana',t[k].sort((x,y)=>x-y)[3],'ms ·',t[k].join(' '));await b.close()})()

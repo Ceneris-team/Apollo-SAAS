@@ -1,0 +1,9 @@
+// QA APO-515 R2 · regresión de HU-20 con diapositivas reales: enlace directo en varias pestañas con el acceso vencido (base apo97_r8). Se ejecuta en la raíz del repo.
+import { readFileSync } from 'node:fs'; import { createRequire } from 'node:module'
+const { chromium } = createRequire(import.meta.url)('../../../../apps/api/node_modules/playwright'), WEB = 'http://localhost:5340', clave = readFileSync('.env.qa.ui', 'utf8').match(/^QA_UI_PASSWORD="?([^"\r\n]*)/m)[1], id = (n) => `20200000-0000-4000-8000-${String(n).padStart(12, '0')}`
+const b = await chromium.launch({ channel: 'msedge' }), u = `/trabajador/capacitaciones/${id(651)}/capsulas/${id(671)}/diapositivas`; let mal = 0
+for (let i = 0; i < 8; i++) { const n = i < 6 ? 2 : 1, c = await b.newContext({ baseURL: WEB, locale: 'es-PE', viewport: { width: 1366, height: 768 } }); const r = await c.request.post('/api/auth/login', { data: { usuario: 'hu20.trab.a', password: clave, subdominio: 'qa-hu20-a' } }); if (!r.ok()) throw Error('login ' + r.status()); if (i !== 7) await c.clearCookies({ name: 'apollo_access' })
+  let ref = 0; c.on('request', (q) => { if (q.url().endsWith('/auth/refresh')) ref++ }); const ps = await Promise.all(Array.from({ length: n }, () => c.newPage())); await Promise.all(ps.map((p) => p.goto(u)))
+  const e = await Promise.all(ps.map((p) => p.waitForFunction(() => location.pathname === '/login' ? 'login' : [...document.querySelectorAll('.visor-diapositivas img[alt^="Diapositiva "]')].some((x) => x.complete && x.naturalWidth) ? 'diapositiva visible' : null, null, { timeout: 30000 }).then((h) => h.jsonValue(), () => 'NO ABRE')))
+  if (e.some((x) => x !== 'diapositiva visible')) mal++; console.log(`intento ${i + 1} · ${n} pestaña(s) · acceso ${i !== 7 ? 'vencido' : 'vigente'} → ${e.join(' + ')} · renovaciones ${ref}`); await c.close() }
+console.log(`con fallo: ${mal} de 8`); await b.close()
