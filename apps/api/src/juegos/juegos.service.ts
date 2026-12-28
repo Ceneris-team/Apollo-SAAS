@@ -339,45 +339,77 @@ export class JuegosService {
         descripcion: espacio.descripcion,
         nombreOriginal: procesada.nombreOriginal,
       });
-      const insercion = await tx.imagenBanco.createMany({
-        data: [
-          {
-            empresaId,
-            subidoPorId: s.id,
-            nombreOriginal: procesada.nombreOriginal,
-            descripcion: espacio.descripcion,
-            etiquetas: etiquetasIniciales,
-            formato: procesada.formato,
-            ancho: procesada.ancho,
-            alto: procesada.alto,
-            bytes: procesada.bytes,
-            anchoMovil: procesada.anchoMovil,
-            altoMovil: procesada.altoMovil,
-            bytesMovil: procesada.bytesMovil,
-            sha256: procesada.sha256,
-            contenido: procesada.contenido,
-            contenidoMovil: procesada.contenidoMovil,
-          },
-        ],
-        skipDuplicates: true,
-      });
-      let guardada = await tx.imagenBanco.findFirstOrThrow({
-        where: { empresaId, sha256: procesada.sha256 },
+      const huellasBusqueda = Array.from(
+        new Set([procesada.sha256, ...procesada.sha256Anteriores]),
+      );
+
+      // DEF-243: reconocer también fotos guardadas con la huella previa a HT-21 antes de insertar.
+      const existente = await tx.imagenBanco.findFirst({
+        where: { empresaId, sha256: { in: huellasBusqueda } },
+        orderBy: [{ creadoEn: 'asc' }, { id: 'asc' }],
         select: seleccionBanco,
       });
-      if (insercion.count === 0) {
+
+      let guardada: NonNullable<typeof existente>;
+      let yaExistia = Boolean(existente);
+      if (existente) {
+        guardada = existente;
+      } else {
+        const insercion = await tx.imagenBanco.createMany({
+          data: [
+            {
+              empresaId,
+              subidoPorId: s.id,
+              nombreOriginal: procesada.nombreOriginal,
+              descripcion: espacio.descripcion,
+              etiquetas: etiquetasIniciales,
+              formato: procesada.formato,
+              ancho: procesada.ancho,
+              alto: procesada.alto,
+              bytes: procesada.bytes,
+              anchoMovil: procesada.anchoMovil,
+              altoMovil: procesada.altoMovil,
+              bytesMovil: procesada.bytesMovil,
+              sha256: procesada.sha256,
+              contenido: procesada.contenido,
+              contenidoMovil: procesada.contenidoMovil,
+            },
+          ],
+          skipDuplicates: true,
+        });
+        guardada = await tx.imagenBanco.findFirstOrThrow({
+          where: { empresaId, sha256: { in: huellasBusqueda } },
+          orderBy: [{ creadoEn: 'asc' }, { id: 'asc' }],
+          select: seleccionBanco,
+        });
+        yaExistia = insercion.count === 0;
+      }
+
+      if (yaExistia) {
+        const etiquetasPrevias = guardada.etiquetas;
         const etiquetasEnriquecidas = extraerEtiquetasImagen({
           descripcion: espacio.descripcion,
           nombreOriginal: procesada.nombreOriginal,
-          etiquetasPrevias: guardada.etiquetas,
+          etiquetasPrevias,
         });
         const actualizarEtiquetas =
-          etiquetasEnriquecidas.length !== guardada.etiquetas.length ||
-          etiquetasEnriquecidas.some((etiqueta, i) => etiqueta !== guardada.etiquetas[i]);
-        if (actualizarEtiquetas) {
+          etiquetasEnriquecidas.length !== etiquetasPrevias.length ||
+          etiquetasEnriquecidas.some((etiqueta, i) => etiqueta !== etiquetasPrevias[i]);
+        const completarMovil = guardada.bytesMovil === null;
+        if (actualizarEtiquetas || completarMovil) {
           guardada = await tx.imagenBanco.update({
             where: { id: guardada.id },
-            data: { etiquetas: etiquetasEnriquecidas },
+            data: {
+              ...(actualizarEtiquetas ? { etiquetas: etiquetasEnriquecidas } : {}),
+              ...(completarMovil
+                ? {
+                    anchoMovil: procesada.anchoMovil,
+                    altoMovil: procesada.altoMovil,
+                    bytesMovil: procesada.bytesMovil,
+                    contenidoMovil: procesada.contenidoMovil,
+                  }
+                : {}),
+            },
             select: seleccionBanco,
           });
         }

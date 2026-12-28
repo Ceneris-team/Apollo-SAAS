@@ -69,6 +69,8 @@ export interface ImagenJuegoProcesada {
   bytes: number;
   bytesMovil: number;
   sha256: string;
+  /** DEF-243: huellas SHA-256 del formato WebP previo a HT-21 para evitar duplicar fotos históricas. */
+  sha256Anteriores: string[];
   nombreOriginal: string;
 }
 
@@ -262,13 +264,72 @@ export async function procesarImagenJuego(
         IMAGEN_JUEGO_ALTO_MOVIL,
       );
 
+      const sha256 = createHash('sha256').update(pc.contenido).digest('hex');
+      const sha256Anteriores: string[] = [];
+
+      // DEF-243: calcula la huella del WebP previo a HT-21 (quality: 82 sin effort/smartSubsample)
+      // reutilizando el buffer 960×720 ya en memoria para mantener el límite de RAM de OBS-158.
+      const legacyWebp = await sharp(origen).webp({ quality: CALIDAD_WEBP }).toBuffer();
+      const sha256Legacy = createHash('sha256').update(legacyWebp).digest('hex');
+      if (sha256Legacy !== sha256) {
+        sha256Anteriores.push(sha256Legacy);
+      }
+
+      // DEF-243: si hubo recorte manual en JPEG/WebP antes de OBS-158 (< 20 MP), incluir su huella.
+      if (
+        recorte &&
+        (metadatos.format === 'jpeg' || metadatos.format === 'webp') &&
+        pixeles < UMBRAL_FOTO_GRANDE_PIXELES
+      ) {
+        const orientada = await sharp(archivo.buffer, {
+          limitInputPixels: MAX_PIXELES_ENTRADA,
+          failOn: 'error',
+        })
+          .rotate()
+          .toBuffer({ resolveWithObject: true });
+        const leftPrev = Math.max(
+          0,
+          Math.min(orientada.info.width - 1, Math.round(recorte.x * orientada.info.width)),
+        );
+        const topPrev = Math.max(
+          0,
+          Math.min(orientada.info.height - 1, Math.round(recorte.y * orientada.info.height)),
+        );
+        const widthPrev = Math.max(
+          1,
+          Math.min(
+            orientada.info.width - leftPrev,
+            Math.round(recorte.ancho * orientada.info.width),
+          ),
+        );
+        const heightPrev = Math.max(
+          1,
+          Math.min(
+            orientada.info.height - topPrev,
+            Math.round(recorte.alto * orientada.info.height),
+          ),
+        );
+        const legacyRecorte = await sharp(orientada.data, {
+          limitInputPixels: MAX_PIXELES_ENTRADA,
+        })
+          .extract({ left: leftPrev, top: topPrev, width: widthPrev, height: heightPrev })
+          .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, {
+            fit: 'cover',
+            position: 'centre',
+          })
+          .webp({ quality: CALIDAD_WEBP })
+          .toBuffer();
+        const sha256LegacyRecorte = createHash('sha256').update(legacyRecorte).digest('hex');
+        if (sha256LegacyRecorte !== sha256 && !sha256Anteriores.includes(sha256LegacyRecorte)) {
+          sha256Anteriores.push(sha256LegacyRecorte);
+        }
+      }
+
       if (pixeles >= UMBRAL_FOTO_GRANDE_PIXELES) {
         // Libera buffers temporales acumulados en libvips tras decodificar fotos de alta resolución.
         sharp.cache(false);
         sharp.cache({ memory: 32, files: 0, items: 10 });
       }
-
-      const sha256 = createHash('sha256').update(pc.contenido).digest('hex');
 
       return {
         ...pc,
@@ -278,6 +339,7 @@ export async function procesarImagenJuego(
         altoMovil: movil.alto,
         bytesMovil: movil.bytes,
         sha256,
+        sha256Anteriores,
         nombreOriginal: sanitizarNombreArchivo(archivo.originalname),
       };
     } catch (error) {
