@@ -245,6 +245,44 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
     },
   );
 
+  it('DEF-229: mover dos veces una pregunta sin fuente no inventa fuente ni permite regenerar', async () => {
+    const preguntaSinFuente = {
+      id: 'p-sin-fuente',
+      origen: 'IA',
+      capsulaId: null,
+      fuente: null,
+      capsula: null,
+    };
+    tx.pregunta.findFirst.mockResolvedValue(preguntaSinFuente);
+    tx.capsula.findFirst.mockResolvedValue({
+      id: 'cap-video',
+      tipo: 'VIDEO',
+      contenido: { inicioSeg: 0, finSeg: 60 },
+    });
+    tx.pregunta.findMany.mockResolvedValue([]);
+    const guardar = (capsulaId: string | null) =>
+      servicio.actualizar(sesion, 'curso-1', 'p-sin-fuente', {
+        tipo: 'VERDADERO_FALSO',
+        enunciado: 'Pregunta sin origen',
+        esVerdadera: true,
+        explicacion: 'Explicación',
+        capsulaId,
+        segundo: capsulaId ? 10 : null,
+        version: 3,
+      });
+    await guardar('cap-video');
+    await guardar(null);
+    for (const [args] of tx.pregunta.updateMany.mock.calls) {
+      expect(args.data).not.toHaveProperty('fuente');
+    }
+    db.pregunta.findFirst.mockResolvedValueOnce(preguntaSinFuente);
+    await expect(
+      servicio.regenerar(sesion, 'curso-1', 'p-sin-fuente', { version: 3 }),
+    ).rejects.toThrow('Esta pregunta no tiene una fuente asociada para regenerar.');
+    expect(creditos.consumir).not.toHaveBeenCalled();
+    expect(ai.completar).not.toHaveBeenCalled();
+  });
+
   it('fuente devuelve segmentos resaltados para VIDEO y URL firmada para DIAPOSITIVA', async () => {
     db.pregunta.findFirst.mockResolvedValueOnce({
       id: 'p-vid',

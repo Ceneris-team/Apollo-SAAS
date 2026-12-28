@@ -31,6 +31,7 @@ export interface FuentePreguntaDetalleDto {
   capsula?: { id: string; titulo: string } | null
   video?: {
     materialId: string
+    materialDisponible: boolean
     inicioSeg: number
     finSeg: number
     segundo: number | null

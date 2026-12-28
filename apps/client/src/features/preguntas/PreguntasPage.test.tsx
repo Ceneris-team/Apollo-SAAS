@@ -28,7 +28,21 @@ vi.mock('../admin/capacitaciones/CabeceraCapacitacion', () => ({
 }))
 
 vi.mock('./useVideoConPreguntas', () => ({
-  useVideoCapsula: () => ({ video: null, error: '' }),
+  useVideoCapsula: () => ({
+    video: {
+      capsula: { id: 'cap-vid', titulo: 'Anclaje seguro' },
+      estado: 'LISTO',
+      motivo: null,
+      url: 'https://video.test/index.m3u8',
+      thumbnailUrl: null,
+      tipo: 'application/vnd.apple.mpegurl',
+      inicioSeg: 0,
+      finSeg: 60,
+      expiraEn: null,
+    },
+    error: '',
+  }),
+  useVideoMaterial: () => ({ video: null, error: '' }),
 }))
 
 vi.mock('./useHlsPlayback', () => ({
@@ -291,6 +305,7 @@ describe('HU-25: PreguntasPage', () => {
           capsula: { id: 'cap-vid', titulo: 'Anclaje seguro' },
           video: {
             materialId: 'mat-vid',
+            materialDisponible: true,
             inicioSeg: 10,
             finSeg: 20,
             segundo: 48,
