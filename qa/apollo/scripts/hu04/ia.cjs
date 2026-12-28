@@ -1,0 +1,2 @@
+// QA HU-04: Bedrock simulado (Converse, HTTP/2). Cada respuesta declara tokens de entrada, salida y caché.
+require('http2').createServer((q,r)=>{q.on('data',()=>{});q.on('end',()=>{r.writeHead(200,{'content-type':'application/json'});r.end(JSON.stringify({output:{message:{role:'assistant',content:[{text:'{"titulo":"Propuesta QA"}'}]}},stopReason:'end_turn',usage:{inputTokens:1000,outputTokens:500,cacheReadInputTokens:20000,cacheWriteInputTokens:3000,totalTokens:24500},metrics:{latencyMs:5}}))})}).listen(4604,'127.0.0.1',()=>console.log('IA simulada en 4604'))

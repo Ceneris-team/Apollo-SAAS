@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">29 passed, 35 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU04\\R1-73a787f0\\jest-stare&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-17 · HU-04 · API de consumo&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-17 · HU-04 · API de consumo&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 6,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 29,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 35,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798491024491,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido&quot;
+          ],
+          &quot;duration&quot;: 51,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido B y C suman exactamente sus registros de noviembre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;B y C suman exactamente sus registros de noviembre&quot;,
+          &quot;startAt&quot;: 1798491025538
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido&quot;
+          ],
+          &quot;duration&quot;: 41,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido los totales son la suma de las filas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;los totales son la suma de las filas&quot;,
+          &quot;startAt&quot;: 1798491025591
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido&quot;
+          ],
+          &quot;duration&quot;: 43,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido otro mes no arrastra datos: septiembre en cero&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otro mes no arrastra datos: septiembre en cero&quot;,
+          &quot;startAt&quot;: 1798491025632
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03&quot;
+          ],
+          &quot;duration&quot;: 52,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 0,
+                &quot;expected&quot;: 7700,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 7700\nReceived: 0&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 7700\nReceived: 0\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_api.test.cjs:14:131)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03 lo usado el 31&#x2F;10 a las 23:30 (Perú) cuenta en octubre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;lo usado el 31&#x2F;10 a las 23:30 (Perú) cuenta en octubre&quot;,
+          &quot;startAt&quot;: 1798491025676
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03&quot;
+          ],
+          &quot;duration&quot;: 46,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 15150,
+                &quot;expected&quot;: 17350,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 17350\nReceived: 15150&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 17350\nReceived: 15150\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_api.test.cjs:15:133)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03 lo usado el 30&#x2F;11 a las 20:00 (Perú) cuenta en noviembre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;lo usado el 30&#x2F;11 a las 20:00 (Perú) cuenta en noviembre&quot;,
+          &quot;startAt&quot;: 1798491025729
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03&quot;
+          ],
+          &quot;duration&quot;: 47,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 0,
+                &quot;expected&quot;: 3300,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 3300\nReceived: 0&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 3300\nReceived: 0\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_api.test.cjs:16:146)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03 lo usado el 31&#x2F;12&#x2F;2025 a las 21:00 (Perú) cuenta en diciembre de 2025&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;lo usado el 31&#x2F;12&#x2F;2025 a las 21:00 (Perú) cuenta en diciembre de 2025&quot;,
+          &quot;startAt&quot;: 1798491025776
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1091 · CA-01 los GB corresponden al mes elegido&quot;
+          ],
+          &quot;duration&quot;: 238,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  3.75,
+                  3.75,
+                  3.75,
+                  3.75
+                ],
+                &quot;expected&quot;: [
+                  0,
+                  2.5,
+                  2.5,
+                  3.75
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 3\n+ Received  + 3\n\n  Array [\n-   0,\n-   2.5,\n-   2.5,\n+   3.75,\n+   3.75,\n+   3.75,\n    3.75,\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 3\n+ Received  + 3\n\n  Array [\n-   0,\n-   2.5,\n-   2.5,\n+   3.75,\n+   3.75,\n+   3.75,\n    3.75,\n  ]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_api.test.cjs:19:224)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1091 · CA-01 los GB corresponden al mes elegido empresa A: septiembre 0 GB, octubre y noviembre 2,5 GB, diciembre 3,75 GB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;empresa A: septiembre 0 GB, octubre y noviembre 2,5 GB, diciembre 3,75 GB&quot;,
+          &quot;startAt&quot;: 1798491025824
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1092 · CA-01 los GB actuales coinciden con Empresas (HU-03)&quot;
+          ],
+          &quot;duration&quot;: 203,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1092 · CA-01 los GB actuales coinciden con Empresas (HU-03) mismo valor que «Plan y uso» y sin contar los cancelados&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mismo valor que «Plan y uso» y sin contar los cancelados&quot;,
+          &quot;startAt&quot;: 1798491026064
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1093 · Detalle 1 una llamada por el AiGateway llega al panel&quot;
+          ],
+          &quot;duration&quot;: 431,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1093 · Detalle 1 una llamada por el AiGateway llega al panel el costo sube lo mismo que registró la llamada y la fila es de la empresa que la hizo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el costo sube lo mismo que registró la llamada y la fila es de la empresa que la hizo&quot;,
+          &quot;startAt&quot;: 1798491026267
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1093 · Detalle 1 una llamada por el AiGateway llega al panel&quot;
+          ],
+          &quot;duration&quot;: 44,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 150,
+                &quot;expected&quot;: 40150,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 40150\nReceived: 150&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 40150\nReceived: 150\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_api.test.cjs:29:236)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1093 · Detalle 1 una llamada por el AiGateway llega al panel la cantidad de tokens incluye los de caché, que sí se cobran (julio, empresa B: 100 + 50 + 40 000)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;la cantidad de tokens incluye los de caché, que sí se cobran (julio, empresa B: 100 + 50 + 40 000)&quot;,
+          &quot;startAt&quot;: 1798491026698
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1094 · CA-01 casos límite de empresas y cantidades&quot;
+          ],
+          &quot;duration&quot;: 46,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1094 · CA-01 casos límite de empresas y cantidades aparecen todas las empresas, también la suspendida y la que no tiene consumo, ordenadas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;aparecen todas las empresas, también la suspendida y la que no tiene consumo, ordenadas&quot;,
+          &quot;startAt&quot;: 1798491026742
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1094 · CA-01 casos límite de empresas y cantidades&quot;
+          ],
+          &quot;duration&quot;: 45,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1094 · CA-01 casos límite de empresas y cantidades sumas mayores de 2 147 483 647 tokens&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sumas mayores de 2 147 483 647 tokens&quot;,
+          &quot;startAt&quot;: 1798491026788
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1094 · CA-01 casos límite de empresas y cantidades&quot;
+          ],
+          &quot;duration&quot;: 41,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1094 · CA-01 casos límite de empresas y cantidades mes futuro: 200 con ceros de IA&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mes futuro: 200 con ceros de IA&quot;,
+          &quot;startAt&quot;: 1798491026833
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 81,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos  → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot; → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491026874
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 52,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D; → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D; → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491026955
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 48,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-13 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-13 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491027007
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 51,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-00 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-00 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491027055
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 47,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-1 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-1 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491027106
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 50,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-11-05 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-11-05 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491027153
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 48,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;diciembre → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;diciembre → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491027203
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 44,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;1999-12 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;1999-12 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491027251
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 46,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;9999-01 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;9999-01 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491027295
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 42,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-11%27%20or%201&#x3D;1 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-11%27%20or%201&#x3D;1 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491027342
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 44,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-11&amp;mes&#x3D;2026-12 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-11&amp;mes&#x3D;2026-12 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491027384
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 43,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes[a]&#x3D;1 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes[a]&#x3D;1 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798491027428
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel&quot;
+          ],
+          &quot;duration&quot;: 132,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel 2026-11: filas, orden y totales iguales&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2026-11: filas, orden y totales iguales&quot;,
+          &quot;startAt&quot;: 1798491027472
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel&quot;
+          ],
+          &quot;duration&quot;: 85,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel 2026-08: filas, orden y totales iguales&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2026-08: filas, orden y totales iguales&quot;,
+          &quot;startAt&quot;: 1798491027604
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1097 · CA-02 casos límite del Excel&quot;
+          ],
+          &quot;duration&quot;: 49,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1097 · CA-02 casos límite del Excel un nombre que empieza con «&#x3D;» queda como texto, no como fórmula; tildes intactas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un nombre que empieza con «&#x3D;» queda como texto, no como fórmula; tildes intactas&quot;,
+          &quot;startAt&quot;: 1798491027689
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1097 · CA-02 casos límite del Excel&quot;
+          ],
+          &quot;duration&quot;: 54,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: {
+                  &quot;texto&quot;: &quot;Almacenamiento actual consultado: 28&#x2F;12&#x2F;2026, 8:50:27 p. m.&quot;,
+                  &quot;diferenciaHoras&quot;: 5
+                },
+                &quot;expected&quot;: {
+                  &quot;texto&quot;: &quot;Almacenamiento actual consultado: 28&#x2F;12&#x2F;2026, 8:50:27 p. m.&quot;,
+                  &quot;diferenciaHoras&quot;: 0
+                },
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n-   \&quot;diferenciaHoras\&quot;: 0,\n+   \&quot;diferenciaHoras\&quot;: 5,\n    \&quot;texto\&quot;: \&quot;Almacenamiento actual consultado: 28&#x2F;12&#x2F;2026, 8:50:27 p. m.\&quot;,\n  }&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n-   \&quot;diferenciaHoras\&quot;: 0,\n+   \&quot;diferenciaHoras\&quot;: 5,\n    \&quot;texto\&quot;: \&quot;Almacenamiento actual consultado: 28&#x2F;12&#x2F;2026, 8:50:27 p. m.\&quot;,\n  }\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_api.test.cjs:47:421)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1097 · CA-02 casos límite del Excel la hora de consulta está en hora de Perú&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;la hora de consulta está en hora de Perú&quot;,
+          &quot;startAt&quot;: 1798491027738
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador sin sesión: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;startAt&quot;: 1798491027792
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 128,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador administrador A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;administrador A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;startAt&quot;: 1798491027797
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 127,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador supervisor A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;supervisor A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;startAt&quot;: 1798491027925
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 111,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador trabajador A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trabajador A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;startAt&quot;: 1798491028052
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 110,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador administrador B: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;administrador B: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;startAt&quot;: 1798491028163
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 55,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador cookie alterada → 401; respuestas sin caché compartida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cookie alterada → 401; respuestas sin caché compartida&quot;,
+          &quot;startAt&quot;: 1798491028273
+        }
+      ],
+      &quot;numPassingTests&quot;: 29,
+      &quot;numFailingTests&quot;: 6,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03 › lo usado el 31&#x2F;10 a las 23:30 (Perú) cuenta en octubre\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 7700\n    Received: 0\n\n    \u001b[0m \u001b[90m 12 |\u001b[39m })\n     \u001b[90m 13 |\u001b[39m describe(\u001b[32m&#39;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m  test(\u001b[32m&#39;lo usado el 31&#x2F;10 a las 23:30 (Perú) cuenta en octubre&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mexpect(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2026-10&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensTotales)\u001b[33m.\u001b[39mtoBe(\u001b[35m7700\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 15 |\u001b[39m  test(\u001b[32m&#39;lo usado el 30&#x2F;11 a las 20:00 (Perú) cuenta en noviembre&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mexpect(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2026-11&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensTotales)\u001b[33m.\u001b[39mtoBe(\u001b[35m1250\u001b[39m\u001b[33m+\u001b[39m\u001b[35m6200\u001b[39m\u001b[33m+\u001b[39m\u001b[35m9900\u001b[39m))\n     \u001b[90m 16 |\u001b[39m  test(\u001b[32m&#39;lo usado el 31&#x2F;12&#x2F;2025 a las 21:00 (Perú) cuenta en diciembre de 2025&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mexpect(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2025-12&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensTotales)\u001b[33m.\u001b[39mtoBe(\u001b[35m3300\u001b[39m))\n     \u001b[90m 17 |\u001b[39m })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu04_api.test.cjs:14:131)\n\n  ● CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03 › lo usado el 30&#x2F;11 a las 20:00 (Perú) cuenta en noviembre\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 17350\n    Received: 15150\n\n    \u001b[0m \u001b[90m 13 |\u001b[39m describe(\u001b[32m&#39;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 14 |\u001b[39m  test(\u001b[32m&#39;lo usado el 31&#x2F;10 a las 23:30 (Perú) cuenta en octubre&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mexpect(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2026-10&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensTotales)\u001b[33m.\u001b[39mtoBe(\u001b[35m7700\u001b[39m))\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 15 |\u001b[39m  test(\u001b[32m&#39;lo usado el 30&#x2F;11 a las 20:00 (Perú) cuenta en noviembre&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mexpect(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2026-11&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensTotales)\u001b[33m.\u001b[39mtoBe(\u001b[35m1250\u001b[39m\u001b[33m+\u001b[39m\u001b[35m6200\u001b[39m\u001b[33m+\u001b[39m\u001b[35m9900\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 16 |\u001b[39m  test(\u001b[32m&#39;lo usado el 31&#x2F;12&#x2F;2025 a las 21:00 (Perú) cuenta en diciembre de 2025&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mexpect(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2025-12&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensTotales)\u001b[33m.\u001b[39mtoBe(\u001b[35m3300\u001b[39m))\n     \u001b[90m 17 |\u001b[39m })\n     \u001b[90m 18 |\u001b[39m describe(\u001b[32m&#39;CP-1091 · CA-01 los GB corresponden al mes elegido&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu04_api.test.cjs:15:133)\n\n  ● CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03 › lo usado el 31&#x2F;12&#x2F;2025 a las 21:00 (Perú) cuenta en diciembre de 2025\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 3300\n    Received: 0\n\n    \u001b[0m \u001b[90m 14 |\u001b[39m  test(\u001b[32m&#39;lo usado el 31&#x2F;10 a las 23:30 (Perú) cuenta en octubre&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mexpect(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2026-10&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensTotales)\u001b[33m.\u001b[39mtoBe(\u001b[35m7700\u001b[39m))\n     \u001b[90m 15 |\u001b[39m  test(\u001b[32m&#39;lo usado el 30&#x2F;11 a las 20:00 (Perú) cuenta en noviembre&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mexpect(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2026-11&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensTotales)\u001b[33m.\u001b[39mtoBe(\u001b[35m1250\u001b[39m\u001b[33m+\u001b[39m\u001b[35m6200\u001b[39m\u001b[33m+\u001b[39m\u001b[35m9900\u001b[39m))\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m  test(\u001b[32m&#39;lo usado el 31&#x2F;12&#x2F;2025 a las 21:00 (Perú) cuenta en diciembre de 2025&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mexpect(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2025-12&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensTotales)\u001b[33m.\u001b[39mtoBe(\u001b[35m3300\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 17 |\u001b[39m })\n     \u001b[90m 18 |\u001b[39m describe(\u001b[32m&#39;CP-1091 · CA-01 los GB corresponden al mes elegido&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 19 |\u001b[39m  test(\u001b[32m&#39;empresa A: septiembre 0 GB, octubre y noviembre 2,5 GB, diciembre 3,75 GB&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m&#39;2026-09&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;2026-10&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;2026-11&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;2026-12&#39;\u001b[39m])v\u001b[33m.\u001b[39mpush(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39mm)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39malmacenamientoGb)\u001b[33m;\u001b[39mexpect(v)\u001b[33m.\u001b[39mtoEqual([\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2.5\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2.5\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3.75\u001b[39m])})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu04_api.test.cjs:16:146)\n\n  ● CP-1091 · CA-01 los GB corresponden al mes elegido › empresa A: septiembre 0 GB, octubre y noviembre 2,5 GB, diciembre 3,75 GB\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 3\n    + Received  + 3\n\n      Array [\n    -   0,\n    -   2.5,\n    -   2.5,\n    +   3.75,\n    +   3.75,\n    +   3.75,\n        3.75,\n      ]\n\n    \u001b[0m \u001b[90m 17 |\u001b[39m })\n     \u001b[90m 18 |\u001b[39m describe(\u001b[32m&#39;CP-1091 · CA-01 los GB corresponden al mes elegido&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m  test(\u001b[32m&#39;empresa A: septiembre 0 GB, octubre y noviembre 2,5 GB, diciembre 3,75 GB&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m&#39;2026-09&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;2026-10&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;2026-11&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;2026-12&#39;\u001b[39m])v\u001b[33m.\u001b[39mpush(de(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39mm)\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39malmacenamientoGb)\u001b[33m;\u001b[39mexpect(v)\u001b[33m.\u001b[39mtoEqual([\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2.5\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2.5\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3.75\u001b[39m])})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 20 |\u001b[39m })\n     \u001b[90m 21 |\u001b[39m describe(\u001b[32m&#39;CP-1092 · CA-01 los GB actuales coinciden con Empresas (HU-03)&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 22 |\u001b[39m  test(\u001b[32m&#39;mismo valor que «Plan y uso» y sin contar los cancelados&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m j\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2026-12&#39;\u001b[39m)\u001b[33m,\u001b[39mu\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m pide(su\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;empresas&#x2F;uso&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m,\u001b[39mlista\u001b[33m&#x3D;\u001b[39m\u001b[33mArray\u001b[39m\u001b[33m.\u001b[39misArray(u)\u001b[33m?\u001b[39mu\u001b[33m:\u001b[39m\u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mvalues(u)\u001b[33m.\u001b[39mfind(\u001b[33mArray\u001b[39m\u001b[33m.\u001b[39misArray)\u001b[33m?\u001b[39m\u001b[33m?\u001b[39mu\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(lista)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m600\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m k \u001b[36mof\u001b[39m [\u001b[32m&#39;A&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;B&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;C&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;D&#39;\u001b[39m]){\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m(\u001b[33mArray\u001b[39m\u001b[33m.\u001b[39misArray(lista)\u001b[33m?\u001b[39mlista\u001b[33m:\u001b[39m[])\u001b[33m.\u001b[39mfind(e\u001b[33m&#x3D;&gt;\u001b[39m(e\u001b[33m.\u001b[39mempresaId\u001b[33m?\u001b[39m\u001b[33m?\u001b[39me\u001b[33m.\u001b[39mid)\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[33mE\u001b[39m[k])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m n\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(x\u001b[33m?\u001b[39m\u001b[33m?\u001b[39mu)\u001b[33m;\u001b[39mexpect(n)\u001b[33m.\u001b[39mtoContain(\u001b[33mString\u001b[39m(de(j\u001b[33m,\u001b[39mk)\u001b[33m.\u001b[39malmacenamientoBytes))}expect(de(j\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39malmacenamientoBytes)\u001b[33m.\u001b[39mtoBe(\u001b[35m3750000000\u001b[39m)})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu04_api.test.cjs:19:224)\n\n  ● CP-1093 · Detalle 1 una llamada por el AiGateway llega al panel › la cantidad de tokens incluye los de caché, que sí se cobran (julio, empresa B: 100 + 50 + 40 000)\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 40150\n    Received: 150\n\n    \u001b[0m \u001b[90m 27 |\u001b[39m   \u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select * from usos_ia_modelo order by creado_en desc limit 1&#39;\u001b[39m))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select count(*)::int n from usos_ia_modelo&#39;\u001b[39m))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBe(n0\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39mexpect(f\u001b[33m.\u001b[39mempresa_id)\u001b[33m.\u001b[39mtoBe(\u001b[33mE\u001b[39m\u001b[33m.\u001b[39m\u001b[33mA\u001b[39m)\u001b[33m;\u001b[39mexpect([f\u001b[33m.\u001b[39mtokens_entrada\u001b[33m,\u001b[39mf\u001b[33m.\u001b[39mtokens_salida\u001b[33m,\u001b[39mf\u001b[33m.\u001b[39mtokens_cache_lectura\u001b[33m,\u001b[39mf\u001b[33m.\u001b[39mtokens_cache_escritura\u001b[33m,\u001b[39m\u001b[33mNumber\u001b[39m(f\u001b[33m.\u001b[39mcosto_usd)])\u001b[33m.\u001b[39mtoEqual([\u001b[35m1000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m500\u001b[39m\u001b[33m,\u001b[39m\u001b[35m20000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0.00925\u001b[39m])\n     \u001b[90m 28 |\u001b[39m   \u001b[36mconst\u001b[39m d\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39mmes)\u001b[33m;\u001b[39mexpect(de(d\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mcostoEstimadoUsd\u001b[33m-\u001b[39mde(a\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mcostoEstimadoUsd)\u001b[33m.\u001b[39mtoBeCloseTo(\u001b[35m0.00925\u001b[39m\u001b[33m,\u001b[39m\u001b[35m9\u001b[39m)\u001b[33m;\u001b[39mexpect(de(d\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensEntrada\u001b[33m-\u001b[39mde(a\u001b[33m,\u001b[39m\u001b[32m&#39;A&#39;\u001b[39m)\u001b[33m.\u001b[39mtokensEntrada)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m1000\u001b[39m)\u001b[33m;\u001b[39mexpect(de(d\u001b[33m,\u001b[39m\u001b[32m&#39;B&#39;\u001b[39m))\u001b[33m.\u001b[39mtoEqual(de(a\u001b[33m,\u001b[39m\u001b[32m&#39;B&#39;\u001b[39m))})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m  test(\u001b[32m&#39;la cantidad de tokens incluye los de caché, que sí se cobran (julio, empresa B: 100 + 50 + 40 000)&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39mde(\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2026-07&#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;B&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mcostoEstimadoUsd)\u001b[33m.\u001b[39mtoBeCloseTo(\u001b[35m0.00435\u001b[39m\u001b[33m,\u001b[39m\u001b[35m9\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mtokensTotales)\u001b[33m.\u001b[39mtoBe(\u001b[35m40150\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 30 |\u001b[39m })\n     \u001b[90m 31 |\u001b[39m describe(\u001b[32m&#39;CP-1094 · CA-01 casos límite de empresas y cantidades&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 32 |\u001b[39m  test(\u001b[32m&#39;aparecen todas las empresas, también la suspendida y la que no tiene consumo, ordenadas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m j\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m consumo(su\u001b[33m,\u001b[39m\u001b[32m&#39;2026-11&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(j\u001b[33m.\u001b[39mempresas)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39mexpect(de(j\u001b[33m,\u001b[39m\u001b[32m&#39;D&#39;\u001b[39m))\u001b[33m.\u001b[39mtoMatchObject({tokensTotales\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mcostoEstimadoUsd\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39malmacenamientoBytes\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m})\u001b[33m;\u001b[39mexpect(de(j\u001b[33m,\u001b[39m\u001b[32m&#39;C&#39;\u001b[39m)\u001b[33m.\u001b[39mempresa)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Áridos Ñandú&#39;\u001b[39m)})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu04_api.test.cjs:29:236)\n\n  ● CP-1097 · CA-02 casos límite del Excel › la hora de consulta está en hora de Perú\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 1\n    + Received  + 1\n\n      Object {\n    -   \&quot;diferenciaHoras\&quot;: 0,\n    +   \&quot;diferenciaHoras\&quot;: 5,\n        \&quot;texto\&quot;: \&quot;Almacenamiento actual consultado: 28&#x2F;12&#x2F;2026, 8:50:27 p. m.\&quot;,\n      }\n\n    \u001b[0m \u001b[90m 45 |\u001b[39m describe(\u001b[32m&#39;CP-1097 · CA-02 casos límite del Excel&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 46 |\u001b[39m  test(\u001b[32m&#39;un nombre que empieza con «&#x3D;» queda como texto, no como fórmula; tildes intactas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m {h}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m excel(\u001b[32m&#39;2026-11&#39;\u001b[39m)\u001b[33m,\u001b[39mn\u001b[33m&#x3D;\u001b[39m[\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m\u001b[33m,\u001b[39m\u001b[35m5\u001b[39m]\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mh\u001b[33m.\u001b[39mgetRow(i)\u001b[33m.\u001b[39mgetCell(\u001b[35m1\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39mn\u001b[33m.\u001b[39mfind(c\u001b[33m&#x3D;&gt;\u001b[39m\u001b[33mString\u001b[39m(c\u001b[33m.\u001b[39mvalue)\u001b[33m.\u001b[39mstartsWith(\u001b[32m&#39;&#x3D;1+1&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(\u001b[36mtypeof\u001b[39m f\u001b[33m.\u001b[39mvalue)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;string&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(f\u001b[33m.\u001b[39mformula)\u001b[33m.\u001b[39mtoBeUndefined()\u001b[33m;\u001b[39mexpect(n\u001b[33m.\u001b[39msome(c\u001b[33m&#x3D;&gt;\u001b[39mc\u001b[33m.\u001b[39mvalue\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[32m&#39;Áridos Ñandú &amp; Cía. S.A.C. (ficticia)&#39;\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 47 |\u001b[39m  test(\u001b[32m&#39;la hora de consulta está en hora de Perú&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m,\u001b[39m{h}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m excel(\u001b[32m&#39;2026-11&#39;\u001b[39m)\u001b[33m,\u001b[39mt\u001b[33m&#x3D;\u001b[39m\u001b[33mString\u001b[39m(h\u001b[33m.\u001b[39mlastRow\u001b[33m.\u001b[39mgetCell(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mvalue)\u001b[33m,\u001b[39mm\u001b[33m&#x3D;\u001b[39m\u001b[35m&#x2F;consultado: (\\d+)\\&#x2F;(\\d+)\\&#x2F;(\\d+), (\\d+):(\\d+):(\\d+)\\s*(a|p)?&#x2F;i\u001b[39m\u001b[33m.\u001b[39mexec(t)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m hh\u001b[33m&#x3D;\u001b[39m(\u001b[33m+\u001b[39mm[\u001b[35m4\u001b[39m]\u001b[33m%\u001b[39m\u001b[35m12\u001b[39m)\u001b[33m+\u001b[39m(\u001b[35m&#x2F;p&#x2F;i\u001b[39m\u001b[33m.\u001b[39mtest(m[\u001b[35m7\u001b[39m]\u001b[33m?\u001b[39m\u001b[33m?\u001b[39m\u001b[32m&#39;&#39;\u001b[39m)\u001b[33m?\u001b[39m\u001b[35m12\u001b[39m\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m visto\u001b[33m&#x3D;\u001b[39m\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39m\u001b[33mUTC\u001b[39m(\u001b[33m+\u001b[39mm[\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m+\u001b[39mm[\u001b[35m2\u001b[39m]\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m\u001b[33m+\u001b[39mm[\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39mm[\u001b[35m7\u001b[39m]\u001b[33m?\u001b[39mhh\u001b[33m:\u001b[39m\u001b[33m+\u001b[39mm[\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m+\u001b[39mm[\u001b[35m5\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m+\u001b[39mm[\u001b[35m6\u001b[39m])\u001b[33m,\u001b[39mperu\u001b[33m&#x3D;\u001b[39mantes\u001b[33m-\u001b[39m\u001b[35m5\u001b[39m\u001b[33m*\u001b[39m\u001b[35m3600e3\u001b[39m\u001b[33m;\u001b[39mexpect({texto\u001b[33m:\u001b[39mt\u001b[33m,\u001b[39mdiferenciaHoras\u001b[33m:\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround((visto\u001b[33m-\u001b[39mperu)\u001b[33m&#x2F;\u001b[39m\u001b[35m3600e3\u001b[39m)})\u001b[33m.\u001b[39mtoEqual({texto\u001b[33m:\u001b[39mt\u001b[33m,\u001b[39mdiferenciaHoras\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m})})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 48 |\u001b[39m })\n     \u001b[90m 49 |\u001b[39m describe(\u001b[32m&#39;CP-1098 · Seguridad: solo el superadministrador&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 50 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;sin sesión&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m\u001b[35m401\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;administrador A&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;admin.demo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;minera-demo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;supervisor A&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;supervisor.demo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;minera-demo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;trabajador A&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;operario.demo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;minera-demo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;administrador B&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;admin.b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;qa-empresa-b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]])(\u001b[32m&#39;%s: consulta y exportación bloqueadas, sin datos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mu\u001b[33m,\u001b[39ms\u001b[33m,\u001b[39mc)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m k\u001b[33m&#x3D;\u001b[39mu\u001b[33m&amp;&amp;\u001b[39m\u001b[36mawait\u001b[39m sesion(u\u001b[33m,\u001b[39ms)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m p \u001b[36mof\u001b[39m [\u001b[32m&#39;&#x2F;consumo&#x2F;empresas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;consumo&#x2F;empresas&#x2F;exportar&#39;\u001b[39m]){\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pide(k\u001b[33m,\u001b[39mp\u001b[33m+\u001b[39m\u001b[32m&#39;?mes&#x3D;2026-11&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect([p\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39ms])\u001b[33m.\u001b[39mtoEqual([p\u001b[33m,\u001b[39mc])\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mb\u001b[33m.\u001b[39mtoString())\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m&#x2F;tokens|Cordillera|razon&#x2F;i\u001b[39m)}})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu04_api.test.cjs:47:421)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798491024580,
+        &quot;end&quot;: 1798491028357
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

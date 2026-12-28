@@ -1,0 +1,1 @@
+QA de HU-04 (APO-17). Copiar a qa/apollo/_local/hu04 para ejecutar: usa las bases y claves locales de _local, que no se suben. Orden: sembrar.cjs, arrancar.cjs ia api reg web, Jest (jest.config.cjs), Playwright (pw.config.cjs), reg.cjs, parar.cjs. La regresion de HU-03 usa scripts/hu03_r3.

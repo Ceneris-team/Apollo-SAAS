@@ -1,0 +1,1 @@
+const fs=require('fs'),f=__dirname+'/pids.json',p=JSON.parse(fs.readFileSync(f));for(const n of process.argv.slice(2)){try{process.kill(p[n]);console.log('detenido',n)}catch(e){console.log(n,e.code)}delete p[n]}fs.writeFileSync(f,JSON.stringify(p))

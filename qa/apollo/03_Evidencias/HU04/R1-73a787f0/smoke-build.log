@@ -1,0 +1,129 @@
+
+   • turbo 2.11.13
+   • Packages in scope: api, client
+   • Running build in 2 packages
+   • Remote caching disabled
+
+@apollo/ui:build: cache hit, replaying logs 98110af0baf48603
+@apollo/ui:build: $ tsc -p tsconfig.json
+@apollo/schemas:build: cache hit, replaying logs a3415489e6871e45
+@apollo/schemas:build: $ tsc -p tsconfig.json
+@apollo/game-templates:build: cache hit, replaying logs 9cb3307908663bef
+@apollo/game-templates:build: $ tsc -p tsconfig.json
+@apollo/shared:build: cache hit, replaying logs 1900bbacb876470c
+@apollo/shared:build: $ tsc -p tsconfig.json
+api:build: cache miss, executing 4616b266bd617641
+api:build: $ nest build
+client:build: cache miss, executing 333c0845702f192a
+client:build: $ tsc -b && vite build
+client:build: vite v6.4.6 building for production...
+client:build: transforming...
+client:build: ✓ 3150 modules transformed.
+client:build: rendering chunks...
+client:build: computing gzip size...
+client:build: dist/assets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2      8.35 kB
+client:build: dist/index.html                                                         13.87 kB │ gzip:   5.03 kB
+client:build: dist/assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2      21.73 kB
+client:build: dist/assets/inter-latin-400-normal-C38fXH4l.woff2                       23.66 kB
+client:build: dist/assets/inter-latin-500-normal-Cerq10X2.woff2                       24.27 kB
+client:build: dist/assets/inter-latin-600-normal-LgqL8muc.woff2                       24.45 kB
+client:build: dist/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2          27.35 kB
+client:build: dist/assets/inter-latin-400-normal-CyCys3Eg.woff                        30.70 kB
+client:build: dist/assets/inter-latin-600-normal-CiBQ2DWP.woff                        31.26 kB
+client:build: dist/assets/inter-latin-500-normal-BL9OpVg8.woff                        31.28 kB
+client:build: dist/assets/pdf.worker.min-yatZIOMy.mjs                              1,375.84 kB
+client:build: dist/assets/VisorDiapositivasPage-B8RZhK78.css                           0.92 kB │ gzip:   0.38 kB
+client:build: dist/assets/JuegoTrabajadorPage-LqD_YzPk.css                             6.24 kB │ gzip:   1.60 kB
+client:build: dist/assets/CapsulasCapacitacionModal-DHf97gzo.css                       9.85 kB │ gzip:   2.36 kB
+client:build: dist/assets/index-CSQoKxvO.css                                         120.76 kB │ gzip:  23.57 kB
+client:build: dist/assets/firmas.types-aM_ouU9f.js                                     0.07 kB │ gzip:   0.09 kB
+client:build: dist/assets/imagenBanco-BN_2Lvlr.js                                      0.15 kB │ gzip:   0.15 kB
+client:build: dist/assets/tamano-CiTlBJF4.js                                           0.30 kB │ gzip:   0.22 kB
+client:build: dist/assets/revisionCursoApi-O5QHY8cd.js                                 0.43 kB │ gzip:   0.33 kB
+client:build: dist/assets/revisionCursoConsultas-C27_h1zV.js                           0.49 kB │ gzip:   0.30 kB
+client:build: dist/assets/motivo-rechazo-identidad-BmQ5VLyw.js                         0.50 kB │ gzip:   0.36 kB
+client:build: dist/assets/TituloPagina-sMI8uvqR.js                                     0.50 kB │ gzip:   0.35 kB
+client:build: dist/assets/respuestaApi-ByDz_w-i.js                                     0.54 kB │ gzip:   0.38 kB
+client:build: dist/assets/TarjetaSoloTexto-B1f6vdDz.js                                 0.75 kB │ gzip:   0.47 kB
+client:build: dist/assets/reglasPassword-B579rJ3t.js                                   1.03 kB │ gzip:   0.44 kB
+client:build: dist/assets/descargarDesdeLista-BqUMmxc3.js                              1.05 kB │ gzip:   0.66 kB
+client:build: dist/assets/organizacionApi-B0PsdE9G.js                                  1.15 kB │ gzip:   0.48 kB
+client:build: dist/assets/ActionMenu-BtoWyrBA.js                                       1.84 kB │ gzip:   0.89 kB
+client:build: dist/assets/perfilApi-GbaKflov.js                                        1.91 kB │ gzip:   0.97 kB
+client:build: dist/assets/PlazoCurso-DKFzJdIe.js                                       2.03 kB │ gzip:   1.13 kB
+client:build: dist/assets/TrabajadorLayout-Dvqd6Cmo.js                                 2.06 kB │ gzip:   1.03 kB
+client:build: dist/assets/juegosApi-B23ORPHb.js                                        2.10 kB │ gzip:   1.06 kB
+client:build: dist/assets/usuariosApi-BcFDLVsI.js                                      2.25 kB │ gzip:   0.94 kB
+client:build: dist/assets/AmpliarContenidoIa-CxQlaPYF.js                               2.52 kB │ gzip:   1.26 kB
+client:build: dist/assets/capsulas-O2hnnl7R.js                                         2.67 kB │ gzip:   1.21 kB
+client:build: dist/assets/VideoConsultaPage-BaUxwQ5-.js                                2.71 kB │ gzip:   1.29 kB
+client:build: dist/assets/CabeceraCapacitacion-Cf3ZQEFe.js                             2.95 kB │ gzip:   1.37 kB
+client:build: dist/assets/DocumentViewer-CnDVxm3y.js                                   3.16 kB │ gzip:   1.49 kB
+client:build: dist/assets/Dialogs-DIrEBuIb.js                                          3.42 kB │ gzip:   1.47 kB
+client:build: dist/assets/ReproductorPreguntas-D98fIgpY.js                             3.46 kB │ gzip:   1.61 kB
+client:build: dist/assets/firmasApi-r3AQ0XA3.js                                        3.51 kB │ gzip:   1.70 kB
+client:build: dist/assets/EditarUsuarioModal-D6kP8eHK.js                               3.82 kB │ gzip:   1.63 kB
+client:build: dist/assets/CambiarPasswordPage-Dbhzay1w.js                              4.18 kB │ gzip:   1.70 kB
+client:build: dist/assets/preguntas-4vJeiTWk.js                                        4.24 kB │ gzip:   1.78 kB
+client:build: dist/assets/subidaMaterial-DxvlMO86.js                                   4.44 kB │ gzip:   2.16 kB
+client:build: dist/assets/PantallaCursoPage-DFB8rfhI.js                                4.50 kB │ gzip:   2.06 kB
+client:build: dist/assets/useHlsPlayback-CFAfSBeG.js                                   4.75 kB │ gzip:   1.94 kB
+client:build: dist/assets/TarjetaPregunta-Cw2RjP8u.js                                  4.77 kB │ gzip:   1.95 kB
+client:build: dist/assets/CertificadoConfigPage-cponZGbD.js                            5.10 kB │ gzip:   2.42 kB
+client:build: dist/assets/RecorridoPage-CQ6_xiQU.js                                    5.85 kB │ gzip:   2.31 kB
+client:build: dist/assets/EvaluacionPage-DspLTcPo.js                                   5.99 kB │ gzip:   2.45 kB
+client:build: dist/assets/ConsumoPage-wVKdtRJs.js                                      6.95 kB │ gzip:   2.27 kB
+client:build: dist/assets/AdminDashboard-BylNJhSa.js                                   7.06 kB │ gzip:   2.41 kB
+client:build: dist/assets/AdminLayout-C8oHFSh-.js                                      7.26 kB │ gzip:   2.74 kB
+client:build: dist/assets/DataDisplay-SG2uY6I3.js                                      7.46 kB │ gzip:   2.41 kB
+client:build: dist/assets/Modal-DtOjiILb.js                                            7.69 kB │ gzip:   2.94 kB
+client:build: dist/assets/ConfiguracionCertificado-CsERKpZd.js                         8.74 kB │ gzip:   3.38 kB
+client:build: dist/assets/MatrizPuestosPage-BvV1DUeJ.js                                8.81 kB │ gzip:   3.57 kB
+client:build: dist/assets/UploadsPage-BA6jh7Zz.js                                      9.46 kB │ gzip:   3.90 kB
+client:build: dist/assets/useQuery-Pl_r1Jgd.js                                         9.52 kB │ gzip:   3.41 kB
+client:build: dist/assets/FirmasPage-CkZZf7Ws.js                                      10.37 kB │ gzip:   4.03 kB
+client:build: dist/assets/confetti.module-5PKC4vm3.js                                 10.68 kB │ gzip:   4.28 kB
+client:build: dist/assets/EspaciosPage-it_nJSYc.js                                    11.21 kB │ gzip:   4.01 kB
+client:build: dist/assets/SedesPage-o_GFzXp6.js                                       11.58 kB │ gzip:   4.35 kB
+client:build: dist/assets/VerificacionesPage-Svu4db2T.js                              12.62 kB │ gzip:   4.80 kB
+client:build: dist/assets/es-CR2O6Hwi.js                                              13.38 kB │ gzip:   5.32 kB
+client:build: dist/assets/PesosNotaPage-CU13JZOb.js                                   13.64 kB │ gzip:   5.06 kB
+client:build: dist/assets/AreasPuestosPage-DvQBpvWM.js                                17.43 kB │ gzip:   5.65 kB
+client:build: dist/assets/VideoTrabajador-CXEakywS.js                                 18.26 kB │ gzip:   6.49 kB
+client:build: dist/assets/CapacitacionesPage-CSp2fdxd.js                              19.52 kB │ gzip:   6.71 kB
+client:build: dist/assets/MaterialesPage-CIo11V_R.js                                  19.62 kB │ gzip:   5.86 kB
+client:build: dist/assets/CursoModulosPage-pL8Jau94.js                                19.68 kB │ gzip:   6.26 kB
+client:build: dist/assets/VisorDiapositivasPage--y8UpEPH.js                           20.26 kB │ gzip:   7.40 kB
+client:build: dist/assets/MisCapacitacionesPage-CvmPeRKj.js                           21.09 kB │ gzip:   6.00 kB
+client:build: dist/assets/ImagenesJuegosPage-CUEAzcSe.js                              21.34 kB │ gzip:   6.64 kB
+client:build: dist/assets/JuegoAutorPage-DttuPItg.js                                  23.60 kB │ gzip:   7.72 kB
+client:build: dist/assets/CapsulasCapacitacionModal-BbM-pqD6.js                       26.22 kB │ gzip:   9.11 kB
+client:build: dist/assets/index-BP24lCey.js                                           29.83 kB │ gzip:  10.56 kB
+client:build: dist/assets/JuegoTrabajadorPage-DZTU-vzG.js                             29.91 kB │ gzip:  10.05 kB
+client:build: dist/assets/CapsulasPage-q8-JeeAZ.js                                    33.66 kB │ gzip:  11.24 kB
+client:build: dist/assets/PerfilPage-BjweFXP9.js                                      34.40 kB │ gzip:  10.60 kB
+client:build: dist/assets/ResultadosCurso-BClZVprc.js                                 35.50 kB │ gzip:  10.24 kB
+client:build: dist/assets/MenuPerfil-DBEWyO6_.js                                      37.56 kB │ gzip:  12.19 kB
+client:build: dist/assets/CertificadoPage-D8tibSPj.js                                 41.04 kB │ gzip:  15.41 kB
+client:build: dist/assets/PreguntasPage-D_pJvMQ1.js                                   41.89 kB │ gzip:  11.92 kB
+client:build: dist/assets/EmpresasPage-EYxbA7R2.js                                    43.90 kB │ gzip:  13.48 kB
+client:build: dist/assets/UsuariosPage-KIy2i78B.js                                    49.70 kB │ gzip:  15.30 kB
+client:build: dist/assets/sortable.esm-D6l-LQWb.js                                    50.58 kB │ gzip:  16.73 kB
+client:build: dist/assets/iconos-D7QkfeCD.js                                          50.71 kB │ gzip:  16.59 kB
+client:build: dist/assets/index-CMjpuQhD.js                                           78.76 kB │ gzip:  19.97 kB
+client:build: dist/assets/pdf.worker.min-C2rNBfL7.js                                 364.11 kB │ gzip: 107.41 kB
+client:build: dist/assets/index-XfUMQDy_.js                                          397.92 kB │ gzip: 125.67 kB
+client:build: dist/assets/es-BYdOxFJh.js                                             438.02 kB │ gzip: 181.27 kB
+client:build: dist/assets/esm-De5X_jNQ.js                                            484.14 kB │ gzip: 163.30 kB
+client:build: dist/assets/hls-C9EIuWUG.js                                            599.92 kB │ gzip: 187.37 kB
+client:build: 
+client:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+client:build: - Using dynamic import() to code-split the application
+client:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+client:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+client:build: ✓ built in 12.28s
+
+ Tasks:    6 successful, 6 total
+Cached:    4 cached, 6 total
+  Time:    57.346s 
+

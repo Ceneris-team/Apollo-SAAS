@@ -1,0 +1,4 @@
+const path=require('path'),{defineConfig,devices}=require('../../../../apps/api/node_modules/playwright/test'),ev=path.resolve(__dirname,'../../03_Evidencias/HU04/R1-73a787f0'),s=process.env.QA_SUF
+module.exports=defineConfig({testDir:__dirname,testMatch:process.env.QA_SPEC||'qa_hu04_ui.spec.cjs',workers:1,timeout:45000,expect:{timeout:8000},use:{baseURL:'http://localhost:5304',locale:'es-PE',timezoneId:'America/Lima',screenshot:'only-on-failure',acceptDownloads:true},
+ projects:[{name:'laptop',grepInvert:/@solomovil/,use:{channel:'msedge',viewport:{width:1366,height:768}}},{name:'pixel7',grep:/@movil/,use:{...devices['Pixel 7'],channel:'msedge'}},{name:'iphone15',grep:/@movil/,use:{...devices['iPhone 15']}}],
+ outputDir:path.join(__dirname,'pw-'+s),reporter:[['list'],['html',{outputFolder:path.join(ev,'playwright-'+s+'-html'),open:'never'}],['json',{outputFile:path.join(ev,'playwright-'+s+'.json')}]]})

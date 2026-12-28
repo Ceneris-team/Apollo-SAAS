@@ -1,0 +1,798 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "../../qa/apollo/_local/hu04/pw.config.cjs",
+      "--project=laptop"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu04",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu04/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu04",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu04_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu04/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu04",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu04_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu04/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu04",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu04_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04",
+        "testIgnore": [],
+        "testMatch": "qa_hu04_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://localhost:5304",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "screenshot": "only-on-failure",
+          "acceptDownloads": true,
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU04\\R1-73a787f0\\playwright-laptop-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU04\\R1-73a787f0\\playwright-laptop.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu04_ui.spec.cjs",
+      "file": "qa_hu04_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Smoke y CP-1089: se entra por el menú, muestra el mes actual y al elegir noviembre cambian las cifras",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3017,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[[\"=1+1 Sin Consumo S.A.C. (ficticia) RUC 20777000004\",\"0\",\"0\",\"0\",\"$0.0000\",\"0.000 GB\"],[\"Minera Cordillera Ficticia DEMO RUC 00000000000\",\"13,000\",\"2,150\",\"15,150\",\"$0.02375\",\"3.750 GB\"],[\"QA Empresa B (ficticia) RUC 20777000001\",\"400\",\"100\",\"500\",\"$0.0009\",\"0.000 GB\"],[\"Áridos Ñandú & Cía. S.A.C. (ficticia) RUC 20777000003\",\"800\",\"200\",\"1,000\",\"$0.0018\",\"0.333 GB\"],[\"Total\",\"14,200\",\"2,450\",\"16,650\",\"$0.02645\",\"4.084 GB\"]]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:50:49.095Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-a92eb53c7ea9471e1264",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "CP-1091 los GB cambian según el mes elegido",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2876,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m0.00\u001b[27m0 GB\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m3.75\u001b[27m0 GB\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m0.00\u001b[27m0 GB\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m3.75\u001b[27m0 GB\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs:12:468",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                      "column": 468,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m  \u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForResponse(x\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'mes=2026-11'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m j\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m r)\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m listo(page)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m filas(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1089-panel-noviembre'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39mexpect(f)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m5\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m n\u001b[33m=\u001b[39mx\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(x\u001b[33m.\u001b[39mreplace(\u001b[35m/[^\\d.]/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m''\u001b[39m))\n \u001b[90m 11 |\u001b[39m  j\u001b[33m.\u001b[39mempresas\u001b[33m.\u001b[39mforEach((e\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{expect(f[i][\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m`${e.empresa} RUC ${e.ruc}`\u001b[39m)\u001b[33m;\u001b[39mexpect([n(f[i][\u001b[35m1\u001b[39m])\u001b[33m,\u001b[39mn(f[i][\u001b[35m2\u001b[39m])\u001b[33m,\u001b[39mn(f[i][\u001b[35m3\u001b[39m])])\u001b[33m.\u001b[39mtoEqual([e\u001b[33m.\u001b[39mtokensEntrada\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mtokensSalida\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mtokensTotales])\u001b[33m;\u001b[39mexpect(n(f[i][\u001b[35m4\u001b[39m]))\u001b[33m.\u001b[39mtoBeCloseTo(e\u001b[33m.\u001b[39mcostoEstimadoUsd\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m)\u001b[33m;\u001b[39mexpect(n(f[i][\u001b[35m5\u001b[39m]))\u001b[33m.\u001b[39mtoBeCloseTo(e\u001b[33m.\u001b[39malmacenamientoGb\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m)})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(f))\u001b[33m;\u001b[39mexpect(err)\u001b[33m.\u001b[39mtoEqual([])})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m test(\u001b[32m'CP-1091 los GB cambian según el mes elegido'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-09'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m filas(page))\u001b[33m.\u001b[39mfind(x\u001b[33m=>\u001b[39mx[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mincludes(\u001b[32m'Cordillera'\u001b[39m))[\u001b[35m5\u001b[39m]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1091-gb-septiembre'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-12'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m filas(page))\u001b[33m.\u001b[39mfind(x\u001b[33m=>\u001b[39mx[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mincludes(\u001b[32m'Cordillera'\u001b[39m))[\u001b[35m5\u001b[39m]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1091-gb-diciembre'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(a\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39mexpect(b)\u001b[33m.\u001b[39mtoBe(\u001b[32m'3.750 GB'\u001b[39m)\u001b[33m;\u001b[39mexpect(a)\u001b[33m.\u001b[39mtoBe(\u001b[32m'0.000 GB'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m test(\u001b[32m'CP-1093 julio: la cantidad de tokens incluye los de caché'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-07'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m filas(page))\u001b[33m.\u001b[39mfind(x\u001b[33m=>\u001b[39mx[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mincludes(\u001b[32m'Empresa B'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1093-tokens-cache'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(f)\u001b[33m;\u001b[39mexpect(f[\u001b[35m3\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m'40,150'\u001b[39m)})\n \u001b[90m 14 |\u001b[39m test(\u001b[32m'CP-1096 Exportar descarga un Excel igual a la pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m filas(page)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m d\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39msuggestedFilename())\u001b[33m.\u001b[39mtoBe(\u001b[32m'consumo-ia-2026-11.xlsx'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m ruta\u001b[33m=\u001b[39mpath\u001b[33m.\u001b[39mresolve(__dirname\u001b[33m,\u001b[39m\u001b[32m'../../03_Evidencias/HU04/R1-73a787f0/consumo-ia-2026-11.xlsx'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39msaveAs(ruta)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mExcelJS\u001b[39m\u001b[33m.\u001b[39m\u001b[33mWorkbook\u001b[39m()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mxlsx\u001b[33m.\u001b[39mreadFile(ruta)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m h\u001b[33m=\u001b[39mw\u001b[33m.\u001b[39mworksheets[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39mn\u001b[33m=\u001b[39mx\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(x\u001b[33m.\u001b[39mreplace(\u001b[35m/[^\\d.]/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m''\u001b[39m))\n \u001b[90m 15 |\u001b[39m  f\u001b[33m.\u001b[39mforEach((r\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39mk\u001b[33m=>\u001b[39mh\u001b[33m.\u001b[39mgetRow(i\u001b[33m+\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m.\u001b[39mgetCell(k)\u001b[33m.\u001b[39mvalue\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(i\u001b[33m<\u001b[39m\u001b[35m4\u001b[39m)expect(r[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m`${c(1)} RUC ${c(2)}`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36melse\u001b[39m expect(c(\u001b[35m1\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m'TOTAL'\u001b[39m)\u001b[33m;\u001b[39mexpect([n(r[\u001b[35m1\u001b[39m])\u001b[33m,\u001b[39mn(r[\u001b[35m2\u001b[39m])\u001b[33m,\u001b[39mn(r[\u001b[35m3\u001b[39m])])\u001b[33m.\u001b[39mtoEqual([c(\u001b[35m4\u001b[39m)\u001b[33m,\u001b[39mc(\u001b[35m5\u001b[39m)\u001b[33m,\u001b[39mc(\u001b[35m6\u001b[39m)])\u001b[33m;\u001b[39mexpect(n(r[\u001b[35m4\u001b[39m]))\u001b[33m.\u001b[39mtoBeCloseTo(c(\u001b[35m7\u001b[39m)\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m)\u001b[33m;\u001b[39mexpect(n(r[\u001b[35m5\u001b[39m]))\u001b[33m.\u001b[39mtoBeCloseTo(c(\u001b[35m8\u001b[39m)\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m)})})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                        "column": 468,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m0.00\u001b[27m0 GB\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m3.75\u001b[27m0 GB\"\u001b[39m\n\n  10 |  const r=page.waitForResponse(x=>x.url().includes('mes=2026-11'));await mes(page).fill('2026-11');const j=await (await r).json();await listo(page);const f=await filas(page);await page.screenshot({path:ev('cp1089-panel-noviembre'),fullPage:true});expect(f).toHaveLength(5);const n=x=>Number(x.replace(/[^\\d.]/g,''))\n  11 |  j.empresas.forEach((e,i)=>{expect(f[i][0]).toBe(`${e.empresa} RUC ${e.ruc}`);expect([n(f[i][1]),n(f[i][2]),n(f[i][3])]).toEqual([e.tokensEntrada,e.tokensSalida,e.tokensTotales]);expect(n(f[i][4])).toBeCloseTo(e.costoEstimadoUsd,6);expect(n(f[i][5])).toBeCloseTo(e.almacenamientoGb,3)});console.log(JSON.stringify(f));expect(err).toEqual([])})\n> 12 | test('CP-1091 los GB cambian según el mes elegido',async({page})=>{await entrar(page);await ir(page,'2026-09');const a=(await filas(page)).find(x=>x[0].includes('Cordillera'))[5];await page.screenshot({path:ev('cp1091-gb-septiembre'),fullPage:true});await ir(page,'2026-12');const b=(await filas(page)).find(x=>x[0].includes('Cordillera'))[5];await page.screenshot({path:ev('cp1091-gb-diciembre'),fullPage:true});console.log(a,b);expect(b).toBe('3.750 GB');expect(a).toBe('0.000 GB')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^\n  13 | test('CP-1093 julio: la cantidad de tokens incluye los de caché',async({page})=>{await entrar(page);await ir(page,'2026-07');const f=(await filas(page)).find(x=>x[0].includes('Empresa B'));await page.screenshot({path:ev('cp1093-tokens-cache'),fullPage:true});console.log(f);expect(f[3]).toBe('40,150')})\n  14 | test('CP-1096 Exportar descarga un Excel igual a la pantalla',async({page})=>{await entrar(page);await ir(page,'2026-11');const f=await filas(page);const d=page.waitForEvent('download');await page.getByRole('button',{name:/Exportar/}).click();const x=await d;expect(x.suggestedFilename()).toBe('consumo-ia-2026-11.xlsx');const ruta=path.resolve(__dirname,'../../03_Evidencias/HU04/R1-73a787f0/consumo-ia-2026-11.xlsx');await x.saveAs(ruta);const w=new ExcelJS.Workbook();await w.xlsx.readFile(ruta);const h=w.worksheets[0],n=x=>Number(x.replace(/[^\\d.]/g,''))\n  15 |  f.forEach((r,i)=>{const c=k=>h.getRow(i+2).getCell(k).value;if(i<4)expect(r[0]).toBe(`${c(1)} RUC ${c(2)}`);else expect(c(1)).toBe('TOTAL');expect([n(r[1]),n(r[2]),n(r[3])]).toEqual([c(4),c(5),c(6)]);expect(n(r[4])).toBeCloseTo(c(7),6);expect(n(r[5])).toBeCloseTo(c(8),3)})})\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs:12:468"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "3.750 GB 3.750 GB\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:50:52.853Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1091-los-GB-cambian-según-el-mes-elegido-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1091-los-GB-cambian-según-el-mes-elegido-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                    "column": 468,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-549e78af6ae4bbdb18d1",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "CP-1093 julio: la cantidad de tokens incluye los de caché",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2174,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m40,\u001b[27m150\"\u001b[39m\nReceived: \u001b[31m\"150\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m40,\u001b[27m150\"\u001b[39m\nReceived: \u001b[31m\"150\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs:13:288",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                      "column": 288,
+                      "line": 13
+                    },
+                    "snippet": " \u001b[90m 11 |\u001b[39m  j\u001b[33m.\u001b[39mempresas\u001b[33m.\u001b[39mforEach((e\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{expect(f[i][\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m`${e.empresa} RUC ${e.ruc}`\u001b[39m)\u001b[33m;\u001b[39mexpect([n(f[i][\u001b[35m1\u001b[39m])\u001b[33m,\u001b[39mn(f[i][\u001b[35m2\u001b[39m])\u001b[33m,\u001b[39mn(f[i][\u001b[35m3\u001b[39m])])\u001b[33m.\u001b[39mtoEqual([e\u001b[33m.\u001b[39mtokensEntrada\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mtokensSalida\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mtokensTotales])\u001b[33m;\u001b[39mexpect(n(f[i][\u001b[35m4\u001b[39m]))\u001b[33m.\u001b[39mtoBeCloseTo(e\u001b[33m.\u001b[39mcostoEstimadoUsd\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m)\u001b[33m;\u001b[39mexpect(n(f[i][\u001b[35m5\u001b[39m]))\u001b[33m.\u001b[39mtoBeCloseTo(e\u001b[33m.\u001b[39malmacenamientoGb\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m)})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(f))\u001b[33m;\u001b[39mexpect(err)\u001b[33m.\u001b[39mtoEqual([])})\n \u001b[90m 12 |\u001b[39m test(\u001b[32m'CP-1091 los GB cambian según el mes elegido'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-09'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m filas(page))\u001b[33m.\u001b[39mfind(x\u001b[33m=>\u001b[39mx[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mincludes(\u001b[32m'Cordillera'\u001b[39m))[\u001b[35m5\u001b[39m]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1091-gb-septiembre'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-12'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m filas(page))\u001b[33m.\u001b[39mfind(x\u001b[33m=>\u001b[39mx[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mincludes(\u001b[32m'Cordillera'\u001b[39m))[\u001b[35m5\u001b[39m]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1091-gb-diciembre'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(a\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39mexpect(b)\u001b[33m.\u001b[39mtoBe(\u001b[32m'3.750 GB'\u001b[39m)\u001b[33m;\u001b[39mexpect(a)\u001b[33m.\u001b[39mtoBe(\u001b[32m'0.000 GB'\u001b[39m)})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 13 |\u001b[39m test(\u001b[32m'CP-1093 julio: la cantidad de tokens incluye los de caché'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-07'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m filas(page))\u001b[33m.\u001b[39mfind(x\u001b[33m=>\u001b[39mx[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mincludes(\u001b[32m'Empresa B'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1093-tokens-cache'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(f)\u001b[33m;\u001b[39mexpect(f[\u001b[35m3\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m'40,150'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 14 |\u001b[39m test(\u001b[32m'CP-1096 Exportar descarga un Excel igual a la pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m filas(page)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m d\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39msuggestedFilename())\u001b[33m.\u001b[39mtoBe(\u001b[32m'consumo-ia-2026-11.xlsx'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m ruta\u001b[33m=\u001b[39mpath\u001b[33m.\u001b[39mresolve(__dirname\u001b[33m,\u001b[39m\u001b[32m'../../03_Evidencias/HU04/R1-73a787f0/consumo-ia-2026-11.xlsx'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39msaveAs(ruta)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mExcelJS\u001b[39m\u001b[33m.\u001b[39m\u001b[33mWorkbook\u001b[39m()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mxlsx\u001b[33m.\u001b[39mreadFile(ruta)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m h\u001b[33m=\u001b[39mw\u001b[33m.\u001b[39mworksheets[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39mn\u001b[33m=\u001b[39mx\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(x\u001b[33m.\u001b[39mreplace(\u001b[35m/[^\\d.]/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m''\u001b[39m))\n \u001b[90m 15 |\u001b[39m  f\u001b[33m.\u001b[39mforEach((r\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39mk\u001b[33m=>\u001b[39mh\u001b[33m.\u001b[39mgetRow(i\u001b[33m+\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m.\u001b[39mgetCell(k)\u001b[33m.\u001b[39mvalue\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(i\u001b[33m<\u001b[39m\u001b[35m4\u001b[39m)expect(r[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m`${c(1)} RUC ${c(2)}`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36melse\u001b[39m expect(c(\u001b[35m1\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m'TOTAL'\u001b[39m)\u001b[33m;\u001b[39mexpect([n(r[\u001b[35m1\u001b[39m])\u001b[33m,\u001b[39mn(r[\u001b[35m2\u001b[39m])\u001b[33m,\u001b[39mn(r[\u001b[35m3\u001b[39m])])\u001b[33m.\u001b[39mtoEqual([c(\u001b[35m4\u001b[39m)\u001b[33m,\u001b[39mc(\u001b[35m5\u001b[39m)\u001b[33m,\u001b[39mc(\u001b[35m6\u001b[39m)])\u001b[33m;\u001b[39mexpect(n(r[\u001b[35m4\u001b[39m]))\u001b[33m.\u001b[39mtoBeCloseTo(c(\u001b[35m7\u001b[39m)\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m)\u001b[33m;\u001b[39mexpect(n(r[\u001b[35m5\u001b[39m]))\u001b[33m.\u001b[39mtoBeCloseTo(c(\u001b[35m8\u001b[39m)\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m)})})\n \u001b[90m 16 |\u001b[39m test(\u001b[32m'CP-1097 la hora del Excel coincide con la de la pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Almacenamiento consultado el/\u001b[39m)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mExcelJS\u001b[39m\u001b[33m.\u001b[39m\u001b[33mWorkbook\u001b[39m()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mxlsx\u001b[33m.\u001b[39mreadFile(\u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m d)\u001b[33m.\u001b[39mpath())\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[33mString\u001b[39m(w\u001b[33m.\u001b[39mworksheets[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mlastRow\u001b[33m.\u001b[39mgetCell(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mvalue)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m h\u001b[33m=\u001b[39mt\u001b[33m=>\u001b[39m\u001b[35m/(\\d+):\\d+:\\d+\\s*(a|p)/i\u001b[39m\u001b[33m.\u001b[39mexec(t)\u001b[33m.\u001b[39mslice(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(p\u001b[33m,\u001b[39m\u001b[32m'|'\u001b[39m\u001b[33m,\u001b[39me)\u001b[33m;\u001b[39mexpect(h(e))\u001b[33m.\u001b[39mtoBe(h(p))})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                        "column": 288,
+                        "line": 13
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m40,\u001b[27m150\"\u001b[39m\nReceived: \u001b[31m\"150\"\u001b[39m\n\n  11 |  j.empresas.forEach((e,i)=>{expect(f[i][0]).toBe(`${e.empresa} RUC ${e.ruc}`);expect([n(f[i][1]),n(f[i][2]),n(f[i][3])]).toEqual([e.tokensEntrada,e.tokensSalida,e.tokensTotales]);expect(n(f[i][4])).toBeCloseTo(e.costoEstimadoUsd,6);expect(n(f[i][5])).toBeCloseTo(e.almacenamientoGb,3)});console.log(JSON.stringify(f));expect(err).toEqual([])})\n  12 | test('CP-1091 los GB cambian según el mes elegido',async({page})=>{await entrar(page);await ir(page,'2026-09');const a=(await filas(page)).find(x=>x[0].includes('Cordillera'))[5];await page.screenshot({path:ev('cp1091-gb-septiembre'),fullPage:true});await ir(page,'2026-12');const b=(await filas(page)).find(x=>x[0].includes('Cordillera'))[5];await page.screenshot({path:ev('cp1091-gb-diciembre'),fullPage:true});console.log(a,b);expect(b).toBe('3.750 GB');expect(a).toBe('0.000 GB')})\n> 13 | test('CP-1093 julio: la cantidad de tokens incluye los de caché',async({page})=>{await entrar(page);await ir(page,'2026-07');const f=(await filas(page)).find(x=>x[0].includes('Empresa B'));await page.screenshot({path:ev('cp1093-tokens-cache'),fullPage:true});console.log(f);expect(f[3]).toBe('40,150')})\n     |                                                                                                                                                                                                                                                                                                ^\n  14 | test('CP-1096 Exportar descarga un Excel igual a la pantalla',async({page})=>{await entrar(page);await ir(page,'2026-11');const f=await filas(page);const d=page.waitForEvent('download');await page.getByRole('button',{name:/Exportar/}).click();const x=await d;expect(x.suggestedFilename()).toBe('consumo-ia-2026-11.xlsx');const ruta=path.resolve(__dirname,'../../03_Evidencias/HU04/R1-73a787f0/consumo-ia-2026-11.xlsx');await x.saveAs(ruta);const w=new ExcelJS.Workbook();await w.xlsx.readFile(ruta);const h=w.worksheets[0],n=x=>Number(x.replace(/[^\\d.]/g,''))\n  15 |  f.forEach((r,i)=>{const c=k=>h.getRow(i+2).getCell(k).value;if(i<4)expect(r[0]).toBe(`${c(1)} RUC ${c(2)}`);else expect(c(1)).toBe('TOTAL');expect([n(r[1]),n(r[2]),n(r[3])]).toEqual([c(4),c(5),c(6)]);expect(n(r[4])).toBeCloseTo(c(7),6);expect(n(r[5])).toBeCloseTo(c(8),3)})})\n  16 | test('CP-1097 la hora del Excel coincide con la de la pantalla',async({page})=>{await entrar(page);await ir(page,'2026-11');const p=await page.getByText(/Almacenamiento consultado el/).innerText();const d=page.waitForEvent('download');await page.getByRole('button',{name:/Exportar/}).click();const w=new ExcelJS.Workbook();await w.xlsx.readFile(await (await d).path());const e=String(w.worksheets[0].lastRow.getCell(1).value);const h=t=>/(\\d+):\\d+:\\d+\\s*(a|p)/i.exec(t).slice(1).join('');console.log(p,'|',e);expect(h(e)).toBe(h(p))})\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs:13:288"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[\n  \u001b[32m'QA Empresa B (ficticia) RUC 20777000001'\u001b[39m,\n  \u001b[32m'100'\u001b[39m,\n  \u001b[32m'50'\u001b[39m,\n  \u001b[32m'150'\u001b[39m,\n  \u001b[32m'$0.00435'\u001b[39m,\n  \u001b[32m'0.000 GB'\u001b[39m\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:50:57.611Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1093-julio-l-69818-tokens-incluye-los-de-caché-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1093-julio-l-69818-tokens-incluye-los-de-caché-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                    "column": 288,
+                    "line": 13
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-dc3f57a1d9b48e7ed1a6",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-1096 Exportar descarga un Excel igual a la pantalla",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2314,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:51:01.690Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-78b0d4afaeed7cfd0d7a",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-1097 la hora del Excel coincide con la de la pantalla",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2081,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m3\u001b[27mp\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m8\u001b[27mp\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m3\u001b[27mp\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m8\u001b[27mp\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs:16:523",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                      "column": 523,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m test(\u001b[32m'CP-1096 Exportar descarga un Excel igual a la pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m filas(page)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m d\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39msuggestedFilename())\u001b[33m.\u001b[39mtoBe(\u001b[32m'consumo-ia-2026-11.xlsx'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m ruta\u001b[33m=\u001b[39mpath\u001b[33m.\u001b[39mresolve(__dirname\u001b[33m,\u001b[39m\u001b[32m'../../03_Evidencias/HU04/R1-73a787f0/consumo-ia-2026-11.xlsx'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39msaveAs(ruta)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mExcelJS\u001b[39m\u001b[33m.\u001b[39m\u001b[33mWorkbook\u001b[39m()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mxlsx\u001b[33m.\u001b[39mreadFile(ruta)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m h\u001b[33m=\u001b[39mw\u001b[33m.\u001b[39mworksheets[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39mn\u001b[33m=\u001b[39mx\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(x\u001b[33m.\u001b[39mreplace(\u001b[35m/[^\\d.]/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m''\u001b[39m))\n \u001b[90m 15 |\u001b[39m  f\u001b[33m.\u001b[39mforEach((r\u001b[33m,\u001b[39mi)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39mk\u001b[33m=>\u001b[39mh\u001b[33m.\u001b[39mgetRow(i\u001b[33m+\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m.\u001b[39mgetCell(k)\u001b[33m.\u001b[39mvalue\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(i\u001b[33m<\u001b[39m\u001b[35m4\u001b[39m)expect(r[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m`${c(1)} RUC ${c(2)}`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36melse\u001b[39m expect(c(\u001b[35m1\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m'TOTAL'\u001b[39m)\u001b[33m;\u001b[39mexpect([n(r[\u001b[35m1\u001b[39m])\u001b[33m,\u001b[39mn(r[\u001b[35m2\u001b[39m])\u001b[33m,\u001b[39mn(r[\u001b[35m3\u001b[39m])])\u001b[33m.\u001b[39mtoEqual([c(\u001b[35m4\u001b[39m)\u001b[33m,\u001b[39mc(\u001b[35m5\u001b[39m)\u001b[33m,\u001b[39mc(\u001b[35m6\u001b[39m)])\u001b[33m;\u001b[39mexpect(n(r[\u001b[35m4\u001b[39m]))\u001b[33m.\u001b[39mtoBeCloseTo(c(\u001b[35m7\u001b[39m)\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m)\u001b[33m;\u001b[39mexpect(n(r[\u001b[35m5\u001b[39m]))\u001b[33m.\u001b[39mtoBeCloseTo(c(\u001b[35m8\u001b[39m)\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m)})})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m test(\u001b[32m'CP-1097 la hora del Excel coincide con la de la pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Almacenamiento consultado el/\u001b[39m)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mExcelJS\u001b[39m\u001b[33m.\u001b[39m\u001b[33mWorkbook\u001b[39m()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mxlsx\u001b[33m.\u001b[39mreadFile(\u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m d)\u001b[33m.\u001b[39mpath())\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[33mString\u001b[39m(w\u001b[33m.\u001b[39mworksheets[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mlastRow\u001b[33m.\u001b[39mgetCell(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mvalue)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m h\u001b[33m=\u001b[39mt\u001b[33m=>\u001b[39m\u001b[35m/(\\d+):\\d+:\\d+\\s*(a|p)/i\u001b[39m\u001b[33m.\u001b[39mexec(t)\u001b[33m.\u001b[39mslice(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(p\u001b[33m,\u001b[39m\u001b[32m'|'\u001b[39m\u001b[33m,\u001b[39me)\u001b[33m;\u001b[39mexpect(h(e))\u001b[33m.\u001b[39mtoBe(h(p))})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-1098 otros roles: sin menú Consumo y sin datos al abrir la dirección'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({browser})\u001b[33m=>\u001b[39m{\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [u\u001b[33m,\u001b[39ms\u001b[33m,\u001b[39mb] \u001b[36mof\u001b[39m [[\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'minera-demo'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'supervisor.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'minera-demo'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'operario.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'minera-demo'\u001b[39m]]){\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL\u001b[33m:\u001b[39m\u001b[32m'http://localhost:5304'\u001b[39m})\u001b[33m,\u001b[39mp\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mnewPage()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(p\u001b[33m,\u001b[39mu\u001b[33m,\u001b[39ms)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForLoadState(\u001b[32m'networkidle'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Consumo'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgoto(\u001b[32m'/superadmin/consumo'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForLoadState(\u001b[32m'networkidle'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'body'\u001b[39m)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(u\u001b[33m,\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(p\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mpathname\u001b[33m,\u001b[39mt\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m120\u001b[39m)\u001b[33m.\u001b[39mreplace(\u001b[35m/\\n/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m))\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/Empresa B|Áridos/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mclose()}\n \u001b[90m 18 |\u001b[39m  \u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL\u001b[33m:\u001b[39m\u001b[32m'http://localhost:5304'\u001b[39m})\u001b[33m,\u001b[39mp\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mnewPage()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgoto(\u001b[32m'/superadmin/consumo'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(p)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/login/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mclose()})\n \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1099 cambiar de mes rápido deja las cifras del último mes'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/consumo/empresas?mes=2026-08'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m r\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(s\u001b[33m=>\u001b[39msetTimeout(s\u001b[33m,\u001b[39m\u001b[35m1500\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mcontinue()\u001b[33m.\u001b[39mcatch(()\u001b[33m=>\u001b[39m{})})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m'2026-08'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m'2026-07'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m listo(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m2200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m filas(page)\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39minputValue())\u001b[33m.\u001b[39mtoBe(\u001b[32m'2026-07'\u001b[39m)\u001b[33m;\u001b[39mexpect(f\u001b[33m.\u001b[39mat(\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m)[\u001b[35m3\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m'150'\u001b[39m)})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                        "column": 523,
+                        "line": 16
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m3\u001b[27mp\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m8\u001b[27mp\"\u001b[39m\n\n  14 | test('CP-1096 Exportar descarga un Excel igual a la pantalla',async({page})=>{await entrar(page);await ir(page,'2026-11');const f=await filas(page);const d=page.waitForEvent('download');await page.getByRole('button',{name:/Exportar/}).click();const x=await d;expect(x.suggestedFilename()).toBe('consumo-ia-2026-11.xlsx');const ruta=path.resolve(__dirname,'../../03_Evidencias/HU04/R1-73a787f0/consumo-ia-2026-11.xlsx');await x.saveAs(ruta);const w=new ExcelJS.Workbook();await w.xlsx.readFile(ruta);const h=w.worksheets[0],n=x=>Number(x.replace(/[^\\d.]/g,''))\n  15 |  f.forEach((r,i)=>{const c=k=>h.getRow(i+2).getCell(k).value;if(i<4)expect(r[0]).toBe(`${c(1)} RUC ${c(2)}`);else expect(c(1)).toBe('TOTAL');expect([n(r[1]),n(r[2]),n(r[3])]).toEqual([c(4),c(5),c(6)]);expect(n(r[4])).toBeCloseTo(c(7),6);expect(n(r[5])).toBeCloseTo(c(8),3)})})\n> 16 | test('CP-1097 la hora del Excel coincide con la de la pantalla',async({page})=>{await entrar(page);await ir(page,'2026-11');const p=await page.getByText(/Almacenamiento consultado el/).innerText();const d=page.waitForEvent('download');await page.getByRole('button',{name:/Exportar/}).click();const w=new ExcelJS.Workbook();await w.xlsx.readFile(await (await d).path());const e=String(w.worksheets[0].lastRow.getCell(1).value);const h=t=>/(\\d+):\\d+:\\d+\\s*(a|p)/i.exec(t).slice(1).join('');console.log(p,'|',e);expect(h(e)).toBe(h(p))})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  17 | test('CP-1098 otros roles: sin menú Consumo y sin datos al abrir la dirección',async({browser})=>{for(const [u,s,b] of [['admin.demo','minera-demo'],['supervisor.demo','minera-demo'],['operario.demo','minera-demo']]){const c=await browser.newContext({baseURL:'http://localhost:5304'}),p=await c.newPage();await entrar(p,u,s);await p.waitForLoadState('networkidle');await expect(p.getByRole('link',{name:'Consumo',exact:true})).toHaveCount(0);await p.goto('/superadmin/consumo');await p.waitForLoadState('networkidle');const t=await p.locator('body').innerText();console.log(u,new URL(p.url()).pathname,t.slice(0,120).replace(/\\n/g,' '));expect(t).not.toMatch(/Empresa B|Áridos/);await c.close()}\n  18 |  const c=await browser.newContext({baseURL:'http://localhost:5304'}),p=await c.newPage();await p.goto('/superadmin/consumo');await expect(p).toHaveURL(/login/);await c.close()})\n  19 | test('CP-1099 cambiar de mes rápido deja las cifras del último mes',async({page})=>{await entrar(page);await ir(page);await page.route('**/consumo/empresas?mes=2026-08',async r=>{await new Promise(s=>setTimeout(s,1500));await r.continue().catch(()=>{})});await mes(page).fill('2026-08');await mes(page).fill('2026-07');await listo(page);await page.waitForTimeout(2200);const f=await filas(page);expect(await mes(page).inputValue()).toBe('2026-07');expect(f.at(-1)[3]).toBe('150')})\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs:16:523"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Almacenamiento consultado el 28/12/2026, 3:51:05 p. m. | Almacenamiento actual consultado: 28/12/2026, 8:51:05 p. m.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:51:04.331Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1097-la-hora-d7299-ncide-con-la-de-la-pantalla-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1097-la-hora-d7299-ncide-con-la-de-la-pantalla-laptop\\test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1097-la-hora-d7299-ncide-con-la-de-la-pantalla-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                    "column": 523,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-0fd3bf77516a885c2f17",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-1098 otros roles: sin menú Consumo y sin datos al abrir la dirección",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8436,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "admin.demo /admin Saltar al contenido Apollo  FORMACIÓN  Inicio Capacitaciones Firmas Contenido IA Evaluación  ORGANIZACIÓN  Usuarios Veri\n"
+                    },
+                    {
+                      "text": "supervisor.demo /supervisor Saltar al contenido Apollo  EQUIPO  Inicio Mi equipo Verificar identidad Capacitaciones Reportes Archivos SU supervisor.\n"
+                    },
+                    {
+                      "text": "operario.demo /trabajador Saltar al contenido Apollo Inicio Mis capacitaciones Mi progreso y constancias MC Empresa Minera Cordillera Ficticia DEM\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:51:07.966Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-2373c3ffcbf78053ca14",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-1099 cambiar de mes rápido deja las cifras del último mes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:51:16.768Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-b5fe0ef47955966a8b12",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-1099 al borrar el mes se explica qué hacer y no quedan cifras de otro mes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1926,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Selecciona un mes válido en formato AAAA-MM. | Consumo de IA y almacenamiento · Consulta el uso mensual de IA por empresa. El almacenamiento corresponde al uso actual de materiales no cancelados. · Exportar Excel · Mes de consumo de IA · Selecciona un mes válido en formato AAAA-MM. · Tokens del mes · — · Costo estimado de IA · — · Almacenamiento actual · — · Consumo por empresa · 0 empresas · Empresa\tTokens entrada\tTokens salida\tTokens total\tCosto estimado\tAlmacenamiento actual · No hay empresas para mostrar.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:51:20.596Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-63b6f1bfcc76a6abed7f",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "CP-1099 error del servidor: aviso en español y forma de reintentar",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9499,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main')\nExpected substring: not \u001b[32m\"No hay empresas para mostrar\"\u001b[39m\nReceived string: \u001b[31m\"Consumo de IA y almacenamientoConsulta el uso mensual de IA por empresa. El almacenamiento corresponde al uso actual de materiales no cancelados.Exportar ExcelMes de consumo de IANo se pudo cargar el consumo.Tokens del mes—Costo estimado de IA—Almacenamiento actual—Consumo por empresa0 empresasEmpresaTokens entradaTokens salidaTokens totalCosto estimadoAlmacenamiento actual\u001b[7mNo hay empresas para mostrar\u001b[27m.\"\u001b[39m\nTimeout: 8000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" locator('main') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for locator('main')\u001b[22m\n\u001b[2m    19 × locator resolved to <main tabindex=\"-1\" id=\"contenido\" class=\"px-4 pb-10 pt-2 focus:outline-none sm:px-8 lg:pt-3\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"Consumo de IA y almacenamientoConsulta el uso mensual de IA por empresa. El almacenamiento corresponde al uso actual de materiales no cancelados.Exportar ExcelMes de consumo de IANo se pudo cargar el consumo.Tokens del mes—Costo estimado de IA—Almacenamiento actual—Consumo por empresa0 empresasEmpresaTokens entradaTokens salidaTokens totalCosto estimadoAlmacenamiento actualNo hay empresas para mostrar.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main')\nExpected substring: not \u001b[32m\"No hay empresas para mostrar\"\u001b[39m\nReceived string: \u001b[31m\"Consumo de IA y almacenamientoConsulta el uso mensual de IA por empresa. El almacenamiento corresponde al uso actual de materiales no cancelados.Exportar ExcelMes de consumo de IANo se pudo cargar el consumo.Tokens del mes—Costo estimado de IA—Almacenamiento actual—Consumo por empresa0 empresasEmpresaTokens entradaTokens salidaTokens totalCosto estimadoAlmacenamiento actual\u001b[7mNo hay empresas para mostrar\u001b[27m.\"\u001b[39m\nTimeout: 8000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" locator('main') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for locator('main')\u001b[22m\n\u001b[2m    19 × locator resolved to <main tabindex=\"-1\" id=\"contenido\" class=\"px-4 pb-10 pt-2 focus:outline-none sm:px-8 lg:pt-3\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"Consumo de IA y almacenamientoConsulta el uso mensual de IA por empresa. El almacenamiento corresponde al uso actual de materiales no cancelados.Exportar ExcelMes de consumo de IANo se pudo cargar el consumo.Tokens del mes—Costo estimado de IA—Almacenamiento actual—Consumo por empresa0 empresasEmpresaTokens entradaTokens salidaTokens totalCosto estimadoAlmacenamiento actualNo hay empresas para mostrar.\"\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs:21:646",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                      "column": 646,
+                      "line": 21
+                    },
+                    "snippet": " \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1099 cambiar de mes rápido deja las cifras del último mes'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/consumo/empresas?mes=2026-08'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m r\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(s\u001b[33m=>\u001b[39msetTimeout(s\u001b[33m,\u001b[39m\u001b[35m1500\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mcontinue()\u001b[33m.\u001b[39mcatch(()\u001b[33m=>\u001b[39m{})})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m'2026-08'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m'2026-07'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m listo(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m2200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m filas(page)\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39minputValue())\u001b[33m.\u001b[39mtoBe(\u001b[32m'2026-07'\u001b[39m)\u001b[33m;\u001b[39mexpect(f\u001b[33m.\u001b[39mat(\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m)[\u001b[35m3\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m'150'\u001b[39m)})\n \u001b[90m 20 |\u001b[39m test(\u001b[32m'CP-1099 al borrar el mes se explica qué hacer y no quedan cifras de otro mes'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1099-mes-vacio'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m.\u001b[39minnerText()\u001b[33m,\u001b[39mc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t\u001b[33m,\u001b[39m\u001b[32m'|'\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mreplace(\u001b[35m/\\n+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' · '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m900\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar/\u001b[39m}))\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39mexpect(c)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'15,150'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m listo(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-1099 error del servidor: aviso en español y forma de reintentar'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/consumo/empresas?mes=2026-10'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m=>\u001b[39mr\u001b[33m.\u001b[39mfulfill({status\u001b[33m:\u001b[39m\u001b[35m502\u001b[39m\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39m\u001b[32m'text/html'\u001b[39m\u001b[33m,\u001b[39mbody\u001b[33m:\u001b[39m\u001b[32m'<html>Bad Gateway</html>'\u001b[39m}))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m'2026-10'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(a)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1099-error-servidor'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39minnerText()\u001b[33m,\u001b[39m\u001b[32m'|'\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\n+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' · '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m700\u001b[39m))\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mtoMatch(\u001b[35m/No se pudo cargar el consumo/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContainText(\u001b[32m'No hay empresas para mostrar'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-1099 exportar: botón bloqueado mientras prepara, un solo archivo con doble clic y error que se va al reintentar'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mfalla\u001b[33m=\u001b[39m\u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/exportar?mes=*'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m r\u001b[33m=>\u001b[39m{n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(falla)\u001b[36mreturn\u001b[39m r\u001b[33m.\u001b[39mfulfill({status\u001b[33m:\u001b[39m\u001b[35m500\u001b[39m\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39m\u001b[32m'text/html'\u001b[39m\u001b[33m,\u001b[39mbody\u001b[33m:\u001b[39m\u001b[32m'x'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(s\u001b[33m=>\u001b[39msetTimeout(s\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mcontinue()})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar|Preparando/\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'No se pudo exportar'\u001b[39m)\u001b[33m;\u001b[39mfalla\u001b[33m=\u001b[39m\u001b[36mfalse\u001b[39m\u001b[33m;\u001b[39mn\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mdblclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(b)\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(b)\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Preparando Excel'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m d\u001b[33m;\u001b[39mexpect(n)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1099-error-exportar-persiste'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)})\n \u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-1100 teclado y nombres accesibles'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Consumo de IA y almacenamiento'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<\u001b[39m\u001b[35m8\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Tab'\u001b[39m)\u001b[33m;\u001b[39mv\u001b[33m.\u001b[39mpush(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39mdocument\u001b[33m.\u001b[39mactiveElement\u001b[33m,\u001b[39ms\u001b[33m=\u001b[39mgetComputedStyle(e)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m[e\u001b[33m.\u001b[39mtagName\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mid\u001b[33m||\u001b[39me\u001b[33m.\u001b[39minnerText\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m20\u001b[39m)\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39moutlineStyle\u001b[33m!==\u001b[39m\u001b[32m'none'\u001b[39m\u001b[33m||\u001b[39ms\u001b[33m.\u001b[39mboxShadow\u001b[33m!==\u001b[39m\u001b[32m'none'\u001b[39m]}))}console\u001b[33m.\u001b[39mlog(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(v))\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39msome(x\u001b[33m=>\u001b[39mx[\u001b[35m1\u001b[39m]\u001b[33m===\u001b[39m\u001b[32m'mes-consumo'\u001b[39m\u001b[33m&&\u001b[39mx[\u001b[35m2\u001b[39m]))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar/\u001b[39m})\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m d\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'columnheader'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m6\u001b[39m)})\n \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-1100 celular: el panel cabe y la tabla se puede recorrer @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-08'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39m({tipoMes\u001b[33m:\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'#mes-consumo'\u001b[39m)\u001b[33m.\u001b[39mtype\u001b[33m,\u001b[39mpagina\u001b[33m:\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m-\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth\u001b[33m,\u001b[39mtabla\u001b[33m:\u001b[39m(t\u001b[33m=>\u001b[39m[t\u001b[33m.\u001b[39mscrollWidth\u001b[33m,\u001b[39mt\u001b[33m.\u001b[39mclientWidth])(document\u001b[33m.\u001b[39mquerySelector(\u001b[32m'.apollo-table-viewport'\u001b[39m))\u001b[33m,\u001b[39mcortados\u001b[33m:\u001b[39m[\u001b[33m...\u001b[39mdocument\u001b[33m.\u001b[39mquerySelectorAll(\u001b[32m'main p'\u001b[39m)]\u001b[33m.\u001b[39mfilter(p\u001b[33m=>\u001b[39mp\u001b[33m.\u001b[39mscrollWidth\u001b[33m>\u001b[39mp\u001b[33m.\u001b[39mclientWidth\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mmap(p\u001b[33m=>\u001b[39mp\u001b[33m.\u001b[39minnerText)}))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(info\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1100-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.apollo-table-viewport'\u001b[39m)\u001b[33m.\u001b[39mevaluate(t\u001b[33m=>\u001b[39mt\u001b[33m.\u001b[39mscrollLeft\u001b[33m=\u001b[39m\u001b[35m9999\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1100-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m+\u001b[39m\u001b[32m'-derecha'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39mexpect(m\u001b[33m.\u001b[39mpagina)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39mexpect(m\u001b[33m.\u001b[39mcortados)\u001b[33m.\u001b[39mtoEqual([])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                        "column": 646,
+                        "line": 21
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main')\nExpected substring: not \u001b[32m\"No hay empresas para mostrar\"\u001b[39m\nReceived string: \u001b[31m\"Consumo de IA y almacenamientoConsulta el uso mensual de IA por empresa. El almacenamiento corresponde al uso actual de materiales no cancelados.Exportar ExcelMes de consumo de IANo se pudo cargar el consumo.Tokens del mes—Costo estimado de IA—Almacenamiento actual—Consumo por empresa0 empresasEmpresaTokens entradaTokens salidaTokens totalCosto estimadoAlmacenamiento actual\u001b[7mNo hay empresas para mostrar\u001b[27m.\"\u001b[39m\nTimeout: 8000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" locator('main') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for locator('main')\u001b[22m\n\u001b[2m    19 × locator resolved to <main tabindex=\"-1\" id=\"contenido\" class=\"px-4 pb-10 pt-2 focus:outline-none sm:px-8 lg:pt-3\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"Consumo de IA y almacenamientoConsulta el uso mensual de IA por empresa. El almacenamiento corresponde al uso actual de materiales no cancelados.Exportar ExcelMes de consumo de IANo se pudo cargar el consumo.Tokens del mes—Costo estimado de IA—Almacenamiento actual—Consumo por empresa0 empresasEmpresaTokens entradaTokens salidaTokens totalCosto estimadoAlmacenamiento actualNo hay empresas para mostrar.\"\u001b[22m\n\n\n  19 | test('CP-1099 cambiar de mes rápido deja las cifras del último mes',async({page})=>{await entrar(page);await ir(page);await page.route('**/consumo/empresas?mes=2026-08',async r=>{await new Promise(s=>setTimeout(s,1500));await r.continue().catch(()=>{})});await mes(page).fill('2026-08');await mes(page).fill('2026-07');await listo(page);await page.waitForTimeout(2200);const f=await filas(page);expect(await mes(page).inputValue()).toBe('2026-07');expect(f.at(-1)[3]).toBe('150')})\n  20 | test('CP-1099 al borrar el mes se explica qué hacer y no quedan cifras de otro mes',async({page})=>{await entrar(page);await ir(page,'2026-11');await mes(page).fill('');await expect(page.getByRole('alert')).toBeVisible();await page.waitForTimeout(400);await page.screenshot({path:ev('cp1099-mes-vacio'),fullPage:true});const t=await page.getByRole('alert').innerText(),c=await page.locator('main').innerText();console.log(t,'|',c.replace(/\\n+/g,' · ').slice(0,900));await expect(page.getByRole('button',{name:/Exportar/})).toBeDisabled();expect(c).not.toContain('15,150');await mes(page).fill('2026-11');await listo(page);await expect(page.getByRole('alert')).toHaveCount(0)})\n> 21 | test('CP-1099 error del servidor: aviso en español y forma de reintentar',async({page})=>{await entrar(page);await ir(page);await page.route('**/consumo/empresas?mes=2026-10',r=>r.fulfill({status:502,contentType:'text/html',body:'<html>Bad Gateway</html>'}));await mes(page).fill('2026-10');const a=page.getByRole('alert');await expect(a).toBeVisible();await page.screenshot({path:ev('cp1099-error-servidor'),fullPage:true});console.log(await a.innerText(),'|',(await page.locator('main').innerText()).replace(/\\n+/g,' · ').slice(0,700));expect(await a.innerText()).toMatch(/No se pudo cargar el consumo/);await expect(page.locator('main')).not.toContainText('No hay empresas para mostrar')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n  22 | test('CP-1099 exportar: botón bloqueado mientras prepara, un solo archivo con doble clic y error que se va al reintentar',async({page})=>{await entrar(page);await ir(page,'2026-11');let n=0,falla=true;await page.route('**/exportar?mes=*',async r=>{n++;if(falla)return r.fulfill({status:500,contentType:'text/html',body:'x'});await new Promise(s=>setTimeout(s,1200));await r.continue()});const b=page.getByRole('button',{name:/Exportar|Preparando/});await b.click();await expect(page.getByRole('alert')).toContainText('No se pudo exportar');falla=false;n=0;const d=page.waitForEvent('download');await b.dblclick();await expect(b).toBeDisabled();await expect(b).toContainText('Preparando Excel');await d;expect(n).toBe(1);await page.waitForTimeout(300);await page.screenshot({path:ev('cp1099-error-exportar-persiste'),fullPage:true});await expect(page.getByRole('alert')).toHaveCount(0)})\n  23 | test('CP-1100 teclado y nombres accesibles',async({page})=>{await entrar(page);await ir(page,'2026-11');const v=[];await page.getByRole('heading',{name:'Consumo de IA y almacenamiento'}).click();for(let i=0;i<8;i++){await page.keyboard.press('Tab');v.push(await page.evaluate(()=>{const e=document.activeElement,s=getComputedStyle(e);return[e.tagName,e.id||e.innerText?.slice(0,20),s.outlineStyle!=='none'||s.boxShadow!=='none']}))}console.log(JSON.stringify(v));expect(v.some(x=>x[1]==='mes-consumo'&&x[2])).toBe(true);await page.getByRole('button',{name:/Exportar/}).focus();const d=page.waitForEvent('download');await page.keyboard.press('Enter');await d;await expect(page.getByRole('columnheader')).toHaveCount(6)})\n  24 | test('CP-1100 celular: el panel cabe y la tabla se puede recorrer @movil',async({page},info)=>{await entrar(page);await ir(page,'2026-08');const m=await page.evaluate(()=>({tipoMes:document.querySelector('#mes-consumo').type,pagina:document.documentElement.scrollWidth-document.documentElement.clientWidth,tabla:(t=>[t.scrollWidth,t.clientWidth])(document.querySelector('.apollo-table-viewport')),cortados:[...document.querySelectorAll('main p')].filter(p=>p.scrollWidth>p.clientWidth+1).map(p=>p.innerText)}));console.log(info.project.name,JSON.stringify(m));await page.screenshot({path:ev('cp1100-'+info.project.name),fullPage:true});await page.locator('.apollo-table-viewport').evaluate(t=>t.scrollLeft=9999);await page.screenshot({path:ev('cp1100-'+info.project.name+'-derecha'),fullPage:true});expect(m.pagina).toBeLessThanOrEqual(0);expect(m.cortados).toEqual([])\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs:21:646"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "No se pudo cargar el consumo. | Consumo de IA y almacenamiento · Consulta el uso mensual de IA por empresa. El almacenamiento corresponde al uso actual de materiales no cancelados. · Exportar Excel · Mes de consumo de IA · No se pudo cargar el consumo. · Tokens del mes · — · Costo estimado de IA · — · Almacenamiento actual · — · Consumo por empresa · 0 empresas · Empresa\tTokens entrada\tTokens salida\tTokens total\tCosto estimado\tAlmacenamiento actual · No hay empresas para mostrar.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:51:22.525Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1099-error-d-13d4c-pañol-y-forma-de-reintentar-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1099-error-d-13d4c-pañol-y-forma-de-reintentar-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                    "column": 646,
+                    "line": 21
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-7ce28191b9ffa9c124ed",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-1099 exportar: botón bloqueado mientras prepara, un solo archivo con doble clic y error que se va al reintentar",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11889,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('alert')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  8000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('alert') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\u001b[2m    20 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('alert')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  8000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('alert') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\u001b[2m    20 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs:22:871",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                      "column": 871,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m test(\u001b[32m'CP-1099 al borrar el mes se explica qué hacer y no quedan cifras de otro mes'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1099-mes-vacio'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m.\u001b[39minnerText()\u001b[33m,\u001b[39mc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t\u001b[33m,\u001b[39m\u001b[32m'|'\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mreplace(\u001b[35m/\\n+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' · '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m900\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar/\u001b[39m}))\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39mexpect(c)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'15,150'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m listo(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)})\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-1099 error del servidor: aviso en español y forma de reintentar'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/consumo/empresas?mes=2026-10'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m=>\u001b[39mr\u001b[33m.\u001b[39mfulfill({status\u001b[33m:\u001b[39m\u001b[35m502\u001b[39m\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39m\u001b[32m'text/html'\u001b[39m\u001b[33m,\u001b[39mbody\u001b[33m:\u001b[39m\u001b[32m'<html>Bad Gateway</html>'\u001b[39m}))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mes(page)\u001b[33m.\u001b[39mfill(\u001b[32m'2026-10'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(a)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1099-error-servidor'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39minnerText()\u001b[33m,\u001b[39m\u001b[32m'|'\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\n+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' · '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m700\u001b[39m))\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mtoMatch(\u001b[35m/No se pudo cargar el consumo/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContainText(\u001b[32m'No hay empresas para mostrar'\u001b[39m)})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-1099 exportar: botón bloqueado mientras prepara, un solo archivo con doble clic y error que se va al reintentar'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mfalla\u001b[33m=\u001b[39m\u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/exportar?mes=*'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m r\u001b[33m=>\u001b[39m{n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(falla)\u001b[36mreturn\u001b[39m r\u001b[33m.\u001b[39mfulfill({status\u001b[33m:\u001b[39m\u001b[35m500\u001b[39m\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39m\u001b[32m'text/html'\u001b[39m\u001b[33m,\u001b[39mbody\u001b[33m:\u001b[39m\u001b[32m'x'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(s\u001b[33m=>\u001b[39msetTimeout(s\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mcontinue()})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar|Preparando/\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'No se pudo exportar'\u001b[39m)\u001b[33m;\u001b[39mfalla\u001b[33m=\u001b[39m\u001b[36mfalse\u001b[39m\u001b[33m;\u001b[39mn\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mdblclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(b)\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(b)\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Preparando Excel'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m d\u001b[33m;\u001b[39mexpect(n)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1099-error-exportar-persiste'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-1100 teclado y nombres accesibles'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-11'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Consumo de IA y almacenamiento'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<\u001b[39m\u001b[35m8\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Tab'\u001b[39m)\u001b[33m;\u001b[39mv\u001b[33m.\u001b[39mpush(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39mdocument\u001b[33m.\u001b[39mactiveElement\u001b[33m,\u001b[39ms\u001b[33m=\u001b[39mgetComputedStyle(e)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m[e\u001b[33m.\u001b[39mtagName\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mid\u001b[33m||\u001b[39me\u001b[33m.\u001b[39minnerText\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m20\u001b[39m)\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39moutlineStyle\u001b[33m!==\u001b[39m\u001b[32m'none'\u001b[39m\u001b[33m||\u001b[39ms\u001b[33m.\u001b[39mboxShadow\u001b[33m!==\u001b[39m\u001b[32m'none'\u001b[39m]}))}console\u001b[33m.\u001b[39mlog(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(v))\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39msome(x\u001b[33m=>\u001b[39mx[\u001b[35m1\u001b[39m]\u001b[33m===\u001b[39m\u001b[32m'mes-consumo'\u001b[39m\u001b[33m&&\u001b[39mx[\u001b[35m2\u001b[39m]))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar/\u001b[39m})\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m d\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'columnheader'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m6\u001b[39m)})\n \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-1100 celular: el panel cabe y la tabla se puede recorrer @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ir(page\u001b[33m,\u001b[39m\u001b[32m'2026-08'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39m({tipoMes\u001b[33m:\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'#mes-consumo'\u001b[39m)\u001b[33m.\u001b[39mtype\u001b[33m,\u001b[39mpagina\u001b[33m:\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m-\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth\u001b[33m,\u001b[39mtabla\u001b[33m:\u001b[39m(t\u001b[33m=>\u001b[39m[t\u001b[33m.\u001b[39mscrollWidth\u001b[33m,\u001b[39mt\u001b[33m.\u001b[39mclientWidth])(document\u001b[33m.\u001b[39mquerySelector(\u001b[32m'.apollo-table-viewport'\u001b[39m))\u001b[33m,\u001b[39mcortados\u001b[33m:\u001b[39m[\u001b[33m...\u001b[39mdocument\u001b[33m.\u001b[39mquerySelectorAll(\u001b[32m'main p'\u001b[39m)]\u001b[33m.\u001b[39mfilter(p\u001b[33m=>\u001b[39mp\u001b[33m.\u001b[39mscrollWidth\u001b[33m>\u001b[39mp\u001b[33m.\u001b[39mclientWidth\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mmap(p\u001b[33m=>\u001b[39mp\u001b[33m.\u001b[39minnerText)}))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(info\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1100-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.apollo-table-viewport'\u001b[39m)\u001b[33m.\u001b[39mevaluate(t\u001b[33m=>\u001b[39mt\u001b[33m.\u001b[39mscrollLeft\u001b[33m=\u001b[39m\u001b[35m9999\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1100-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m+\u001b[39m\u001b[32m'-derecha'\u001b[39m)\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39mexpect(m\u001b[33m.\u001b[39mpagina)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39mexpect(m\u001b[33m.\u001b[39mcortados)\u001b[33m.\u001b[39mtoEqual([])\n \u001b[90m 25 |\u001b[39m  \u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Exportar/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m d)\u001b[33m.\u001b[39msuggestedFilename())\u001b[33m.\u001b[39mtoBe(\u001b[32m'consumo-ia-2026-08.xlsx'\u001b[39m)})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                        "column": 871,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('alert')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  8000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('alert') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\u001b[2m    20 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  20 | test('CP-1099 al borrar el mes se explica qué hacer y no quedan cifras de otro mes',async({page})=>{await entrar(page);await ir(page,'2026-11');await mes(page).fill('');await expect(page.getByRole('alert')).toBeVisible();await page.waitForTimeout(400);await page.screenshot({path:ev('cp1099-mes-vacio'),fullPage:true});const t=await page.getByRole('alert').innerText(),c=await page.locator('main').innerText();console.log(t,'|',c.replace(/\\n+/g,' · ').slice(0,900));await expect(page.getByRole('button',{name:/Exportar/})).toBeDisabled();expect(c).not.toContain('15,150');await mes(page).fill('2026-11');await listo(page);await expect(page.getByRole('alert')).toHaveCount(0)})\n  21 | test('CP-1099 error del servidor: aviso en español y forma de reintentar',async({page})=>{await entrar(page);await ir(page);await page.route('**/consumo/empresas?mes=2026-10',r=>r.fulfill({status:502,contentType:'text/html',body:'<html>Bad Gateway</html>'}));await mes(page).fill('2026-10');const a=page.getByRole('alert');await expect(a).toBeVisible();await page.screenshot({path:ev('cp1099-error-servidor'),fullPage:true});console.log(await a.innerText(),'|',(await page.locator('main').innerText()).replace(/\\n+/g,' · ').slice(0,700));expect(await a.innerText()).toMatch(/No se pudo cargar el consumo/);await expect(page.locator('main')).not.toContainText('No hay empresas para mostrar')})\n> 22 | test('CP-1099 exportar: botón bloqueado mientras prepara, un solo archivo con doble clic y error que se va al reintentar',async({page})=>{await entrar(page);await ir(page,'2026-11');let n=0,falla=true;await page.route('**/exportar?mes=*',async r=>{n++;if(falla)return r.fulfill({status:500,contentType:'text/html',body:'x'});await new Promise(s=>setTimeout(s,1200));await r.continue()});const b=page.getByRole('button',{name:/Exportar|Preparando/});await b.click();await expect(page.getByRole('alert')).toContainText('No se pudo exportar');falla=false;n=0;const d=page.waitForEvent('download');await b.dblclick();await expect(b).toBeDisabled();await expect(b).toContainText('Preparando Excel');await d;expect(n).toBe(1);await page.waitForTimeout(300);await page.screenshot({path:ev('cp1099-error-exportar-persiste'),fullPage:true});await expect(page.getByRole('alert')).toHaveCount(0)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^\n  23 | test('CP-1100 teclado y nombres accesibles',async({page})=>{await entrar(page);await ir(page,'2026-11');const v=[];await page.getByRole('heading',{name:'Consumo de IA y almacenamiento'}).click();for(let i=0;i<8;i++){await page.keyboard.press('Tab');v.push(await page.evaluate(()=>{const e=document.activeElement,s=getComputedStyle(e);return[e.tagName,e.id||e.innerText?.slice(0,20),s.outlineStyle!=='none'||s.boxShadow!=='none']}))}console.log(JSON.stringify(v));expect(v.some(x=>x[1]==='mes-consumo'&&x[2])).toBe(true);await page.getByRole('button',{name:/Exportar/}).focus();const d=page.waitForEvent('download');await page.keyboard.press('Enter');await d;await expect(page.getByRole('columnheader')).toHaveCount(6)})\n  24 | test('CP-1100 celular: el panel cabe y la tabla se puede recorrer @movil',async({page},info)=>{await entrar(page);await ir(page,'2026-08');const m=await page.evaluate(()=>({tipoMes:document.querySelector('#mes-consumo').type,pagina:document.documentElement.scrollWidth-document.documentElement.clientWidth,tabla:(t=>[t.scrollWidth,t.clientWidth])(document.querySelector('.apollo-table-viewport')),cortados:[...document.querySelectorAll('main p')].filter(p=>p.scrollWidth>p.clientWidth+1).map(p=>p.innerText)}));console.log(info.project.name,JSON.stringify(m));await page.screenshot({path:ev('cp1100-'+info.project.name),fullPage:true});await page.locator('.apollo-table-viewport').evaluate(t=>t.scrollLeft=9999);await page.screenshot({path:ev('cp1100-'+info.project.name+'-derecha'),fullPage:true});expect(m.pagina).toBeLessThanOrEqual(0);expect(m.cortados).toEqual([])\n  25 |  const d=page.waitForEvent('download',{timeout:15000});await page.getByRole('button',{name:/Exportar/}).click();expect((await d).suggestedFilename()).toBe('consumo-ia-2026-08.xlsx')})\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs:22:871"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:51:34.010Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1099-exporta-d89ea-ror-que-se-va-al-reintentar-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1099-exporta-d89ea-ror-que-se-va-al-reintentar-laptop\\test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\pw-laptop\\qa_hu04_ui-CP-1099-exporta-d89ea-ror-que-se-va-al-reintentar-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_ui.spec.cjs",
+                    "column": 871,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-fd1aa39afffafd6e4705",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-1100 teclado y nombres accesibles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2279,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[[\"BUTTON\",\"Exportar Excel\",true],[\"INPUT\",\"mes-consumo\",true],[\"INPUT\",\"mes-consumo\",false],[\"BODY\",\"Saltar al contenido\\n\",false],[\"A\",\"Saltar al contenido\",true],[\"A\",\"Apollo\",true],[\"BUTTON\",\"\",true],[\"A\",\"Inicio\",true]]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:51:47.563Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-8530322f37f2fa829900",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-1100 celular: el panel cabe y la tabla se puede recorrer @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1919,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "laptop {\"tipoMes\":\"month\",\"pagina\":0,\"tabla\":[1030,1030],\"cortados\":[]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T20:51:50.148Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdfced7986942d49e074-f31ad5273ccbffc0448a",
+          "file": "qa_hu04_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T20:50:47.002Z",
+    "duration": 65441.84,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}
