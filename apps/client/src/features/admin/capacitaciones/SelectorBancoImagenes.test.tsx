@@ -119,4 +119,40 @@ describe('HU-32 · SelectorBancoImagenes', () => {
     )
     expect(await screen.findByText(/Aún no hay imágenes en el banco de tu empresa/i)).toBeTruthy()
   })
+
+  it('DEF-223: avisa cuando ninguna imagen coincide con la búsqueda y rotula el resto como "Otras fotos del banco"', async () => {
+    const user = userEvent.setup()
+    vi.mocked(buscarImagenesBancoApi)
+      .mockResolvedValueOnce(crearSugerencias(2))
+      .mockResolvedValueOnce(
+        crearSugerencias(3).map((img) => ({
+          ...img,
+          coincidencia: false,
+        })),
+      )
+
+    render(
+      <SelectorBancoImagenes
+        cursoId="curso-1"
+        juegoId="juego-1"
+        espacioId="foto-1"
+        descripcion="Tablero eléctrico"
+        onSeleccionada={vi.fn()}
+        onCerrar={vi.fn()}
+      />,
+    )
+
+    await screen.findByText('Tablero eléctrico 1')
+    const input = screen.getByLabelText('Buscar por etiquetas en el banco')
+    await user.type(input, 'volcán')
+    await user.click(screen.getByRole('button', { name: 'Buscar' }))
+
+    expect((await screen.findByRole('status')).textContent).toContain(
+      'No encontramos fotos parecidas a “volcán”.',
+    )
+    expect(screen.getByText('Otras fotos del banco')).toBeTruthy()
+    expect(
+      screen.queryByText(/Se sugieren hasta 6 imágenes más parecidas según sus etiquetas/i),
+    ).toBeNull()
+  })
 })

@@ -6,6 +6,8 @@ import { CargaImagenEspacio } from './CargaImagenEspacio'
 import {
   AVISO_ROSTROS_IMAGEN,
   MAX_IMAGEN_JUEGO_BYTES,
+  asignarImagenBancoApi,
+  buscarImagenesBancoApi,
   marcarEspacioSoloTextoApi,
   subirImagenEspacioApi,
 } from './imagenesJuegosApi'
@@ -16,6 +18,8 @@ vi.mock('./imagenesJuegosApi', async () => {
     ...real,
     subirImagenEspacioApi: vi.fn(),
     marcarEspacioSoloTextoApi: vi.fn(),
+    buscarImagenesBancoApi: vi.fn(),
+    asignarImagenBancoApi: vi.fn(),
   }
 })
 
@@ -295,5 +299,77 @@ describe('HU-31 · CargaImagenEspacio', () => {
 
     const parrafoNombre = screen.getByTitle(nombreLargo)
     expect(parrafoNombre.className).toContain('truncate')
+  })
+
+  it('DEF-225: deshabilita "Solo texto", "Subir imagen" y "Elegir del banco" mientras se asigna una foto del banco', async () => {
+    const user = userEvent.setup()
+    const onSubidaExitosa = vi.fn()
+    const onMarcadoSoloTexto = vi.fn()
+    const imagenBanco = {
+      id: 'img-banco-1',
+      url: '/api/imagenes-banco/img-banco-1',
+      nombreOriginal: 'tablero.webp',
+      descripcion: 'Tablero principal',
+      etiquetas: ['tablero', 'principal'],
+      formato: 'webp' as const,
+      ancho: 960,
+      alto: 720,
+      bytes: 2048,
+      coincidencia: true,
+      creadoEn: '2026-12-24T12:00:00.000Z',
+    }
+    vi.mocked(buscarImagenesBancoApi).mockResolvedValue([imagenBanco])
+
+    let resolverAsignacion:
+      | ((valor: {
+          espacioId: string
+          juegoId: string
+          completada: true
+          imagen: typeof imagenBanco
+        }) => void)
+      | undefined
+    vi.mocked(asignarImagenBancoApi).mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolverAsignacion = resolve
+        }),
+    )
+
+    render(
+      <CargaImagenEspacio
+        cursoId="curso-1"
+        juegoId="juego-1"
+        espacioId="foto-tablero"
+        descripcion="Tablero principal"
+        completada={false}
+        onSubidaExitosa={onSubidaExitosa}
+        onMarcadoSoloTexto={onMarcadoSoloTexto}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Elegir del banco' }))
+    const botonUsar = await screen.findByRole('button', { name: 'Usar esta imagen' })
+    await user.click(botonUsar)
+
+    // Mientras la asignación está en curso, los controles del espacio quedan deshabilitados.
+    expect((screen.getByRole('button', { name: 'Solo texto' }) as HTMLButtonElement).disabled).toBe(
+      true,
+    )
+    expect(
+      (screen.getByRole('button', { name: 'Subir imagen' }) as HTMLButtonElement).disabled,
+    ).toBe(true)
+    expect(
+      (screen.getByRole('button', { name: 'Elegir del banco' }) as HTMLButtonElement).disabled,
+    ).toBe(true)
+
+    resolverAsignacion?.({
+      espacioId: 'foto-tablero',
+      juegoId: 'juego-1',
+      completada: true,
+      imagen: imagenBanco,
+    })
+
+    await waitFor(() => expect(onSubidaExitosa).toHaveBeenCalledTimes(1))
+    expect(marcarEspacioSoloTextoApi).not.toHaveBeenCalled()
   })
 })

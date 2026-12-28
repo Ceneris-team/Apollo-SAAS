@@ -73,9 +73,10 @@ export function CargaImagenEspacio({
   const [arrastrando, setArrastrando] = useState(false)
   const [subiendo, setSubiendo] = useState(false)
   const [marcandoSoloTexto, setMarcandoSoloTexto] = useState(false)
+  const [asignandoDelBanco, setAsignandoDelBanco] = useState(false)
   const [bancoAbierto, setBancoAbierto] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const ocupado = subiendo || marcandoSoloTexto
+  const ocupado = subiendo || marcandoSoloTexto || asignandoDelBanco
   const soloLectura = Boolean(soloLecturaMotivo)
   const deshabilitado = ocupado || soloLectura
 
@@ -352,6 +353,7 @@ export function CargaImagenEspacio({
             onSubidaExitosa(respuesta)
           }}
           onCerrar={() => setBancoAbierto(false)}
+          onAsignandoChange={setAsignandoDelBanco}
         />
       )}
 

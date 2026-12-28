@@ -49,7 +49,7 @@ import { parsearRecorteOpcional, procesarImagenJuego } from './imagenes-banco';
 import {
   extraerEtiquetasImagen,
   LIMITE_SUGERENCIAS_BANCO,
-  sugerirImagenesPorEtiquetas,
+  sugerirImagenesConCoincidencia,
 } from './etiquetas-banco';
 
 const ESPACIO_IMAGEN_ID_REGEX = /^foto-[a-z0-9-]+$/;
@@ -365,7 +365,9 @@ export class JuegosService {
           nombreOriginal: procesada.nombreOriginal,
           etiquetasPrevias: guardada.etiquetas,
         });
-        const actualizarEtiquetas = etiquetasEnriquecidas.length > guardada.etiquetas.length;
+        const actualizarEtiquetas =
+          etiquetasEnriquecidas.length !== guardada.etiquetas.length ||
+          etiquetasEnriquecidas.some((etiqueta, i) => etiqueta !== guardada.etiquetas[i]);
         if (actualizarEtiquetas) {
           guardada = await tx.imagenBanco.update({
             where: { id: guardada.id },
@@ -631,11 +633,14 @@ export class JuegosService {
         : undefined;
 
     if (textoConsulta) {
-      return sugerirImagenesPorEtiquetas(
+      return sugerirImagenesConCoincidencia(
         registros,
         textoConsulta,
         topeValido ?? LIMITE_SUGERENCIAS_BANCO,
-      ).map(aImagenBancoDto);
+      ).map(({ imagen, coincidencia }) => ({
+        ...aImagenBancoDto(imagen),
+        coincidencia,
+      }));
     }
 
     const seleccion = topeValido ? registros.slice(0, topeValido) : registros;
