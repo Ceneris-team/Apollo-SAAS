@@ -1,5 +1,8 @@
 import { NotFoundException } from '@nestjs/common';
-import type { HistorialCapacitacionesDto } from '@apollo/shared/src/dtos/historial-capacitaciones.dto';
+import type {
+  AprobacionHistoricaDto,
+  HistorialCapacitacionesDto,
+} from '@apollo/shared/src/dtos/historial-capacitaciones.dto';
 import type { PrismaService } from '../prisma/prisma.service';
 import { estadoDe, porcentaje } from '../mis-capacitaciones/politica';
 import { leerCalificacion, notaDelIntento } from '../mis-capacitaciones/detalle-nota';
@@ -10,6 +13,29 @@ const certificadoAnteriorSchema = z.object({
   fecha: z.string().refine((fecha) => !Number.isNaN(Date.parse(fecha))),
   nota: z.number().min(0).max(20).optional(),
 });
+
+const fechaHistorica = z.string().refine((fecha) => !Number.isNaN(Date.parse(fecha)));
+const aprobacionHistoricaSchema = z.object({
+  aprobacionHistorica: z.object({
+    titulo: z.string(),
+    nota: z.number().min(0).max(20).nullable(),
+    notaMinima: z.number().min(0).max(20).nullable(),
+    version: z.string().nullable(),
+    aprobadoEn: fechaHistorica,
+    completadoEn: fechaHistorica,
+    iniciadoEn: fechaHistorica.nullable(),
+    asignadaEn: fechaHistorica.nullable(),
+    intentosUsados: z.number().int().nonnegative().nullable(),
+    intentosMaximos: z.number().int().nonnegative().nullable(),
+  }),
+});
+
+function leerAprobacion(datos: unknown): AprobacionHistoricaDto | null {
+  const resultado = aprobacionHistoricaSchema.safeParse(datos);
+  if (!resultado.success) return null;
+  const aprobacion = resultado.data.aprobacionHistorica;
+  return { ...aprobacion, aprobadoEn: new Date(aprobacion.aprobadoEn).toISOString() };
+}
 
 /** HU-68: asignaciones actuales y registros históricos, incluso si el curso se despublicó. */
 export async function historialCapacitaciones(
@@ -44,13 +70,20 @@ export async function historialCapacitaciones(
           { estado: 'PUBLISHED', ...asignado },
           { avances: { some: { usuarioId } } },
           { certificados: { some: { usuarioId, empresaId } } },
-          { eventosAprendizaje: { some: { usuarioId, empresaId, tipo: 'CURSO_CALIFICADO' } } },
+          {
+            eventosAprendizaje: {
+              some: {
+                usuarioId,
+                empresaId,
+                tipo: { in: ['CURSO_CALIFICADO', 'CURSO_APROBADO_HISTORICO'] },
+              },
+            },
+          },
         ],
       },
       select: {
         id: true,
         titulo: true,
-        notaMinima: true,
         intentos: true,
         _count: { select: { capsulas: true } },
         asignaciones: {
@@ -66,14 +99,20 @@ export async function historialCapacitaciones(
             intentosUsados: true,
             iniciadoEn: true,
             aprobadoEn: true,
+            certificadoGanadoEn: true,
+            certificadoGanadoNota: true,
             completadoEn: true,
             certificadosAnteriores: { select: { codigo: true, datos: true } },
           },
         },
         eventosAprendizaje: {
-          where: { empresaId, usuarioId, tipo: 'CURSO_CALIFICADO' },
+          where: {
+            empresaId,
+            usuarioId,
+            tipo: { in: ['CURSO_CALIFICADO', 'CURSO_APROBADO_HISTORICO'] },
+          },
           orderBy: [{ ocurridoEn: 'desc' }, { id: 'desc' }],
-          select: { id: true, ocurridoEn: true, datos: true },
+          select: { id: true, ocurridoEn: true, tipo: true, datos: true },
         },
         certificados: {
           where: { empresaId, usuarioId },
@@ -97,11 +136,6 @@ export async function historialCapacitaciones(
       puesto: usuario.puesto?.nombre ?? null,
       capacitaciones: cursos.map((curso) => {
         const avance = curso.avances[0] ?? null;
-        const estadoBase = estadoDe(avance, curso.notaMinima, curso.intentos);
-        const estado =
-          estadoBase === 'SIN_INTENTOS' && avance?.completadoEn && avance.mejorNota !== null
-            ? 'DESAPROBADA'
-            : estadoBase;
         const fechas = [
           ...(usuario.puestoId ? curso.asignaciones : []),
           ...curso.asignacionesDirectas,
@@ -131,30 +165,95 @@ export async function historialCapacitaciones(
             },
           ];
         });
+        const todosCertificados = [...certificados, ...anteriores];
+
+        // La primera aprobación acreditada es el resultado principal del curso;
+        // las reactivaciones pueden añadir aprobaciones, pero no sustituirlo.
+        const porFecha = new Map<string, AprobacionHistoricaDto>();
+        const agregar = (aprobacion: AprobacionHistoricaDto) => {
+          const aprobadoEn = new Date(aprobacion.aprobadoEn).toISOString();
+          if (!porFecha.has(aprobadoEn)) porFecha.set(aprobadoEn, { ...aprobacion, aprobadoEn });
+        };
+        for (const evento of curso.eventosAprendizaje) {
+          const aprobacion = leerAprobacion(evento.datos);
+          if (aprobacion) agregar(aprobacion);
+        }
+        // Compatibilidad con registros aprobados anteriores al snapshot. Una
+        // nota mínima vigente nunca es evidencia de una aprobación histórica.
+        const legado = (aprobadoEn: string, titulo: string, nota: number | null) => {
+          const mismoIntento = avance?.aprobadoEn?.toISOString() === aprobadoEn;
+          agregar({
+            titulo,
+            nota,
+            notaMinima: null,
+            version: null,
+            aprobadoEn,
+            completadoEn: mismoIntento
+              ? (avance?.completadoEn?.toISOString() ?? aprobadoEn)
+              : aprobadoEn,
+            iniciadoEn: mismoIntento ? (avance?.iniciadoEn?.toISOString() ?? null) : null,
+            asignadaEn: fechas.find((fecha) => fecha <= aprobadoEn) ?? null,
+            intentosUsados: mismoIntento ? (avance?.intentosUsados ?? null) : null,
+            intentosMaximos: null,
+          });
+        };
+        for (const certificado of todosCertificados) {
+          legado(
+            new Date(certificado.aprobadoEn).toISOString(),
+            certificado.titulo,
+            certificado.nota,
+          );
+        }
+        if (avance?.certificadoGanadoEn) {
+          legado(
+            avance.certificadoGanadoEn.toISOString(),
+            curso.titulo,
+            avance.certificadoGanadoNota ?? null,
+          );
+        }
+        if (avance?.aprobadoEn) {
+          legado(avance.aprobadoEn.toISOString(), curso.titulo, avance.mejorNota ?? null);
+        }
+        const aprobaciones = [...porFecha.values()].sort((a, b) =>
+          a.aprobadoEn.localeCompare(b.aprobadoEn),
+        );
+        const primera = aprobaciones[0];
+        const estadoBase = primera
+          ? 'APROBADA'
+          : estadoDe(avance, Number.POSITIVE_INFINITY, curso.intentos);
+        const estado =
+          estadoBase === 'SIN_INTENTOS' && avance?.completadoEn && avance.mejorNota !== null
+            ? 'DESAPROBADA'
+            : estadoBase;
         return {
           id: curso.id,
-          titulo: curso.titulo,
+          titulo: primera?.titulo ?? curso.titulo,
           estado,
           avance:
             estado === 'APROBADA'
               ? 100
               : porcentaje(avance?.capsulasCompletadas ?? 0, curso._count.capsulas),
-          nota: avance?.mejorNota ?? null,
-          intentosUsados: avance?.intentosUsados ?? 0,
-          intentosMaximos: curso.intentos,
-          evaluaciones: curso.eventosAprendizaje.map((evento) => {
-            const calificacion = leerCalificacion(evento.datos);
-            return {
-              id: evento.id,
-              fecha: evento.ocurridoEn.toISOString(),
-              nota: calificacion ? notaDelIntento(calificacion) : null,
-            };
-          }),
-          asignadaEn: fechas[0] ?? null,
-          iniciadoEn: avance?.iniciadoEn?.toISOString() ?? null,
-          completadoEn: avance?.completadoEn?.toISOString() ?? null,
-          aprobadoEn: avance?.aprobadoEn?.toISOString() ?? null,
-          certificados: [...certificados, ...anteriores],
+          nota: primera ? primera.nota : (avance?.mejorNota ?? null),
+          intentosUsados: primera ? primera.intentosUsados : (avance?.intentosUsados ?? 0),
+          intentosMaximos: primera ? primera.intentosMaximos : curso.intentos,
+          aprobaciones,
+          evaluaciones: curso.eventosAprendizaje
+            .filter((evento) => evento.tipo !== 'CURSO_APROBADO_HISTORICO')
+            .map((evento) => {
+              const calificacion = leerCalificacion(evento.datos);
+              return {
+                id: evento.id,
+                fecha: evento.ocurridoEn.toISOString(),
+                nota: calificacion ? notaDelIntento(calificacion) : null,
+              };
+            }),
+          asignadaEn: primera ? primera.asignadaEn : (fechas[0] ?? null),
+          iniciadoEn: primera ? primera.iniciadoEn : (avance?.iniciadoEn?.toISOString() ?? null),
+          completadoEn: primera
+            ? primera.completadoEn
+            : (avance?.completadoEn?.toISOString() ?? null),
+          aprobadoEn: primera?.aprobadoEn ?? null,
+          certificados: todosCertificados,
         };
       }),
     };

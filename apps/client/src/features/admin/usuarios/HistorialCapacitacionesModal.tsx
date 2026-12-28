@@ -135,7 +135,25 @@ export function HistorialCapacitacionesModal({
                 <tbody>
                   {historial.capacitaciones.map((curso) => (
                     <tr key={curso.id} className="border-t border-ds-border align-top">
-                      <td className="p-3 font-medium">{curso.titulo}</td>
+                      <td className="p-3 font-medium">
+                        {curso.titulo}
+                        {(curso.aprobaciones?.length ?? 0) > 1 && (
+                          <details className="mt-2 text-xs font-normal">
+                            <summary className="cursor-pointer text-ds-accent">
+                              Otras aprobaciones
+                            </summary>
+                            <ul className="mt-1 space-y-2">
+                              {curso.aprobaciones?.slice(1).map((a) => (
+                                <li key={a.aprobadoEn}>
+                                  <strong>{a.titulo}</strong> · {fecha(a.aprobadoEn)}
+                                  <p>Nota {a.nota === null ? '-' : `${a.nota}/20`}</p>
+                                  {a.version && <p>Versión {a.version}</p>}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                      </td>
                       <td className="p-3">
                         <p>{ETIQUETA_ESTADO_FORMACION[curso.estado]}</p>
                         <progress
@@ -148,7 +166,7 @@ export function HistorialCapacitacionesModal({
                       </td>
                       <td className="p-3 tabular-nums">{curso.nota ?? '—'}</td>
                       <td className="p-3 tabular-nums">
-                        {curso.intentosUsados}/{curso.intentosMaximos}
+                        {curso.intentosUsados ?? '-'}/{curso.intentosMaximos ?? '-'}
                         {curso.evaluaciones.length > 0 && (
                           <details className="mt-2 text-xs">
                             <summary className="cursor-pointer text-ds-accent">

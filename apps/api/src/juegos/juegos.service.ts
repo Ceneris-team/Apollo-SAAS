@@ -63,6 +63,9 @@ function aImagenBancoDto(registro: {
   ancho: number;
   alto: number;
   bytes: number;
+  bytesMovil?: number | null;
+  anchoMovil?: number | null;
+  altoMovil?: number | null;
   creadoEn: Date;
 }): ImagenBancoDto {
   const etiquetas =
@@ -75,6 +78,14 @@ function aImagenBancoDto(registro: {
   return {
     id: registro.id,
     url: `/api/imagenes-banco/${registro.id}`,
+    ...(registro.bytesMovil != null
+      ? {
+          urlMovil: `/api/imagenes-banco/${registro.id}?tamano=movil`,
+          anchoMovil: registro.anchoMovil ?? 480,
+          altoMovil: registro.altoMovil ?? 360,
+          bytesMovil: registro.bytesMovil,
+        }
+      : {}),
     nombreOriginal: registro.nombreOriginal,
     descripcion: registro.descripcion,
     etiquetas,
@@ -313,6 +324,9 @@ export class JuegosService {
         ancho: true,
         alto: true,
         bytes: true,
+        bytesMovil: true,
+        anchoMovil: true,
+        altoMovil: true,
         creadoEn: true,
       } as const;
       const etiquetasIniciales = extraerEtiquetasImagen({
@@ -331,8 +345,12 @@ export class JuegosService {
             ancho: procesada.ancho,
             alto: procesada.alto,
             bytes: procesada.bytes,
+            anchoMovil: procesada.anchoMovil,
+            altoMovil: procesada.altoMovil,
+            bytesMovil: procesada.bytesMovil,
             sha256: procesada.sha256,
             contenido: procesada.contenido,
+            contenidoMovil: procesada.contenidoMovil,
           },
         ],
         skipDuplicates: true,
@@ -347,7 +365,8 @@ export class JuegosService {
           nombreOriginal: procesada.nombreOriginal,
           etiquetasPrevias: guardada.etiquetas,
         });
-        if (etiquetasEnriquecidas.length > guardada.etiquetas.length) {
+        const actualizarEtiquetas = etiquetasEnriquecidas.length > guardada.etiquetas.length;
+        if (actualizarEtiquetas) {
           guardada = await tx.imagenBanco.update({
             where: { id: guardada.id },
             data: { etiquetas: etiquetasEnriquecidas },
@@ -535,6 +554,9 @@ export class JuegosService {
           ancho: true,
           alto: true,
           bytes: true,
+          bytesMovil: true,
+          anchoMovil: true,
+          altoMovil: true,
           creadoEn: true,
         },
       });
@@ -596,6 +618,9 @@ export class JuegosService {
         ancho: true,
         alto: true,
         bytes: true,
+        bytesMovil: true,
+        anchoMovil: true,
+        altoMovil: true,
         creadoEn: true,
       },
     });
@@ -617,14 +642,20 @@ export class JuegosService {
     return seleccion.map(aImagenBancoDto);
   }
 
-  async obtenerImagenBanco(s: UsuarioSesion, imagenId: string): Promise<Buffer> {
+  async obtenerImagenBanco(
+    s: UsuarioSesion,
+    imagenId: string,
+    tamano: 'movil' | 'pc' = 'pc',
+  ): Promise<Buffer> {
     if (!s.empresaId) throw new ForbiddenException();
     const registro = await this.prisma.imagenBanco.findFirst({
       where: { id: imagenId, empresaId: s.empresaId },
-      select: { contenido: true },
+      select: { contenido: true, contenidoMovil: true },
     });
     if (!registro) throw new NotFoundException('No se encontró la imagen solicitada.');
-    return Buffer.from(registro.contenido);
+    const contenido =
+      tamano === 'movil' ? (registro.contenidoMovil ?? registro.contenido) : registro.contenido;
+    return Buffer.from(contenido);
   }
 
   private async capsulaAutor(s: UsuarioSesion, cursoId: string, capsulaId: string) {
