@@ -102,8 +102,14 @@ export class ImagenesBancoController {
   @Header('Cache-Control', 'private, max-age=31536000, immutable')
   @Header('Content-Security-Policy', "default-src 'none'; sandbox")
   @Header('X-Content-Type-Options', 'nosniff')
-  async obtener(@UsuarioActual() s: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
-    return new StreamableFile(await this.servicio.obtenerImagenBanco(s, id));
+  async obtener(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Query('tamano') tamano?: string,
+  ) {
+    return new StreamableFile(
+      await this.servicio.obtenerImagenBanco(s, id, tamano === 'movil' ? 'movil' : 'pc'),
+    );
   }
 }
 

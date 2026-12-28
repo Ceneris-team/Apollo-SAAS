@@ -8,6 +8,9 @@ export const MAX_IMAGEN_JUEGO_BYTES = 10 * 1024 * 1024;
 export const IMAGEN_JUEGO_ANCHO = 960;
 export const IMAGEN_JUEGO_ALTO = 720;
 const CALIDAD_WEBP = 82;
+export const MAX_IMAGEN_JUEGO_VARIANTE_BYTES = 200 * 1024;
+export const IMAGEN_JUEGO_ANCHO_MOVIL = 480;
+export const IMAGEN_JUEGO_ALTO_MOVIL = 360;
 /** DEF-204: cubre cámaras móviles actuales (48 MP, 50 MP, 64 MP, 108 MP) protegiendo contra decompression bombs. */
 const MAX_PIXELES_ENTRADA = 120_000_000;
 
@@ -29,12 +32,41 @@ export interface RecorteNormalizado {
 
 export interface ImagenJuegoProcesada {
   contenido: Uint8Array<ArrayBuffer>;
+  contenidoMovil: Uint8Array<ArrayBuffer>;
   formato: 'webp';
   ancho: number;
   alto: number;
+  anchoMovil: number;
+  altoMovil: number;
   bytes: number;
+  bytesMovil: number;
   sha256: string;
   nombreOriginal: string;
+}
+
+async function crearVarianteWebp(
+  origen: Buffer,
+  ancho: number,
+  alto: number,
+): Promise<{ contenido: Uint8Array<ArrayBuffer>; ancho: number; alto: number; bytes: number }> {
+  for (const calidad of [CALIDAD_WEBP, 74, 66, 58, 50, 42, 34, 26, 18]) {
+    const { data, info } = await sharp(origen)
+      .resize(ancho, alto, { fit: 'cover', position: 'centre' })
+      .webp({ quality: calidad, effort: 6, smartSubsample: true })
+      .toBuffer({ resolveWithObject: true });
+    if (data.length < MAX_IMAGEN_JUEGO_VARIANTE_BYTES) {
+      return {
+        contenido: Uint8Array.from(data),
+        ancho: info.width,
+        alto: info.height,
+        bytes: data.length,
+      };
+    }
+  }
+
+  throw new BadRequestException(
+    'No se pudo optimizar la imagen por debajo de 200 KB. Prueba con otra imagen.',
+  );
 }
 
 const FORMATOS_PERMITIDOS = new Set(['jpeg', 'png', 'webp']);
@@ -191,22 +223,23 @@ export async function procesarImagenJuego(
       }).rotate();
     }
 
-    const { data, info } = await pipeline
-      .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, {
-        fit: 'cover',
-        position: 'centre',
-      })
-      .webp({ quality: CALIDAD_WEBP })
-      .toBuffer({ resolveWithObject: true });
+    const origen = await pipeline.toBuffer();
+    const pc = await crearVarianteWebp(origen, IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO);
+    const movil = await crearVarianteWebp(
+      origen,
+      IMAGEN_JUEGO_ANCHO_MOVIL,
+      IMAGEN_JUEGO_ALTO_MOVIL,
+    );
 
-    const sha256 = createHash('sha256').update(data).digest('hex');
+    const sha256 = createHash('sha256').update(pc.contenido).digest('hex');
 
     return {
-      contenido: Uint8Array.from(data),
+      ...pc,
+      contenidoMovil: movil.contenido,
       formato: 'webp',
-      ancho: info.width,
-      alto: info.height,
-      bytes: data.length,
+      anchoMovil: movil.ancho,
+      altoMovil: movil.alto,
+      bytesMovil: movil.bytes,
       sha256,
       nombreOriginal: sanitizarNombreArchivo(archivo.originalname),
     };
