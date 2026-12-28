@@ -49,7 +49,7 @@ async function crearVarianteWebp(
   ancho: number,
   alto: number,
 ): Promise<{ contenido: Uint8Array<ArrayBuffer>; ancho: number; alto: number; bytes: number }> {
-  for (const calidad of [82, 74, 66, 58, 50, 42, 34, 26, 18]) {
+  for (const calidad of [CALIDAD_WEBP, 74, 66, 58, 50, 42, 34, 26, 18]) {
     const { data, info } = await sharp(origen)
       .resize(ancho, alto, { fit: 'cover', position: 'centre' })
       .webp({ quality: calidad, effort: 6, smartSubsample: true })
