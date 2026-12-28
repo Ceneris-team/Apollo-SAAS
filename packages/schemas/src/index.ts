@@ -1,9 +1,10 @@
 import { z } from 'zod'
 import { CapsulaTeoriaSchema } from './contenido.js'
 import {
-  gameTemplateReferenceSchema,
-  getEvaluationSchema,
+  gameContractSchema,
+  type GameContract,
   validarEspaciosImagenPendientes,
+  validarJuegoAutor,
 } from './juegos/index.js'
 
 export const jobMessageSchema = z
@@ -107,27 +108,18 @@ export const fichaCapacitacionIaSchema = crearCapacitacionSchema
 
 export type FichaCapacitacionIa = z.output<typeof fichaCapacitacionIaSchema>
 
-const juegoPropuestoSchema = z.unknown().transform((contenido, ctx) => {
-  const referencia = gameTemplateReferenceSchema.safeParse(contenido)
-  const esquema = referencia.success ? getEvaluationSchema(referencia.data) : undefined
-  if (!esquema) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['templateId'],
-      message: 'Plantilla o versión de juego no disponible.',
-    })
-    return z.NEVER
-  }
-  const validado = esquema.safeParse(contenido)
-  if (validado.success) {
-    validarEspaciosImagenPendientes(validado.data, ctx)
-    return validado.data.templateId === 'decision_scenario'
-      ? { ...validado.data, version: '1.1' }
-      : validado.data
-  }
-  for (const issue of validado.error.issues) ctx.addIssue(issue)
-  return z.NEVER
-})
+// El reintento de IA necesita los errores de autoría con su ruta dentro de la propuesta.
+const juegoPropuestoSchema = gameContractSchema
+  .superRefine(validarEspaciosImagenPendientes)
+  .transform((contenido, ctx): GameContract => {
+    try {
+      return validarJuegoAutor(contenido)
+    } catch (error) {
+      if (!(error instanceof z.ZodError)) throw error
+      for (const issue of error.issues) ctx.addIssue(issue)
+      return z.NEVER
+    }
+  })
 
 export const propuestaCursoIaSchema = z
   .object({

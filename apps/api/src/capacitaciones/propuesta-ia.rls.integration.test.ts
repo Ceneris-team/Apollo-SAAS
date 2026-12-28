@@ -15,6 +15,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { TenantRlsInterceptor } from '../prisma/tenant-rls.interceptor';
 import { crearValidationPipe } from '../validacion';
 import { ContenidoIaService } from './contenido-ia.service';
+import { salidaEjemplo } from './propuesta-ia.ejemplos';
 import { PropuestaIaController } from './propuesta-ia.module';
 import { PropuestaIaService } from './propuesta-ia.service';
 
@@ -25,6 +26,7 @@ describe('APO-384: validar una propuesta por HTTP con el worker local y Prisma',
   const cookie = 'apollo_access=admin-propuesta';
   const ruta = '/api/capacitaciones/propuestas-ia';
   const corregirPropuesta = jest.fn().mockResolvedValue('{}');
+  const generarSalida = jest.fn().mockReturnValue('{}');
   let app: INestApplication<App> | undefined;
   let db: PrismaService | undefined;
   let worker: PropuestaIaService;
@@ -52,7 +54,7 @@ describe('APO-384: validar una propuesta por HTTP con el worker local y Prisma',
               _usuario: string,
               _tema: string,
               guardar: (json: string) => Promise<unknown>,
-            ) => guardar('{}'),
+            ) => guardar(generarSalida()),
             corregirPropuesta,
           },
         },
@@ -227,6 +229,41 @@ describe('APO-384: validar una propuesta por HTTP con el worker local y Prisma',
     expect(resultado.paso).toBe('FALLIDO');
     expect(resultado.informe.map(({ intento }: { intento: number }) => intento)).toEqual([1, 2]);
     expect(corregirPropuesta).toHaveBeenCalledTimes(1);
+    expect(await contarCursos()).toBe(antes);
+  });
+
+  it('DEF-5020: dos propuestas con un juego sin tiempo no crean un curso en PostgreSQL', async () => {
+    const valida = salidaEjemplo(
+      {
+        titulo: 'Seguridad',
+        descripcion: 'Prevención',
+        categoria: 'SST',
+        duracionMinutos: 10,
+        intentos: 1,
+        notaMinima: 11,
+      },
+      'valido',
+      false,
+      { todosLosMinijuegos: true },
+    );
+    const sinTiempo = JSON.stringify(JSON.parse(valida), (clave, valor) =>
+      clave === 'segundos' ? undefined : valor,
+    );
+    generarSalida.mockReturnValueOnce(sinTiempo);
+    corregirPropuesta.mockResolvedValueOnce(sinTiempo);
+    const contarCursos = () =>
+      db!.withTenantContext(empresaId, false, () =>
+        db!.capacitacion.count({ where: { empresaId } }),
+      );
+    const antes = await contarCursos();
+    const resultado = await validar({ tema: 'Juego sin tiempo' });
+    expect(resultado.paso).toBe('FALLIDO');
+    expect(resultado.informe).toEqual(
+      [1, 2].map((intento) => ({
+        intento,
+        errores: [expect.objectContaining({ ruta: 'juegos.3.contenido.data.segundos' })],
+      })),
+    );
     expect(await contarCursos()).toBe(antes);
   });
 });
