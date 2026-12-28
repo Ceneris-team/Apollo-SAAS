@@ -28,6 +28,7 @@ import type { EvaluatedGame } from '@apollo/schemas'
 import type { BorradorJuego } from '../player/juegos/JuegoTrabajadorPage'
 import type { RespuestasPantalla } from '../admin/capacitaciones/PantallaCursoPage'
 import { Modal } from '../../shared/components/ui/Modal'
+import { visorCurso } from './cursoDirecto'
 import { CargaContenido } from '../../shared/components/ui/Carga'
 import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import { EnlaceIdentidadCertificado } from './EnlaceIdentidadCertificado'
@@ -56,7 +57,6 @@ type EventoPendiente = {
 
 const Juego = lazy(() => import('../player/juegos/JuegoTrabajadorPage'))
 const Pantalla = lazy(() => import('../admin/capacitaciones/PantallaCursoPage'))
-const Diapositivas = lazy(() => import('../diapositivas/VisorDiapositivasPage'))
 const VideoTrabajador = lazy(() => import('./video/VideoTrabajador'))
 const ReproductorVideo = lazy(() =>
   import('../preguntas/ReproductorPreguntas').then(({ ReproductorPreguntas }) => ({
@@ -1124,7 +1124,7 @@ function ContenidoPaso({
     )
   if (paso.tipo === 'DIAPOSITIVAS')
     return (
-      <Diapositivas
+      <visorCurso.Visor
         cursoId={cursoId}
         capsulaId={paso.id}
         integrado

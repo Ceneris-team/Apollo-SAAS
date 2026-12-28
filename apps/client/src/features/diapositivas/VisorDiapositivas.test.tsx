@@ -222,3 +222,19 @@ test('DEF-231: el aviso de girar sale en vertical y el CSS lo oculta en horizont
   const texto = await screen.findByText('Gira el celular para ver la diapositiva más grande.')
   expect(texto.closest('[role="status"]')!.classList.contains('landscape:hidden')).toBe(true)
 })
+
+test('DEF-183: en un enlace directo, el primer dibujo ya trae las diapositivas y no las repite', async () => {
+  vi.stubGlobal('fetch', async () => Response.json(respuesta))
+  const { precargarPrimeraDiapositiva, primeraRespuesta } = await import('./precargaVisor')
+  precargarPrimeraDiapositiva('c', 'k')
+  await waitFor(() => expect(primeraRespuesta('c', 'k')).toBeTruthy())
+  visor()
+  // Sin waitFor: no pasa por «cargando».
+  expect(screen.getByText('EPP')).toBeTruthy()
+  expect(screen.getByText('Diapositiva 1 de 2')).toBeTruthy()
+  expect(capsulasApi).not.toHaveBeenCalled()
+  // Solo sirve una vez: al volver a abrir el módulo se consulta a la API.
+  cleanup()
+  visor()
+  await waitFor(() => expect(capsulasApi).toHaveBeenCalledTimes(1))
+})

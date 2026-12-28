@@ -160,7 +160,8 @@ export function VisorDiapositivas({
       const img = new Image()
       img.decoding = 'async'
       img.fetchPriority = prioridad
-      img.onload = () => {
+      const lista = () => {
+        img.onload = null
         setCargadas((c) => ((c[n] ?? 0) >= ancho ? c : { ...c, [n]: ancho }))
         if (n === 1 && !primeraMedida.current) {
           primeraMedida.current = true
@@ -170,7 +171,10 @@ export function VisorDiapositivas({
             raiz.current.dataset.primeraDiapositivaMs = String(Math.round(performance.now()))
         }
       }
+      img.onload = lista
       img.src = urls[ancho]
+      // DEF-183: si ya estaba descargada (la pidió index.html), se muestra en esta misma pasada.
+      if (img.complete && img.naturalWidth) lista()
       return () => {
         img.onload = null
       }

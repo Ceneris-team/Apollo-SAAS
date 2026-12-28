@@ -3,6 +3,23 @@ import { precargarApi } from '../../shared/lib/sesion'
 import { anchosDisponibles, elegirAncho } from './zoom'
 
 /**
+ * DEF-183: la primera respuesta, ya leída. El visor empieza con ella en vez de dibujarse
+ * vacío y volver a dibujarse: en un celular lento cada pasada cuesta unos 100 ms. Es solo
+ * para el primer montaje al abrir el enlace; después el visor consulta como siempre.
+ */
+const VIDA_PRIMERA_MS = 10_000
+const primeras = new Map<string, { datos: DiapositivasDto; en: number }>()
+
+export function primeraRespuesta(cursoId: string, capsulaId: string) {
+  const previa = primeras.get(`${cursoId}/${capsulaId}`)
+  return previa && Date.now() - previa.en < VIDA_PRIMERA_MS ? previa.datos : undefined
+}
+
+export function olvidarPrimeraRespuesta(cursoId: string, capsulaId: string) {
+  primeras.delete(`${cursoId}/${capsulaId}`)
+}
+
+/**
  * DEF-183 (HU-20 · CA1): con un enlace directo al visor, antes todo iba en fila
  * —descargar la app, comprobar la sesión, pedir las diapositivas y recién entonces
  * la imagen—, y con 4G lento la primera diapositiva pasaba de 3 s.
@@ -21,6 +38,8 @@ export function precargarPrimeraDiapositiva(cursoId: string, capsulaId: string) 
     .then(async (r) => {
       if (!r.ok) return
       const datos = (await r.clone().json()) as DiapositivasDto
+      if (datos.estado === 'LISTO')
+        primeras.set(`${cursoId}/${capsulaId}`, { datos, en: Date.now() })
       const hoja = datos.diapositivas?.[0]
       if (datos.estado !== 'LISTO' || !hoja?.urls) return
       // La diapositiva se dibuja tan ancha como deja la ventana: el mismo ancho que

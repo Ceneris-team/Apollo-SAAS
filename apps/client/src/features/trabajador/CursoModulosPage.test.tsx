@@ -88,3 +88,29 @@ test('DEF-183: si la cápsula no es de diapositivas, basta con un hueco del nave
     vi.unstubAllGlobals()
   }
 })
+
+test('DEF-183: con los datos ya recibidos, el curso sale sin «Cargando» y solo sirven una vez', async () => {
+  const { datosCurso } = await import('./cursoDirecto')
+  datosCurso.actual = {
+    cursoId: 'curso',
+    recorrido: { ...recorrido, titulo: 'Curso adelantado' },
+    mias: { capacitaciones: [{ id: 'curso', estado: 'EN_CURSO' }] },
+  } as unknown as typeof datosCurso.actual
+  vi.stubGlobal('requestIdleCallback', (cb: () => void) => {
+    cb()
+    return 1
+  })
+  vi.stubGlobal('cancelIdleCallback', () => {})
+  try {
+    render(<CursoModulosPage cursoId="curso" capsulaInicial="revision" />)
+    expect(screen.queryByText('Cargando la capacitación…')).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Curso adelantado' })).toBeTruthy()
+    expect(datosCurso.actual).toBeUndefined()
+    cleanup()
+    render(<CursoModulosPage cursoId="curso" capsulaInicial="revision" />)
+    expect(screen.getByText('Cargando la capacitación…')).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Curso SST' })).toBeTruthy()
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})
