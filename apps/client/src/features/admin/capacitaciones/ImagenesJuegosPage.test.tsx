@@ -263,3 +263,39 @@ test('HU-32: abrir Elegir del banco sugiere 6 imágenes y al elegir una completa
     within(fila).getByRole('img', { name: 'Tablero eléctrico con candado' }).getAttribute('src'),
   ).toBe('/api/imagenes-banco/banco-1')
 })
+
+test('OBS-151: deshabilita los botones de carga y muestra el motivo cuando el curso no se puede modificar', async () => {
+  vi.mocked(materialApi).mockResolvedValue({
+    titulo: 'Curso publicado',
+    motivoSoloLectura:
+      'No puedes modificar las imágenes de una capacitación publicada. Pide al administrador que la devuelva a revisión.',
+    imagenes: [
+      {
+        id: 'foto-1',
+        descripcion: 'Tablero eléctrico con candado',
+        juegoId: 'orden',
+        juegoTitulo: 'Orden de bloqueo',
+        completada: false,
+      },
+    ],
+  })
+
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <ImagenesJuegosPage cursoId="curso" rol="SUPERVISOR" />
+    </QueryClientProvider>,
+  )
+
+  const lista = within(await screen.findByRole('region', { name: 'Imágenes de los juegos' }))
+  expect(await lista.findByRole('status')).toBeTruthy()
+  const [fila] = await lista.findAllByRole('listitem')
+  expect(
+    within(fila).getByRole<HTMLButtonElement>('button', { name: 'Subir imagen' }).disabled,
+  ).toBe(true)
+  expect(
+    within(fila).getByRole<HTMLButtonElement>('button', { name: 'Elegir del banco' }).disabled,
+  ).toBe(true)
+  expect(within(fila).getByRole<HTMLButtonElement>('button', { name: 'Solo texto' }).disabled).toBe(
+    true,
+  )
+})

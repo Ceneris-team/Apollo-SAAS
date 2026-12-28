@@ -10,6 +10,34 @@ export const IMAGEN_JUEGO_ALTO = 720;
 const CALIDAD_WEBP = 82;
 /** DEF-204: cubre cámaras móviles actuales (48 MP, 50 MP, 64 MP, 108 MP) protegiendo contra decompression bombs. */
 const MAX_PIXELES_ENTRADA = 120_000_000;
+/** OBS-158: umbral a partir del cual limpiamos la caché de libvips para no retener RAM alta. */
+const UMBRAL_FOTO_GRANDE_PIXELES = 20_000_000;
+
+// OBS-158: acota la caché de libvips para mantener estable el consumo de RAM del proceso API.
+sharp.cache({ memory: 32, files: 0, items: 10 });
+
+// OBS-158: serializa el procesamiento de imágenes pesadas para evitar picos de memoria concurrentes.
+let colaProcesamientoImagen: Promise<void> = Promise.resolve();
+
+function encolarProcesamientoImagen<T>(tarea: () => Promise<T>): Promise<T> {
+  const ejecucion = colaProcesamientoImagen.then(tarea, tarea);
+  colaProcesamientoImagen = ejecucion.then(
+    () => undefined,
+    () => undefined,
+  );
+  return ejecucion;
+}
+
+function dimensionesTrasRotacion(
+  metadatos: sharp.Metadata,
+): { width: number; height: number } | null {
+  if (!metadatos.width || !metadatos.height) return null;
+  const orientacion = metadatos.orientation ?? 1;
+  if (orientacion >= 5 && orientacion <= 8) {
+    return { width: metadatos.height, height: metadatos.width };
+  }
+  return { width: metadatos.width, height: metadatos.height };
+}
 
 export const MSJ_IMAGEN_MUY_GRANDE = 'La imagen no puede superar los 10 MB.';
 export const MSJ_IMAGEN_MUY_GRANDE_PIXELES =
@@ -159,62 +187,63 @@ export async function procesarImagenJuego(
     throw new BadRequestException(MSJ_IMAGEN_ANIMADA);
   }
 
-  try {
-    let pipeline: sharp.Sharp;
+  const pixeles = (metadatos.width ?? 0) * (metadatos.height ?? 0);
 
-    if (recorte) {
-      // Orientar primero según EXIF para que las coordenadas coincidan con lo que ve el usuario.
-      const orientada = await sharp(archivo.buffer, {
+  return encolarProcesamientoImagen(async () => {
+    try {
+      const pipeline = sharp(archivo.buffer, {
         limitInputPixels: MAX_PIXELES_ENTRADA,
         failOn: 'error',
-      })
-        .rotate()
+        sequentialRead: true,
+      }).rotate();
+
+      if (recorte) {
+        const dims = dimensionesTrasRotacion(metadatos);
+        if (!dims) throw new BadRequestException(MSJ_IMAGEN_INVALIDA);
+        const left = Math.max(0, Math.min(dims.width - 1, Math.round(recorte.x * dims.width)));
+        const top = Math.max(0, Math.min(dims.height - 1, Math.round(recorte.y * dims.height)));
+        const width = Math.max(
+          1,
+          Math.min(dims.width - left, Math.round(recorte.ancho * dims.width)),
+        );
+        const height = Math.max(
+          1,
+          Math.min(dims.height - top, Math.round(recorte.alto * dims.height)),
+        );
+        pipeline.extract({ left, top, width, height });
+      }
+
+      const { data, info } = await pipeline
+        .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, {
+          fit: 'cover',
+          position: 'centre',
+        })
+        .webp({ quality: CALIDAD_WEBP })
         .toBuffer({ resolveWithObject: true });
 
-      const anchoReal = orientada.info.width;
-      const altoReal = orientada.info.height;
-      const left = Math.max(0, Math.min(anchoReal - 1, Math.round(recorte.x * anchoReal)));
-      const top = Math.max(0, Math.min(altoReal - 1, Math.round(recorte.y * altoReal)));
-      const width = Math.max(1, Math.min(anchoReal - left, Math.round(recorte.ancho * anchoReal)));
-      const height = Math.max(1, Math.min(altoReal - top, Math.round(recorte.alto * altoReal)));
+      if (pixeles >= UMBRAL_FOTO_GRANDE_PIXELES) {
+        // Libera buffers temporales acumulados en libvips tras decodificar fotos de alta resolución.
+        sharp.cache(false);
+        sharp.cache({ memory: 32, files: 0, items: 10 });
+      }
 
-      pipeline = sharp(orientada.data, { limitInputPixels: MAX_PIXELES_ENTRADA }).extract({
-        left,
-        top,
-        width,
-        height,
-      });
-    } else {
-      pipeline = sharp(archivo.buffer, {
-        limitInputPixels: MAX_PIXELES_ENTRADA,
-        failOn: 'error',
-      }).rotate();
+      const sha256 = createHash('sha256').update(data).digest('hex');
+
+      return {
+        contenido: Uint8Array.from(data),
+        formato: 'webp',
+        ancho: info.width,
+        alto: info.height,
+        bytes: data.length,
+        sha256,
+        nombreOriginal: sanitizarNombreArchivo(archivo.originalname),
+      };
+    } catch (error) {
+      if (error instanceof BadRequestException) throw error;
+      if (error instanceof Error && /pixel limit/i.test(error.message)) {
+        throw new BadRequestException(MSJ_IMAGEN_MUY_GRANDE_PIXELES);
+      }
+      throw new BadRequestException(MSJ_IMAGEN_INVALIDA);
     }
-
-    const { data, info } = await pipeline
-      .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, {
-        fit: 'cover',
-        position: 'centre',
-      })
-      .webp({ quality: CALIDAD_WEBP })
-      .toBuffer({ resolveWithObject: true });
-
-    const sha256 = createHash('sha256').update(data).digest('hex');
-
-    return {
-      contenido: Uint8Array.from(data),
-      formato: 'webp',
-      ancho: info.width,
-      alto: info.height,
-      bytes: data.length,
-      sha256,
-      nombreOriginal: sanitizarNombreArchivo(archivo.originalname),
-    };
-  } catch (error) {
-    if (error instanceof BadRequestException) throw error;
-    if (error instanceof Error && /pixel limit/i.test(error.message)) {
-      throw new BadRequestException(MSJ_IMAGEN_MUY_GRANDE_PIXELES);
-    }
-    throw new BadRequestException(MSJ_IMAGEN_INVALIDA);
-  }
+  });
 }

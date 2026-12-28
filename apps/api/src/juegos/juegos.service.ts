@@ -191,6 +191,7 @@ export class JuegosService {
       where: s.rol === 'SUPERADMIN' ? { id: cursoId } : filtroCapacitacion(s, cursoId),
       select: {
         titulo: true,
+        estado: true,
         capsulas: {
           where: { tipo: 'JUEGO' },
           orderBy: [{ orden: 'asc' }, { id: 'asc' }],
@@ -201,7 +202,7 @@ export class JuegosService {
               // El enum ordena DRAFT e IN_REVIEW antes de PUBLISHED.
               orderBy: [{ estado: 'asc' }, { publicadoEn: 'desc' }, { id: 'desc' }],
               take: 1,
-              select: { contenido: true },
+              select: { contenido: true, estado: true },
             },
           },
         },
@@ -209,10 +210,23 @@ export class JuegosService {
     });
     if (!curso) throw new NotFoundException('No se encontró la capacitación.');
 
+    // OBS-151: informar motivo de solo lectura cuando el curso no admite cambios.
+    const motivoCurso =
+      curso.estado === 'IN_REVIEW'
+        ? 'Devuelve la capacitación a borrador para modificar las imágenes de los juegos.'
+        : s.rol === 'SUPERVISOR' && curso.estado === 'PUBLISHED'
+          ? 'No puedes modificar las imágenes de una capacitación publicada. Pide al administrador que la devuelva a revisión.'
+          : undefined;
+
     const imagenes = curso.capsulas.flatMap(
       ({ id: juegoId, titulo: juegoTitulo, revisionesJuego }) => {
-        const resultado = gameContractSchema.safeParse(revisionesJuego[0]?.contenido);
+        const revision = revisionesJuego[0];
+        const resultado = gameContractSchema.safeParse(revision?.contenido);
         if (!resultado.success) return [];
+        const motivoJuego =
+          !motivoCurso && revision?.estado === 'IN_REVIEW'
+            ? 'La revisión del juego está en revisión. Devuélvela a borrador para modificar sus imágenes.'
+            : undefined;
         const { espaciosImagen = [], assets } = resultado.data;
         return espaciosImagen.map(({ id, descripcion, soloTexto }) => {
           const tieneImagen = !!assets && Object.hasOwn(assets, id);
@@ -226,11 +240,16 @@ export class JuegosService {
             completada,
             ...(tieneImagen && assets ? { imagenUrl: assets[id] } : {}),
             ...(esSoloTexto ? { soloTexto: true } : {}),
+            ...(motivoJuego ? { motivoSoloLectura: motivoJuego } : {}),
           };
         });
       },
     );
-    return { titulo: curso.titulo, imagenes };
+    return {
+      titulo: curso.titulo,
+      ...(motivoCurso ? { motivoSoloLectura: motivoCurso } : {}),
+      imagenes,
+    };
   }
 
   /**

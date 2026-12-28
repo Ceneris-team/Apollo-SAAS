@@ -96,10 +96,14 @@ export interface ImagenSolicitadaJuegoDto {
   imagenUrl?: string
   /** HU-34: true cuando el espacio se marcó como "Solo texto" (sin foto). */
   soloTexto?: boolean
+  /** OBS-151: presente solo cuando la revisión de este juego no se puede modificar. */
+  motivoSoloLectura?: string
 }
 
 export interface ImagenesJuegosDto {
   titulo: string
+  /** OBS-151: presente solo cuando el curso no se puede modificar (en revisión o publicado para supervisor). */
+  motivoSoloLectura?: string
   imagenes: ImagenSolicitadaJuegoDto[]
 }
 
