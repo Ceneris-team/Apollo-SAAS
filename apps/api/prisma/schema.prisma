@@ -1385,6 +1385,7 @@ enum TipoEventoAprendizaje {
   RESPUESTA_PREGUNTA
   JUEGO_TERMINADO
   CURSO_CALIFICADO
+  CURSO_APROBADO_HISTORICO
 }
 
 /// Registro inmutable con identificadores históricos del contenido.

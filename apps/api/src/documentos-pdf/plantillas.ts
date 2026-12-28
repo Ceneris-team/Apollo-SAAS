@@ -82,7 +82,14 @@ export function plantillaHistorialCapacitaciones(
           (e) => `<div>${fecha(e.fecha)} · ${e.nota === null ? 'Sin nota' : `${e.nota}/20`}</div>`,
         )
         .join('');
-      return `<tr><td>${escaparHtml(curso.titulo)}</td><td>${etiquetaEstadoReporte({ estado: curso.estado, aprobada: curso.estado === 'APROBADA' })}<br>${curso.avance}%</td><td>${curso.nota ?? '—'}</td><td>${curso.intentosUsados}/${curso.intentosMaximos}${evaluaciones}</td><td>Asignación: ${fecha(curso.asignadaEn)}<br>Inicio: ${fecha(curso.iniciadoEn)}<br>Fin: ${fecha(curso.completadoEn)}<br>Aprobación: ${fecha(curso.aprobadoEn)}</td><td>${certificados || 'Sin certificado'}</td></tr>`;
+      const otrasAprobaciones = (curso.aprobaciones ?? [])
+        .slice(1)
+        .map(
+          (a) =>
+            `<div><strong>${escaparHtml(a.titulo)}</strong><br>Aprobado ${fecha(a.aprobadoEn)} · Nota ${a.nota ?? '-'}/20${a.version ? ` · Versión ${escaparHtml(a.version)}` : ''}</div>`,
+        )
+        .join('');
+      return `<tr><td>${escaparHtml(curso.titulo)}${otrasAprobaciones}</td><td>${etiquetaEstadoReporte({ estado: curso.estado, aprobada: curso.estado === 'APROBADA' })}<br>${curso.avance}%</td><td>${curso.nota ?? '—'}</td><td>${curso.intentosUsados ?? '-'}/${curso.intentosMaximos ?? '-'}${evaluaciones}</td><td>Asignación: ${fecha(curso.asignadaEn)}<br>Inicio: ${fecha(curso.iniciadoEn)}<br>Fin: ${fecha(curso.completadoEn)}<br>Aprobación: ${fecha(curso.aprobadoEn)}</td><td>${certificados || 'Sin certificado'}</td></tr>`;
     })
     .join('');
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>

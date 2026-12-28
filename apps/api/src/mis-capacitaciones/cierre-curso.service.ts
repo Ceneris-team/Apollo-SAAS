@@ -658,6 +658,14 @@ export class CierreCursoService {
           redondeoNota: true,
           intentos: true,
           esperaIntentosHoras: true,
+          asignaciones: {
+            where: { puestoId: puestos.actual ?? { in: [] } },
+            select: { creadoEn: true },
+          },
+          asignacionesDirectas: {
+            where: { empresaId: s.empresaId!, usuarioId: s.id },
+            select: { creadoEn: true },
+          },
           capsulas: {
             orderBy: [{ orden: 'asc' }, { id: 'asc' }],
             select: { id: true, tipo: true, contenido: true },
@@ -1017,7 +1025,29 @@ export class CierreCursoService {
           empresaId: s.empresaId!,
           tipo: 'CURSO_CALIFICADO',
           ocurridoEn: ahora,
-          datos: { ...datos, notaRegistrada: mejorNota },
+          datos: {
+            ...datos,
+            notaRegistrada: mejorNota,
+            // HU-68: cada aprobación queda registrada en el evento inmutable,
+            // independientemente del certificado o del avance de futuros intentos.
+            ...(aprobadoEn && {
+              aprobacionHistorica: {
+                titulo: curso.titulo,
+                nota: mejorNota,
+                notaMinima: curso.notaMinima,
+                version: entrada.data.version,
+                aprobadoEn: aprobadoEn.toISOString(),
+                completadoEn: ahora.toISOString(),
+                iniciadoEn: (anterior?.iniciadoEn ?? ahora).toISOString(),
+                asignadaEn:
+                  [...(curso.asignaciones ?? []), ...(curso.asignacionesDirectas ?? [])]
+                    .map((a) => a.creadoEn.toISOString())
+                    .sort()[0] ?? null,
+                intentosUsados: cambios.intentosUsados,
+                intentosMaximos: curso.intentos,
+              },
+            }),
+          },
         },
       });
       return {

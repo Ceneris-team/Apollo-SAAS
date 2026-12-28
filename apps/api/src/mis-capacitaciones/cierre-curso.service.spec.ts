@@ -702,6 +702,14 @@ test('HU-46 D1: las preguntas del video se califican con el primer intento regis
   await expect(
     servicio.finalizar(trabajador, 'curso', { ...cuerpo, respuestas: {} }),
   ).resolves.toEqual(expect.objectContaining({ nota: 20, aprobada: true }));
+  const aprobado = tx.eventoAprendizaje.create.mock.calls.at(-1)![0].data;
+  expect(aprobado.datos.aprobacionHistorica).toMatchObject({
+    nota: 20,
+    version: '1:1',
+    aprobadoEn: expect.any(String),
+    completadoEn: expect.any(String),
+    intentosUsados: expect.any(Number),
+  });
 });
 
 test('HU-46 D1: en un intento nuevo solo cuentan los eventos desde que empezó', async () => {
