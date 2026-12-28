@@ -1,0 +1,8 @@
+// QA HU-20 R8 · CP-214: primera diapositiva desde la app («Abrir módulo»), 4G lento, celular 375×812 ×2, CPU 4×, 7 intentos.
+import { chromium, login, web, check, guardar } from './lib.mjs'
+const b = await chromium.launch({ channel: 'msedge' }), T = []
+for (let i = 0; i < 7; i++) { const c = await b.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-PE' }), p = await c.newPage(); await login(p, 'hu20.trab.a'); await p.goto(web + '/trabajador/capacitaciones'); await p.getByText('HU20 R2 Publicada · mi puesto').first().waitFor()
+  await p.getByRole('button', { name: /^(empezar|continuar)/i }).or(p.getByRole('link', { name: /^(empezar|continuar)/i })).first().click(); const m = p.getByRole('button', { name: /abrir módulo/i }).or(p.getByRole('link', { name: /abrir módulo/i })).first(); await m.waitFor()
+  const d = await c.newCDPSession(p); await d.send('Network.enable'); await d.send('Network.clearBrowserCache'); await d.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 2e5, uploadThroughput: 93750 }); await d.send('Emulation.setCPUThrottlingRate', { rate: 4 })
+  const t = Date.now(); await m.click(); const h = await p.waitForFunction(() => { const i = document.querySelector('img[alt="Diapositiva 1 de 12"]'); return i?.complete && i.naturalWidth > 0 ? Date.now() : null }, null, { timeout: 20000 }); T.push((await h.jsonValue()) - t); await c.close() }
+const s = [...T].sort((a, b) => a - b); check('CP-214', 'Desde «Abrir módulo», 4G lento', '7 de 7 bajo 3000 ms', `mediana ${s[3]} ms · máx ${s[6]} · ${T.join(' / ')}`, s[6] < 3000); guardar('cp214.json'); await b.close()

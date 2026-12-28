@@ -1,0 +1,50 @@
+[
+  {
+    "cp": "CP-998",
+    "caso": "laptop-x2 · página 1 de 320 · ampliar al máximo",
+    "esperado": "amplía y relación ≥ 0,98",
+    "obtenido": "455 → 2276 px (500 %) · imagen 5120 px · relación 1.13",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-998",
+    "caso": "monitor-x1.5 · página 1 de 320 · ampliar al máximo",
+    "esperado": "amplía y relación ≥ 0,98",
+    "obtenido": "608 → 3040 px (500 %) · imagen 5120 px · relación 1.12",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-998",
+    "caso": "celular-x3 · página 1 de 320 · ampliar al máximo",
+    "esperado": "amplía y relación ≥ 0,98",
+    "obtenido": "314 → 1570 px (500 %) · imagen 5120 px · relación 1.09",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-998",
+    "caso": "laptop-x2 · página 320 de 320 · ampliar al máximo",
+    "esperado": "amplía y relación ≥ 0,98",
+    "obtenido": "455 → 2276 px (500 %) · imagen 5120 px · relación 1.13",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-998",
+    "caso": "monitor-x1.5 · página 320 de 320 · ampliar al máximo",
+    "esperado": "amplía y relación ≥ 0,98",
+    "obtenido": "608 → 3040 px (500 %) · imagen 5120 px · relación 1.12",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-998",
+    "caso": "celular-x3 · página 320 de 320 · ampliar al máximo",
+    "esperado": "amplía y relación ≥ 0,98",
+    "obtenido": "314 → 1570 px (500 %) · imagen 5120 px · relación 1.09",
+    "ok": true,
+    "evidencia": ""
+  }
+]

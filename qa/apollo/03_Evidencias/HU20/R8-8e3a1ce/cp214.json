@@ -1,0 +1,10 @@
+[
+  {
+    "cp": "CP-214",
+    "caso": "Desde «Abrir módulo», 4G lento",
+    "esperado": "7 de 7 bajo 3000 ms",
+    "obtenido": "mediana 1269 ms · máx 1388 · 1330 / 1388 / 1265 / 1348 / 1216 / 1269 / 1268",
+    "ok": true,
+    "evidencia": ""
+  }
+]

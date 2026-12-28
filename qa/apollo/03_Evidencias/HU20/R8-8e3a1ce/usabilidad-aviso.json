@@ -1,0 +1,18 @@
+[
+  {
+    "cp": "Usabilidad",
+    "caso": "edge-375x812 · aviso «Gira el celular» tras girar (en vertical: visible)",
+    "esperado": "desaparece al quedar en horizontal",
+    "obtenido": "desaparece a los 14 ms",
+    "ok": true,
+    "evidencia": "EV-HU20-R8-aviso-edge-375x812-20s.png"
+  },
+  {
+    "cp": "Usabilidad",
+    "caso": "iphone15 · aviso «Gira el celular» tras girar (en vertical: visible)",
+    "esperado": "desaparece al quedar en horizontal",
+    "obtenido": "desaparece a los 21 ms",
+    "ok": true,
+    "evidencia": "EV-HU20-R8-aviso-iphone15-20s.png"
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "cp": "CP-218",
+    "caso": "PPTX · celular · primera y última de 50",
+    "esperado": "con contenido",
+    "obtenido": {
+      "a": {
+        "ancho": 960,
+        "colores": 40
+      },
+      "z": {
+        "ancho": 960,
+        "colores": 40
+      }
+    },
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-218",
+    "caso": "PPT · pc · primera y última de 50",
+    "esperado": "con contenido",
+    "obtenido": {
+      "a": {
+        "ancho": 960,
+        "colores": 42
+      },
+      "z": {
+        "ancho": 960,
+        "colores": 48
+      }
+    },
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-218",
+    "caso": "PPT · celular · primera y última de 50",
+    "esperado": "con contenido",
+    "obtenido": {
+      "a": {
+        "ancho": 960,
+        "colores": 42
+      },
+      "z": {
+        "ancho": 960,
+        "colores": 48
+      }
+    },
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-218",
+    "caso": "PPTX · pc · primera y última de 50",
+    "esperado": "con contenido",
+    "obtenido": {
+      "a": {
+        "ancho": 960,
+        "colores": 40
+      },
+      "z": {
+        "ancho": 960,
+        "colores": 40
+      }
+    },
+    "ok": true,
+    "evidencia": ""
+  }
+]

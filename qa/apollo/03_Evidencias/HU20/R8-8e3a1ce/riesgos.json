@@ -1,0 +1,42 @@
+[
+  {
+    "cp": "Seguridad",
+    "caso": "Sin sesión: va al login sin pedir diapositivas",
+    "esperado": "/login · 0 diapositivas",
+    "obtenido": "/login · 0 diapositivas · otras: ",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "Riesgo 4",
+    "caso": "Enlace con ?consulta=1 (página propia)",
+    "esperado": "abre la diapositiva",
+    "obtenido": "abre",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "Seguridad",
+    "caso": "Usuario guardado pero sesión perdida: va al login sin diapositivas ni datos del curso",
+    "esperado": "/login · 0 diapositivas",
+    "obtenido": "/login · 0 diapositivas · otras:  · curso a la vista: false",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "Seguridad",
+    "caso": "Supervisor abre el enlace del trabajador",
+    "esperado": "no entra al espacio del trabajador",
+    "obtenido": "/supervisor · 1 diapositivas",
+    "ok": true,
+    "evidencia": ""
+  },
+  {
+    "cp": "Riesgo 3",
+    "caso": "Si la diapositiva no carga, el curso aparece igual",
+    "esperado": "antes de 6 s",
+    "obtenido": "aparece a los 5394 ms",
+    "ok": true,
+    "evidencia": ""
+  }
+]
