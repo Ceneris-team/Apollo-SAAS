@@ -1,0 +1,638 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "iphone15",
+      "--project",
+      "celular375"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2/pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2/pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2/pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2/pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2\\pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "iphone15",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "actionTimeout": 10000,
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2405/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iphone15"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2\\pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "celular375",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "actionTimeout": 10000,
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 10_3_1 like Mac OS X) AppleWebKit/603.1.30 (KHTML, like Gecko) Version/27.2 Mobile/14E304 Safari/602.1",
+          "viewport": {
+            "width": 375,
+            "height": 667
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2405/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "celular375"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU34/R2-fe3d0d0/playwright-webkit",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU34/R2-fe3d0d0/playwright-webkit.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "hu34_ui.spec.cjs",
+      "file": "hu34_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1043 DEF-232 el trabajador lee la descripción completa: ia-207 @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7657,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "iphone15 ia-207 {\"visible\":5,\"necesita\":5,\"cortado\":false,\"ancho\":277,\"letra\":\"12px\",\"caracteres\":208,\"titulo\":null} se corta desde el carácter \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:40:57.512Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5491,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "celular375 ia-207 {\"visible\":5,\"necesita\":5,\"cortado\":false,\"ancho\":259,\"letra\":\"12px\",\"caracteres\":208,\"titulo\":null} se corta desde el carácter \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:41:23.579Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-c858d387086954b54046",
+          "file": "hu34_ui.spec.cjs",
+          "line": 16,
+          "column": 86
+        },
+        {
+          "title": "CP-1043 DEF-232 el trabajador lee la descripción completa: maximo-300 @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7434,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "iphone15 maximo-300 {\"visible\":7,\"necesita\":7,\"cortado\":false,\"ancho\":277,\"letra\":\"12px\",\"caracteres\":300,\"titulo\":null} se corta desde el carácter \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:40:57.477Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4891,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "celular375 maximo-300 {\"visible\":8,\"necesita\":8,\"cortado\":false,\"ancho\":259,\"letra\":\"12px\",\"caracteres\":300,\"titulo\":null} se corta desde el carácter \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:41:24.966Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-b9fa63c9ce995ccc5124",
+          "file": "hu34_ui.spec.cjs",
+          "line": 16,
+          "column": 86
+        },
+        {
+          "title": "CP-1050 celular 375: sin desborde y botones cómodos @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9692,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "desborde \u001b[33m0\u001b[39m alto botón \u001b[33m44\u001b[39m {\"visible\":3,\"necesita\":8,\"cortado\":true,\"ancho\":241,\"letra\":\"12px\",\"caracteres\":300,\"titulo\":null}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:41:05.167Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3234,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "desborde \u001b[33m0\u001b[39m alto botón \u001b[33m44\u001b[39m {\"visible\":3,\"necesita\":9,\"cortado\":true,\"ancho\":223,\"letra\":\"12px\",\"caracteres\":300,\"titulo\":null}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:41:29.353Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-09f13c7c79b6c2df7b5a",
+          "file": "hu34_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "r2_ui.spec.cjs",
+      "file": "r2_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1109 texto de 300 caracteres, palabra larga y foto juntos en el juego: drag_drop_blocks @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10760,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "iphone15 drag_drop_blocks {\"desborde\":0,\"textos\":[{\"letras\":300,\"cortado\":false,\"dentro\":true},{\"letras\":291,\"cortado\":false,\"dentro\":true}],\"fotos\":[1.33]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:41:05.406Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4429,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "celular375 drag_drop_blocks {\"desborde\":0,\"textos\":[{\"letras\":300,\"cortado\":false,\"dentro\":true},{\"letras\":291,\"cortado\":false,\"dentro\":true}],\"fotos\":[1.33]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:41:30.124Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-af625d5b3c2d92505f95",
+          "file": "r2_ui.spec.cjs",
+          "line": 8,
+          "column": 79
+        },
+        {
+          "title": "CP-1109 texto de 300 caracteres, palabra larga y foto juntos en el juego: true_false @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7930,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "iphone15 true_false {\"desborde\":0,\"textos\":[{\"letras\":300,\"cortado\":false,\"dentro\":true},{\"letras\":291,\"cortado\":false,\"dentro\":true}],\"fotos\":[1.33]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:41:14.909Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4333,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "celular375 true_false {\"desborde\":0,\"textos\":[{\"letras\":300,\"cortado\":false,\"dentro\":true},{\"letras\":291,\"cortado\":false,\"dentro\":true}],\"fotos\":[1.33]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:41:32.604Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-d572b6b442cff1f76b63",
+          "file": "r2_ui.spec.cjs",
+          "line": 8,
+          "column": 79
+        },
+        {
+          "title": "CP-1110 sin conexión al guardar una imagen: aviso en español y sigue Pendiente @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5456,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:41:16.194Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3186,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:41:34.563Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-6ee050d1750aaa60962e",
+          "file": "r2_ui.spec.cjs",
+          "line": 9,
+          "column": 30
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T21:40:56.138Z",
+    "duration": 41724.941,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

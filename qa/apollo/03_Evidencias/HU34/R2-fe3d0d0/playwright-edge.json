@@ -1,0 +1,1293 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "laptop",
+      "--project",
+      "pixel7"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2/pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2/pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2/pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2/pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2\\pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "actionTimeout": 10000,
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2\\pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "pixel7",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu34-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "hu34_ui.spec.cjs",
+          "r2_ui.spec.cjs"
+        ],
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "actionTimeout": 10000,
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "pixel7"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU34/R2-fe3d0d0/playwright-edge",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU34/R2-fe3d0d0/playwright-edge.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 3,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "hu34_ui.spec.cjs",
+      "file": "hu34_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1039 admin: de Pendiente a Completado con tarjeta de texto, y sigue al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7477,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:02.668Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-475fdf9b0ed22e5a7504",
+          "file": "hu34_ui.spec.cjs",
+          "line": 12,
+          "column": 32
+        },
+        {
+          "title": "CP-1039 sup: de Pendiente a Completado con tarjeta de texto, y sigue al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6638,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:02.662Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-3cd020d48bcf1e4122d8",
+          "file": "hu34_ui.spec.cjs",
+          "line": 12,
+          "column": 32
+        },
+        {
+          "title": "CP-1040 la tarjeta se ve en la vista previa y en el juego del trabajador: drag_drop_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 17061,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:02.643Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-c19e8c6711062f5633b3",
+          "file": "hu34_ui.spec.cjs",
+          "line": 13,
+          "column": 40
+        },
+        {
+          "title": "CP-1040 la tarjeta se ve en la vista previa y en el juego del trabajador: classify_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 16847,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:10.313Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-6155687956cfaf31692e",
+          "file": "hu34_ui.spec.cjs",
+          "line": 13,
+          "column": 40
+        },
+        {
+          "title": "CP-1040 la tarjeta se ve en la vista previa y en el juego del trabajador: match_pairs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16363,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:11.088Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-abc1b8fac0888009c958",
+          "file": "hu34_ui.spec.cjs",
+          "line": 13,
+          "column": 40
+        },
+        {
+          "title": "CP-1040 la tarjeta se ve en la vista previa y en el juego del trabajador: true_false",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 14492,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:20.678Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-eb5102fc0884a211fb20",
+          "file": "hu34_ui.spec.cjs",
+          "line": 13,
+          "column": 40
+        },
+        {
+          "title": "CP-1040 la tarjeta se ve en la vista previa y en el juego del trabajador: decision_scenario",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12049,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:27.183Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-5a4701b6cc8f7f378ed7",
+          "file": "hu34_ui.spec.cjs",
+          "line": 13,
+          "column": 40
+        },
+        {
+          "title": "CP-1041 publicar sin foto: marcar, enviar a revisión y publicar en pantalla",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14732,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:27.465Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-a3e2f836bc637d66610c",
+          "file": "hu34_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-1042 revertir subiendo una imagen y eligiendo del banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 9735,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:35.216Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-12fdc34c535ce2203913",
+          "file": "hu34_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-1043 DEF-232 el trabajador lee la descripción completa: ia-207 ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4815,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "laptop ia-207 {\"visible\":5,\"necesita\":5,\"cortado\":false,\"ancho\":289,\"letra\":\"12px\",\"caracteres\":208,\"titulo\":null} se corta desde el carácter \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:39.251Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-c087caac9af21f563ba5",
+          "file": "hu34_ui.spec.cjs",
+          "line": 16,
+          "column": 86
+        },
+        {
+          "title": "CP-1043 DEF-232 el trabajador lee la descripción completa: maximo-300 ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6232,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "laptop maximo-300 {\"visible\":7,\"necesita\":7,\"cortado\":false,\"ancho\":289,\"letra\":\"12px\",\"caracteres\":300,\"titulo\":null} se corta desde el carácter \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:42.214Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-4698d64ada6007c0effa",
+          "file": "hu34_ui.spec.cjs",
+          "line": 16,
+          "column": 86
+        },
+        {
+          "title": "CP-1047 DEF-233 regenerar el escenario: el espacio nuevo debe salir Pendiente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8557,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:44.080Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-482982d8115aadb9c7d7",
+          "file": "hu34_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-1048 curso publicado: el administrador lo marca y queda Completado (OBS-166: ¿avisa que falta publicar?)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 12296,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "avisa que falta publicar: \u001b[33mfalse\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:44.978Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-fc3df505dd297798de26",
+          "file": "hu34_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-1050 doble clic manda una sola petición y se ve «Guardando…»",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:48.472Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-abddb833d86f26530854",
+          "file": "hu34_ui.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "CP-1050 juego en revisión: mensaje claro junto al espacio y sigue Pendiente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3442,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Juego de seguridad A Pendiente Sin imagen La revisión del juego está en revisión. Devuélvela a borrador para modificar sus imágenes. Subir imagen Elegir del banco Solo texto\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:52.656Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-d7ca673e45d4f09b8e6b",
+          "file": "hu34_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-1050 DEF-234 sin conexión: el mensaje debe estar en español",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4536,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "sin red: Sin conexión. Comprueba tu conexión de red y vuelve a intentarlo.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:54.180Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-f5c6f6eb09a4258e7017",
+          "file": "hu34_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-1050 con teclado: se llega con Tab, Enter marca y el foco no se pierde",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4683,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "después de marcar: {\"foco\":\"BODY \\n    Saltar al contenidoApolloEquipoInic\",\"vivo\":[],\"siguiente\":\"Juego de seguridad\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:56.116Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-c873d67de741db2218c2",
+          "file": "hu34_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-1046 «Solo texto» sobre un espacio con foto: la foto se recupera desde el banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 5747,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pide confirmación: \u001b[33mfalse\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:57.290Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-bd146b8181332602222e",
+          "file": "hu34_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-1043 DEF-232 el trabajador lee la descripción completa: ia-207 @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 5924,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pixel7 ia-207 {\"visible\":5,\"necesita\":5,\"cortado\":false,\"ancho\":296,\"letra\":\"12px\",\"caracteres\":208,\"titulo\":null} se corta desde el carácter \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:44:26.430Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-323676651b833595d68f",
+          "file": "hu34_ui.spec.cjs",
+          "line": 16,
+          "column": 86
+        },
+        {
+          "title": "CP-1043 DEF-232 el trabajador lee la descripción completa: maximo-300 @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5865,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pixel7 maximo-300 {\"visible\":7,\"necesita\":7,\"cortado\":false,\"ancho\":296,\"letra\":\"12px\",\"caracteres\":300,\"titulo\":null} se corta desde el carácter \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:44:25.548Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-96de37fefb8a08a9a1d5",
+          "file": "hu34_ui.spec.cjs",
+          "line": 16,
+          "column": 86
+        },
+        {
+          "title": "CP-1050 celular 375: sin desborde y botones cómodos @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7763,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "desborde \u001b[33m0\u001b[39m alto botón \u001b[33m44\u001b[39m {\"visible\":3,\"necesita\":8,\"cortado\":true,\"ancho\":260,\"letra\":\"12px\",\"caracteres\":300,\"titulo\":null}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:44:59.478Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "df1ec2879c27fcf4ccae-2d99346782a7c0809ee1",
+          "file": "hu34_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "r2_ui.spec.cjs",
+      "file": "r2_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1109 texto de 300 caracteres, palabra larga y foto juntos en el juego: drag_drop_blocks ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6938,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "laptop drag_drop_blocks {\"desborde\":0,\"textos\":[{\"letras\":300,\"cortado\":false,\"dentro\":true},{\"letras\":291,\"cortado\":false,\"dentro\":true}],\"fotos\":[1.33]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:43:58.756Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-f8c854169404bfbe68e3",
+          "file": "r2_ui.spec.cjs",
+          "line": 8,
+          "column": 79
+        },
+        {
+          "title": "CP-1109 texto de 300 caracteres, palabra larga y foto juntos en el juego: true_false ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6378,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "laptop true_false {\"desborde\":0,\"textos\":[{\"letras\":300,\"cortado\":false,\"dentro\":true},{\"letras\":291,\"cortado\":false,\"dentro\":true}],\"fotos\":[1.33]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:44:00.841Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-37a5895af5674fd0e897",
+          "file": "r2_ui.spec.cjs",
+          "line": 8,
+          "column": 79
+        },
+        {
+          "title": "CP-1110 sin conexión al guardar una imagen: aviso en español y sigue Pendiente ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4770,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:44:03.066Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-6de806b0539cf59a7c10",
+          "file": "r2_ui.spec.cjs",
+          "line": 9,
+          "column": 30
+        },
+        {
+          "title": "CP-1110 sin conexión en «Solo texto»: al volver la red se puede marcar y el aviso desaparece",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3141,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:44:05.714Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-94bcbdce49c3ca763ac2",
+          "file": "r2_ui.spec.cjs",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "CP-1110 el juego pasa a revisión en otra pestaña: se ve el mensaje del servidor, no «Sin conexión»",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4024,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "409: La revisión del juego está en revisión. Devuélvela a borrador para modificar sus espacios de imagen.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:44:07.238Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-37df1e331c3b3055ad8b",
+          "file": "r2_ui.spec.cjs",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "CP-1109 texto de 300 caracteres, palabra larga y foto juntos en el juego: drag_drop_blocks @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8684,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pixel7 drag_drop_blocks {\"desborde\":0,\"textos\":[{\"letras\":300,\"cortado\":false,\"dentro\":true},{\"letras\":291,\"cortado\":false,\"dentro\":true}],\"fotos\":[1.33]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:44:32.033Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-e8d2f37e7fbe6b6f43f0",
+          "file": "r2_ui.spec.cjs",
+          "line": 8,
+          "column": 79
+        },
+        {
+          "title": "CP-1109 texto de 300 caracteres, palabra larga y foto juntos en el juego: true_false @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 13592,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pixel7 true_false {\"desborde\":0,\"textos\":[{\"letras\":300,\"cortado\":false,\"dentro\":true},{\"letras\":291,\"cortado\":false,\"dentro\":true}],\"fotos\":[1.33]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:44:33.216Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-250eff5f06160e833def",
+          "file": "r2_ui.spec.cjs",
+          "line": 8,
+          "column": 79
+        },
+        {
+          "title": "CP-1110 sin conexión al guardar una imagen: aviso en español y sigue Pendiente @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10063,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:44:40.999Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-23f38f3947e8c29640e4",
+          "file": "r2_ui.spec.cjs",
+          "line": 9,
+          "column": 30
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T21:43:00.844Z",
+    "duration": 185346.93300000002,
+    "expected": 29,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
