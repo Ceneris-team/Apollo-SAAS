@@ -1,4 +1,5 @@
 import { BadRequestException, PayloadTooLargeException } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import {
   IMAGEN_JUEGO_ALTO,
@@ -202,6 +203,55 @@ describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
       expect(r.alto).toBe(IMAGEN_JUEGO_ALTO);
     }
     expect(new Set(resultados.map((r) => r.sha256)).size).toBe(3);
+  });
+
+  it('DEF-243: calcula la huella SHA-256 previa a HT-21 para fotos JPEG/PNG/WebP y recorte manual', async () => {
+    const w = 1200;
+    const h = 800;
+    const raw = Buffer.alloc(w * h * 3);
+    for (let y = 0; y < h; y += 1) {
+      for (let x = 0; x < w; x += 1) {
+        const i = (y * w + x) * 3;
+        raw[i] = (x * 7 + y * 3) % 256;
+        raw[i + 1] = (x * 5 + y * 11) % 256;
+        raw[i + 2] = ((x ^ y) * 13) % 256;
+      }
+    }
+    const jpg = await sharp(raw, { raw: { width: w, height: h, channels: 3 } })
+      .jpeg({ quality: 90 })
+      .toBuffer();
+
+    const preHt21Webp = await sharp(jpg)
+      .rotate()
+      .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, { fit: 'cover', position: 'centre' })
+      .webp({ quality: 82 })
+      .toBuffer();
+    const sha256PreHt21 = createHash('sha256').update(preHt21Webp).digest('hex');
+
+    const actual = await procesarImagenJuego({ buffer: jpg, originalname: 'textura.jpg' });
+    expect(actual.sha256).not.toBe(sha256PreHt21);
+    expect(actual.sha256Anteriores).toContain(sha256PreHt21);
+
+    // También cubre recorte manual previo a OBS-158 y HT-21 sobre JPEG.
+    const recorte = { x: 0.1, y: 0.1, ancho: 0.7, alto: 0.7 };
+    const orientada = await sharp(jpg).rotate().toBuffer({ resolveWithObject: true });
+    const preObsWebp = await sharp(orientada.data)
+      .extract({
+        left: Math.round(recorte.x * orientada.info.width),
+        top: Math.round(recorte.y * orientada.info.height),
+        width: Math.round(recorte.ancho * orientada.info.width),
+        height: Math.round(recorte.alto * orientada.info.height),
+      })
+      .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, { fit: 'cover', position: 'centre' })
+      .webp({ quality: 82 })
+      .toBuffer();
+    const sha256PreObs = createHash('sha256').update(preObsWebp).digest('hex');
+
+    const actualRecorte = await procesarImagenJuego(
+      { buffer: jpg, originalname: 'textura.jpg' },
+      recorte,
+    );
+    expect(actualRecorte.sha256Anteriores).toContain(sha256PreObs);
   });
 
   it('traduce al español los errores 413 y 400 de Multer y conserva los BadRequest propios', () => {

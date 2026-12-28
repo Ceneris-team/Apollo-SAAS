@@ -1,7 +1,7 @@
 import type { INestApplication } from '@nestjs/common';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import request from 'supertest';
 import type { App } from 'supertest/types';
@@ -901,5 +901,97 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
     expect(
       resVolcan.body.every((img: { coincidencia?: boolean }) => img.coincidencia === false),
     ).toBe(true);
+  });
+
+  it('DEF-243: volver a subir una foto guardada antes de HT-21 no la duplica en el banco y completa su variante móvil', async () => {
+    const api = request(app!.getHttpServer());
+    const rutaSubidaCurso1 = `/api/capacitaciones/${cursoId}/imagenes-juegos/${capsulaId}/${espacioId}`;
+    const rutaSubidaCurso2 = `/api/capacitaciones/${cursoSupervisorId}/imagenes-juegos/${capsulaSupervisorId}/${espacioId}`;
+
+    // Crear un JPEG con textura compleja cuya huella pre-HT-21 (quality: 82) difiere de HT-21 (effort: 6, smartSubsample: true).
+    const w = 1200;
+    const h = 800;
+    const raw = Buffer.alloc(w * h * 3);
+    for (let y = 0; y < h; y += 1) {
+      for (let x = 0; x < w; x += 1) {
+        const i = (y * w + x) * 3;
+        raw[i] = (x * 11 + y * 5) % 256;
+        raw[i + 1] = (x * 3 + y * 13) % 256;
+        raw[i + 2] = ((x ^ y) * 7) % 256;
+      }
+    }
+    const jpgOriginal = await sharp(raw, { raw: { width: w, height: h, channels: 3 } })
+      .jpeg({ quality: 90 })
+      .toBuffer();
+
+    const webpPreHt21 = await sharp(jpgOriginal)
+      .rotate()
+      .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, { fit: 'cover', position: 'centre' })
+      .webp({ quality: 82 })
+      .toBuffer();
+    const sha256PreHt21 = createHash('sha256').update(webpPreHt21).digest('hex');
+
+    const idPreHt21 = randomUUID();
+    await db!.withTenantContext(empresaA, false, async () => {
+      await db!.imagenBanco.create({
+        data: {
+          id: idPreHt21,
+          empresaId: empresaA,
+          subidoPorId: adminA,
+          nombreOriginal: 'legacy-pre-ht21.jpg',
+          descripcion: 'Foto guardada antes de HT-21',
+          etiquetas: ['guardada'],
+          formato: 'webp',
+          ancho: IMAGEN_JUEGO_ANCHO,
+          alto: IMAGEN_JUEGO_ALTO,
+          bytes: webpPreHt21.length,
+          sha256: sha256PreHt21,
+          contenido: Uint8Array.from(webpPreHt21),
+        },
+      });
+    });
+
+    const bancoAntes = await api
+      .get('/api/imagenes-banco')
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+    const totalAntes = (bancoAntes.body as unknown[]).length;
+
+    // Subir la misma foto 2 veces (en dos cursos) debe reutilizar el registro pre-HT-21 sin duplicar.
+    const resubida1 = await api
+      .post(rutaSubidaCurso1)
+      .set('Cookie', 'apollo_access=admin-a')
+      .attach('imagen', jpgOriginal, {
+        filename: 'legacy-pre-ht21.jpg',
+        contentType: 'image/jpeg',
+      })
+      .expect(201);
+    const resubida2 = await api
+      .post(rutaSubidaCurso2)
+      .set('Cookie', 'apollo_access=admin-a')
+      .attach('imagen', jpgOriginal, {
+        filename: 'legacy-pre-ht21.jpg',
+        contentType: 'image/jpeg',
+      })
+      .expect(201);
+
+    expect(resubida1.body.imagen.id).toBe(idPreHt21);
+    expect(resubida2.body.imagen.id).toBe(idPreHt21);
+
+    const bancoDespues = await api
+      .get('/api/imagenes-banco')
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+    expect((bancoDespues.body as unknown[]).length).toBe(totalAntes);
+
+    // Además, la variante móvil queda disponible en 480×360.
+    const descargaMovil = await api
+      .get(`/api/imagenes-banco/${idPreHt21}?tamano=movil`)
+      .set('Cookie', 'apollo_access=trabajador-a')
+      .expect(200);
+    const metaMovil = await sharp(descargaMovil.body as Buffer).metadata();
+    expect(metaMovil.format).toBe('webp');
+    expect(metaMovil.width).toBe(480);
+    expect(metaMovil.height).toBe(360);
   });
 });
