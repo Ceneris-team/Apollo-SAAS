@@ -152,6 +152,38 @@ test('muestra un único mensaje si el certificado no existe', async () => {
   expect(screen.queryByRole('alert')).toBeNull()
 })
 
+test.each([true, false])(
+  'DEF-236: certificado sin datos de sesión y renovación válida %s',
+  async (valida) => {
+    const sesion =
+      await vi.importActual<typeof import('../../shared/lib/sesion')>('../../shared/lib/sesion')
+    vi.mocked(apiFetch).mockImplementation(sesion.apiFetch)
+    const documento = '/api/certificados/demo/documento'
+    let renovada = false
+    const red = vi.fn(async (url: string) => {
+      if (url === '/api/auth/refresh') {
+        renovada = valida
+        return respuestaJson({}, valida ? 200 : 401)
+      }
+      if (url === '/api/auth/logout') return new Promise<Response>(() => {})
+      if (url === documento && renovada)
+        return respuestaJson({ ...datosCertificado, pdfServidor: false })
+      return new Response(null, { status: 401, headers: { 'X-Auth-Refresh': 'required' } })
+    })
+    vi.stubGlobal('fetch', red)
+    render(<CertificadoPage codigo="demo" documento />)
+
+    if (valida) {
+      expect(await screen.findByRole('heading', { name: 'Certificado de aprobación' })).toBeTruthy()
+    } else {
+      expect(await screen.findByText(/Inicia sesión para ver tu certificado/)).toBeTruthy()
+    }
+    expect(red.mock.calls.map(([url]) => url)).toEqual(
+      valida ? [documento, '/api/auth/refresh', documento] : [documento, '/api/auth/refresh'],
+    )
+  },
+)
+
 test('muestra el esqueleto al consultar un código y permite reintentar si falla la red', async () => {
   const consultar = vi
     .fn()
@@ -173,5 +205,9 @@ test('muestra el esqueleto al consultar un código y permite reintentar si falla
   fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
   expect(screen.getByRole('status').textContent).toContain('Cargando verificación')
   expect(await screen.findByText('Vigente')).toBeTruthy()
-  expect(consultar).toHaveBeenCalledTimes(2)
+  expect(consultar.mock.calls).toEqual([
+    ['/api/certificados/demo', expect.objectContaining({ signal: expect.any(AbortSignal) })],
+    ['/api/certificados/demo', expect.objectContaining({ signal: expect.any(AbortSignal) })],
+  ])
+  expect(apiFetch).not.toHaveBeenCalled()
 })
