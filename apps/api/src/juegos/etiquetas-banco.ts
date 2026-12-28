@@ -1,6 +1,7 @@
 /** HU-32: cantidad de sugerencias devueltas al abrir "Elegir del banco". */
 export const LIMITE_SUGERENCIAS_BANCO = 6;
-const MAX_ETIQUETAS_IMAGEN = 20;
+/** DEF-224: tope alto para no perder etiquetas al reutilizar una imagen en varios espacios. */
+const MAX_ETIQUETAS_IMAGEN = 120;
 
 const PALABRAS_VACIAS = new Set([
   'con',
@@ -23,6 +24,12 @@ const PALABRAS_VACIAS = new Set([
   'desde',
   'hasta',
   'hacia',
+  'contra',
+  'bajo',
+  'ante',
+  'tras',
+  'segun',
+  'mediante',
   'este',
   'esta',
   'estos',
@@ -38,6 +45,84 @@ const PALABRAS_VACIAS = new Set([
   'mas',
   'muy',
   'pero',
+  'solo',
+  'bien',
+  'todo',
+  'toda',
+  'todos',
+  'todas',
+  'otro',
+  'otra',
+  'otros',
+  'otras',
+  'cada',
+  'cual',
+  'aqui',
+  'alli',
+  'antes',
+  'despues',
+  'durante',
+  'mientras',
+  // DEF-222: palabras de relleno frecuentes en descripciones generadas por la IA.
+  'usa',
+  'usando',
+  'usar',
+  'utiliza',
+  'utilizando',
+  'utilizar',
+  'paso',
+  'pasos',
+  'parte',
+  'partes',
+  'juego',
+  'juegos',
+  'debe',
+  'deben',
+  'verse',
+  'ver',
+  'muestra',
+  'mostrar',
+  'mostrando',
+  'sirve',
+  'puesto',
+  'puesta',
+  'puestos',
+  'puestas',
+  'colocado',
+  'colocada',
+  'colocados',
+  'colocadas',
+  'etapa',
+  'modulo',
+  'capsula',
+  'actividad',
+  'escena',
+  'situacion',
+  'ejemplo',
+  'vista',
+  'detalle',
+  'elemento',
+  'elementos',
+  'objeto',
+  'objetos',
+  'dentro',
+  'junto',
+  'cerca',
+  'alrededor',
+  'haciendo',
+  'realizando',
+  'forma',
+  'manera',
+  'tipo',
+  'nivel',
+  'vez',
+  'veces',
+  'correcto',
+  'correcta',
+  'correctamente',
+  'adecuado',
+  'adecuada',
+  // Metadatos genéricos de imagen y capturas.
   'foto',
   'imagen',
   'imagenes',
@@ -53,36 +138,108 @@ const PALABRAS_VACIAS = new Set([
   'archivo',
 ]);
 
-/**
- * Normaliza un texto en español (sin tildes, minúsculas, sin palabras vacías)
- * y devuelve tokens únicos utilizables como etiquetas de búsqueda.
- */
-export function normalizarTextoEtiquetas(texto: string): string[] {
-  const limpio = texto
+/** DEF-226: prefijos y tokens técnicos frecuentes en nombres de archivo de cámaras y teléfonos. */
+const PALABRAS_RUIDO_ARCHIVO = new Set([
+  'img',
+  'dsc',
+  'pxl',
+  'vid',
+  'dcim',
+  'screenshot',
+  'screen',
+  'shot',
+  'photo',
+  'pic',
+  'camera',
+  'cam',
+  'mvimg',
+  'burst',
+  'hdr',
+  'raw',
+  'scan',
+  'untitled',
+  'copy',
+  'copia',
+  'edit',
+  'edited',
+  'final',
+]);
+
+const CODIGO_CAMARA_REGEX =
+  /^(?:img|dsc|pxl|vid|wa|mvimg|dcim|screenshot|photo|pic|cam|captura|scan)[a-z]*\d+$/i;
+
+const SIGLAS_TECNICAS_CON_DIGITOS = new Set(['co2', 'h2s', 'no2', 'so2']);
+
+/** Devuelve la forma comparable en minúsculas y sin tildes. */
+export function claveEtiqueta(palabra: string): string {
+  return palabra
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
+}
 
-  const tokens = limpio.split(/[^a-z0-9]+/u);
-  const vistos = new Set<string>();
-  const resultado: string[] = [];
+function tieneDiacriticos(palabra: string): boolean {
+  const nfd = palabra.normalize('NFD');
+  return nfd !== nfd.replace(/[\u0300-\u036f]/g, '');
+}
+
+function esRuidoTecnico(clave: string, esNombreArchivo: boolean): boolean {
+  if (clave.length < 3) return true;
+  if (/^\d+$/.test(clave)) return true;
+  if (PALABRAS_VACIAS.has(clave)) return true;
+  if (PALABRAS_RUIDO_ARCHIVO.has(clave)) return true;
+  if (CODIGO_CAMARA_REGEX.test(clave)) return true;
+  if (/\d{4,}/.test(clave)) return true;
+  if (esNombreArchivo && /\d/.test(clave) && !SIGLAS_TECNICAS_CON_DIGITOS.has(clave)) {
+    return true;
+  }
+  return false;
+}
+
+function tokenizarConDisplay(
+  texto: string,
+  esNombreArchivo: boolean,
+): {
+  clave: string;
+  display: string;
+}[] {
+  const tokens = texto
+    .normalize('NFC')
+    .toLowerCase()
+    .split(/[^a-záéíóúüñ0-9]+/u);
+
+  const vistos = new Map<string, number>();
+  const resultado: { clave: string; display: string }[] = [];
 
   for (const token of tokens) {
-    if (token.length < 3) continue;
-    if (/^\d+$/.test(token)) continue;
-    if (PALABRAS_VACIAS.has(token)) continue;
-    if (vistos.has(token)) continue;
-    vistos.add(token);
-    resultado.push(token);
-    if (resultado.length >= MAX_ETIQUETAS_IMAGEN) break;
+    if (!token) continue;
+    const clave = claveEtiqueta(token);
+    if (esRuidoTecnico(clave, esNombreArchivo)) continue;
+    const indicePrevio = vistos.get(clave);
+    if (indicePrevio !== undefined) {
+      if (!tieneDiacriticos(resultado[indicePrevio].display) && tieneDiacriticos(token)) {
+        resultado[indicePrevio] = { clave, display: token };
+      }
+      continue;
+    }
+    vistos.set(clave, resultado.length);
+    resultado.push({ clave, display: token });
   }
 
   return resultado;
 }
 
 /**
- * Extrae etiquetas limpias y sin duplicados a partir de la descripción del espacio
- * y del nombre original del archivo (sin extensión).
+ * Normaliza un texto en español (sin tildes, minúsculas, sin palabras vacías ni códigos de cámara)
+ * y devuelve todos los tokens únicos utilizables para comparar búsquedas.
+ */
+export function normalizarTextoEtiquetas(texto: string): string[] {
+  return tokenizarConDisplay(texto, false).map(({ clave }) => clave);
+}
+
+/**
+ * Extrae etiquetas legibles (conservando tildes y ñ) y sin duplicados ni códigos de cámara
+ * a partir de las etiquetas previas, la descripción del espacio y el nombre original del archivo.
  */
 export function extraerEtiquetasImagen({
   descripcion,
@@ -94,22 +251,28 @@ export function extraerEtiquetasImagen({
   etiquetasPrevias?: readonly string[];
 }): string[] {
   const sinExtension = nombreOriginal ? nombreOriginal.replace(/\.[^./\\]+$/, '') : '';
-  const combinadas = [
-    ...(etiquetasPrevias ?? []),
-    ...normalizarTextoEtiquetas(descripcion ?? ''),
-    ...normalizarTextoEtiquetas(sinExtension),
+  const entradas: { clave: string; display: string }[] = [
+    ...(etiquetasPrevias ?? []).flatMap((etiqueta) => tokenizarConDisplay(etiqueta, false)),
+    ...tokenizarConDisplay(descripcion ?? '', false),
+    ...tokenizarConDisplay(sinExtension, true),
   ];
 
   const unicas: string[] = [];
-  const vistos = new Set<string>();
-  for (const etiqueta of combinadas) {
-    for (const token of normalizarTextoEtiquetas(etiqueta)) {
-      if (vistos.has(token)) continue;
-      vistos.add(token);
-      unicas.push(token);
-      if (unicas.length >= MAX_ETIQUETAS_IMAGEN) return unicas;
+  const indicePorClave = new Map<string, number>();
+
+  for (const { clave, display } of entradas) {
+    const existente = indicePorClave.get(clave);
+    if (existente !== undefined) {
+      if (!tieneDiacriticos(unicas[existente]) && tieneDiacriticos(display)) {
+        unicas[existente] = display;
+      }
+      continue;
     }
+    if (unicas.length >= MAX_ETIQUETAS_IMAGEN) continue;
+    indicePorClave.set(clave, unicas.length);
+    unicas.push(display);
   }
+
   return unicas;
 }
 
@@ -121,8 +284,56 @@ export interface CandidatoImagenBanco {
   creadoEn: Date;
 }
 
-function puntuarCoincidencia(etiquetas: readonly string[], tokensConsulta: readonly string[]) {
-  if (tokensConsulta.length === 0 || etiquetas.length === 0) {
+export interface SugerenciaImagenBanco<T extends CandidatoImagenBanco> {
+  imagen: T;
+  coincidencia: boolean;
+}
+
+/** OBS-162: relaciona plurales simples en español, incluyendo palabras de 3 letras (gas/gases, luz/luces). */
+function sonPluralEquivalente(a: string, b: string): boolean {
+  if (a.length < 3 || b.length < 3 || a === b) return false;
+  const [corto, largo] = a.length <= b.length ? [a, b] : [b, a];
+  if (`${corto}s` === largo || `${corto}es` === largo) return true;
+  if (corto.endsWith('z') && `${corto.slice(0, -1)}ces` === largo) return true;
+  return false;
+}
+
+/** Relaciona masculino/femenino regular en español (ej. eléctrico/eléctrica, químico/química). */
+function sonVarianteGenero(a: string, b: string): boolean {
+  if (a.length < 5 || a.length !== b.length || a === b) return false;
+  const raiz1 = a.slice(0, -1);
+  if (raiz1 === b.slice(0, -1)) {
+    const fin = `${a.slice(-1)}${b.slice(-1)}`;
+    if (fin === 'oa' || fin === 'ao') return true;
+  }
+  if (a.length >= 6 && a.slice(0, -2) === b.slice(0, -2)) {
+    const fin = `${a.slice(-2)}:${b.slice(-2)}`;
+    if (fin === 'os:as' || fin === 'as:os') return true;
+  }
+  return false;
+}
+
+function pesoCoincidenciaToken(etiquetaClave: string, token: string): number {
+  if (etiquetaClave === token) return 3;
+  if (sonPluralEquivalente(etiquetaClave, token)) return 2.75;
+  if (sonVarianteGenero(etiquetaClave, token)) return 2.5;
+  if (
+    token.length >= 4 &&
+    etiquetaClave.length >= 4 &&
+    (etiquetaClave.startsWith(token) || token.startsWith(etiquetaClave))
+  ) {
+    return 2;
+  }
+  if (token.length >= 4 && etiquetaClave.includes(token)) return 1;
+  return 0;
+}
+
+function puntuarCoincidencia(
+  etiquetasClave: readonly string[],
+  tokensConsulta: readonly string[],
+  idfPorToken: ReadonlyMap<string, number>,
+) {
+  if (tokensConsulta.length === 0 || etiquetasClave.length === 0) {
     return { puntaje: 0, coincidencias: 0 };
   }
   let puntaje = 0;
@@ -130,28 +341,78 @@ function puntuarCoincidencia(etiquetas: readonly string[], tokensConsulta: reado
 
   for (const token of tokensConsulta) {
     let mejor = 0;
-    for (const etiqueta of etiquetas) {
-      if (etiqueta === token) {
-        mejor = 3;
-        break;
-      }
-      if (
-        token.length >= 4 &&
-        etiqueta.length >= 4 &&
-        (etiqueta.startsWith(token) || token.startsWith(etiqueta))
-      ) {
-        mejor = Math.max(mejor, 2);
-      } else if (token.length >= 4 && etiqueta.includes(token)) {
-        mejor = Math.max(mejor, 1);
-      }
+    for (const etiqueta of etiquetasClave) {
+      const peso = pesoCoincidenciaToken(etiqueta, token);
+      if (peso > mejor) mejor = peso;
+      if (mejor === 3) break;
     }
     if (mejor > 0) {
-      puntaje += mejor;
+      puntaje += mejor * (idfPorToken.get(token) ?? 1);
       coincidencias += 1;
     }
   }
 
   return { puntaje, coincidencias };
+}
+
+/**
+ * Ordena las imágenes del banco de la empresa según su similitud por etiquetas
+ * ponderada por especificidad (IDF) e indica en cada resultado si hubo coincidencia.
+ */
+export function sugerirImagenesConCoincidencia<T extends CandidatoImagenBanco>(
+  imagenes: readonly T[],
+  consulta: string,
+  limite = LIMITE_SUGERENCIAS_BANCO,
+): SugerenciaImagenBanco<T>[] {
+  const tokensConsulta = normalizarTextoEtiquetas(consulta);
+  const preparadas = imagenes.map((imagen) => {
+    const etiquetasFuente =
+      imagen.etiquetas.length > 0
+        ? imagen.etiquetas
+        : extraerEtiquetasImagen({
+            descripcion: imagen.descripcion,
+            nombreOriginal: imagen.nombreOriginal,
+          });
+    const claves = Array.from(
+      new Set(
+        etiquetasFuente
+          .map((etiqueta) => claveEtiqueta(etiqueta))
+          .filter((clave) => !esRuidoTecnico(clave, false)),
+      ),
+    );
+    return { imagen, claves };
+  });
+
+  // DEF-222 y OBS-162: IDF da mayor peso a las palabras específicas frente a palabras muy repetidas.
+  const totalImagenes = preparadas.length;
+  const idfPorToken = new Map<string, number>();
+  for (const token of tokensConsulta) {
+    let df = 0;
+    for (const { claves } of preparadas) {
+      if (claves.some((clave) => pesoCoincidenciaToken(clave, token) > 0)) {
+        df += 1;
+      }
+    }
+    idfPorToken.set(token, Math.log((totalImagenes + 1) / (df + 1)) + 1);
+  }
+
+  const evaluadas = preparadas.map(({ imagen, claves }) => {
+    const { puntaje, coincidencias } = puntuarCoincidencia(claves, tokensConsulta, idfPorToken);
+    return { imagen, puntaje, coincidencias };
+  });
+
+  evaluadas.sort((a, b) => {
+    if (Math.abs(b.puntaje - a.puntaje) > 1e-9) return b.puntaje - a.puntaje;
+    if (b.coincidencias !== a.coincidencias) return b.coincidencias - a.coincidencias;
+    const diffFecha = b.imagen.creadoEn.getTime() - a.imagen.creadoEn.getTime();
+    if (diffFecha !== 0) return diffFecha;
+    return a.imagen.id.localeCompare(b.imagen.id);
+  });
+
+  return evaluadas.slice(0, Math.max(1, limite)).map(({ imagen, puntaje }) => ({
+    imagen,
+    coincidencia: puntaje > 0,
+  }));
 }
 
 /**
@@ -163,26 +424,5 @@ export function sugerirImagenesPorEtiquetas<T extends CandidatoImagenBanco>(
   consulta: string,
   limite = LIMITE_SUGERENCIAS_BANCO,
 ): T[] {
-  const tokensConsulta = normalizarTextoEtiquetas(consulta);
-  const evaluadas = imagenes.map((imagen) => {
-    const etiquetasEfectivas =
-      imagen.etiquetas.length > 0
-        ? imagen.etiquetas
-        : extraerEtiquetasImagen({
-            descripcion: imagen.descripcion,
-            nombreOriginal: imagen.nombreOriginal,
-          });
-    const { puntaje, coincidencias } = puntuarCoincidencia(etiquetasEfectivas, tokensConsulta);
-    return { imagen, puntaje, coincidencias };
-  });
-
-  evaluadas.sort((a, b) => {
-    if (b.puntaje !== a.puntaje) return b.puntaje - a.puntaje;
-    if (b.coincidencias !== a.coincidencias) return b.coincidencias - a.coincidencias;
-    const diffFecha = b.imagen.creadoEn.getTime() - a.imagen.creadoEn.getTime();
-    if (diffFecha !== 0) return diffFecha;
-    return a.imagen.id.localeCompare(b.imagen.id);
-  });
-
-  return evaluadas.slice(0, Math.max(1, limite)).map(({ imagen }) => imagen);
+  return sugerirImagenesConCoincidencia(imagenes, consulta, limite).map(({ imagen }) => imagen);
 }

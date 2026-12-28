@@ -797,4 +797,109 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
       }),
     ]);
   });
+
+  it('DEF-222, DEF-223, DEF-224 y DEF-226: prioriza palabras específicas (IDF), marca coincidencia=false sin resultados, acepta consultas largas y limpia etiquetas conservando tildes', async () => {
+    const api = request(app!.getHttpServer());
+    const rutaSubida = `/api/capacitaciones/${cursoId}/imagenes-juegos/${capsulaId}/${espacioId}`;
+
+    // DEF-226: subir una foto con nombre de cámara genera etiquetas con tildes y sin códigos de cámara.
+    const pngCamara = await sharp({
+      create: { width: 200, height: 150, channels: 3, background: { r: 19, g: 140, b: 175 } },
+    })
+      .png()
+      .toBuffer();
+
+    const subidaCamara = await api
+      .post(rutaSubida)
+      .set('Cookie', 'apollo_access=admin-a')
+      .attach('imagen', pngCamara, {
+        filename: 'PXL_20261224_DSC0099_Screenshot_IMG20261224.png',
+        contentType: 'image/png',
+      })
+      .expect(201);
+
+    const etiquetasSubida: string[] = subidaCamara.body.imagen.etiquetas;
+    expect(etiquetasSubida).toContain('eléctrico');
+    expect(etiquetasSubida).not.toContain('pxl');
+    expect(etiquetasSubida).not.toContain('dsc');
+    expect(etiquetasSubida).not.toContain('screenshot');
+    expect(etiquetasSubida).not.toContain('img20261224');
+
+    // DEF-222 y DEF-224: poblar 1 extintor antiguo y 7 fotos más nuevas de "Trabajador usando ..."
+    const crearWebp = (r: number, g: number, b: number) =>
+      sharp({ create: { width: 100, height: 75, channels: 3, background: { r, g, b } } })
+        .webp()
+        .toBuffer();
+
+    const extintorId = randomUUID();
+    const baseMs = Date.now() + 60_000;
+    await db!.withTenantContext(empresaA, false, async () => {
+      const bufExt = await crearWebp(205, 30, 30);
+      await db!.imagenBanco.create({
+        data: {
+          id: extintorId,
+          empresaId: empresaA,
+          subidoPorId: adminA,
+          nombreOriginal: 'extintor.webp',
+          descripcion: 'Extintor de polvo químico seco',
+          etiquetas: ['extintor', 'polvo', 'químico', 'seco'],
+          formato: 'webp',
+          ancho: 100,
+          alto: 75,
+          bytes: bufExt.length,
+          sha256: `${extintorId.replace(/-/g, '')}${extintorId.replace(/-/g, '')}`,
+          contenido: Uint8Array.from(bufExt),
+          creadoEn: new Date(baseMs),
+        },
+      });
+      for (let i = 0; i < 7; i += 1) {
+        const idTrab = randomUUID();
+        const buf = await crearWebp(30 + i * 15, 80, 140);
+        await db!.imagenBanco.create({
+          data: {
+            id: idTrab,
+            empresaId: empresaA,
+            subidoPorId: adminA,
+            nombreOriginal: `trabajador-${i}.webp`,
+            descripcion: `Trabajador usando herramienta ${i} en taller`,
+            etiquetas: ['trabajador', `herramienta${i}`, 'taller'],
+            formato: 'webp',
+            ancho: 100,
+            alto: 75,
+            bytes: buf.length,
+            sha256: `${idTrab.replace(/-/g, '')}${idTrab.replace(/-/g, '')}`,
+            contenido: Uint8Array.from(buf),
+            creadoEn: new Date(baseMs + (i + 1) * 1000),
+          },
+        });
+      }
+    });
+
+    // DEF-222: "Trabajador usando un extintor" debe devolver el extintor en 1er lugar con coincidencia=true.
+    const resExtintor = await api
+      .get('/api/imagenes-banco?q=Trabajador%20usando%20un%20extintor')
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+    expect(resExtintor.body).toHaveLength(6);
+    expect(resExtintor.body[0]).toMatchObject({ id: extintorId, coincidencia: true });
+
+    // DEF-224: descripción larga (> 20 palabras) con "extintor" al final también devuelve el extintor 1°.
+    const consultaLarga =
+      'Área ventilada con barandas metálicas, piso antideslizante, pasillo libre, iluminación uniforme, cabina amplia, puerta abierta, panel limpio, zona despejada, depósito ordenado, ruta marcada, techo alto, estantería nueva, muro gris, control visual, acceso directo y extintor';
+    const resLarga = await api
+      .get(`/api/imagenes-banco?q=${encodeURIComponent(consultaLarga)}`)
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+    expect(resLarga.body[0]).toMatchObject({ id: extintorId, coincidencia: true });
+
+    // DEF-223: búsqueda sin resultados devuelve coincidencia=false en todos los elementos.
+    const resVolcan = await api
+      .get('/api/imagenes-banco?q=volc%C3%A1n')
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+    expect(resVolcan.body).toHaveLength(6);
+    expect(
+      resVolcan.body.every((img: { coincidencia?: boolean }) => img.coincidencia === false),
+    ).toBe(true);
+  });
 });
