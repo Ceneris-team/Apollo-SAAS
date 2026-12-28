@@ -55,6 +55,9 @@
           const diapositivas = pedir(
             `/api/capacitaciones/${visor[1]}/capsulas/${visor[2]}/diapositivas?desde=1&cantidad=6`,
           )
+          // La sesión también: en una pestaña nueva no hay usuario guardado y la
+          // aplicación no puede mostrar nada hasta saber quién es.
+          pedir('/api/auth/me')
           // Sin «?consulta=1» la cápsula se abre dentro de la ventana del curso.
           if (new URLSearchParams(window.location.search).get('consulta') !== '1') {
             pedir('/api/mis-capacitaciones')

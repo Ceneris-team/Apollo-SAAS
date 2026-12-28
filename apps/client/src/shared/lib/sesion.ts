@@ -111,6 +111,8 @@ function tomarPrecarga(url: string, init: RequestInit, sinPrecarga: boolean) {
     precargas.delete(url)
     return undefined
   }
+  // La sesión se recoge una sola vez: las siguientes revisiones son para saber si sigue viva.
+  if (url === '/api/auth/me') precargas.delete(url)
   // Siempre una copia: el cuerpo original queda intacto para el siguiente que la pida.
   // Una respuesta con error (p. ej. la sesión caducó) se descarta: la pide apiFetch,
   // que sabe renovar la sesión y avisar.
@@ -125,10 +127,13 @@ function tomarPrecarga(url: string, init: RequestInit, sinPrecarga: boolean) {
 
 /** Todas las peticiones protegidas usan la cookie HttpOnly emitida por el API. */
 export async function apiFetch(url: string, init: RequestInit = {}, sinPrecarga = false) {
+  // DEF-230: una escritura (p. ej. guardar el avance) deja viejo lo precargado al abrir.
+  if ((init.method ?? 'GET').toUpperCase() !== 'GET') precargas.clear()
   const precargada = await tomarPrecarga(url, init, sinPrecarga)?.catch(() => undefined)
-  if (precargada) return precargada
+  // La sesión precargada sigue el flujo normal: abajo se guarda el usuario que trae.
+  if (precargada && url !== '/api/auth/me') return precargada
   const versionSolicitud = versionSesion
-  let respuesta = await fetch(url, { ...init, credentials: 'include' })
+  let respuesta = precargada ?? (await fetch(url, { ...init, credentials: 'include' }))
 
   if (respuesta.status === 401 && respuesta.headers.get('X-Auth-Refresh') === 'required') {
     const renovada = versionSolicitud < versionSesion || (await renovarSesion())
