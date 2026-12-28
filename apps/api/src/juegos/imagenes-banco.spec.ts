@@ -173,6 +173,37 @@ describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
     expect(resultado.bytesMovil).toBeLessThan(MAX_IMAGEN_JUEGO_VARIANTE_BYTES);
   });
 
+  it('OBS-158: procesa en cola secuencial varias imágenes grandes en paralelo sin fallar ni corromper resultados', async () => {
+    const fotos = await Promise.all(
+      [
+        { r: 220, g: 30, b: 30 },
+        { r: 30, g: 220, b: 30 },
+        { r: 30, g: 30, b: 220 },
+      ].map((background) =>
+        sharp({ create: { width: 4000, height: 3000, channels: 3, background } })
+          .jpeg({ progressive: true, quality: 60 })
+          .toBuffer(),
+      ),
+    );
+
+    const resultados = await Promise.all(
+      fotos.map((buffer, i) =>
+        procesarImagenJuego(
+          { buffer, originalname: `progresiva-${i}.jpg` },
+          { x: 0.1, y: 0.1, ancho: 0.8, alto: 0.8 },
+        ),
+      ),
+    );
+
+    expect(resultados).toHaveLength(3);
+    for (const r of resultados) {
+      expect(r.formato).toBe('webp');
+      expect(r.ancho).toBe(IMAGEN_JUEGO_ANCHO);
+      expect(r.alto).toBe(IMAGEN_JUEGO_ALTO);
+    }
+    expect(new Set(resultados.map((r) => r.sha256)).size).toBe(3);
+  });
+
   it('traduce al español los errores 413 y 400 de Multer y conserva los BadRequest propios', () => {
     expect(traducirErrorSubidaImagen('Too many fields')).toBe(
       'Se enviaron demasiados campos en la solicitud.',

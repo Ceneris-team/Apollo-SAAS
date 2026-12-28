@@ -1172,3 +1172,44 @@ test('HU-32: asigna una imagen existente del banco al espacio, revierte solo tex
     juegos.asignarImagenBancoEspacio(admin, 'curso', 'capsula', 'foto-tablero', 'no-uuid'),
   ).rejects.toMatchObject({ status: 400 });
 });
+
+test('OBS-151: imagenesDelCurso informa motivoSoloLectura si el curso está publicado para supervisor o en revisión', async () => {
+  const { servicio: juegos, db } = servicio();
+  const supervisor: UsuarioSesion = { ...sesion, id: 'sup-1', rol: 'SUPERVISOR' };
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const contenidoEspacio = {
+    ...contenido,
+    espaciosImagen: [{ id: 'foto-1', descripcion: 'Tablero eléctrico' }],
+  };
+
+  // Curso PUBLISHED para supervisor -> motivoSoloLectura a nivel de curso.
+  db.capacitacion.findFirst.mockResolvedValueOnce({
+    titulo: 'Seguridad',
+    estado: 'PUBLISHED',
+    capsulas: [
+      {
+        id: 'capsula',
+        titulo: 'Ordenar',
+        revisionesJuego: [{ contenido: contenidoEspacio, estado: 'PUBLISHED' }],
+      },
+    ],
+  });
+  const paraSup = await juegos.imagenesDelCurso(supervisor, 'curso');
+  expect(paraSup.motivoSoloLectura).toContain('capacitación publicada');
+
+  // Curso DRAFT con revisión del juego en IN_REVIEW para admin -> motivoSoloLectura a nivel de espacio.
+  db.capacitacion.findFirst.mockResolvedValueOnce({
+    titulo: 'Seguridad',
+    estado: 'DRAFT',
+    capsulas: [
+      {
+        id: 'capsula',
+        titulo: 'Ordenar',
+        revisionesJuego: [{ contenido: contenidoEspacio, estado: 'IN_REVIEW' }],
+      },
+    ],
+  });
+  const paraAdmin = await juegos.imagenesDelCurso(admin, 'curso');
+  expect(paraAdmin.motivoSoloLectura).toBeUndefined();
+  expect(paraAdmin.imagenes[0]?.motivoSoloLectura).toContain('en revisión');
+});
