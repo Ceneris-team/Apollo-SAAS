@@ -108,18 +108,25 @@ export const fichaCapacitacionIaSchema = crearCapacitacionSchema
 
 export type FichaCapacitacionIa = z.output<typeof fichaCapacitacionIaSchema>
 
-// El reintento de IA necesita los errores de autoría con su ruta dentro de la propuesta.
-const juegoPropuestoSchema = gameContractSchema
-  .superRefine(validarEspaciosImagenPendientes)
-  .transform((contenido, ctx): GameContract => {
-    try {
-      return validarJuegoAutor(contenido)
-    } catch (error) {
-      if (!(error instanceof z.ZodError)) throw error
-      for (const issue of error.issues) ctx.addIssue(issue)
-      return z.NEVER
-    }
+// El reintento de IA necesita los errores de autoría con la ruta de cada campo.
+function validarJuegoIa(contenido: GameContract, ctx: z.RefinementCtx): GameContract {
+  try {
+    return validarJuegoAutor(contenido)
+  } catch (error) {
+    if (!(error instanceof z.ZodError)) throw error
+    for (const issue of error.issues) ctx.addIssue(issue)
+    return z.NEVER
+  }
+}
+
+const contratoJuegoIa = gameContractSchema.superRefine(validarEspaciosImagenPendientes)
+const juegoPropuestoSchema = contratoJuegoIa.transform(validarJuegoIa)
+export const escenarioIaSchema = contratoJuegoIa
+  .refine((juego) => juego.templateId === 'decision_scenario', {
+    path: ['templateId'],
+    message: 'El escenario de decisión requiere la plantilla decision_scenario.',
   })
+  .transform(validarJuegoIa)
 
 export const propuestaCursoIaSchema = z
   .object({
