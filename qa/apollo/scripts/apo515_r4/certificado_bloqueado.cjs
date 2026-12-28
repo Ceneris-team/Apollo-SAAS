@@ -1,0 +1,13 @@
+// QA APO-515 R4 · CP-1065: certificado con cuenta bloqueada o clave temporal, petición por petición. Uso: QA_TMP y QA_WEB del entorno.
+const {chromium}=require('../../../../apps/api/node_modules/playwright'),{sec,EV,sql,ruta,vencerAcceso}=require('../apo515/lib.cjs'),SUB={'trab.s':'qa-apo515-susp'}
+const FIN=/No se pudo consultar el certificado|Inicia sesión para ver tu certificado|Descargar certificado|Bienvenido de vuelta|contraseña temporal|Nueva contraseña/i
+;(async()=>{const b=await chromium.launch({channel:'msedge'}),filas=[]
+for(const [u,n,on,off] of [['trab.baja','usuario desactivado',"update usuarios set activo=false where usuario='trab.baja'","update usuarios set activo=true where usuario='trab.baja'"],['trab.s','empresa suspendida',`update empresas set estado='SUSPENDIDA' where id='${sec.S}'`,`update empresas set estado='ACTIVA' where id='${sec.S}'`],['trab.temporal','clave temporal','select 1','select 1']])
+ for(const [m,modo] of [['A','pestaña nueva, acceso vigente'],['B','pestaña nueva, acceso vencido'],['C','pestaña ya abierta, acceso vigente'],['D','pestaña ya abierta, acceso vencido']]){
+  const c=await b.newContext({baseURL:process.env.QA_WEB,locale:'es-PE',viewport:{width:1366,height:768}});await c.request.post('/api/auth/login',{data:{usuario:u,password:sec.clave,subdominio:SUB[u]??'qa-apo515-a'}});const p=await c.newPage()
+  if(m>='C'){await p.goto('/trabajador/capacitaciones');await p.waitForFunction(()=>sessionStorage.getItem('apollo-usuario-sesion'))}
+  const red=[];p.on('response',r=>{const x=new URL(r.url()).pathname;if(x.startsWith('/api/'))red.push(x.replace('/api/','').replace(/certificados\/[^/]+/,'cert')+' '+r.status())});p.on('requestfailed',r=>red.push(new URL(r.url()).pathname+' FALLA '+r.failure()?.errorText))
+  await sql(on);try{if(m==='B'||m==='D')await vencerAcceso(c);const t0=Date.now();await p.goto(`/certificados/${sec.cert[u]}/documento`);const fin=await p.getByText(FIN).first().waitFor({timeout:25000}).then(()=>Date.now()-t0,()=>null);await p.waitForTimeout(600)
+   const t=(await p.locator('body').innerText()).replace(/\s+/g,' '),que=/No se pudo consultar/.test(t)?'«No se pudo consultar el certificado»':/Inicia sesión para ver/.test(t)?'«Inicia sesión para ver tu certificado»':/Bienvenido de vuelta/.test(t)?'login'+(/desactivado|suspendida/i.test(t)?' con el motivo':' SIN motivo'):ruta(p)==='/cambiar-password'?'cambiar contraseña':t.slice(0,120)
+   await p.screenshot({path:`${EV}/EV-CP-1065-${u.replace('trab.','')}-${m}.png`});console.log(`${n} · ${modo} → ${que} (${fin??'>25000'} ms) · ${red.join(', ')}`)}finally{await sql(off)}await c.close()}
+await b.close()})().catch(e=>{console.error(e);process.exit(1)})

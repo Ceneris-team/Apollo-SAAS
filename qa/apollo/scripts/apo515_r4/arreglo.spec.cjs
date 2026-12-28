@@ -1,0 +1,27 @@
+// QA APO-515 R4 · CP-1111 a CP-1113: qué queda después del fallo de un instante (DEF-239) y dónde más lo usa la app.
+const {test,expect}=require('../../../../apps/api/node_modules/playwright/test'),{sec,EV,sql,CURSO,ruta,vencerAcceso,entrar,TITULO}=require('../apo515/lib.cjs')
+const nuevo=(b,viewport={width:1366,height:768})=>b.newContext({baseURL:process.env.QA_WEB,locale:'es-PE',viewport})
+const sid=async c=>JSON.parse(Buffer.from((await c.cookies()).find(x=>x.name==='apollo_access').value.split('.')[1],'base64url')).sid
+const viva=async s=>(await sql('select count(*)::int n from sesiones where familia_id=$1 and revocada_en is null and reemplazada_por_id is null',[s]))[0].n>0
+// Falla una sola vez la renovación. Devuelve el control: si nunca se activó, el caso no vale.
+const fallar=async(c,como)=>{const k={veces:0,logout:0};c.on('request',r=>{if(r.url().endsWith('/auth/logout'))k.logout++});await c.route('**/api/auth/refresh',r=>k.veces++?r.continue():como==='sin red'?r.abort():r.fulfill({status:como,json:{message:'Error interno'}}));return k}
+const desborde=p=>p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)
+for(const como of ['sin red',500,503]){
+  for(const [n,vp] of [['laptop',undefined],['celular 375',{width:375,height:667}]])test(`CP-1111 · CA-01 · editor, renovación ${como} · ${n}: Reintentar recupera la página`,async({browser})=>{
+    const c=await nuevo(browser,vp);await entrar(c,'admin');const s=await sid(c);await vencerAcceso(c);const k=await fallar(c,como),p=await c.newPage();await p.goto(CURSO('admin').cápsulas)
+    await expect(p.getByRole('alert')).toContainText('No se pudo verificar tu sesión');expect(await desborde(p)).toBeLessThanOrEqual(0);await p.screenshot({path:`${EV}/EV-CP-1111_${n.split(' ')[0]}-${String(como).replace(' ','-')}.png`})
+    await p.getByRole('button',{name:'Reintentar'}).focus();await p.keyboard.press('Enter');await expect(p.getByText(TITULO).first()).toBeVisible();expect(ruta(p)).toBe(CURSO('admin').cápsulas);expect(k.veces).toBeGreaterThanOrEqual(2);expect(k.logout).toBe(0);expect(await viva(s)).toBe(true);await c.close()})
+  test(`CP-1112 · CA-01 · certificado, renovación ${como}: no cierra la sesión y Reintentar lo abre`,async({browser})=>{
+    const c=await nuevo(browser);await entrar(c,'trab');const s=await sid(c);await vencerAcceso(c);const k=await fallar(c,como),p=await c.newPage();await p.goto(`/certificados/${sec.cert.trab}/documento`)
+    await expect(p.getByText('No se pudo consultar el certificado.')).toBeVisible();await expect(p.getByText('Inicia sesión para ver tu certificado')).toHaveCount(0);await p.screenshot({path:`${EV}/EV-CP-1112_${String(como).replace(' ','-')}.png`})
+    await p.getByRole('button',{name:'Reintentar'}).click();await expect(p.getByText('Descargar certificado').first()).toBeVisible();expect(k.veces).toBeGreaterThanOrEqual(1);expect(k.logout).toBe(0);expect(await viva(s)).toBe(true);await c.close()})}
+test('CP-1112 · CA-03 · certificado de otra persona: no se muestra y la sesión sigue abierta',async({browser})=>{
+  const c=await nuevo(browser);await entrar(c,'trab');const s=await sid(c),p=await c.newPage();let est;p.on('response',r=>{if(r.url().endsWith('/documento')&&r.url().includes('/api/'))est=r.status()});await p.goto(`/certificados/${sec.cert['trab.baja']}/documento`);await expect.poll(()=>est).toBeGreaterThanOrEqual(400);await p.waitForTimeout(700)
+  console.log('   certificado ajeno →',est,'·',ruta(p));expect(ruta(p)).toContain('/certificados/');await expect(p.getByText('Descargar certificado')).toHaveCount(0);expect(await viva(s)).toBe(true);await c.close()})
+test.describe('guardado',()=>{test.describe.configure({mode:'serial'});for(const como of ['sin red',500])
+  test(`CP-1113 · CA-01 · guardar el orden con la renovación ${como}: avisa, no pierde el cambio y al repetir guarda`,async({browser})=>{
+    const c=await nuevo(browser);await entrar(c,'admin');const s=await sid(c),p=await c.newPage();await p.goto(CURSO('admin').cápsulas);await expect(p.getByText(TITULO).first()).toBeVisible();const orden=async()=>(await sql('select titulo from capsulas where capacitacion_id=$1 order by orden',[sec.curso])).map(x=>x.titulo).join(' / '),antes=await orden()
+    const asa=p.getByRole('button',{name:/^(Mover|Arrastrar|Reordenar)/}).last();await asa.focus();for(const t of ['Space','ArrowUp','Space']){await p.keyboard.press(t);await p.waitForTimeout(350)}
+    const g=p.getByRole('button',{name:'Guardar orden'});await expect(g).toBeVisible();await vencerAcceso(c);const k=await fallar(c,como);await g.click();await expect(p.getByText('No se pudo guardar el orden.')).toBeVisible();await expect(g).toBeEnabled();expect(ruta(p)).toBe(CURSO('admin').cápsulas);expect(await orden()).toBe(antes);await p.screenshot({path:`${EV}/EV-CP-1113_${String(como).replace(' ','-')}.png`})
+    await p.mouse.move(300,300);await expect(p.locator('[data-sonner-toast]')).toHaveCount(0) // el aviso tapa el botón mientras se ve: hallazgo aparte (aviso_tapa.cjs)
+    await g.click();await expect(p.getByText('El trabajador verá las cápsulas en este orden.')).toBeVisible();const despues=await orden();console.log(`   ${como}: ${antes} → ${despues} · renovaciones ${k.veces}`);expect(despues).not.toBe(antes);expect(k.veces).toBeGreaterThanOrEqual(2);expect(k.logout).toBe(0);expect(await viva(s)).toBe(true);await c.close()})})
