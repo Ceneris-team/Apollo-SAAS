@@ -114,6 +114,8 @@ test('los juegos de selección solo envían opciones públicas y corrigen contra
     assert.match(JSON.stringify(publico), /"icono":"shield-check"/)
     assert.equal(JSON.stringify(publico).includes('correctaId'), false)
     assert.equal(JSON.stringify(publico).includes('Motivo de la respuesta'), false)
+    if (templateId === 'decision_scenario')
+      assert.equal(JSON.stringify(publico).includes('consecuencia'), false)
     assert.equal(
       evaluateGame(contenido, [
         { itemId: 'a', opcionId: 'x' },
@@ -130,6 +132,17 @@ test('los juegos de selección solo envían opciones públicas y corrigen contra
         ? 'La situación aumenta el riesgo.'
         : 'Motivo de la respuesta',
     )
+    if (templateId === 'decision_scenario') {
+      const resultado = evaluateGame(contenido, [
+        { itemId: 'a', opcionId: 'x' },
+        { itemId: 'b', opcionId: 'y' },
+      ])
+      assert.equal(resultado.consequences?.length, 2)
+      assert.deepEqual(
+        resultado.consequences?.map(({ consequence }) => consequence),
+        ['Se aplica la medida correcta.', 'La situación aumenta el riesgo.'],
+      )
+    }
     assert.throws(() =>
       evaluateGame(contenido, [
         { itemId: 'a', opcionId: 'desconocida' },

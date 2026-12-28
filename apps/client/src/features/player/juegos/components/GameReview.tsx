@@ -61,10 +61,23 @@ export function GameReview({
                   <dd className="curso-respuesta-correcta inline">{failure.correctAnswer}</dd>
                 </div>
               </dl>
-              <p className="text-sm">{failure.explanation}</p>
+              {!result.consequences && <p className="text-sm">{failure.explanation}</p>}
             </li>
           ))}
         </ul>
+      )}
+      {result.consequences && result.consequences.length > 0 && (
+        <ol aria-label="Consecuencias de las decisiones" className="grid gap-3">
+          {result.consequences.map(({ itemId, item, userAnswer, consequence }) => (
+            <li key={itemId} className="curso-feedback space-y-1">
+              <h3 className="font-medium">{item}</h3>
+              <p className="text-sm">Tu respuesta: {userAnswer}</p>
+              <p className="text-sm">
+                <strong>Consecuencia:</strong> {consequence}
+              </p>
+            </li>
+          ))}
+        </ol>
       )}
     </section>
   )
