@@ -52,15 +52,15 @@ export function TarjetasVisualesJuego({ activity }: { activity: GameContract }) 
   return (
     <section
       aria-label="Imágenes de la actividad"
-      className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+      className="mb-4 grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-3"
     >
       {tarjetas.map((tarjeta) => (
         <figure
           key={tarjeta.id}
-          className="overflow-hidden rounded-ds-control border border-ds-border bg-ds-surface"
+          className="min-w-0 rounded-ds-control border border-ds-border bg-ds-surface"
         >
-          <div className="aspect-[4/3] w-full overflow-hidden bg-ds-surface-subtle">
-            {tarjeta.imagenUrl ? (
+          {tarjeta.imagenUrl ? (
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-t-ds-control bg-ds-surface-subtle">
               <img
                 src={tarjeta.imagenUrl}
                 srcSet={srcSetImagenBanco(tarjeta.imagenUrl)}
@@ -68,10 +68,10 @@ export function TarjetasVisualesJuego({ activity }: { activity: GameContract }) 
                 alt={tarjeta.descripcion}
                 className="size-full object-cover"
               />
-            ) : (
-              <TarjetaSoloTexto descripcion={tarjeta.descripcion} />
-            )}
-          </div>
+            </div>
+          ) : (
+            <TarjetaSoloTexto descripcion={tarjeta.descripcion} />
+          )}
           {tarjeta.imagenUrl && tarjeta.descripcion !== tarjeta.id && (
             <figcaption className="px-3 py-2 text-xs text-ds-text-secondary">
               {tarjeta.descripcion}

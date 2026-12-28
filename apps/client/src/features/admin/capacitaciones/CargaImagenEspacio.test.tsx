@@ -259,7 +259,8 @@ describe('HU-31 · CargaImagenEspacio', () => {
       />,
     )
 
-    expect(screen.getByRole('region', { name: 'Tarjeta solo texto' })).toBeTruthy()
+    const tarjeta = screen.getByRole('region', { name: 'Tarjeta solo texto' })
+    expect(tarjeta.querySelector('p')?.classList.contains('line-clamp-3')).toBe(true)
     expect(screen.getByText('Tablero sin foto disponible')).toBeTruthy()
     expect(
       screen.getByText(/puedes revertirlo en cualquier momento subiendo una imagen/i),
@@ -267,6 +268,44 @@ describe('HU-31 · CargaImagenEspacio', () => {
     expect(screen.queryByRole('button', { name: 'Solo texto' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Subir imagen' })).toBeTruthy()
   })
+
+  it.each(['Solo texto', 'Guardar imagen'])(
+    'DEF-234: traduce el fallo de red al pulsar %s',
+    async (accion) => {
+      const user = userEvent.setup()
+      const onMarcadoSoloTexto = vi.fn()
+      const onSubidaExitosa = vi.fn()
+      vi.mocked(marcarEspacioSoloTextoApi).mockRejectedValue(new TypeError('Failed to fetch'))
+      vi.mocked(subirImagenEspacioApi).mockRejectedValue(new TypeError('Failed to fetch'))
+
+      render(
+        <CargaImagenEspacio
+          cursoId="curso"
+          juegoId="juego"
+          espacioId="foto-1"
+          descripcion="Tablero"
+          completada={false}
+          onMarcadoSoloTexto={onMarcadoSoloTexto}
+          onSubidaExitosa={onSubidaExitosa}
+        />,
+      )
+
+      if (accion === 'Guardar imagen') {
+        await user.upload(
+          screen.getByLabelText('Seleccionar imagen para Tablero'),
+          new File(['foto'], 'tablero.png', { type: 'image/png' }),
+        )
+      }
+      await user.click(screen.getByRole('button', { name: accion }))
+
+      expect((await screen.findByRole('alert')).textContent).toBe(
+        'Sin conexión. Comprueba tu conexión de red y vuelve a intentarlo.',
+      )
+      expect(onMarcadoSoloTexto).not.toHaveBeenCalled()
+      expect(onSubidaExitosa).not.toHaveBeenCalled()
+      expect(screen.queryByRole('region', { name: 'Tarjeta solo texto' })).toBeNull()
+    },
+  )
 
   it('DEF-206: restringe el contenedor a grid-cols-1 y recorta nombres de archivo largos sin desbordar', async () => {
     const user = userEvent.setup()

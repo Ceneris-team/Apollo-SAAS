@@ -326,11 +326,12 @@ test('muestra solo los errores devueltos con su respuesta y explicación', () =>
 })
 
 test('DEF-203: muestra las fotos asignadas en assets y tarjetas solo texto en el juego público', async () => {
+  const descripcion = 'Revisa que el área se mantenga señalizada. '.repeat(8).slice(0, 300)
   const privado = normalizeEvaluationContent({
     ...fixtures.orden,
     espaciosImagen: [
       { id: 'foto-tablero', descripcion: 'Tablero eléctrico con candado' },
-      { id: 'foto-aviso', descripcion: 'Señalética sin foto disponible', soloTexto: true },
+      { id: 'foto-aviso', descripcion, soloTexto: true },
     ],
     assets: { 'foto-tablero': '/api/imagenes-banco/11111111-1111-4111-8111-111111111111' },
   })
@@ -342,6 +343,12 @@ test('DEF-203: muestra las fotos asignadas en assets y tarjetas solo texto en el
   render(<GameEngine payload={publico} onComplete={vi.fn()} />)
   const img = await screen.findByRole('img', { name: 'Tablero eléctrico con candado' })
   expect(img.getAttribute('src')).toBe('/api/imagenes-banco/11111111-1111-4111-8111-111111111111')
-  expect(screen.getByRole('region', { name: 'Tarjeta solo texto' })).toBeTruthy()
-  expect(screen.getByText('Señalética sin foto disponible')).toBeTruthy()
+  expect(img.parentElement?.classList.contains('aspect-[4/3]')).toBe(true)
+  const tarjeta = screen.getByRole('region', { name: 'Tarjeta solo texto' })
+  const texto = tarjeta.querySelector('p')!
+  expect(texto.textContent).toBe(descripcion)
+  expect(texto.className).not.toContain('line-clamp')
+  expect(tarjeta.classList.contains('size-full')).toBe(false)
+  expect(tarjeta.parentElement?.className).not.toContain('overflow-hidden')
+  expect(tarjeta.parentElement?.className).not.toContain('aspect-')
 })
