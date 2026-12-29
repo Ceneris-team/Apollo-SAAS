@@ -81,7 +81,10 @@ test('la consulta pagina los pares únicos, da prioridad a la fecha del puesto y
   const sql = consultaFormacion({ empresaId: 'empresa', sedeId: 'sede' }, hoy, 2, 25, true);
   expect(sql.sql).toContain('COALESCE(p.fecha_limite, c.fecha_limite)');
   expect(sql.sql).toContain('t.creado_en');
-  expect(sql.sql).toContain('AT TIME ZONE');
+  expect(sql.sql).toContain("t.creado_en AT TIME ZONE 'UTC' AT TIME ZONE 'America/Lima'");
+  expect(sql.sql).toContain(
+    "TO_CHAR((f.creado_en AT TIME ZONE 'UTC' AT TIME ZONE 'America/Lima')::date",
+  );
   expect(sql.sql).toContain('BOOL_OR(vigente)');
   expect(sql.sql).toContain('GROUP BY usuario_id, capacitacion_id');
   expect(sql.sql).toContain('WHERE f.fecha_limite <');
