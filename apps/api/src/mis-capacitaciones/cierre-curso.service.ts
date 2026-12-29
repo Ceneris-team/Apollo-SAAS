@@ -29,6 +29,7 @@ import { origenVerificacionCertificados, urlVerificacion } from '../certificados
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { recalcularNotaDesdeEvento } from './nota-eventos';
+import { leerCalificacion, notaDelIntento } from './detalle-nota';
 import {
   eleccionValida,
   esCorrecta,
@@ -1098,8 +1099,21 @@ export class CierreCursoService {
           notaRecalculada: null,
           coincide: null,
           evento: null,
+          estadoVerificacion: avance.mejorNota === null ? 'SIN_NOTA' : 'SIN_EVENTO_CALIFICACION',
         };
       const notaRecalculada = recalcularNotaDesdeEvento(evento.datos);
+      const eventos = await tx.eventoAprendizaje.findMany({
+        where: { empresaId: empresa, usuarioId, capacitacionId: cursoId, tipo: 'CURSO_CALIFICADO' },
+        select: { datos: true },
+      });
+      const notaConEvidencia = eventos.some(({ datos }) => {
+        const calificacion = leerCalificacion(datos);
+        return (
+          avance.mejorNota !== null &&
+          calificacion !== null &&
+          Math.abs(notaDelIntento(calificacion) - avance.mejorNota) < 1e-9
+        );
+      });
       const datos = evento.datos;
       const notaEnEvento =
         datos &&
@@ -1112,6 +1126,12 @@ export class CierreCursoService {
         notaRegistrada: avance.mejorNota,
         notaRecalculada,
         coincide: notaRecalculada === avance.mejorNota,
+        estadoVerificacion:
+          avance.mejorNota === null
+            ? 'SIN_NOTA'
+            : notaConEvidencia
+              ? 'EVENTO_DISPONIBLE'
+              : 'SIN_EVENTO_CALIFICACION',
         evento: {
           id: evento.id,
           ocurridoEn: evento.ocurridoEn.toISOString(),

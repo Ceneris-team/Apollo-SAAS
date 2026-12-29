@@ -75,7 +75,7 @@ pnpm --filter api seed:hu44 -- --empresa andina
 - Opciones: `--puesto "<nombre>"` y `--usuario <usuario>` (por defecto `trabajador.demo`).
 - Crea el trabajador de prueba en ese puesto o lo reutiliza si ya existe. Le carga avances en todos los estados: pendiente, en curso, desaprobada con intentos, sin intentos y aprobada.
 - La contraseña del trabajador nuevo se toma de `SEED_TRABAJADOR_PASSWORD`, o se genera y se imprime una vez (en ese caso se pide cambiarla al ingresar).
-- Se puede repetir: antes de cargar, borra los datos «[Demo HU-44]» anteriores de esa empresa.
+- Se puede repetir: reutiliza las capacitaciones «[Demo HU-44]» existentes y conserva los avances y eventos de aprendizaje. Actualiza las fechas límite de las asignaciones del puesto seleccionado.
 
 ## Evidencia
 
