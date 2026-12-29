@@ -15,13 +15,23 @@ function rangoMes(mes: string) {
   const anio = Number(coincidencia[1]);
   const numeroMes = Number(coincidencia[2]);
   if (anio < 2000 || anio > 9998) throw new BadRequestException(MSJ_MES_CONSUMO_INVALIDO);
+  // Perú es UTC-5 todo el año. El límite mensual debe empezar y terminar
+  // a medianoche de Lima, no a medianoche UTC.
   return {
-    desde: new Date(Date.UTC(anio, numeroMes - 1, 1)),
-    hasta: new Date(Date.UTC(anio, numeroMes, 1)),
+    desde: new Date(Date.UTC(anio, numeroMes - 1, 1, 5)),
+    hasta: new Date(Date.UTC(anio, numeroMes, 1, 5)),
   };
 }
 
 const numero = (valor: number | null | undefined) => valor ?? 0;
+
+export function horaConsultaPeru(fecha: Date | string) {
+  return new Intl.DateTimeFormat('es-PE', {
+    timeZone: 'America/Lima',
+    dateStyle: 'short',
+    timeStyle: 'medium',
+  }).format(new Date(fecha));
+}
 
 @Injectable()
 export class ConsumoPlataformaService {
@@ -37,13 +47,23 @@ export class ConsumoPlataformaService {
       this.prisma.usoIaModelo.groupBy({
         by: ['empresaId'],
         where: { creadoEn: { gte: desde, lt: hasta } },
-        _sum: { tokensEntrada: true, tokensSalida: true, costoUsd: true },
+        _sum: {
+          tokensEntrada: true,
+          tokensSalida: true,
+          tokensCacheLectura: true,
+          tokensCacheEscritura: true,
+          costoUsd: true,
+        },
       }),
       this.prisma.$queryRaw<{ empresa_id: string; bytes: bigint }[]>`
         SELECT c.empresa_id, COALESCE(SUM(m.bytes), 0)::bigint AS bytes
         FROM materiales_capacitacion m
         JOIN capacitaciones c ON c.id = m.capacitacion_id
-        WHERE m.estado <> 'CANCELADO'
+        WHERE (m.creado_en AT TIME ZONE 'UTC') < ${hasta}
+          AND (
+            m.estado <> 'CANCELADO'
+            OR (m.actualizado_en AT TIME ZONE 'UTC') >= ${hasta}
+          )
         GROUP BY c.empresa_id
       `,
     ]);
@@ -56,6 +76,8 @@ export class ConsumoPlataformaService {
       const uso = usoPorEmpresa.get(empresa.id);
       const tokensEntrada = numero(uso?.tokensEntrada);
       const tokensSalida = numero(uso?.tokensSalida);
+      const tokensCacheLectura = numero(uso?.tokensCacheLectura);
+      const tokensCacheEscritura = numero(uso?.tokensCacheEscritura);
       const almacenamientoBytes = bytesPorEmpresa.get(empresa.id) ?? 0;
       return {
         empresaId: empresa.id,
@@ -63,7 +85,9 @@ export class ConsumoPlataformaService {
         ruc: empresa.ruc,
         tokensEntrada,
         tokensSalida,
-        tokensTotales: tokensEntrada + tokensSalida,
+        tokensCacheLectura,
+        tokensCacheEscritura,
+        tokensTotales: tokensEntrada + tokensSalida + tokensCacheLectura + tokensCacheEscritura,
         costoEstimadoUsd: Number(uso?.costoUsd ?? 0),
         almacenamientoBytes,
         almacenamientoGb: almacenamientoBytes / BYTES_POR_GB,
@@ -73,6 +97,8 @@ export class ConsumoPlataformaService {
       (suma, fila) => ({
         tokensEntrada: suma.tokensEntrada + fila.tokensEntrada,
         tokensSalida: suma.tokensSalida + fila.tokensSalida,
+        tokensCacheLectura: suma.tokensCacheLectura + fila.tokensCacheLectura,
+        tokensCacheEscritura: suma.tokensCacheEscritura + fila.tokensCacheEscritura,
         tokensTotales: suma.tokensTotales + fila.tokensTotales,
         costoEstimadoUsd: suma.costoEstimadoUsd + fila.costoEstimadoUsd,
         almacenamientoBytes: suma.almacenamientoBytes + fila.almacenamientoBytes,
@@ -81,6 +107,8 @@ export class ConsumoPlataformaService {
       {
         tokensEntrada: 0,
         tokensSalida: 0,
+        tokensCacheLectura: 0,
+        tokensCacheEscritura: 0,
         tokensTotales: 0,
         costoEstimadoUsd: 0,
         almacenamientoBytes: 0,
@@ -109,9 +137,11 @@ export class ConsumoPlataformaService {
       { header: 'Mes de IA', key: 'mes', width: 14 },
       { header: 'Tokens de entrada', key: 'tokensEntrada', width: 20 },
       { header: 'Tokens de salida', key: 'tokensSalida', width: 20 },
+      { header: 'Tokens caché lectura', key: 'tokensCacheLectura', width: 22 },
+      { header: 'Tokens caché escritura', key: 'tokensCacheEscritura', width: 24 },
       { header: 'Tokens totales', key: 'tokensTotales', width: 18 },
       { header: 'Costo estimado (USD)', key: 'costoEstimadoUsd', width: 24 },
-      { header: 'Almacenamiento actual (GB)', key: 'almacenamientoGb', width: 30 },
+      { header: 'Almacenamiento del mes (GB)', key: 'almacenamientoGb', width: 30 },
     ];
     hoja.addRows(
       datos.empresas.map((empresa) => ({
@@ -120,6 +150,8 @@ export class ConsumoPlataformaService {
         mes: datos.mes,
         tokensEntrada: empresa.tokensEntrada,
         tokensSalida: empresa.tokensSalida,
+        tokensCacheLectura: empresa.tokensCacheLectura,
+        tokensCacheEscritura: empresa.tokensCacheEscritura,
         tokensTotales: empresa.tokensTotales,
         costoEstimadoUsd: empresa.costoEstimadoUsd,
         almacenamientoGb: empresa.almacenamientoGb,
@@ -128,7 +160,7 @@ export class ConsumoPlataformaService {
     const encabezado = hoja.getRow(1);
     encabezado.font = { bold: true, color: { argb: 'FFFFFFFF' } };
     encabezado.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF17325F' } };
-    hoja.autoFilter = { from: 'A1', to: 'H1' };
+    hoja.autoFilter = { from: 'A1', to: 'J1' };
     hoja.views = [{ state: 'frozen', ySplit: 1 }];
     hoja.getColumn('costoEstimadoUsd').numFmt = '$#,##0.000000';
     hoja.getColumn('almacenamientoGb').numFmt = '#,##0.000';
@@ -137,14 +169,17 @@ export class ConsumoPlataformaService {
       mes: datos.mes,
       tokensEntrada: datos.totales.tokensEntrada,
       tokensSalida: datos.totales.tokensSalida,
+      tokensCacheLectura: datos.totales.tokensCacheLectura,
+      tokensCacheEscritura: datos.totales.tokensCacheEscritura,
       tokensTotales: datos.totales.tokensTotales,
       costoEstimadoUsd: datos.totales.costoEstimadoUsd,
       almacenamientoGb: datos.totales.almacenamientoGb,
     });
     const total = hoja.lastRow;
     if (total) total.font = { bold: true };
+    const consultaPeru = horaConsultaPeru(datos.almacenamientoConsultadoEn);
     hoja.addRow({
-      empresa: `Almacenamiento actual consultado: ${new Date(datos.almacenamientoConsultadoEn).toLocaleString('es-PE')}`,
+      empresa: `Almacenamiento consultado el: ${consultaPeru}`,
     });
     return {
       contenido: Buffer.from(await libro.xlsx.writeBuffer()),

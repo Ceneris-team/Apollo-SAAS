@@ -18,8 +18,14 @@ const usd = new Intl.NumberFormat('en-US', {
 })
 
 function mesActual() {
-  const ahora = new Date()
-  return `${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, '0')}`
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Lima',
+    year: 'numeric',
+    month: '2-digit',
+  }).formatToParts(new Date())
+  const anio = partes.find((p) => p.type === 'year')?.value
+  const mes = partes.find((p) => p.type === 'month')?.value
+  return `${anio}-${mes}`
 }
 
 function Indicador({
@@ -50,6 +56,7 @@ export function ConsumoPage() {
   const [cargando, setCargando] = useState(true)
   const [exportando, setExportando] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [intentoCarga, setIntentoCarga] = useState(0)
 
   useEffect(() => {
     let vigente = true
@@ -71,9 +78,10 @@ export function ConsumoPage() {
     return () => {
       vigente = false
     }
-  }, [mes])
+  }, [mes, intentoCarga])
 
   async function exportar() {
+    setError(null)
     setExportando(true)
     try {
       await descargarConsumoExcel(mes)
@@ -96,8 +104,8 @@ export function ConsumoPage() {
               Consumo de IA y almacenamiento
             </h1>
             <p className="mt-1 max-w-2xl text-[14px] text-ds-text-secondary">
-              Consulta el uso mensual de IA por empresa. El almacenamiento corresponde al uso actual
-              de materiales no cancelados.
+              Consulta el uso mensual de IA por empresa. El almacenamiento corresponde al mes
+              seleccionado y cuenta materiales no cancelados al cierre del mes.
             </p>
           </div>
           <Button onClick={() => void exportar()} disabled={exportando || cargando || !datos}>
@@ -119,12 +127,31 @@ export function ConsumoPage() {
           {datos && (
             <p className="pb-2 text-[12px] text-ds-text-secondary">
               Almacenamiento consultado el{' '}
-              {new Date(datos.almacenamientoConsultadoEn).toLocaleString('es-PE')}
+              {new Intl.DateTimeFormat('es-PE', {
+                timeZone: 'America/Lima',
+                dateStyle: 'short',
+                timeStyle: 'medium',
+              }).format(new Date(datos.almacenamientoConsultadoEn))}
             </p>
           )}
         </div>
 
-        {error && <Alerta>{error}</Alerta>}
+        {error && (
+          <div className="flex flex-wrap items-center gap-3">
+            <Alerta>{error}</Alerta>
+            <Button
+              variante="secondary"
+              onClick={() => {
+                setDatos(null)
+                setError(null)
+                setCargando(true)
+                setIntentoCarga((valor) => valor + 1)
+              }}
+            >
+              Reintentar
+            </Button>
+          </div>
+        )}
 
         <div className="grid gap-3 sm:grid-cols-3">
           <Indicador
@@ -138,114 +165,134 @@ export function ConsumoPage() {
             icono={<Coins aria-hidden className="size-5" />}
           />
           <Indicador
-            etiqueta="Almacenamiento actual"
+            etiqueta="Almacenamiento del mes"
             valor={cargando || !totales ? '—' : `${gb.format(totales.almacenamientoGb)} GB`}
             icono={<Database aria-hidden className="size-5" />}
           />
         </div>
 
-        <DataPanel titulo="Consumo por empresa" contador={`${empresas.length} empresas`}>
-          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
-            <table aria-label="Consumo de IA y almacenamiento por empresa" className="w-full">
-              <thead>
-                <tr className="border-y border-ds-border text-left text-[12px] text-ds-text-secondary">
-                  <th scope="col" className="px-3 py-3 font-semibold">
-                    Empresa
-                  </th>
-                  <th scope="col" className="px-3 py-3 text-right font-semibold">
-                    Tokens entrada
-                  </th>
-                  <th scope="col" className="px-3 py-3 text-right font-semibold">
-                    Tokens salida
-                  </th>
-                  <th scope="col" className="px-3 py-3 text-right font-semibold">
-                    Tokens total
-                  </th>
-                  <th scope="col" className="px-3 py-3 text-right font-semibold">
-                    Costo estimado
-                  </th>
-                  <th scope="col" className="px-3 py-3 text-right font-semibold">
-                    Almacenamiento actual
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {cargando ? (
-                  <tr>
-                    <td
-                      colSpan={6}
-                      className="px-3 py-8 text-center text-sm text-ds-text-secondary"
-                    >
-                      Cargando consumo…
-                    </td>
+        {!error && (
+          <DataPanel titulo="Consumo por empresa" contador={`${empresas.length} empresas`}>
+            <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
+              <table aria-label="Consumo de IA y almacenamiento por empresa" className="w-full">
+                <thead>
+                  <tr className="border-y border-ds-border text-left text-[12px] text-ds-text-secondary">
+                    <th scope="col" className="px-3 py-3 font-semibold">
+                      Empresa
+                    </th>
+                    <th scope="col" className="px-3 py-3 text-right font-semibold">
+                      Tokens entrada
+                    </th>
+                    <th scope="col" className="px-3 py-3 text-right font-semibold">
+                      Tokens salida
+                    </th>
+                    <th scope="col" className="px-3 py-3 text-right font-semibold">
+                      Caché lectura
+                    </th>
+                    <th scope="col" className="px-3 py-3 text-right font-semibold">
+                      Caché escritura
+                    </th>
+                    <th scope="col" className="px-3 py-3 text-right font-semibold">
+                      Tokens total
+                    </th>
+                    <th scope="col" className="px-3 py-3 text-right font-semibold">
+                      Costo estimado
+                    </th>
+                    <th scope="col" className="px-3 py-3 text-right font-semibold">
+                      Almacenamiento del mes
+                    </th>
                   </tr>
-                ) : empresas.length === 0 ? (
-                  <tr>
-                    <td
-                      colSpan={6}
-                      className="px-3 py-8 text-center text-sm text-ds-text-secondary"
-                    >
-                      No hay empresas para mostrar.
-                    </td>
-                  </tr>
-                ) : (
-                  empresas.map((empresa) => (
-                    <tr
-                      key={empresa.empresaId}
-                      className="border-b border-ds-border text-[13px] text-ds-text last:border-0"
-                    >
-                      <th scope="row" className="px-3 py-3 text-left font-semibold">
-                        <span className="block">{empresa.empresa}</span>
-                        <span className="block text-[11px] font-normal text-ds-text-secondary">
-                          RUC {empresa.ruc}
-                        </span>
-                      </th>
-                      <td className="px-3 py-3 text-right tabular-nums">
-                        {entero.format(empresa.tokensEntrada)}
-                      </td>
-                      <td className="px-3 py-3 text-right tabular-nums">
-                        {entero.format(empresa.tokensSalida)}
-                      </td>
-                      <td className="px-3 py-3 text-right font-semibold tabular-nums">
-                        {entero.format(empresa.tokensTotales)}
-                      </td>
-                      <td className="px-3 py-3 text-right tabular-nums">
-                        {usd.format(empresa.costoEstimadoUsd)}
-                      </td>
-                      <td className="px-3 py-3 text-right tabular-nums">
-                        {gb.format(empresa.almacenamientoGb)} GB
+                </thead>
+                <tbody>
+                  {cargando ? (
+                    <tr>
+                      <td
+                        colSpan={8}
+                        className="px-3 py-8 text-center text-sm text-ds-text-secondary"
+                      >
+                        Cargando consumo…
                       </td>
                     </tr>
-                  ))
+                  ) : empresas.length === 0 ? (
+                    <tr>
+                      <td
+                        colSpan={8}
+                        className="px-3 py-8 text-center text-sm text-ds-text-secondary"
+                      >
+                        No hay empresas para mostrar.
+                      </td>
+                    </tr>
+                  ) : (
+                    empresas.map((empresa) => (
+                      <tr
+                        key={empresa.empresaId}
+                        className="border-b border-ds-border text-[13px] text-ds-text last:border-0"
+                      >
+                        <th scope="row" className="px-3 py-3 text-left font-semibold">
+                          <span className="block">{empresa.empresa}</span>
+                          <span className="block text-[11px] font-normal text-ds-text-secondary">
+                            RUC {empresa.ruc}
+                          </span>
+                        </th>
+                        <td className="px-3 py-3 text-right tabular-nums">
+                          {entero.format(empresa.tokensEntrada)}
+                        </td>
+                        <td className="px-3 py-3 text-right tabular-nums">
+                          {entero.format(empresa.tokensSalida)}
+                        </td>
+                        <td className="px-3 py-3 text-right tabular-nums">
+                          {entero.format(empresa.tokensCacheLectura)}
+                        </td>
+                        <td className="px-3 py-3 text-right tabular-nums">
+                          {entero.format(empresa.tokensCacheEscritura)}
+                        </td>
+                        <td className="px-3 py-3 text-right font-semibold tabular-nums">
+                          {entero.format(empresa.tokensTotales)}
+                        </td>
+                        <td className="px-3 py-3 text-right tabular-nums">
+                          {usd.format(empresa.costoEstimadoUsd)}
+                        </td>
+                        <td className="px-3 py-3 text-right tabular-nums">
+                          {gb.format(empresa.almacenamientoGb)} GB
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+                {!cargando && totales && empresas.length > 0 && (
+                  <tfoot>
+                    <tr className="border-t-2 border-ds-border bg-ds-secondary text-[13px] font-bold text-ds-text">
+                      <th scope="row" className="px-3 py-3 text-left">
+                        Total
+                      </th>
+                      <td className="px-3 py-3 text-right tabular-nums">
+                        {entero.format(totales.tokensEntrada)}
+                      </td>
+                      <td className="px-3 py-3 text-right tabular-nums">
+                        {entero.format(totales.tokensSalida)}
+                      </td>
+                      <td className="px-3 py-3 text-right tabular-nums">
+                        {entero.format(totales.tokensCacheLectura)}
+                      </td>
+                      <td className="px-3 py-3 text-right tabular-nums">
+                        {entero.format(totales.tokensCacheEscritura)}
+                      </td>
+                      <td className="px-3 py-3 text-right tabular-nums">
+                        {entero.format(totales.tokensTotales)}
+                      </td>
+                      <td className="px-3 py-3 text-right tabular-nums">
+                        {usd.format(totales.costoEstimadoUsd)}
+                      </td>
+                      <td className="px-3 py-3 text-right tabular-nums">
+                        {gb.format(totales.almacenamientoGb)} GB
+                      </td>
+                    </tr>
+                  </tfoot>
                 )}
-              </tbody>
-              {!cargando && totales && empresas.length > 0 && (
-                <tfoot>
-                  <tr className="border-t-2 border-ds-border bg-ds-secondary text-[13px] font-bold text-ds-text">
-                    <th scope="row" className="px-3 py-3 text-left">
-                      Total
-                    </th>
-                    <td className="px-3 py-3 text-right tabular-nums">
-                      {entero.format(totales.tokensEntrada)}
-                    </td>
-                    <td className="px-3 py-3 text-right tabular-nums">
-                      {entero.format(totales.tokensSalida)}
-                    </td>
-                    <td className="px-3 py-3 text-right tabular-nums">
-                      {entero.format(totales.tokensTotales)}
-                    </td>
-                    <td className="px-3 py-3 text-right tabular-nums">
-                      {usd.format(totales.costoEstimadoUsd)}
-                    </td>
-                    <td className="px-3 py-3 text-right tabular-nums">
-                      {gb.format(totales.almacenamientoGb)} GB
-                    </td>
-                  </tr>
-                </tfoot>
-              )}
-            </table>
-          </div>
-        </DataPanel>
+              </table>
+            </div>
+          </DataPanel>
+        )}
       </div>
     </AdminLayout>
   )
