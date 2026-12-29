@@ -1,0 +1,93 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 2,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 2,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798551870191,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_api6.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [],
+          "duration": 4711,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "control: la misma foto subida dos veces con dev actual queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "control: la misma foto subida dos veces con dev actual queda una sola vez",
+          "startAt": 1798551872342
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 8496,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto guardada antes de HT-21 y subida de nuevo: queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 11,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "foto guardada antes de HT-21 y subida de nuevo: queda una sola vez",
+          "startAt": 1798551877055
+        }
+      ],
+      "numPassingTests": 2,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798551870444,
+        "end": 1798551885556
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

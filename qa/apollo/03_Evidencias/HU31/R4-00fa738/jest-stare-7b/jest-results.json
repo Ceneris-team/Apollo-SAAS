@@ -1,0 +1,265 @@
+{
+  "numFailedTestSuites": 1,
+  "numFailedTests": 2,
+  "numPassedTestSuites": 0,
+  "numPassedTests": 8,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 10,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798552340726,
+  "success": false,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_api7.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 2599,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": "f464cfb7-37fb-4889-91dc-75e7757fbce2",
+                "expected": "ca1cdcf3-df51-42c1-8a5e-22c2fcc4f49d",
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: \"ca1cdcf3-df51-42c1-8a5e-22c2fcc4f49d\"\nReceived: \"f464cfb7-37fb-4889-91dc-75e7757fbce2\"",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"ca1cdcf3-df51-42c1-8a5e-22c2fcc4f49d\"\nReceived: \"f464cfb7-37fb-4889-91dc-75e7757fbce2\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_api7.test.cjs:13:282\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG 24 MP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "JPG 24 MP: se reutiliza y queda una sola vez",
+          "startAt": 1798552367345
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 2567,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": "8a8581a5-87c9-4b1a-921a-1b6f593d2f7a",
+                "expected": "80fd92e8-cd57-4079-a46f-075b21b782aa",
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: \"80fd92e8-cd57-4079-a46f-075b21b782aa\"\nReceived: \"8a8581a5-87c9-4b1a-921a-1b6f593d2f7a\"",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"80fd92e8-cd57-4079-a46f-075b21b782aa\"\nReceived: \"8a8581a5-87c9-4b1a-921a-1b6f593d2f7a\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_api7.test.cjs:13:282\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG 48 MP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "JPG 48 MP: se reutiliza y queda una sola vez",
+          "startAt": 1798552369949
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 2315,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG 1600×1200: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 1600×1200: se reutiliza y queda una sola vez",
+          "startAt": 1798552343542
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 1296,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG vertical 1200×1600: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG vertical 1200×1600: se reutiliza y queda una sola vez",
+          "startAt": 1798552345857
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 1608,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG girada (EXIF 6): se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG girada (EXIF 6): se reutiliza y queda una sola vez",
+          "startAt": 1798552347153
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 1462,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual PNG: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PNG: se reutiliza y queda una sola vez",
+          "startAt": 1798552348761
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 8401,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual PNG con transparencia: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PNG con transparencia: se reutiliza y queda una sola vez",
+          "startAt": 1798552350223
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 2568,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual WebP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "WebP: se reutiliza y queda una sola vez",
+          "startAt": 1798552358625
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 2375,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG 12 MP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 12 MP: se reutiliza y queda una sola vez",
+          "startAt": 1798552361194
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 3776,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG 19 MP (justo bajo el corte de 20 MP): se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 19 MP (justo bajo el corte de 20 MP): se reutiliza y queda una sola vez",
+          "startAt": 1798552363569
+        }
+      ],
+      "numPassingTests": 8,
+      "numFailingTests": 2,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "  ● foto anterior a HT-21, con recorte manual › JPG 24 MP: se reutiliza y queda una sola vez\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: \"ca1cdcf3-df51-42c1-8a5e-22c2fcc4f49d\"\n    Received: \"f464cfb7-37fb-4889-91dc-75e7757fbce2\"\n\n    \u001b[0m \u001b[90m 11 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mCASOS\u001b[39m\u001b[33m=\u001b[39m[[\u001b[32m'JPG 1600×1200'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m90\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG vertical 1200×1600'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m1200\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1600\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m90\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG girada (EXIF 6)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m90\u001b[39m})\u001b[33m.\u001b[39mwithMetadata({orientation\u001b[33m:\u001b[39m\u001b[35m6\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'PNG'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m))\u001b[33m.\u001b[39mpng()\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'PNG con transparencia'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39malfa(\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m)]\u001b[33m,\u001b[39m[\u001b[32m'WebP'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m))\u001b[33m.\u001b[39mwebp({quality\u001b[33m:\u001b[39m\u001b[35m90\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG 12 MP'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m4000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3000\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m70\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG 19 MP (justo bajo el corte de 20 MP)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m5200\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3700\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m60\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG 24 MP'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m6000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m60\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG 48 MP'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m8000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6000\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m50\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]]\n     \u001b[90m 12 |\u001b[39m describe\u001b[33m.\u001b[39meach([[\u001b[32m'sin recorte manual'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'con recorte manual'\u001b[39m\u001b[33m,\u001b[39mrec]])(\u001b[32m'foto anterior a HT-21, %s'\u001b[39m\u001b[33m,\u001b[39m(_\u001b[33m,\u001b[39mr)\u001b[33m=>\u001b[39m{\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 13 |\u001b[39m  test\u001b[33m.\u001b[39meach(\u001b[33mCASOS\u001b[39m)(\u001b[32m'%s: se reutiliza y queda una sola vez'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(n\u001b[33m,\u001b[39mf)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m f()\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m10\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m id\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vieja(b\u001b[33m,\u001b[39mr\u001b[33m?\u001b[39m\u001b[33m?\u001b[39mundefined)\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mr\u001b[33m?\u001b[39m\u001b[33m?\u001b[39m{})\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mtoBe(id)})})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 14 |\u001b[39m test(\u001b[32m'aislamiento: la foto anterior de la empresa A no se reutiliza ni se ve en la B'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mCASOS\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m1\u001b[39m]()\u001b[33m,\u001b[39mid\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vieja(b)\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo(admB\u001b[33m,\u001b[39m\u001b[32m'admin.b'\u001b[39m\u001b[33m,\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mB\u001b[39m)\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m subir(admB\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(id)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m bajar(admB\u001b[33m,\u001b[39m\u001b[32m'/api/imagenes-banco/'\u001b[39m\u001b[33m+\u001b[39mid))\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m404\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m sql(\u001b[32m'select empresa_id from imagenes_banco where id=$1'\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mempresa_id)\u001b[33m.\u001b[39mtoBe(ids\u001b[33m.\u001b[39m\u001b[33mB\u001b[39m)})\n     \u001b[90m 15 |\u001b[39m test(\u001b[32m'la foto anterior reutilizada gana su versión de celular y se ve igual en PC'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mCASOS\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m1\u001b[39m]()\u001b[33m,\u001b[39mid\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vieja(b)\u001b[33m,\u001b[39mantes\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m bajar(sup\u001b[33m,\u001b[39m\u001b[32m'/api/imagenes-banco/'\u001b[39m\u001b[33m+\u001b[39mid))\u001b[33m.\u001b[39mb\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m bajar(sup\u001b[33m,\u001b[39m\u001b[32m'/api/imagenes-banco/'\u001b[39m\u001b[33m+\u001b[39mid)\u001b[33m,\u001b[39mmo\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m bajar(sup\u001b[33m,\u001b[39m\u001b[32m'/api/imagenes-banco/'\u001b[39m\u001b[33m+\u001b[39mid\u001b[33m+\u001b[39m\u001b[32m'?tamano=movil'\u001b[39m)\u001b[33m,\u001b[39mm\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sharp(mo\u001b[33m.\u001b[39mb)\u001b[33m.\u001b[39mmetadata()\u001b[33m;\u001b[39mexpect(pc\u001b[33m.\u001b[39mb\u001b[33m.\u001b[39mequals(antes))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect([m\u001b[33m.\u001b[39mwidth\u001b[33m,\u001b[39mm\u001b[33m.\u001b[39mheight\u001b[33m,\u001b[39mm\u001b[33m.\u001b[39mformat])\u001b[33m.\u001b[39mtoEqual([\u001b[35m480\u001b[39m\u001b[33m,\u001b[39m\u001b[35m360\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'webp'\u001b[39m])})\n     \u001b[90m 16 |\u001b[39m test(\u001b[32m'la foto anterior subida a la vez en cuatro cursos queda una sola vez (5 intentos)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mlet\u001b[39m rep\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<\u001b[39m\u001b[35m5\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mCASOS\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m1\u001b[39m]()\u001b[33m,\u001b[39mid\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vieja(b)\u001b[33m,\u001b[39mcs\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m]\u001b[33m.\u001b[39mmap(()\u001b[33m=>\u001b[39mnuevo()))\u001b[33m,\u001b[39mxs\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall(cs\u001b[33m.\u001b[39mmap(({c\u001b[33m,\u001b[39mp})\u001b[33m=>\u001b[39msubir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mb)))\u001b[33m;\u001b[39mexpect(xs\u001b[33m.\u001b[39mmap(x\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39ms))\u001b[33m.\u001b[39mtoEqual([\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(xs\u001b[33m.\u001b[39msome(x\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid\u001b[33m!==\u001b[39mid))rep\u001b[33m++\u001b[39m}expect(rep)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)})\u001b[0m\n\n      at qa_hu31_api7.test.cjs:13:282\n\n  ● foto anterior a HT-21, con recorte manual › JPG 48 MP: se reutiliza y queda una sola vez\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: \"80fd92e8-cd57-4079-a46f-075b21b782aa\"\n    Received: \"8a8581a5-87c9-4b1a-921a-1b6f593d2f7a\"\n\n    \u001b[0m \u001b[90m 11 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mCASOS\u001b[39m\u001b[33m=\u001b[39m[[\u001b[32m'JPG 1600×1200'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m90\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG vertical 1200×1600'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m1200\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1600\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m90\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG girada (EXIF 6)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m90\u001b[39m})\u001b[33m.\u001b[39mwithMetadata({orientation\u001b[33m:\u001b[39m\u001b[35m6\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'PNG'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m))\u001b[33m.\u001b[39mpng()\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'PNG con transparencia'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39malfa(\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m)]\u001b[33m,\u001b[39m[\u001b[32m'WebP'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1200\u001b[39m))\u001b[33m.\u001b[39mwebp({quality\u001b[33m:\u001b[39m\u001b[35m90\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG 12 MP'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m4000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3000\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m70\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG 19 MP (justo bajo el corte de 20 MP)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m5200\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3700\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m60\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG 24 MP'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m6000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m60\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]\u001b[33m,\u001b[39m[\u001b[32m'JPG 48 MP'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m8000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6000\u001b[39m))\u001b[33m.\u001b[39mjpeg({quality\u001b[33m:\u001b[39m\u001b[35m50\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()]]\n     \u001b[90m 12 |\u001b[39m describe\u001b[33m.\u001b[39meach([[\u001b[32m'sin recorte manual'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'con recorte manual'\u001b[39m\u001b[33m,\u001b[39mrec]])(\u001b[32m'foto anterior a HT-21, %s'\u001b[39m\u001b[33m,\u001b[39m(_\u001b[33m,\u001b[39mr)\u001b[33m=>\u001b[39m{\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 13 |\u001b[39m  test\u001b[33m.\u001b[39meach(\u001b[33mCASOS\u001b[39m)(\u001b[32m'%s: se reutiliza y queda una sola vez'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(n\u001b[33m,\u001b[39mf)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m f()\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m10\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m id\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vieja(b\u001b[33m,\u001b[39mr\u001b[33m?\u001b[39m\u001b[33m?\u001b[39mundefined)\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mr\u001b[33m?\u001b[39m\u001b[33m?\u001b[39m{})\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mtoBe(id)})})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 14 |\u001b[39m test(\u001b[32m'aislamiento: la foto anterior de la empresa A no se reutiliza ni se ve en la B'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mCASOS\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m1\u001b[39m]()\u001b[33m,\u001b[39mid\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vieja(b)\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo(admB\u001b[33m,\u001b[39m\u001b[32m'admin.b'\u001b[39m\u001b[33m,\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mB\u001b[39m)\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m subir(admB\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(id)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m bajar(admB\u001b[33m,\u001b[39m\u001b[32m'/api/imagenes-banco/'\u001b[39m\u001b[33m+\u001b[39mid))\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m404\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m sql(\u001b[32m'select empresa_id from imagenes_banco where id=$1'\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mempresa_id)\u001b[33m.\u001b[39mtoBe(ids\u001b[33m.\u001b[39m\u001b[33mB\u001b[39m)})\n     \u001b[90m 15 |\u001b[39m test(\u001b[32m'la foto anterior reutilizada gana su versión de celular y se ve igual en PC'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mCASOS\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m1\u001b[39m]()\u001b[33m,\u001b[39mid\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vieja(b)\u001b[33m,\u001b[39mantes\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m bajar(sup\u001b[33m,\u001b[39m\u001b[32m'/api/imagenes-banco/'\u001b[39m\u001b[33m+\u001b[39mid))\u001b[33m.\u001b[39mb\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m bajar(sup\u001b[33m,\u001b[39m\u001b[32m'/api/imagenes-banco/'\u001b[39m\u001b[33m+\u001b[39mid)\u001b[33m,\u001b[39mmo\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m bajar(sup\u001b[33m,\u001b[39m\u001b[32m'/api/imagenes-banco/'\u001b[39m\u001b[33m+\u001b[39mid\u001b[33m+\u001b[39m\u001b[32m'?tamano=movil'\u001b[39m)\u001b[33m,\u001b[39mm\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sharp(mo\u001b[33m.\u001b[39mb)\u001b[33m.\u001b[39mmetadata()\u001b[33m;\u001b[39mexpect(pc\u001b[33m.\u001b[39mb\u001b[33m.\u001b[39mequals(antes))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect([m\u001b[33m.\u001b[39mwidth\u001b[33m,\u001b[39mm\u001b[33m.\u001b[39mheight\u001b[33m,\u001b[39mm\u001b[33m.\u001b[39mformat])\u001b[33m.\u001b[39mtoEqual([\u001b[35m480\u001b[39m\u001b[33m,\u001b[39m\u001b[35m360\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'webp'\u001b[39m])})\n     \u001b[90m 16 |\u001b[39m test(\u001b[32m'la foto anterior subida a la vez en cuatro cursos queda una sola vez (5 intentos)'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mlet\u001b[39m rep\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m<\u001b[39m\u001b[35m5\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m){\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mCASOS\u001b[39m[\u001b[35m0\u001b[39m][\u001b[35m1\u001b[39m]()\u001b[33m,\u001b[39mid\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m vieja(b)\u001b[33m,\u001b[39mcs\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m]\u001b[33m.\u001b[39mmap(()\u001b[33m=>\u001b[39mnuevo()))\u001b[33m,\u001b[39mxs\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall(cs\u001b[33m.\u001b[39mmap(({c\u001b[33m,\u001b[39mp})\u001b[33m=>\u001b[39msubir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39mb)))\u001b[33m;\u001b[39mexpect(xs\u001b[33m.\u001b[39mmap(x\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39ms))\u001b[33m.\u001b[39mtoEqual([\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(xs\u001b[33m.\u001b[39msome(x\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid\u001b[33m!==\u001b[39mid))rep\u001b[33m++\u001b[39m}expect(rep)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)})\u001b[0m\n\n      at qa_hu31_api7.test.cjs:13:282\n",
+      "perfStats": {
+        "start": 1798552341325,
+        "end": 1798552372544
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

@@ -1,0 +1,324 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "laptop"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r4",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r4/pw-defectos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_r4_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r4/pw-defectos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_r4_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r4/pw-defectos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_r4_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r4/pw-defectos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_r4_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\pw-defectos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4",
+        "testIgnore": [],
+        "testMatch": "qa_hu31_r4_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5331",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R4-00fa738\\playwright-defectos-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R4-00fa738\\playwright-defectos.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu31_r4_ui.spec.cjs",
+      "file": "qa_hu31_r4_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1124 (DEF-243) foto de 48 MP con recorte manual, guardada antes de HT-21 y subida de nuevo por pantalla: una sola en el banco",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16916,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_r4_ui.spec.cjs:20:423",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_r4_ui.spec.cjs",
+                      "column": 423,
+                      "line": 20
+                    },
+                    "snippet": " \u001b[90m 18 |\u001b[39m  \u001b[36mlet\u001b[39m id\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/imagenes-juegos/*/*'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m r\u001b[33m=>\u001b[39m{\u001b[36mif\u001b[39m(r\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39mmethod()\u001b[33m===\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m&&\u001b[39m\u001b[33m!\u001b[39mid){\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39mr\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39mpostDataBuffer()\u001b[33m.\u001b[39mtoString(\u001b[32m'latin1'\u001b[39m)\u001b[33m,\u001b[39mv\u001b[33m=\u001b[39mn\u001b[33m=>\u001b[39m\u001b[33m+\u001b[39mb\u001b[33m.\u001b[39mmatch(\u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(\u001b[32m'name=\"'\u001b[39m\u001b[33m+\u001b[39mn\u001b[33m+\u001b[39m\u001b[32m'\"\\\\r\\\\n\\\\r\\\\n([^\\\\r]+)'\u001b[39m))[\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39mrec\u001b[33m=\u001b[39m{x\u001b[33m:\u001b[39mv(\u001b[32m'x'\u001b[39m)\u001b[33m,\u001b[39my\u001b[33m:\u001b[39mv(\u001b[32m'y'\u001b[39m)\u001b[33m,\u001b[39mancho\u001b[33m:\u001b[39mv(\u001b[32m'ancho'\u001b[39m)\u001b[33m,\u001b[39malto\u001b[33m:\u001b[39mv(\u001b[32m'alto'\u001b[39m)}\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'recorte enviado por la pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(rec))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m o\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m m\u001b[33m.\u001b[39mexports\u001b[33m.\u001b[39mprocesarImagenJuego({buffer\u001b[33m:\u001b[39mfoto\u001b[33m,\u001b[39moriginalname\u001b[33m:\u001b[39m\u001b[32m'valvula-48mp.jpg'\u001b[39m}\u001b[33m,\u001b[39mrec)\u001b[33m;\u001b[39mid\u001b[33m=\u001b[39mrequire(\u001b[32m'crypto'\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m\"insert into imagenes_banco(id,empresa_id,subido_por_id,nombre_original,descripcion,ancho,alto,bytes,sha256,contenido,etiquetas) values($1,$2,$3,'valvula-48mp.jpg',$4,960,720,$5,$6,$7,$8)\"\u001b[39m\u001b[33m,\u001b[39m[id\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mA\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mU\u001b[39m[\u001b[32m'sup.a'\u001b[39m]\u001b[33m,\u001b[39m\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mdescripcion\u001b[33m,\u001b[39mo\u001b[33m.\u001b[39mbytes\u001b[33m,\u001b[39mo\u001b[33m.\u001b[39msha256\u001b[33m,\u001b[39m\u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(o\u001b[33m.\u001b[39mcontenido)\u001b[33m,\u001b[39m[\u001b[32m'válvula'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'roja'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'bomba'\u001b[39m]])}\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mcontinue()})\n \u001b[90m 19 |\u001b[39m  \u001b[36mawait\u001b[39m guardarFoto(f)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m [{n}]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'select count(*)::int n from imagenes_banco where descripcion=$1'\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mdescripcion])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'copias en el banco:'\u001b[39m\u001b[33m,\u001b[39mn)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m  \u001b[36mconst\u001b[39m d2\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF\u001b[39m]))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md2\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m fila(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForLoadState(\u001b[32m'networkidle'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Elegir del banco de tu empresa'\u001b[39m)\u001b[33m.\u001b[39mevaluate(x\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39mscrollIntoView({block\u001b[33m:\u001b[39m\u001b[32m'start'\u001b[39m}))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m600\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'def243-foto-repetida'\u001b[39m)})\u001b[33m;\u001b[39mexpect(n)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-1123 (DEF-227) el trabajador abre un juego de una base ya actualizada con la primera versión: ve su foto'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\n \u001b[90m 22 |\u001b[39m  \u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msesion(\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'qa-hu31-a'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF\u001b[39m]))\u001b[33m,\u001b[39mr\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msubir(c\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'horizontal.jpg'\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\n \u001b[90m 23 |\u001b[39m  \u001b[90m// mismo estado que deja la primera versión de la migración (CP-1123 en consola): el juego apunta a una copia ya borrada\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_r4_ui.spec.cjs",
+                        "column": 423,
+                        "line": 20
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\n  18 |  let id;await page.route('**/imagenes-juegos/*/*',async r=>{if(r.request().method()==='POST'&&!id){const b=r.request().postDataBuffer().toString('latin1'),v=n=>+b.match(new RegExp('name=\"'+n+'\"\\\\r\\\\n\\\\r\\\\n([^\\\\r]+)'))[1],rec={x:v('x'),y:v('y'),ancho:v('ancho'),alto:v('alto')};console.log('recorte enviado por la pantalla',JSON.stringify(rec));const o=await m.exports.procesarImagenJuego({buffer:foto,originalname:'valvula-48mp.jpg'},rec);id=require('crypto').randomUUID();await q.sql(\"insert into imagenes_banco(id,empresa_id,subido_por_id,nombre_original,descripcion,ancho,alto,bytes,sha256,contenido,etiquetas) values($1,$2,$3,'valvula-48mp.jpg',$4,960,720,$5,$6,$7,$8)\",[id,q.ids.A,q.ids.U['sup.a'],F.descripcion,o.bytes,o.sha256,Buffer.from(o.contenido),['válvula','roja','bomba']])}await r.continue()})\n  19 |  await guardarFoto(f);const [{n}]=await q.sql('select count(*)::int n from imagenes_banco where descripcion=$1',[F.descripcion]);console.log('copias en el banco:',n)\n> 20 |  const d2=await datos(c,'sup.a',q.juego([F]));await abrir(page,'sup',d2.id);await fila(page).getByRole('button',{name:'Elegir del banco'}).click();await page.waitForLoadState('networkidle');await page.waitForTimeout(1200);await page.getByText('Elegir del banco de tu empresa').evaluate(x=>x.scrollIntoView({block:'start'}));await page.waitForTimeout(600);await page.screenshot({path:ev('def243-foto-repetida')});expect(n).toBe(1)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                       ^\n  21 | test('CP-1123 (DEF-227) el trabajador abre un juego de una base ya actualizada con la primera versión: ve su foto',async({page})=>{\n  22 |  const c=await q.sesion('sup.a','qa-hu31-a'),d=await datos(c,'sup.a',q.juego([F])),r=await q.subir(c,d.id,d.p,'foto-1','horizontal.jpg');expect(r.s).toBe(201)\n  23 |  // mismo estado que deja la primera versión de la migración (CP-1123 en consola): el juego apunta a una copia ya borrada\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_r4_ui.spec.cjs:20:423"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "recorte enviado por la pantalla {\"x\":0.166667,\"y\":0.166667,\"ancho\":0.666667,\"alto\":0.666667}\n"
+                    },
+                    {
+                      "text": "copias en el banco: \u001b[33m2\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T14:08:56.057Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\pw-defectos\\qa_hu31_r4_ui-CP-1124-DEF--7a703-ntalla-una-sola-en-el-banco-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\pw-defectos\\qa_hu31_r4_ui-CP-1124-DEF--7a703-ntalla-una-sola-en-el-banco-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_r4_ui.spec.cjs",
+                    "column": 423,
+                    "line": 20
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7f39e30117357408ebe5-0927c90cb53b90b34418",
+          "file": "qa_hu31_r4_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-1123 (DEF-227) el trabajador abre un juego de una base ya actualizada con la primera versión: ve su foto",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 12310,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_r4_ui.spec.cjs:25:459",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_r4_ui.spec.cjs",
+                      "column": 459,
+                      "line": 25
+                    },
+                    "snippet": " \u001b[90m 23 |\u001b[39m  \u001b[90m// mismo estado que deja la primera versión de la migración (CP-1123 en consola): el juego apunta a una copia ya borrada\u001b[39m\n \u001b[90m 24 |\u001b[39m  \u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m\"update juegos_revisiones set contenido=jsonb_set(contenido,'{assets,foto-1}',to_jsonb($2::text)),estado='PUBLISHED',publicado_en=now(),publicado_por_id=$3 where capsula_id=$1\"\u001b[39m\u001b[33m,\u001b[39m[d\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'/api/imagenes-banco/'\u001b[39m\u001b[33m+\u001b[39mrequire(\u001b[32m'crypto'\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mU\u001b[39m[\u001b[32m'sup.a'\u001b[39m]])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m\"update capacitaciones set estado='PUBLISHED' where id=$1\"\u001b[39m\u001b[33m,\u001b[39m[d\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) values($1,$2,$3)'\u001b[39m\u001b[33m,\u001b[39m[q\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mA\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mU\u001b[39m[\u001b[32m'trab.a'\u001b[39m]])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m  \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/trabajador/capacitaciones/${d.id}/capsulas/${d.p}/juego`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForLoadState(\u001b[32m'networkidle'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'def227-foto-rota'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m i\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'img[src*=\"imagenes-banco\"]'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m i\u001b[33m.\u001b[39mcount()\u001b[33m?\u001b[39m\u001b[36mawait\u001b[39m i\u001b[33m.\u001b[39mevaluate(x\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39mnaturalWidth)\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'ancho de la foto cargada:'\u001b[39m\u001b[33m,\u001b[39mw)\u001b[33m;\u001b[39mexpect(w)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_r4_ui.spec.cjs",
+                        "column": 459,
+                        "line": 25
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  23 |  // mismo estado que deja la primera versión de la migración (CP-1123 en consola): el juego apunta a una copia ya borrada\n  24 |  await q.sql(\"update juegos_revisiones set contenido=jsonb_set(contenido,'{assets,foto-1}',to_jsonb($2::text)),estado='PUBLISHED',publicado_en=now(),publicado_por_id=$3 where capsula_id=$1\",[d.p,'/api/imagenes-banco/'+require('crypto').randomUUID(),q.ids.U['sup.a']]);await q.sql(\"update capacitaciones set estado='PUBLISHED' where id=$1\",[d.id]);await q.sql('insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) values($1,$2,$3)',[q.ids.A,d.id,q.ids.U['trab.a']])\n> 25 |  await entrar(page,'trab');await page.goto(`/trabajador/capacitaciones/${d.id}/capsulas/${d.p}/juego`);await expect(page.getByRole('dialog')).toBeVisible();await page.waitForLoadState('networkidle');await page.waitForTimeout(1500);await page.screenshot({path:ev('def227-foto-rota')});const i=page.locator('img[src*=\"imagenes-banco\"]').first();const w=await i.count()?await i.evaluate(x=>x.naturalWidth):0;console.log('ancho de la foto cargada:',w);expect(w).toBeGreaterThan(0)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  26 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_r4_ui.spec.cjs:25:459"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "ancho de la foto cargada: \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T14:08:55.973Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\pw-defectos\\qa_hu31_r4_ui-CP-1123-DEF--4cece--primera-versión-ve-su-foto-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\pw-defectos\\qa_hu31_r4_ui-CP-1123-DEF--4cece--primera-versión-ve-su-foto-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r4\\qa_hu31_r4_ui.spec.cjs",
+                    "column": 459,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7f39e30117357408ebe5-77bdb419bbf351b38c53",
+          "file": "qa_hu31_r4_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T14:08:50.865Z",
+    "duration": 79377.875,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
