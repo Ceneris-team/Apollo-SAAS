@@ -436,34 +436,76 @@ test('HU-27: la vista previa solo devuelve consecuencias después de confirmar r
   ]);
 });
 
+const escenarioValido = {
+  templateId: 'decision_scenario',
+  version: '1.0',
+  espaciosImagen: [
+    { id: 'foto-1', descripcion: 'Foto de un enchufe dañado para ilustrar la situación.' },
+  ],
+  config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+  data: {
+    opciones: [
+      { id: 'detener', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
+      { id: 'continuar', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+    ],
+    items: [
+      {
+        id: 'situacion',
+        texto: 'Hay un peligro activo.',
+        opcionesIds: ['detener', 'continuar'],
+        correctaId: 'detener',
+        explanation: 'Primero se controla el peligro.',
+      },
+    ],
+  },
+};
+
+test.each([
+  [
+    'config.passingScore',
+    { ...escenarioValido, config: { ...escenarioValido.config, passingScore: 70 } },
+  ],
+  ['templateId', contenidoTemporizado],
+] as const)('DEF-5021: corrige %s antes de guardar el escenario', async (campo, invalido) => {
+  const completar = jest
+    .fn()
+    .mockResolvedValueOnce(JSON.stringify(invalido))
+    .mockResolvedValueOnce(JSON.stringify(escenarioValido));
+  const { servicio: juegos, db } = servicio({ completar });
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+  await juegos.generarEscenario(autor, 'curso', 'capsula', 'Enchufe dañado');
+  expect(completar).toHaveBeenCalledTimes(2);
+  expect(completar.mock.calls[1][0].messages.at(-1).content).toContain(campo);
+  expect(db.juegoRevision.updateManyAndReturn).toHaveBeenCalledTimes(1);
+  expect(db.juegoRevision.updateManyAndReturn.mock.calls[0][0].data.contenido).toMatchObject({
+    templateId: 'decision_scenario',
+    config: { passingScore: 1 },
+  });
+});
+
+test.each([
+  [
+    'puntaje imposible',
+    { ...escenarioValido, config: { ...escenarioValido.config, passingScore: 70 } },
+  ],
+  ['plantilla incorrecta', contenidoTemporizado],
+] as const)(
+  'DEF-5021: tras dos respuestas con %s devuelve 502 sin guardar',
+  async (_, invalido) => {
+    const completar = jest.fn().mockResolvedValue(JSON.stringify(invalido));
+    const { servicio: juegos, db } = servicio({ completar });
+    const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+    await expect(
+      juegos.generarEscenario(autor, 'curso', 'capsula', 'Enchufe dañado'),
+    ).rejects.toMatchObject({ status: 502, message: expect.stringContaining('dos intentos') });
+    expect(completar).toHaveBeenCalledTimes(2);
+    expect(db.juegoRevision.create).not.toHaveBeenCalled();
+    expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+  },
+);
+
 test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
-  const ai = {
-    completar: jest.fn().mockResolvedValue(
-      JSON.stringify({
-        templateId: 'decision_scenario',
-        version: '1.0',
-        espaciosImagen: [
-          { id: 'foto-1', descripcion: 'Foto de un enchufe dañado para ilustrar la situación.' },
-        ],
-        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
-        data: {
-          opciones: [
-            { id: 'detener', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
-            { id: 'continuar', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
-          ],
-          items: [
-            {
-              id: 'situacion',
-              texto: 'Hay un peligro activo.',
-              opcionesIds: ['detener', 'continuar'],
-              correctaId: 'detener',
-              explanation: 'Primero se controla el peligro.',
-            },
-          ],
-        },
-      }),
-    ),
-  };
+  const ai = { completar: jest.fn().mockResolvedValue(JSON.stringify(escenarioValido)) };
   const { servicio: juegos, db } = servicio(ai);
   db.juegoRevision.findFirst.mockResolvedValueOnce({
     id: revisionId,
@@ -478,6 +520,7 @@ test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
     juegos.generarEscenario(autor, 'curso', 'capsula', 'Enchufe dañado antes de iniciar'),
   ).resolves.toBeDefined();
 
+  expect(ai.completar).toHaveBeenCalledTimes(1);
   expect(ai.completar).toHaveBeenCalledWith(
     expect.objectContaining({
       operacion: 'GENERAR_ESCENARIO',
