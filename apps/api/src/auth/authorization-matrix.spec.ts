@@ -297,6 +297,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'CapacitacionesController.generarPaquete': administradorOSupervisorEmpresa,
   'CapacitacionesController.ampliarPaquete': administradorOSupervisorEmpresa,
   'CapacitacionesController.estadoPaquete': administradorOSupervisorEmpresa,
+  'CapacitacionesController.consumoIa': administradorOSupervisorEmpresa,
   'CapacitacionesController.consultarPesosNota': administradorOSupervisorEmpresa,
   'CapacitacionesController.guardarPesosNota': administradorOSupervisorEmpresa,
   // HU-12: el servicio limita al supervisor a su sede y/o área (alcance()).

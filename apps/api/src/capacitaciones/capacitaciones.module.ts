@@ -191,6 +191,12 @@ export class CapacitacionesController {
     return this.pesosNota.consultar(sesion, id);
   }
 
+  @Get(':id/consumo-ia')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
+  consumoIa(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
+    return this.capacitaciones.consumoIa(sesion, id);
+  }
+
   @Put(':id/pesos-nota')
   @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   guardarPesosNota(
