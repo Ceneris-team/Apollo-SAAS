@@ -55,13 +55,14 @@ export function ConsumoPage() {
   const [datos, setDatos] = useState<ConsumoPlataformaDto | null>(null)
   const [cargando, setCargando] = useState(true)
   const [exportando, setExportando] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [errorCarga, setErrorCarga] = useState<string | null>(null)
+  const [errorExportacion, setErrorExportacion] = useState<string | null>(null)
   const [intentoCarga, setIntentoCarga] = useState(0)
 
   useEffect(() => {
     let vigente = true
     setCargando(true)
-    setError(null)
+    setErrorCarga(null)
     void consultarConsumo(mes).then(
       (resultado) => {
         if (!vigente) return
@@ -71,7 +72,7 @@ export function ConsumoPage() {
       (fallo: Error) => {
         if (!vigente) return
         setDatos(null)
-        setError(fallo.message)
+        setErrorCarga(fallo.message)
         setCargando(false)
       },
     )
@@ -81,12 +82,14 @@ export function ConsumoPage() {
   }, [mes, intentoCarga])
 
   async function exportar() {
-    setError(null)
+    setErrorExportacion(null)
     setExportando(true)
     try {
       await descargarConsumoExcel(mes)
     } catch (fallo) {
-      setError(fallo instanceof Error ? fallo.message : 'No se pudo exportar el consumo.')
+      setErrorExportacion(
+        fallo instanceof Error ? fallo.message : 'No se pudo exportar el consumo.',
+      )
     } finally {
       setExportando(false)
     }
@@ -136,18 +139,26 @@ export function ConsumoPage() {
           )}
         </div>
 
-        {error && (
+        {errorCarga && (
           <div className="flex flex-wrap items-center gap-3">
-            <Alerta>{error}</Alerta>
+            <Alerta>{errorCarga}</Alerta>
             <Button
               variante="secondary"
               onClick={() => {
                 setDatos(null)
-                setError(null)
+                setErrorCarga(null)
                 setCargando(true)
                 setIntentoCarga((valor) => valor + 1)
               }}
             >
+              Reintentar
+            </Button>
+          </div>
+        )}
+        {errorExportacion && (
+          <div className="flex flex-wrap items-center gap-3">
+            <Alerta>{errorExportacion}</Alerta>
+            <Button variante="secondary" disabled={exportando} onClick={() => void exportar()}>
               Reintentar
             </Button>
           </div>
@@ -171,7 +182,7 @@ export function ConsumoPage() {
           />
         </div>
 
-        {!error && (
+        {!errorCarga && (
           <DataPanel titulo="Consumo por empresa" contador={`${empresas.length} empresas`}>
             <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
               <table aria-label="Consumo de IA y almacenamiento por empresa" className="w-full">

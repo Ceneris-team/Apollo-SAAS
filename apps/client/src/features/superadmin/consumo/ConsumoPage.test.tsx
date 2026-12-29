@@ -121,3 +121,22 @@ test('DEF-250: exportar limpia el error anterior y no deja el aviso tras una exp
   await vi.waitFor(() => expect(descargar).toHaveBeenCalledTimes(2))
   expect(screen.queryByText('No se pudo exportar el consumo.')).toBeNull()
 })
+
+test('DEF-261: un fallo de exportación conserva la tabla y Reintentar vuelve a exportar', async () => {
+  consultar.mockResolvedValue(datos)
+  descargar
+    .mockRejectedValueOnce(new Error('No se pudo exportar el consumo.'))
+    .mockResolvedValueOnce(undefined)
+  render(<ConsumoPage />)
+  await screen.findByText('Alfa')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Exportar Excel' }))
+  expect(await screen.findByText('No se pudo exportar el consumo.')).toBeTruthy()
+  expect(screen.getByText('Alfa')).toBeTruthy()
+  expect(screen.queryByText('No hay empresas para mostrar.')).toBeNull()
+
+  const reintentos = screen.getAllByRole('button', { name: 'Reintentar' })
+  fireEvent.click(reintentos.at(-1)!)
+  await vi.waitFor(() => expect(descargar).toHaveBeenCalledTimes(2))
+  expect(consultar).toHaveBeenCalledTimes(1)
+})
