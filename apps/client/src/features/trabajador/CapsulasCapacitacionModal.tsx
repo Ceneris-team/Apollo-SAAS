@@ -659,10 +659,11 @@ function Reproductor({
   function accionReintentar(desde?: string) {
     if (!desde || Date.parse(desde) <= Date.now()) return botonReintentar
     const fecha = new Date(desde).toLocaleString('es-PE', {
+      timeZone: 'America/Lima',
       dateStyle: 'short',
       timeStyle: 'short',
     })
-    return <p role="status">Podrás empezar un nuevo intento desde el {fecha}.</p>
+    return <p role="status">Podrás empezar un nuevo intento desde el {fecha} (hora de Perú)</p>
   }
 
   return (

@@ -384,7 +384,8 @@ test('HU-54: mientras corre la espera entre intentos avisa desde cuándo y no de
     throw new Error(path)
   })
   render(<CapsulasCapacitacionModal capacitacion={{ id: 'curso' }} onCerrar={vi.fn()} />)
-  expect(await screen.findByText(/Podrás empezar un nuevo intento desde el/)).toBeTruthy()
+  const aviso = await screen.findByText(/Podrás empezar un nuevo intento desde el/)
+  expect(aviso.textContent).toMatch(/[ap]\.\sm\. \(hora de Perú\)$/)
   expect(screen.queryByRole('button', { name: 'Empezar un nuevo intento' })).toBeNull()
 })
 
