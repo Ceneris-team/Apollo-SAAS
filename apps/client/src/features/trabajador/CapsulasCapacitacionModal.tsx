@@ -358,11 +358,15 @@ function Reproductor({
     [vistaPrevia, guardarCopiaLocal],
   )
 
-  /** HU-47 CA1: envía el punto actual al servidor si hubo cambios. */
-  const guardarAvance = useCallback(
-    function guardar(alSalir = false): Promise<void> {
+  /**
+   * HU-47 CA1: envía el punto actual al servidor si hubo cambios. Indica si el servidor
+   * confirmó este envío: `sucio` no sirve para saberlo, porque también lo activa un cambio
+   * que llega mientras se espera la respuesta.
+   */
+  const enviarAvance = useCallback(
+    function guardar(alSalir = false): Promise<boolean> {
       const { recorrido, seleccion, progreso } = actual.current
-      const nada = Promise.resolve()
+      const nada = Promise.resolve(false)
       if (vistaPrevia || !recorrido?.versionRecorrido || sinGuardar.current) return nada
       if ((!sucio.current && !eventosPendientes.current.length) || (enviando.current && !alSalir))
         return nada
@@ -448,8 +452,15 @@ function Reproductor({
           enviando.current = false
           if (confirmado && !alSalir && eventosPendientes.current.length) void guardar()
         })
+        .then(() => confirmado)
     },
     [cursoId, vistaPrevia, guardarCopiaLocal],
+  )
+  const guardarAvance = useCallback(
+    async (alSalir?: boolean) => {
+      await enviarAvance(alSalir)
+    },
+    [enviarAvance],
   )
 
   /** CA1: al salir de la capacitación se guarda antes de que el curso recargue su avance. */
@@ -550,8 +561,7 @@ function Reproductor({
       try {
         // El servidor debe confirmar el avance antes de abrir la siguiente cápsula.
         sucio.current = true
-        await guardarAvance(true)
-        if (sucio.current || sinGuardar.current) {
+        if (!(await enviarAvance(true))) {
           setAviso('No se pudo confirmar el avance. Vuelve a intentar antes de continuar.')
           return
         }
@@ -580,8 +590,7 @@ function Reproductor({
     try {
       if (!porVencimiento && recorrido?.versionRecorrido && paso?.tipo === 'DIAPOSITIVAS') {
         sucio.current = true
-        await guardarAvance(true)
-        if (sucio.current || sinGuardar.current)
+        if (!(await enviarAvance(true)))
           throw new Error('No se pudo guardar la última cápsula. Vuelve a intentar.')
       }
       while (!porVencimiento && eventosPendientes.current.length > EVENTOS_POR_ENVIO) {
