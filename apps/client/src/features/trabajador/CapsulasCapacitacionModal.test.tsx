@@ -652,3 +652,75 @@ test('HU-47 (DEF-166): el minijuego a medio responder se retoma al reabrir en ot
   rerender(<CapsulasCapacitacionModal capacitacion={curso} onCerrar={cerrar} />)
   await waitFor(() => expect(screen.getByText('Pregunta 2 de 2')).toBeTruthy())
 })
+
+/** Recorrido de pantallas sin preguntas: cada una se completa sola al abrirse. */
+function abrirPantallas(ids: string[], alGuardar: () => Response | Promise<Response>) {
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue({
+    id: 'qa',
+    email: null,
+    username: 'qa',
+    role: 'TRABAJADOR',
+    tenantId: 'empresa',
+    companySubdomain: null,
+    debeCambiarPassword: false,
+  })
+  vi.mocked(apiFetch).mockImplementation(async (path) => {
+    if (path.endsWith('/capsulas'))
+      return Response.json({
+        id: 'curso',
+        titulo: 'Curso',
+        versionRecorrido: '1:1',
+        capsulas: ids.map((id) => ({ id, titulo: id, tipo: 'DIAPOSITIVAS', pantalla: true })),
+      })
+    if (path.endsWith('/pantalla'))
+      return Response.json({ titulo: 'x', contenido: { texto: 'Hola' }, preguntas: [] })
+    if (path.endsWith('/avance')) return alGuardar()
+    if (path.endsWith('/finalizar'))
+      return Response.json({ nota: 20, aprobada: true, codigo: null })
+    throw new Error(path)
+  })
+  return render(<CapsulasCapacitacionModal capacitacion={{ id: 'curso' }} onCerrar={vi.fn()} />)
+}
+
+/** Pulsa el botón en la misma actualización del DOM que lo habilita, antes de los efectos. */
+function pulsarAlHabilitarse(nombre: string) {
+  const observador = new MutationObserver(() => {
+    const boton = Array.from(document.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes(nombre),
+    )
+    if (!boton || boton.disabled) return
+    observador.disconnect()
+    boton.click()
+  })
+  observador.observe(document.body, { subtree: true, childList: true, attributes: true })
+}
+
+const guardado = () => Response.json({ guardado: true })
+
+test('HU-47: «Siguiente» avanza aunque se pulse justo al completarse la sección', async () => {
+  pulsarAlHabilitarse('Siguiente')
+  abrirPantallas(['Primera', 'Segunda'], guardado)
+  expect(await screen.findByText('Paso 2 de 2')).toBeTruthy()
+  expect(screen.queryByText(/No se pudo confirmar el avance/)).toBeNull()
+})
+
+test('HU-47: «Finalizar curso» termina aunque se pulse justo al completarse la sección', async () => {
+  pulsarAlHabilitarse('Finalizar curso')
+  abrirPantallas(['Única'], guardado)
+  await waitFor(() =>
+    expect(vi.mocked(apiFetch).mock.calls.some(([path]) => path.endsWith('/finalizar'))).toBe(true),
+  )
+  expect(screen.queryByText(/No se pudo guardar la última cápsula/)).toBeNull()
+})
+
+test.each([
+  ['el servidor falla', () => Response.json({}, { status: 500 })],
+  ['el servidor lo rechaza', () => Response.json({}, { status: 409 })],
+  ['no hay conexión', () => Promise.reject(new TypeError('Failed to fetch'))],
+])('HU-47: «Siguiente» no avanza si %s', async (_, alGuardar) => {
+  abrirPantallas(['Primera', 'Segunda'], alGuardar)
+  await waitFor(() => expect(screen.getByRole('progressbar')).toHaveProperty('value', 1))
+  fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
+  expect(await screen.findByText(/No se pudo confirmar el avance/)).toBeTruthy()
+  expect(screen.getByText('Paso 1 de 2')).toBeTruthy()
+})
