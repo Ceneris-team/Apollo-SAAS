@@ -1,0 +1,48 @@
+{
+  "clave": "<CLAVE-147>",
+  "codigo": "<HU-31>",
+  "titulo": "<título del ticket, sin el código>",
+  "dev": "<nombre>",
+  "rama": "<rama>",
+  "pr": "<PR #109, o cadena vacía>",
+  "ci": { "estado": "Sin confirmar", "enlace": "" },
+  "que_cambio": ["<qué puede hacer ahora el usuario o qué se corrigió, sin nombres de archivos>"],
+  "donde": [
+    {
+      "lugar": "<camino por el menú: Capacitaciones › un curso › Imágenes>",
+      "ruta": "</admin/capacitaciones/{id}/imagenes o POST /api/...>",
+      "rol": "<con qué rol entrar>",
+      "que_mirar": "<qué cambió en ese lugar>"
+    }
+  ],
+  "datos_para_probar": "<qué debe existir antes: curso en borrador, archivo de 9 MB…>",
+  "criterios": [
+    {
+      "id": "CA-1",
+      "texto": "<criterio resumido; los detalles de la conversación van como DC-1, DC-2…>",
+      "tipos": ["<Unitarias | Integración | Aislamiento | E2E | Smoke | Migraciones | Infraestructura | Seguridad | Rendimiento | En pantalla>"],
+      "como": "<qué se probó y con qué datos>",
+      "resultado": "<Pasa | Falla | No probado>"
+    }
+  ],
+  "defectos": [
+    {
+      "id": "<DEF-203 si lo reportó QA, N-1 si lo encontraste tú; lista vacía si no hay>",
+      "arreglo": "<qué se corrigió>",
+      "verificar": "<pasos cortos para comprobarlo>",
+      "prueba": "<ruta/archivo.spec.ts · nombre de la prueba, o «Sin prueba: motivo»>",
+      "resultado": "<Pasa | Falla | No probado>"
+    }
+  ],
+  "sin_recorrido": "<solo en una HT sin nada visible: por qué no hay prueba en pantalla. En los demás casos, cadena vacía>",
+  "no_aplica": { "celular": "", "sin_permiso": "" },
+  "servidor_pruebas": {
+    "necesario": true,
+    "motivo": "<por qué sí o por qué no hace falta>",
+    "que_probar": ["<qué comprobar en el servidor; lista vacía si no hace falta>"],
+    "requisitos": "<variables, migraciones o permisos antes de desplegar; «Ninguno» si no hay>",
+    "estado": "<Desplegado | Por desplegar | Sin confirmar>"
+  },
+  "puede_afectar": ["<otra parte que usa lo mismo y conviene revisar>"],
+  "pendiente": ["<qué no se verificó y por qué>"]
+}
