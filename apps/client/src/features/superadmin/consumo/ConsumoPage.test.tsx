@@ -26,7 +26,9 @@ const datos: ConsumoPlataformaDto = {
       ruc: '20123456789',
       tokensEntrada: 1000,
       tokensSalida: 250,
-      tokensTotales: 1250,
+      tokensCacheLectura: 40000,
+      tokensCacheEscritura: 500,
+      tokensTotales: 41750,
       costoEstimadoUsd: 0.001234,
       almacenamientoBytes: 2_000_000_000,
       almacenamientoGb: 2,
@@ -35,7 +37,9 @@ const datos: ConsumoPlataformaDto = {
   totales: {
     tokensEntrada: 1000,
     tokensSalida: 250,
-    tokensTotales: 1250,
+    tokensCacheLectura: 40000,
+    tokensCacheEscritura: 500,
+    tokensTotales: 41750,
     costoEstimadoUsd: 0.001234,
     almacenamientoBytes: 2_000_000_000,
     almacenamientoGb: 2,
@@ -52,10 +56,10 @@ test('HU-04: muestra las métricas por empresa y permite exportar el mes elegido
   render(<ConsumoPage />)
 
   expect(await screen.findByText('Alfa')).toBeTruthy()
-  expect(screen.getAllByText('1,250').length).toBeGreaterThan(0)
+  expect(screen.getAllByText('41,750').length).toBeGreaterThan(0)
   expect(screen.getAllByText('$0.001234').length).toBeGreaterThan(0)
   expect(screen.getAllByText('2.000 GB').length).toBeGreaterThan(0)
-  expect(screen.getAllByText(/almacenamiento actual/i).length).toBeGreaterThan(0)
+  expect(screen.getAllByText(/almacenamiento del mes/i).length).toBeGreaterThan(0)
 
   const mes = screen.getByLabelText('Mes de consumo de IA')
   fireEvent.change(mes, { target: { value: '2026-11' } })
@@ -65,4 +69,55 @@ test('HU-04: muestra las métricas por empresa y permite exportar el mes elegido
   await vi.waitFor(() => expect(botonExportar.disabled).toBe(false))
   fireEvent.click(botonExportar)
   await vi.waitFor(() => expect(descargar).toHaveBeenCalledWith('2026-11'))
+})
+
+test('DEF-249: un error de carga muestra Reintentar y no afirma que no hay empresas', async () => {
+  consultar
+    .mockRejectedValueOnce(new Error('No se pudo cargar el consumo.'))
+    .mockResolvedValueOnce(datos)
+  render(<ConsumoPage />)
+
+  expect(await screen.findByText('No se pudo cargar el consumo.')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Reintentar' })).toBeTruthy()
+  expect(screen.queryByText('No hay empresas para mostrar.')).toBeNull()
+  expect(screen.queryByText('0 empresas')).toBeNull()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
+  expect(await screen.findByText('Alfa')).toBeTruthy()
+  expect(screen.queryByText('No se pudo cargar el consumo.')).toBeNull()
+})
+
+test('DEF-249: una lista vacía real sí muestra el estado vacío', async () => {
+  consultar.mockResolvedValue({
+    ...datos,
+    empresas: [],
+    totales: {
+      ...datos.totales,
+      tokensEntrada: 0,
+      tokensSalida: 0,
+      tokensCacheLectura: 0,
+      tokensCacheEscritura: 0,
+      tokensTotales: 0,
+      almacenamientoBytes: 0,
+      almacenamientoGb: 0,
+    },
+  })
+  render(<ConsumoPage />)
+  expect(await screen.findByText('No hay empresas para mostrar.')).toBeTruthy()
+})
+
+test('DEF-250: exportar limpia el error anterior y no deja el aviso tras una exportación exitosa', async () => {
+  consultar.mockResolvedValue(datos)
+  descargar
+    .mockRejectedValueOnce(new Error('No se pudo exportar el consumo.'))
+    .mockResolvedValueOnce(undefined)
+  render(<ConsumoPage />)
+  await screen.findByText('Alfa')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Exportar Excel' }))
+  expect(await screen.findByText('No se pudo exportar el consumo.')).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Exportar Excel' }))
+  await vi.waitFor(() => expect(descargar).toHaveBeenCalledTimes(2))
+  expect(screen.queryByText('No se pudo exportar el consumo.')).toBeNull()
 })
