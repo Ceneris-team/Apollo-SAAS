@@ -4,6 +4,7 @@ import {
   Controller,
   Get,
   HttpCode,
+  Optional,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -11,6 +12,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { BitacoraService } from '../bitacora/bitacora.service';
 import { BuscarUsuariosDto } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
 import { EditarUsuarioDto } from './dto/editar-usuario.dto';
@@ -30,6 +32,7 @@ export class UsuariosController {
   constructor(
     private readonly usuarios: UsuariosService,
     private readonly cambioPuesto: CambioPuestoService,
+    @Optional() private readonly bitacora?: BitacoraService,
   ) {}
 
   /** HU-10: búsqueda paginada; exige al menos un filtro por el volumen de registros. */
@@ -84,44 +87,110 @@ export class UsuariosController {
   }
 
   @Post()
-  crear(@UsuarioActual() sesion: UsuarioSesion, @Body() dto: CrearUsuarioDto) {
-    return this.usuarios.crear(sesion.empresaId!, dto);
+  async crear(@UsuarioActual() sesion: UsuarioSesion, @Body() dto: CrearUsuarioDto) {
+    const resultado = await this.usuarios.crear(sesion.empresaId!, dto);
+    if (this.bitacora) {
+      await this.bitacora.registrar({
+        ambito: 'EMPRESA',
+        empresaId: sesion.empresaId!,
+        actor: sesion,
+        accion: 'USUARIO_CREADO',
+        recursoTipo: 'USUARIO',
+        recursoId: resultado.usuario.id,
+        recursoEtiqueta: `${resultado.usuario.nombres} ${resultado.usuario.apellidos} (${resultado.usuario.usuario})`,
+        detalle: `Alta de usuario con rol ${resultado.usuario.rol === 'SUPERVISOR' ? 'Supervisor' : 'Trabajador'}`,
+      });
+    }
+    return resultado;
   }
 
   @Patch(':id/datos')
-  editar(
+  async editar(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
     @Body() dto: EditarUsuarioDto,
   ) {
     if (id === sesion.id) throw new BadRequestException(MSJ_NO_A_SI_MISMO);
-    return this.usuarios.editar(sesion.empresaId!, id, dto);
+    const usuario = await this.usuarios.editar(sesion.empresaId!, id, dto);
+    if (this.bitacora) {
+      await this.bitacora.registrar({
+        ambito: 'EMPRESA',
+        empresaId: sesion.empresaId!,
+        actor: sesion,
+        accion: 'USUARIO_EDITADO',
+        recursoTipo: 'USUARIO',
+        recursoId: usuario.id,
+        recursoEtiqueta: `${usuario.nombres} ${usuario.apellidos} (${usuario.usuario})`,
+        detalle: 'Actualización de datos personales de usuario',
+      });
+    }
+    return usuario;
   }
 
   // HU-11
   @Patch(':id/desactivar')
-  desactivar(
+  async desactivar(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
   ) {
-    return this.usuarios.cambiarActivo(sesion.empresaId!, sesion.id, id, false);
+    const usuario = await this.usuarios.cambiarActivo(sesion.empresaId!, sesion.id, id, false);
+    if (this.bitacora) {
+      await this.bitacora.registrar({
+        ambito: 'EMPRESA',
+        empresaId: sesion.empresaId!,
+        actor: sesion,
+        accion: 'USUARIO_DESACTIVADO',
+        recursoTipo: 'USUARIO',
+        recursoId: usuario.id,
+        recursoEtiqueta: `${usuario.nombres} ${usuario.apellidos} (${usuario.usuario})`,
+        detalle: 'Cuenta desactivada y acceso bloqueado',
+      });
+    }
+    return usuario;
   }
 
   @Patch(':id/reactivar')
-  reactivar(
+  async reactivar(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
   ) {
-    return this.usuarios.cambiarActivo(sesion.empresaId!, sesion.id, id, true);
+    const usuario = await this.usuarios.cambiarActivo(sesion.empresaId!, sesion.id, id, true);
+    if (this.bitacora) {
+      await this.bitacora.registrar({
+        ambito: 'EMPRESA',
+        empresaId: sesion.empresaId!,
+        actor: sesion,
+        accion: 'USUARIO_REACTIVADO',
+        recursoTipo: 'USUARIO',
+        recursoId: usuario.id,
+        recursoEtiqueta: `${usuario.nombres} ${usuario.apellidos} (${usuario.usuario})`,
+        detalle: 'Cuenta reactivada',
+      });
+    }
+    return usuario;
   }
 
   @Post(':id/restablecer-password')
   @HttpCode(200)
-  restablecerPassword(
+  async restablecerPassword(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
   ) {
-    return this.usuarios.restablecerPassword(sesion.empresaId!, sesion.id, id);
+    const resultado = await this.usuarios.restablecerPassword(sesion.empresaId!, sesion.id, id);
+    if (this.bitacora) {
+      const etiqueta = await this.bitacora.etiquetaUsuarioPorId(sesion.empresaId!, id);
+      await this.bitacora.registrar({
+        ambito: 'EMPRESA',
+        empresaId: sesion.empresaId!,
+        actor: sesion,
+        accion: 'PASSWORD_USUARIO_RESTABLECIDO',
+        recursoTipo: 'USUARIO',
+        recursoId: id,
+        recursoEtiqueta: etiqueta,
+        detalle: 'Emisión de nueva contraseña temporal y cierre de sesiones activas',
+      });
+    }
+    return resultado;
   }
 
   // HU-16: cambio de sede, área y puesto (solo el administrador de empresa).

@@ -1424,3 +1424,33 @@ model EventoAprendizaje {
   @@index([capsulaId])
   @@map("eventos_aprendizaje")
 }
+
+/// HU-73: ámbito de visibilidad de un evento de bitácora administrativa.
+enum AmbitoBitacora {
+  PLATAFORMA
+  EMPRESA
+}
+
+/// HU-73: bitácora inmutable de acciones administrativas adicionales.
+/// Solo se insertan filas (trigger SQL); sin claves foráneas para preservar
+/// la evidencia histórica con snapshot del actor y del recurso afectado.
+model EventoBitacora {
+  id              String         @id @default(uuid()) @db.Uuid
+  ambito          AmbitoBitacora
+  empresaId       String?        @map("empresa_id") @db.Uuid
+  actorId         String         @map("actor_id") @db.Uuid
+  actorNombre     String         @map("actor_nombre") @db.VarChar(250)
+  actorUsuario    String         @map("actor_usuario") @db.VarChar(80)
+  actorRol        Rol            @map("actor_rol")
+  accion          String         @db.VarChar(60)
+  recursoTipo     String         @map("recurso_tipo") @db.VarChar(40)
+  recursoId       String?        @map("recurso_id") @db.VarChar(100)
+  recursoEtiqueta String         @map("recurso_etiqueta") @db.VarChar(250)
+  detalle         String?        @db.VarChar(500)
+  ocurridoEn      DateTime       @default(now()) @map("ocurrido_en") @db.Timestamptz(6)
+
+  @@index([empresaId, ocurridoEn])
+  @@index([ambito, ocurridoEn])
+  @@index([accion, ocurridoEn])
+  @@map("eventos_bitacora")
+}

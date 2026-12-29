@@ -6,6 +6,7 @@ import {
   CloudUpload,
   Coins,
   GraduationCap,
+  History,
   House,
   Layers,
   MapPin,
@@ -36,6 +37,7 @@ export const NAVEGACION: Record<Rol, Seccion[]> = {
         { etiqueta: 'Empresas', href: '/superadmin/empresas', Icono: Building2 },
         { etiqueta: 'Consumo', href: '/superadmin/consumo', Icono: Coins },
         { etiqueta: 'Firmas', href: '/superadmin/firmas', Icono: Signature },
+        { etiqueta: 'Bitácora', href: '/superadmin/bitacora', Icono: History },
       ],
     },
   ],
@@ -67,7 +69,10 @@ export const NAVEGACION: Record<Rol, Seccion[]> = {
     },
     {
       seccion: 'Seguimiento',
-      items: [{ etiqueta: 'Reportes', href: '/admin/reportes', Icono: BarChart3 }],
+      items: [
+        { etiqueta: 'Reportes', href: '/admin/reportes', Icono: BarChart3 },
+        { etiqueta: 'Bitácora', href: '/admin/bitacora', Icono: History },
+      ],
     },
   ],
   SUPERVISOR: [

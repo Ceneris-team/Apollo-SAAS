@@ -71,6 +71,8 @@ export const DELEGATES = new Set([
   'sesionJuegoTemporizado',
   // HU-31: banco de imágenes de la empresa para juegos (RLS por empresa).
   'imagenBanco',
+  // HU-73: bitácora administrativa inmutable (RLS por empresa y ámbito).
+  'eventoBitacora',
 ]);
 
 const QUERY_OPERATIONS = new Set([
