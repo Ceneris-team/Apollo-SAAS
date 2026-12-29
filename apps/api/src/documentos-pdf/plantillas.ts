@@ -74,7 +74,7 @@ export function plantillaHistorialCapacitaciones(
       const certificados = curso.certificados
         .map(
           (c) =>
-            `<div class="certificado"><strong>${escaparHtml(c.titulo)}</strong> · ${c.vigente ? 'Vigente' : 'Anterior'}<br>Nota ${c.nota === null ? '—' : `${c.nota}/20`} · Aprobado ${fecha(c.aprobadoEn)}<br>Emisión ${fecha(c.emitidoEn)}<br>${escaparHtml(c.codigo)}</div>`,
+            `<div class="certificado"><strong>${escaparHtml(c.titulo)}</strong> · ${c.vigente ? 'Vigente' : c.vencido ? 'Vencido' : 'Anterior'}<br>Nota ${c.nota === null ? '—' : `${c.nota}/20`} · Aprobado ${fecha(c.aprobadoEn)}<br>Emisión ${fecha(c.emitidoEn)}<br>${escaparHtml(c.codigo)}</div>`,
         )
         .join('');
       const evaluaciones = curso.evaluaciones

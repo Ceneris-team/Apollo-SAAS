@@ -3,6 +3,7 @@ import { filtroCapacitacionTrabajador, puestosDelTrabajador } from '../capacitac
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { hoyEnPeru } from '../sedes/sedes.service';
+import { vencimientoDe } from '../capacitaciones/vigencia';
 import { esPantalla } from '../capsulas/politica';
 import { puntoVigente } from './punto-guardado';
 import {
@@ -29,6 +30,7 @@ type AsignacionVisible = {
     notaMinima: number;
     intentos: number;
     fechaLimite: Date | null;
+    vigenciaMeses: number | null;
     _count: { capsulas: number };
   };
 };
@@ -61,6 +63,7 @@ const capacitacionVisible = {
   notaMinima: true,
   intentos: true,
   fechaLimite: true,
+  vigenciaMeses: true,
   _count: { select: { capsulas: true } },
 } as const;
 
@@ -82,9 +85,28 @@ export class MisCapacitacionesService {
         creadoEn: true,
         puestoId: true,
         puesto: { select: { nombre: true } },
+        // HU-77: aprobaciones vencidas; la más reciente de cada curso es la que se recertifica.
+        recertificaciones: {
+          orderBy: { aprobadoEn: 'asc' },
+          select: {
+            capacitacionId: true,
+            aprobadoEn: true,
+            nota: true,
+            certificadoCodigo: true,
+            vencioEn: true,
+            creadoEn: true,
+          },
+        },
       },
     });
     if (!usuario) throw new ForbiddenException();
+    const previas = new Map((usuario.recertificaciones ?? []).map((r) => [r.capacitacionId, r]));
+    /** Una recertificación no hereda el plazo que ya había pasado cuando se generó. */
+    const plazo = (limite: Date | null, cursoId: string) =>
+      fechaLimiteDesdeIngreso(
+        fechaLimiteDesdeIngreso(limite, usuario.creadoEn),
+        previas.get(cursoId)?.creadoEn,
+      );
     const hoy = hoyEnPeru(ahora);
 
     const puestoId = usuario.puestoId;
@@ -144,11 +166,14 @@ export class MisCapacitacionesService {
       const examen = examenSchema.safeParse(avance?.examen).data;
       const vencido =
         examen?.vencido || (!avance?.completadoEn && examenVencido(examen ?? null, ahora));
+      // HU-77: mientras no vuelva a aprobar, su constancia es la de la aprobación vencida.
+      const previa = avance?.aprobadoEn ? undefined : previas.get(c.id);
       const constancia =
         avance?.certificado ??
         (avance?.certificadoGanadoEn && avance.certificadoGanadoNota != null
           ? { aprobadoEn: avance.certificadoGanadoEn, nota: avance.certificadoGanadoNota }
-          : null);
+          : (previa ?? null));
+      const certificadoCodigo = avance?.certificadoCodigo ?? previa?.certificadoCodigo;
       return {
         id: c.id,
         titulo: c.titulo,
@@ -185,11 +210,15 @@ export class MisCapacitacionesService {
         // HU-62: o el código del certificado emitido, o la marca de que quedó
         // retenido esperando la identidad. `undefined` no se serializa, así que
         // el cuerpo de la respuesta no cambia, pero el tipo sí los declara.
-        certificadoCodigo: avance?.certificadoCodigo ?? undefined,
+        certificadoCodigo: certificadoCodigo ?? undefined,
         certificadoRetenido:
-          !avance?.certificadoCodigo && (estado === 'APROBADA' || avance?.certificadoGanadoEn)
+          !certificadoCodigo && (estado === 'APROBADA' || avance?.certificadoGanadoEn || previa)
             ? (true as const)
             : undefined,
+        ...(previa ? { recertificacion: { vencioEn: aTexto(previa.vencioEn)! } } : {}),
+        ...(avance?.aprobadoEn && c.vigenciaMeses
+          ? { venceEn: vencimientoDe(avance.aprobadoEn, c.vigenciaMeses) }
+          : {}),
         ...(avance?.completadoEn ? { completadoEn: avance.completadoEn.toISOString() } : {}),
         historial,
         // HU-16: solo cuentan como obligatorias las del puesto actual.
@@ -202,20 +231,14 @@ export class MisCapacitacionesService {
     const items = asignaciones.map((a) =>
       armar(
         a.capacitacion,
-        fechaLimiteDesdeIngreso(a.fechaLimite ?? a.capacitacion.fechaLimite, usuario.creadoEn),
+        plazo(a.fechaLimite ?? a.capacitacion.fechaLimite, a.capacitacion.id),
         false,
       ),
     );
     const asignadas = new Set(items.map((i) => i.id));
     for (const { capacitacion } of directas) {
       if (asignadas.has(capacitacion.id)) continue;
-      items.push(
-        armar(
-          capacitacion,
-          fechaLimiteDesdeIngreso(capacitacion.fechaLimite, usuario.creadoEn),
-          false,
-        ),
-      );
+      items.push(armar(capacitacion, plazo(capacitacion.fechaLimite, capacitacion.id), false));
       asignadas.add(capacitacion.id);
     }
     // HU-16: lo que tiene avance pero ya no es del puesto actual (cambió de puesto).
@@ -229,6 +252,22 @@ export class MisCapacitacionesService {
     for (const a of avances) {
       if (asignadas.has(a.capacitacionId)) continue;
       const item = armar(a.capacitacion, null, true);
+      // HU-77: venció, pero ya no le corresponde (cambió de puesto): no hay nada que
+      // recertificar y se conserva como historial de lo que aprobó.
+      const previa = a.aprobadoEn ? undefined : previas.get(a.capacitacionId);
+      if (previa) {
+        const { recertificacion, ...historico } = item;
+        void recertificacion;
+        items.push({
+          ...historico,
+          estado: 'APROBADA',
+          avance: { porcentaje: 100, completadas: item.avance.total, total: item.avance.total },
+          nota: { ...item.nota, mejor: previa.nota },
+          aprobadoEn: previa.aprobadoEn.toISOString(),
+          urgencia: null,
+        });
+        continue;
+      }
       // CA2 (DEF-67): lo aprobado se conserva siempre como historial, con su nota,
       // fecha y certificado, aunque el curso ya no esté asignado a ningún puesto
       // que tuvo: aprobarlo es prueba de que le correspondió.

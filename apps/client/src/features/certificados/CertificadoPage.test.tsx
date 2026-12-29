@@ -260,3 +260,21 @@ test('muestra el esqueleto al consultar un código y permite reintentar si falla
   ])
   expect(apiFetch).not.toHaveBeenCalled()
 })
+
+test('HU-77: la verificación pública y el documento avisan que el certificado venció', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue(respuestaJson({ ...datosCertificado, estado: 'Vencido' })),
+  )
+  const { unmount } = render(<CertificadoPage codigo="demo" documento={false} />)
+  const estado = await screen.findByText('Vencido')
+  expect(estado.className).not.toContain('cert-vigente')
+  unmount()
+
+  vi.mocked(apiFetch).mockResolvedValue(
+    respuestaJson({ ...datosCertificado, pdfServidor: false, estado: 'Vencido' }),
+  )
+  render(<CertificadoPage codigo="demo" documento />)
+  expect(await screen.findByText(/Este certificado venció/)).toBeTruthy()
+  expect(screen.queryByText(/fue reemplazado/)).toBeNull()
+})

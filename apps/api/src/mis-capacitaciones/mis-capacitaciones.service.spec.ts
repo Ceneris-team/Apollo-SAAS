@@ -445,6 +445,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
           { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'juan' } } },
           { asignaciones: { some: { puestoId: 'operario' } } },
           { avances: { some: { usuarioId: 'juan', aprobadoEn: { not: null } } } },
+          { recertificaciones: { some: { usuarioId: 'juan' } } },
           {
             asignaciones: { some: { puestoId: { in: ['soldador'] } } },
             avances: { some: { usuarioId: 'juan' } },

@@ -8,6 +8,7 @@ import { IntentosCursoController } from './intentos-curso.controller';
 import { PreguntasVideoService } from './preguntas-video.service';
 import { ResultadoCursoService } from './resultado-curso.service';
 import { ExamenVencimientosWorker } from './examen-vencimientos.worker';
+import { RecertificacionWorker } from './recertificacion.worker';
 
 @Module({
   controllers: [MisCapacitacionesController, CertificadosController, IntentosCursoController],
@@ -19,6 +20,7 @@ import { ExamenVencimientosWorker } from './examen-vencimientos.worker';
     PreguntasVideoService,
     ResultadoCursoService,
     ExamenVencimientosWorker,
+    RecertificacionWorker,
   ],
 })
 export class MisCapacitacionesModule {}

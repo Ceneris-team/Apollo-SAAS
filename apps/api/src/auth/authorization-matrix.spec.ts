@@ -45,6 +45,7 @@ import { ConfiguracionCertificadoController } from '../certificados/configuracio
 import { PdfCertificadoController } from '../certificados/pdf.controller';
 import { ImagenesBancoController, ImagenesJuegosController } from '../juegos/juegos.module';
 import { BitacoraController } from '../bitacora/bitacora.controller';
+import { VigenciaController } from '../capacitaciones/vigencia.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -240,6 +241,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'ConfiguracionCertificadoController.subirFirma': administrador,
   'ConfiguracionCertificadoController.firma': administrador,
   'ConfiguracionCertificadoController.vistaPrevia': administrador,
+  'VigenciaController.consultar': administrador,
+  'VigenciaController.impacto': administrador,
+  'VigenciaController.guardar': administrador,
   'MisCapacitacionesController.avanceVideoActual': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.registrarAvanceVideo': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.preguntasDelVideo': { roles: ['TRABAJADOR'] },
@@ -423,6 +427,7 @@ const controladores = [
   ImagenesJuegosController,
   ImagenesBancoController,
   BitacoraController,
+  VigenciaController,
 ] satisfies Type<unknown>[];
 
 const rutas = controladores.flatMap((controlador) =>

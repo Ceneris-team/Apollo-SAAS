@@ -33,7 +33,7 @@ export type Documento = Certificado & {
   pdfServidor?: boolean
   urlVerificacion?: string
   nota: number | null
-  estado?: 'Reemplazado'
+  estado?: 'Reemplazado' | 'Vencido'
   firmas?: Firma[]
   tipoDocumento?: 'DNI' | 'CE' | null
   numeroDocumento?: string | null
@@ -211,6 +211,17 @@ function VisorPdf({ url, codigo }: { url: string; codigo: string }) {
   )
 }
 
+function AvisoEstado({ estado }: { estado: Documento['estado'] }) {
+  if (!estado) return null
+  return (
+    <p role="status" className="cert-acciones">
+      {estado === 'Vencido'
+        ? 'Este certificado venció. Se conserva como constancia de la aprobación anterior.'
+        : 'Este certificado fue reemplazado. La versión vigente está disponible en Mis capacitaciones.'}
+    </p>
+  )
+}
+
 export default function CertificadoPage({
   codigo,
   documento,
@@ -350,12 +361,7 @@ export default function CertificadoPage({
     return (
       <main className="cert-app">
         {volver}
-        {certificado.estado === 'Reemplazado' && (
-          <p role="status" className="cert-acciones">
-            Este certificado fue reemplazado. La versión vigente está disponible en Mis
-            capacitaciones.
-          </p>
-        )}
+        <AvisoEstado estado={certificado.estado} />
         <article
           className="cert-documento cert-documento-pdf"
           aria-label="Certificado de aprobación"
@@ -407,12 +413,7 @@ export default function CertificadoPage({
     return (
       <main className="cert-app">
         {volver}
-        {certificado.estado === 'Reemplazado' && (
-          <p role="status" className="cert-acciones">
-            Este certificado fue reemplazado. La versión vigente está disponible en Mis
-            capacitaciones.
-          </p>
-        )}
+        <AvisoEstado estado={certificado.estado} />
         <TarjetaCertificado certificado={certificado} codigo={codigo} qr={qr} tarjeta={tarjeta} />
         <div className="cert-acciones">
           <div className="cert-descargas">

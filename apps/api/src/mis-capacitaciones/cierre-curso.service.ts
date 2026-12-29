@@ -18,6 +18,7 @@ import {
   bloquearCursoPublicado,
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
+import { datosEstadoCertificado, estadoCertificado } from '../capacitaciones/vigencia';
 import {
   bloquearEmisionCertificados,
   emitirCertificado,
@@ -1151,7 +1152,7 @@ export class CierreCursoService {
           nombreCompleto: true,
           capacitacionTitulo: true,
           aprobadoEn: true,
-          reemplazadoPor: { select: { codigo: true } },
+          ...datosEstadoCertificado,
         },
       });
       if (certificado) {
@@ -1159,7 +1160,7 @@ export class CierreCursoService {
           nombre: certificado.nombreCompleto,
           curso: certificado.capacitacionTitulo,
           fecha: certificado.aprobadoEn.toISOString(),
-          estado: certificado.reemplazadoPor ? 'Reemplazado' : 'Vigente',
+          estado: estadoCertificado(certificado),
         };
       }
       const anterior = await this.db.certificadoAnterior.findUnique({ where: { codigo } });
@@ -1194,7 +1195,7 @@ export class CierreCursoService {
         aprobadoEn: true,
         empresaRazonSocial: true,
         firmas: true,
-        reemplazadoPor: { select: { codigo: true } },
+        ...datosEstadoCertificado,
       },
     });
     if (!certificado) {
@@ -1218,6 +1219,7 @@ export class CierreCursoService {
       };
     }
     const firmas = firmasCertificado.safeParse(certificado.firmas);
+    const estado = estadoCertificado(certificado);
     return {
       nombre: certificado.nombreCompleto,
       tipoDocumento: certificado.tipoDocumento,
@@ -1228,7 +1230,7 @@ export class CierreCursoService {
       empresa: certificado.empresaRazonSocial,
       ...verificacion,
       firmas: firmas.success ? firmas.data : [],
-      ...(certificado.reemplazadoPor && { estado: 'Reemplazado' as const }),
+      ...(estado !== 'Vigente' && { estado }),
     };
   }
 }

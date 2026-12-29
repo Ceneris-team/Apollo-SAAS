@@ -135,6 +135,10 @@ test('solo devuelve el nombre, curso, fecha y estado en la consulta pública', a
     capacitacionTitulo: true,
     aprobadoEn: true,
     reemplazadoPor: { select: { codigo: true } },
+    // HU-77: solo para saber si venció.
+    recertificacion: { select: { id: true } },
+    avance: { select: { aprobadoEn: true } },
+    capacitacion: { select: { vigenciaMeses: true } },
   });
   findUnique.mockResolvedValue(null);
   await expect(servicio.verificar('3fe3b588-9ca6-4b09-a379-876fc103eab8')).rejects.toThrow(

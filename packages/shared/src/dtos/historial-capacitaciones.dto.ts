@@ -35,6 +35,8 @@ export interface HistorialCapacitacionDto {
     aprobadoEn: string
     emitidoEn: string | null
     vigente: boolean
+    /** HU-77: terminó la vigencia de la capacitación. */
+    vencido?: boolean
   }[]
 }
 
