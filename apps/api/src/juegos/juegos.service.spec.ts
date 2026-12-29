@@ -1083,6 +1083,80 @@ test('DEF-207: subir la misma foto en dos espacios reutiliza el registro del ban
   expect(db.imagenBanco.update).not.toHaveBeenCalled();
 });
 
+test('DEF-243: al volver a subir una foto guardada antes de HT-21 la reutiliza por su huella anterior sin duplicarla', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const idHistorico = '55555555-5555-4555-8555-555555555555';
+  const historica = {
+    id: idHistorico,
+    nombreOriginal: 'tablero-viejo.jpg',
+    descripcion: 'Tablero eléctrico',
+    etiquetas: ['tablero', 'eléctrico'],
+    ancho: 960,
+    alto: 720,
+    bytes: 42_000,
+    anchoMovil: null,
+    altoMovil: null,
+    bytesMovil: null,
+    creadoEn: new Date('2026-12-20T10:00:00Z'),
+  };
+  const actualizada = {
+    ...historica,
+    etiquetas: ['tablero', 'eléctrico', 'segundo', 'espacio'],
+    anchoMovil: 480,
+    altoMovil: 360,
+    bytesMovil: 12_000,
+  };
+
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: {
+      ...contenido,
+      espaciosImagen: [{ id: 'foto-2', descripcion: 'Segundo espacio' }],
+    },
+  });
+  db.imagenBanco.findFirst.mockResolvedValueOnce(historica);
+  db.imagenBanco.update.mockResolvedValueOnce(actualizada);
+
+  const jpg = await sharp({
+    create: { width: 1200, height: 800, channels: 3, background: { r: 120, g: 60, b: 200 } },
+  })
+    .jpeg({ quality: 90 })
+    .toBuffer();
+
+  const respuesta = await juegos.subirImagenEspacio(
+    admin,
+    'curso',
+    'capsula',
+    'foto-2',
+    { buffer: jpg, originalname: 'tablero-nuevo.jpg' } as Express.Multer.File,
+    {},
+  );
+
+  expect(respuesta.imagen.id).toBe(idHistorico);
+  expect(db.imagenBanco.createMany).not.toHaveBeenCalled();
+  expect(db.imagenBanco.findFirst).toHaveBeenCalledWith(
+    expect.objectContaining({
+      where: {
+        empresaId: 'empresa',
+        sha256: { in: expect.arrayContaining([expect.stringMatching(/^[a-f0-9]{64}$/)]) },
+      },
+    }),
+  );
+  expect(db.imagenBanco.update).toHaveBeenCalledWith(
+    expect.objectContaining({
+      where: { id: idHistorico },
+      data: expect.objectContaining({
+        anchoMovil: 480,
+        altoMovil: 360,
+        bytesMovil: expect.any(Number),
+        contenidoMovil: expect.any(Uint8Array),
+      }),
+    }),
+  );
+});
+
 test('DEF-217: guardar desde un editor viejo conserva la foto nueva y el estado Solo texto', async () => {
   const { servicio: juegos, db } = servicio();
   const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
