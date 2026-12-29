@@ -1,0 +1,222 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "laptop",
+      "--grep",
+      "@limpio"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": {},
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21/pw-laptop-limpio",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht21_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21/pw-laptop-limpio",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht21_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21/pw-laptop-limpio",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht21_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21/pw-laptop-limpio",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet",
+        "name": "tablet",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht21_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\pw-laptop-limpio",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21",
+        "testIgnore": [],
+        "testMatch": "qa_ht21_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://localhost:5321",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT21\\R1-00fa738/playwright-laptop-limpio",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT21\\R1-00fa738/playwright-laptop-limpio.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht21_ui.spec.cjs",
+      "file": "qa_ht21_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1130 qué tamaño baja cada pantalla con el navegador limpio @limpio",
+          "ok": true,
+          "tags": [
+            "limpio"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11413,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "laptop    lista de imágenes      se ve a 158 px · densidad 1 · necesita 158 px · baja la de 960 px (161 KB) · SIN ELECCIÓN DE TAMAÑO\n"
+                    },
+                    {
+                      "text": "laptop    banco                  se ve a 302 px · densidad 1 · necesita 302 px · baja la de 480 px (132 KB) · elige tamaño\n"
+                    },
+                    {
+                      "text": "laptop    juego del trabajador   se ve a 313 px · densidad 1 · necesita 313 px · baja la de 480 px (65 KB) · elige tamaño\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T14:33:27.276Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7e2bc2d90d7b5d038ef4-6902941ed204ba9139c8",
+          "file": "qa_ht21_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T14:33:26.246Z",
+    "duration": 13728.416000000001,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

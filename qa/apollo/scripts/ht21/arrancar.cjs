@@ -1,0 +1,4 @@
+// levanta nube simulada, API compilada (3121) y web compilada de dev (5321); PID en pids.json
+const {spawn}=require('child_process'),fs=require('fs'),R='C:/Proyectos/APOLO/Apollo-SAAS',go=(n,a,cwd,env={})=>{const f=fs.openSync(__dirname+'/'+n+'.log','w'),p=spawn(process.execPath,a,{cwd,env:{...process.env,...env},detached:true,windowsHide:true,stdio:['ignore',f,f]});p.unref();return p.pid}
+const x=fs.existsSync(__dirname+'/pids.json')?JSON.parse(fs.readFileSync(__dirname+'/pids.json')):{};for(const k of process.argv.slice(2))x[k]=k==='web'?go('web',['node_modules/vite/bin/vite.js','preview','--port','5321','--strictPort','--outDir',__dirname+'/web'],R+'/apps/client',{APOLLO_API_URL:'http://127.0.0.1:3121'}):go(k,[k+'.cjs'],__dirname)
+fs.writeFileSync(__dirname+'/pids.json',JSON.stringify(x));console.log(x)

@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">35 passed, 43 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT21\\R1-00fa738\\jest-stare&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-413 · HT-21 · API&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-413 · HT-21 · API&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 8,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 35,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 43,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798554443914,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1125 · CA-01 en el flujo real: menos de 200 KB en los dos tamaños&quot;
+          ],
+          &quot;duration&quot;: 2451,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1125 · CA-01 en el flujo real: menos de 200 KB en los dos tamaños ht21-letrero.jpg se sube, se guarda y se sirve&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ht21-letrero.jpg se sube, se guarda y se sirve&quot;,
+          &quot;startAt&quot;: 1798554445465
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1125 · CA-01 en el flujo real: menos de 200 KB en los dos tamaños&quot;
+          ],
+          &quot;duration&quot;: 4368,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1125 · CA-01 en el flujo real: menos de 200 KB en los dos tamaños ht21-vegetacion.png se sube, se guarda y se sirve&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ht21-vegetacion.png se sube, se guarda y se sirve&quot;,
+          &quot;startAt&quot;: 1798554447918
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1125 · CA-01 en el flujo real: menos de 200 KB en los dos tamaños&quot;
+          ],
+          &quot;duration&quot;: 3688,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1125 · CA-01 en el flujo real: menos de 200 KB en los dos tamaños ht21-vegetacion.webp se sube, se guarda y se sirve&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ht21-vegetacion.webp se sube, se guarda y se sirve&quot;,
+          &quot;startAt&quot;: 1798554452286
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1125 · CA-01 en el flujo real: menos de 200 KB en los dos tamaños&quot;
+          ],
+          &quot;duration&quot;: 1321,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1125 · CA-01 en el flujo real: menos de 200 KB en los dos tamaños ht21-grava.jpg se sube, se guarda y se sirve&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ht21-grava.jpg se sube, se guarda y se sirve&quot;,
+          &quot;startAt&quot;: 1798554455974
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1131 · foto anterior a HT-21 (sin tamaño de celular)&quot;
+          ],
+          &quot;duration&quot;: 707,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1131 · foto anterior a HT-21 (sin tamaño de celular) se ve en ambos tamaños y se completa al volver a subirla, sin repetirse&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;se ve en ambos tamaños y se completa al volver a subirla, sin repetirse&quot;,
+          &quot;startAt&quot;: 1798554457296
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1131 · foto anterior a HT-21 (sin tamaño de celular)&quot;
+          ],
+          &quot;duration&quot;: 544,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1131 · foto anterior a HT-21 (sin tamaño de celular) tamaño desconocido devuelve la foto de PC&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;tamaño desconocido devuelve la foto de PC&quot;,
+          &quot;startAt&quot;: 1798554458004
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 1485,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra las etiquetas de 15 fotos, buscadas una por una&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 17,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;las etiquetas de 15 fotos, buscadas una por una&quot;,
+          &quot;startAt&quot;: 1798554463230
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 26,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «EXTINTOR»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «EXTINTOR»&quot;,
+          &quot;startAt&quot;: 1798554464715
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «quimico»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «quimico»&quot;,
+          &quot;startAt&quot;: 1798554464741
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «extintores»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «extintores»&quot;,
+          &quot;startAt&quot;: 1798554464766
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «evacuacion»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «evacuacion»&quot;,
+          &quot;startAt&quot;: 1798554464791
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 26,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «Señalización»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «Señalización»&quot;,
+          &quot;startAt&quot;: 1798554464818
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 26,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «botiquin»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «botiquin»&quot;,
+          &quot;startAt&quot;: 1798554464844
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «  andamio  »&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «  andamio  »&quot;,
+          &quot;startAt&quot;: 1798554464871
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «gas»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «gas»&quot;,
+          &quot;startAt&quot;: 1798554464898
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «candados»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «candados»&quot;,
+          &quot;startAt&quot;: 1798554464924
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 29,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «oxigeno»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «oxigeno»&quot;,
+          &quot;startAt&quot;: 1798554464949
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 29,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «eléctrica»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «eléctrica»&quot;,
+          &quot;startAt&quot;: 1798554464978
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «monta»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «monta»&quot;,
+          &quot;startAt&quot;: 1798554465007
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra forma de escribir «extintor!!»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;forma de escribir «extintor!!»&quot;,
+          &quot;startAt&quot;: 1798554465035
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 375,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_api.test.cjs:23:680\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra DEF-251: buscar «nivel» encuentra «Nivel de burbuja sobre una viga»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-251: buscar «nivel» encuentra «Nivel de burbuja sobre una viga»&quot;,
+          &quot;startAt&quot;: 1798554465063
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 386,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_api.test.cjs:23:680\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra DEF-251: buscar «pantalla» encuentra «Pantalla de control del horno»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-251: buscar «pantalla» encuentra «Pantalla de control del horno»&quot;,
+          &quot;startAt&quot;: 1798554465439
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 376,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_api.test.cjs:23:680\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra DEF-251: buscar «módulo» encuentra «Módulo de baterías ventilado»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-251: buscar «módulo» encuentra «Módulo de baterías ventilado»&quot;,
+          &quot;startAt&quot;: 1798554465826
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 335,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_api.test.cjs:23:680\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra DEF-251: buscar «cápsula» encuentra «Cápsula de rescate minero»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-251: buscar «cápsula» encuentra «Cápsula de rescate minero»&quot;,
+          &quot;startAt&quot;: 1798554466202
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 416,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_api.test.cjs:23:680\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra DEF-251: buscar «juego» encuentra «Juego de llaves aisladas»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-251: buscar «juego» encuentra «Juego de llaves aisladas»&quot;,
+          &quot;startAt&quot;: 1798554466537
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 398,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_api.test.cjs:23:680\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra DEF-251: buscar «puesto» encuentra «Puesto de primeros auxilios»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-251: buscar «puesto» encuentra «Puesto de primeros auxilios»&quot;,
+          &quot;startAt&quot;: 1798554466953
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 322,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_api.test.cjs:23:680\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra DEF-251: buscar «paso» encuentra «Paso peatonal pintado»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-251: buscar «paso» encuentra «Paso peatonal pintado»&quot;,
+          &quot;startAt&quot;: 1798554467351
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 324,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra DEF-251: buscar «nivel de aceite» encuentra «Nivel de aceite del motor»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-251: buscar «nivel de aceite» encuentra «Nivel de aceite del motor»&quot;,
+          &quot;startAt&quot;: 1798554467673
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra&quot;
+          ],
+          &quot;duration&quot;: 592,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_api.test.cjs:24:553)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1132 · CA-02 cada etiqueta de una foto la encuentra DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla&quot;,
+          &quot;startAt&quot;: 1798554467997
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1133 · CA-02 límites de la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 3946,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1133 · CA-02 límites de la búsqueda 9 fotos con la misma etiqueta: salen 6, todas con la etiqueta; con más palabras sale la exacta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 13,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;9 fotos con la misma etiqueta: salen 6, todas con la etiqueta; con más palabras sale la exacta&quot;,
+          &quot;startAt&quot;: 1798554468590
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1133 · CA-02 límites de la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 257,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1133 · CA-02 límites de la búsqueda sin parecidos, vacío, símbolos y texto largo responden bien&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin parecidos, vacío, símbolos y texto largo responden bien&quot;,
+          &quot;startAt&quot;: 1798554472536
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1133 · CA-02 límites de la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 153,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1133 · CA-02 límites de la búsqueda límite: 0, negativo, texto y 999&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;límite: 0, negativo, texto y 999&quot;,
+          &quot;startAt&quot;: 1798554472793
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1134 · reutilizar la foto encontrada&quot;
+          ],
+          &quot;duration&quot;: 686,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1134 · reutilizar la foto encontrada en otro curso, sin duplicarla; el trabajador la descarga en los dos tamaños&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;en otro curso, sin duplicarla; el trabajador la descarga en los dos tamaños&quot;,
+          &quot;startAt&quot;: 1798554472946
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1134 · reutilizar la foto encontrada&quot;
+          ],
+          &quot;duration&quot;: 884,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1134 · reutilizar la foto encontrada subir otra vez el mismo archivo en otro espacio suma etiquetas y no lo repite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subir otra vez el mismo archivo en otro espacio suma etiquetas y no lo repite&quot;,
+          &quot;startAt&quot;: 1798554473632
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1135 · aislamiento y permisos&quot;
+          ],
+          &quot;duration&quot;: 1544,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1135 · aislamiento y permisos la empresa B no ve, no busca ni asigna fotos de A, en ningún tamaño&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 13,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la empresa B no ve, no busca ni asigna fotos de A, en ningún tamaño&quot;,
+          &quot;startAt&quot;: 1798554474516
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1135 · aislamiento y permisos&quot;
+          ],
+          &quot;duration&quot;: 513,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1135 · aislamiento y permisos sin sesión 401; el trabajador no busca en el banco ni sube&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión 401; el trabajador no busca en el banco ni sube&quot;,
+          &quot;startAt&quot;: 1798554476060
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado&quot;
+          ],
+          &quot;duration&quot;: 139,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado 10mb-mas-1.jpg → 413&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;10mb-mas-1.jpg → 413&quot;,
+          &quot;startAt&quot;: 1798554476573
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado&quot;
+          ],
+          &quot;duration&quot;: 113,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado danada.jpg → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;danada.jpg → 400&quot;,
+          &quot;startAt&quot;: 1798554476712
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado&quot;
+          ],
+          &quot;duration&quot;: 65,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado animada.webp → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;animada.webp → 400&quot;,
+          &quot;startAt&quot;: 1798554476825
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado&quot;
+          ],
+          &quot;duration&quot;: 65,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado foto.gif → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;foto.gif → 400&quot;,
+          &quot;startAt&quot;: 1798554476890
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado&quot;
+          ],
+          &quot;duration&quot;: 65,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado documento.jpg → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;documento.jpg → 400&quot;,
+          &quot;startAt&quot;: 1798554476956
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado&quot;
+          ],
+          &quot;duration&quot;: 61,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado vacia.jpg → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;vacia.jpg → 400&quot;,
+          &quot;startAt&quot;: 1798554477022
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado&quot;
+          ],
+          &quot;duration&quot;: 68,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1136 · archivos no válidos: mensaje claro y nada guardado 122mp.jpg → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;122mp.jpg → 400&quot;,
+          &quot;startAt&quot;: 1798554477083
+        }
+      ],
+      &quot;numPassingTests&quot;: 35,
+      &quot;numFailingTests&quot;: 8,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-1132 · CA-02 cada etiqueta de una foto la encuentra › DEF-251: buscar «nivel» encuentra «Nivel de burbuja sobre una viga»\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 21 |\u001b[39m  test(\u001b[32m&#39;las etiquetas de 15 fotos, buscadas una por una&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m pide(\u001b[33mK\u001b[39m[\u001b[32m&#39;sup.a&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;imagenes-banco&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m&#x3D;\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m mal\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m i \u001b[36mof\u001b[39m l)\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m e \u001b[36mof\u001b[39m i\u001b[33m.\u001b[39metiquetas){n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[33m!\u001b[39msale(\u001b[36mawait\u001b[39m buscar(e)\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39mdescripcion))mal\u001b[33m.\u001b[39mpush(e\u001b[33m+\u001b[39m\u001b[32m&#39; → &#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39mdescripcion)}console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;fotos&#39;\u001b[39m\u001b[33m,\u001b[39ml\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;etiquetas buscadas&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[32m&#39;no encontradas&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(l\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m+\u001b[39m\u001b[32m&#39; [&#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;, &#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;]&#39;\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(l)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m15\u001b[39m)\u001b[33m;\u001b[39mexpect(mal)\u001b[33m.\u001b[39mtoEqual([])}\u001b[33m,\u001b[39m\u001b[35m60000\u001b[39m)\n     \u001b[90m 22 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;EXTINTOR&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;quimico&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintores&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;evacuacion&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Señalización&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;botiquin&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;  andamio  &#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;gas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;candados&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;oxigeno&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m14\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;eléctrica&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;monta&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintor!!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]])(\u001b[32m&#39;forma de escribir «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39m\u001b[33mDESC\u001b[39m[i]))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBe(\u001b[33mDESC\u001b[39m[i])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;nivel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de burbuja sobre una viga&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Pantalla de control del horno&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;módulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Módulo de baterías ventilado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Cápsula de rescate minero&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;juego&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Juego de llaves aisladas&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto de primeros auxilios&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;paso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Paso peatonal pintado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nivel de aceite&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de aceite del motor&#39;\u001b[39m]])(\u001b[32m&#39;DEF-251: buscar «%s» encuentra «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39md)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(b\u001b[33m,\u001b[39m\u001b[32m&#39;→ aparece entre las 6:&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39msome(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· marcada como coincidencia:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· etiquetas:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select etiquetas from imagenes_banco where descripcion&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[d]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;,&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 24 |\u001b[39m  test(\u001b[32m&#39;DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;Regla antigua&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;&#39;[\&quot;regla\&quot;,\&quot;nivel\&quot;]&#39; where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d])\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(()\u001b[33m&#x3D;&gt;\u001b[39msql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;array[&#39;regla&#39;,&#39;nivel&#39;] where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d]))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;regla&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mfind(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;etiquetas guardadas:&#39;\u001b[39m\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m,\u001b[39m\u001b[32m&#39;· sale con «nivel»:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md))\u001b[33m;\u001b[39mexpect(i\u001b[33m.\u001b[39metiquetas)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-1133 · CA-02 límites de la búsqueda&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at qa_ht21_api.test.cjs:23:680\n\n  ● CP-1132 · CA-02 cada etiqueta de una foto la encuentra › DEF-251: buscar «pantalla» encuentra «Pantalla de control del horno»\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 21 |\u001b[39m  test(\u001b[32m&#39;las etiquetas de 15 fotos, buscadas una por una&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m pide(\u001b[33mK\u001b[39m[\u001b[32m&#39;sup.a&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;imagenes-banco&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m&#x3D;\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m mal\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m i \u001b[36mof\u001b[39m l)\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m e \u001b[36mof\u001b[39m i\u001b[33m.\u001b[39metiquetas){n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[33m!\u001b[39msale(\u001b[36mawait\u001b[39m buscar(e)\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39mdescripcion))mal\u001b[33m.\u001b[39mpush(e\u001b[33m+\u001b[39m\u001b[32m&#39; → &#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39mdescripcion)}console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;fotos&#39;\u001b[39m\u001b[33m,\u001b[39ml\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;etiquetas buscadas&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[32m&#39;no encontradas&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(l\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m+\u001b[39m\u001b[32m&#39; [&#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;, &#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;]&#39;\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(l)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m15\u001b[39m)\u001b[33m;\u001b[39mexpect(mal)\u001b[33m.\u001b[39mtoEqual([])}\u001b[33m,\u001b[39m\u001b[35m60000\u001b[39m)\n     \u001b[90m 22 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;EXTINTOR&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;quimico&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintores&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;evacuacion&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Señalización&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;botiquin&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;  andamio  &#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;gas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;candados&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;oxigeno&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m14\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;eléctrica&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;monta&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintor!!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]])(\u001b[32m&#39;forma de escribir «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39m\u001b[33mDESC\u001b[39m[i]))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBe(\u001b[33mDESC\u001b[39m[i])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;nivel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de burbuja sobre una viga&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Pantalla de control del horno&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;módulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Módulo de baterías ventilado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Cápsula de rescate minero&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;juego&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Juego de llaves aisladas&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto de primeros auxilios&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;paso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Paso peatonal pintado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nivel de aceite&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de aceite del motor&#39;\u001b[39m]])(\u001b[32m&#39;DEF-251: buscar «%s» encuentra «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39md)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(b\u001b[33m,\u001b[39m\u001b[32m&#39;→ aparece entre las 6:&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39msome(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· marcada como coincidencia:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· etiquetas:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select etiquetas from imagenes_banco where descripcion&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[d]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;,&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 24 |\u001b[39m  test(\u001b[32m&#39;DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;Regla antigua&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;&#39;[\&quot;regla\&quot;,\&quot;nivel\&quot;]&#39; where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d])\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(()\u001b[33m&#x3D;&gt;\u001b[39msql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;array[&#39;regla&#39;,&#39;nivel&#39;] where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d]))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;regla&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mfind(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;etiquetas guardadas:&#39;\u001b[39m\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m,\u001b[39m\u001b[32m&#39;· sale con «nivel»:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md))\u001b[33m;\u001b[39mexpect(i\u001b[33m.\u001b[39metiquetas)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-1133 · CA-02 límites de la búsqueda&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at qa_ht21_api.test.cjs:23:680\n\n  ● CP-1132 · CA-02 cada etiqueta de una foto la encuentra › DEF-251: buscar «módulo» encuentra «Módulo de baterías ventilado»\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 21 |\u001b[39m  test(\u001b[32m&#39;las etiquetas de 15 fotos, buscadas una por una&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m pide(\u001b[33mK\u001b[39m[\u001b[32m&#39;sup.a&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;imagenes-banco&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m&#x3D;\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m mal\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m i \u001b[36mof\u001b[39m l)\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m e \u001b[36mof\u001b[39m i\u001b[33m.\u001b[39metiquetas){n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[33m!\u001b[39msale(\u001b[36mawait\u001b[39m buscar(e)\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39mdescripcion))mal\u001b[33m.\u001b[39mpush(e\u001b[33m+\u001b[39m\u001b[32m&#39; → &#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39mdescripcion)}console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;fotos&#39;\u001b[39m\u001b[33m,\u001b[39ml\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;etiquetas buscadas&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[32m&#39;no encontradas&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(l\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m+\u001b[39m\u001b[32m&#39; [&#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;, &#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;]&#39;\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(l)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m15\u001b[39m)\u001b[33m;\u001b[39mexpect(mal)\u001b[33m.\u001b[39mtoEqual([])}\u001b[33m,\u001b[39m\u001b[35m60000\u001b[39m)\n     \u001b[90m 22 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;EXTINTOR&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;quimico&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintores&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;evacuacion&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Señalización&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;botiquin&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;  andamio  &#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;gas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;candados&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;oxigeno&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m14\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;eléctrica&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;monta&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintor!!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]])(\u001b[32m&#39;forma de escribir «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39m\u001b[33mDESC\u001b[39m[i]))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBe(\u001b[33mDESC\u001b[39m[i])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;nivel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de burbuja sobre una viga&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Pantalla de control del horno&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;módulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Módulo de baterías ventilado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Cápsula de rescate minero&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;juego&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Juego de llaves aisladas&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto de primeros auxilios&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;paso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Paso peatonal pintado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nivel de aceite&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de aceite del motor&#39;\u001b[39m]])(\u001b[32m&#39;DEF-251: buscar «%s» encuentra «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39md)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(b\u001b[33m,\u001b[39m\u001b[32m&#39;→ aparece entre las 6:&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39msome(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· marcada como coincidencia:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· etiquetas:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select etiquetas from imagenes_banco where descripcion&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[d]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;,&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 24 |\u001b[39m  test(\u001b[32m&#39;DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;Regla antigua&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;&#39;[\&quot;regla\&quot;,\&quot;nivel\&quot;]&#39; where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d])\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(()\u001b[33m&#x3D;&gt;\u001b[39msql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;array[&#39;regla&#39;,&#39;nivel&#39;] where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d]))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;regla&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mfind(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;etiquetas guardadas:&#39;\u001b[39m\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m,\u001b[39m\u001b[32m&#39;· sale con «nivel»:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md))\u001b[33m;\u001b[39mexpect(i\u001b[33m.\u001b[39metiquetas)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-1133 · CA-02 límites de la búsqueda&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at qa_ht21_api.test.cjs:23:680\n\n  ● CP-1132 · CA-02 cada etiqueta de una foto la encuentra › DEF-251: buscar «cápsula» encuentra «Cápsula de rescate minero»\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 21 |\u001b[39m  test(\u001b[32m&#39;las etiquetas de 15 fotos, buscadas una por una&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m pide(\u001b[33mK\u001b[39m[\u001b[32m&#39;sup.a&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;imagenes-banco&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m&#x3D;\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m mal\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m i \u001b[36mof\u001b[39m l)\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m e \u001b[36mof\u001b[39m i\u001b[33m.\u001b[39metiquetas){n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[33m!\u001b[39msale(\u001b[36mawait\u001b[39m buscar(e)\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39mdescripcion))mal\u001b[33m.\u001b[39mpush(e\u001b[33m+\u001b[39m\u001b[32m&#39; → &#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39mdescripcion)}console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;fotos&#39;\u001b[39m\u001b[33m,\u001b[39ml\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;etiquetas buscadas&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[32m&#39;no encontradas&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(l\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m+\u001b[39m\u001b[32m&#39; [&#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;, &#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;]&#39;\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(l)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m15\u001b[39m)\u001b[33m;\u001b[39mexpect(mal)\u001b[33m.\u001b[39mtoEqual([])}\u001b[33m,\u001b[39m\u001b[35m60000\u001b[39m)\n     \u001b[90m 22 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;EXTINTOR&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;quimico&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintores&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;evacuacion&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Señalización&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;botiquin&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;  andamio  &#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;gas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;candados&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;oxigeno&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m14\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;eléctrica&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;monta&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintor!!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]])(\u001b[32m&#39;forma de escribir «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39m\u001b[33mDESC\u001b[39m[i]))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBe(\u001b[33mDESC\u001b[39m[i])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;nivel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de burbuja sobre una viga&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Pantalla de control del horno&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;módulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Módulo de baterías ventilado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Cápsula de rescate minero&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;juego&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Juego de llaves aisladas&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto de primeros auxilios&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;paso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Paso peatonal pintado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nivel de aceite&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de aceite del motor&#39;\u001b[39m]])(\u001b[32m&#39;DEF-251: buscar «%s» encuentra «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39md)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(b\u001b[33m,\u001b[39m\u001b[32m&#39;→ aparece entre las 6:&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39msome(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· marcada como coincidencia:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· etiquetas:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select etiquetas from imagenes_banco where descripcion&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[d]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;,&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 24 |\u001b[39m  test(\u001b[32m&#39;DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;Regla antigua&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;&#39;[\&quot;regla\&quot;,\&quot;nivel\&quot;]&#39; where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d])\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(()\u001b[33m&#x3D;&gt;\u001b[39msql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;array[&#39;regla&#39;,&#39;nivel&#39;] where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d]))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;regla&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mfind(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;etiquetas guardadas:&#39;\u001b[39m\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m,\u001b[39m\u001b[32m&#39;· sale con «nivel»:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md))\u001b[33m;\u001b[39mexpect(i\u001b[33m.\u001b[39metiquetas)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-1133 · CA-02 límites de la búsqueda&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at qa_ht21_api.test.cjs:23:680\n\n  ● CP-1132 · CA-02 cada etiqueta de una foto la encuentra › DEF-251: buscar «juego» encuentra «Juego de llaves aisladas»\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 21 |\u001b[39m  test(\u001b[32m&#39;las etiquetas de 15 fotos, buscadas una por una&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m pide(\u001b[33mK\u001b[39m[\u001b[32m&#39;sup.a&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;imagenes-banco&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m&#x3D;\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m mal\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m i \u001b[36mof\u001b[39m l)\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m e \u001b[36mof\u001b[39m i\u001b[33m.\u001b[39metiquetas){n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[33m!\u001b[39msale(\u001b[36mawait\u001b[39m buscar(e)\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39mdescripcion))mal\u001b[33m.\u001b[39mpush(e\u001b[33m+\u001b[39m\u001b[32m&#39; → &#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39mdescripcion)}console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;fotos&#39;\u001b[39m\u001b[33m,\u001b[39ml\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;etiquetas buscadas&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[32m&#39;no encontradas&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(l\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m+\u001b[39m\u001b[32m&#39; [&#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;, &#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;]&#39;\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(l)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m15\u001b[39m)\u001b[33m;\u001b[39mexpect(mal)\u001b[33m.\u001b[39mtoEqual([])}\u001b[33m,\u001b[39m\u001b[35m60000\u001b[39m)\n     \u001b[90m 22 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;EXTINTOR&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;quimico&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintores&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;evacuacion&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Señalización&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;botiquin&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;  andamio  &#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;gas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;candados&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;oxigeno&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m14\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;eléctrica&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;monta&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintor!!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]])(\u001b[32m&#39;forma de escribir «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39m\u001b[33mDESC\u001b[39m[i]))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBe(\u001b[33mDESC\u001b[39m[i])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;nivel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de burbuja sobre una viga&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Pantalla de control del horno&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;módulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Módulo de baterías ventilado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Cápsula de rescate minero&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;juego&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Juego de llaves aisladas&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto de primeros auxilios&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;paso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Paso peatonal pintado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nivel de aceite&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de aceite del motor&#39;\u001b[39m]])(\u001b[32m&#39;DEF-251: buscar «%s» encuentra «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39md)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(b\u001b[33m,\u001b[39m\u001b[32m&#39;→ aparece entre las 6:&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39msome(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· marcada como coincidencia:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· etiquetas:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select etiquetas from imagenes_banco where descripcion&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[d]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;,&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 24 |\u001b[39m  test(\u001b[32m&#39;DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;Regla antigua&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;&#39;[\&quot;regla\&quot;,\&quot;nivel\&quot;]&#39; where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d])\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(()\u001b[33m&#x3D;&gt;\u001b[39msql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;array[&#39;regla&#39;,&#39;nivel&#39;] where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d]))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;regla&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mfind(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;etiquetas guardadas:&#39;\u001b[39m\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m,\u001b[39m\u001b[32m&#39;· sale con «nivel»:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md))\u001b[33m;\u001b[39mexpect(i\u001b[33m.\u001b[39metiquetas)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-1133 · CA-02 límites de la búsqueda&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at qa_ht21_api.test.cjs:23:680\n\n  ● CP-1132 · CA-02 cada etiqueta de una foto la encuentra › DEF-251: buscar «puesto» encuentra «Puesto de primeros auxilios»\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 21 |\u001b[39m  test(\u001b[32m&#39;las etiquetas de 15 fotos, buscadas una por una&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m pide(\u001b[33mK\u001b[39m[\u001b[32m&#39;sup.a&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;imagenes-banco&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m&#x3D;\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m mal\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m i \u001b[36mof\u001b[39m l)\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m e \u001b[36mof\u001b[39m i\u001b[33m.\u001b[39metiquetas){n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[33m!\u001b[39msale(\u001b[36mawait\u001b[39m buscar(e)\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39mdescripcion))mal\u001b[33m.\u001b[39mpush(e\u001b[33m+\u001b[39m\u001b[32m&#39; → &#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39mdescripcion)}console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;fotos&#39;\u001b[39m\u001b[33m,\u001b[39ml\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;etiquetas buscadas&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[32m&#39;no encontradas&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(l\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m+\u001b[39m\u001b[32m&#39; [&#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;, &#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;]&#39;\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(l)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m15\u001b[39m)\u001b[33m;\u001b[39mexpect(mal)\u001b[33m.\u001b[39mtoEqual([])}\u001b[33m,\u001b[39m\u001b[35m60000\u001b[39m)\n     \u001b[90m 22 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;EXTINTOR&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;quimico&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintores&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;evacuacion&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Señalización&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;botiquin&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;  andamio  &#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;gas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;candados&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;oxigeno&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m14\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;eléctrica&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;monta&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintor!!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]])(\u001b[32m&#39;forma de escribir «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39m\u001b[33mDESC\u001b[39m[i]))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBe(\u001b[33mDESC\u001b[39m[i])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;nivel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de burbuja sobre una viga&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Pantalla de control del horno&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;módulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Módulo de baterías ventilado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Cápsula de rescate minero&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;juego&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Juego de llaves aisladas&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto de primeros auxilios&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;paso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Paso peatonal pintado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nivel de aceite&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de aceite del motor&#39;\u001b[39m]])(\u001b[32m&#39;DEF-251: buscar «%s» encuentra «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39md)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(b\u001b[33m,\u001b[39m\u001b[32m&#39;→ aparece entre las 6:&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39msome(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· marcada como coincidencia:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· etiquetas:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select etiquetas from imagenes_banco where descripcion&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[d]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;,&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 24 |\u001b[39m  test(\u001b[32m&#39;DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;Regla antigua&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;&#39;[\&quot;regla\&quot;,\&quot;nivel\&quot;]&#39; where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d])\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(()\u001b[33m&#x3D;&gt;\u001b[39msql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;array[&#39;regla&#39;,&#39;nivel&#39;] where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d]))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;regla&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mfind(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;etiquetas guardadas:&#39;\u001b[39m\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m,\u001b[39m\u001b[32m&#39;· sale con «nivel»:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md))\u001b[33m;\u001b[39mexpect(i\u001b[33m.\u001b[39metiquetas)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-1133 · CA-02 límites de la búsqueda&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at qa_ht21_api.test.cjs:23:680\n\n  ● CP-1132 · CA-02 cada etiqueta de una foto la encuentra › DEF-251: buscar «paso» encuentra «Paso peatonal pintado»\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 21 |\u001b[39m  test(\u001b[32m&#39;las etiquetas de 15 fotos, buscadas una por una&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m pide(\u001b[33mK\u001b[39m[\u001b[32m&#39;sup.a&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;imagenes-banco&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m n\u001b[33m&#x3D;\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m mal\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m i \u001b[36mof\u001b[39m l)\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m e \u001b[36mof\u001b[39m i\u001b[33m.\u001b[39metiquetas){n\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(\u001b[33m!\u001b[39msale(\u001b[36mawait\u001b[39m buscar(e)\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39mdescripcion))mal\u001b[33m.\u001b[39mpush(e\u001b[33m+\u001b[39m\u001b[32m&#39; → &#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39mdescripcion)}console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;fotos&#39;\u001b[39m\u001b[33m,\u001b[39ml\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;etiquetas buscadas&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39m\u001b[32m&#39;no encontradas&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(l\u001b[33m.\u001b[39mmap(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m+\u001b[39m\u001b[32m&#39; [&#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;, &#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;]&#39;\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(l)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m15\u001b[39m)\u001b[33m;\u001b[39mexpect(mal)\u001b[33m.\u001b[39mtoEqual([])}\u001b[33m,\u001b[39m\u001b[35m60000\u001b[39m)\n     \u001b[90m 22 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;EXTINTOR&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;quimico&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintores&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;evacuacion&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Señalización&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;botiquin&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;  andamio  &#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;gas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;candados&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;oxigeno&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m14\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;eléctrica&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;monta&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintor!!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]])(\u001b[32m&#39;forma de escribir «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39m\u001b[33mDESC\u001b[39m[i]))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBe(\u001b[33mDESC\u001b[39m[i])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;nivel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de burbuja sobre una viga&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Pantalla de control del horno&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;módulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Módulo de baterías ventilado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Cápsula de rescate minero&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;juego&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Juego de llaves aisladas&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto de primeros auxilios&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;paso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Paso peatonal pintado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nivel de aceite&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de aceite del motor&#39;\u001b[39m]])(\u001b[32m&#39;DEF-251: buscar «%s» encuentra «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39md)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(b\u001b[33m,\u001b[39m\u001b[32m&#39;→ aparece entre las 6:&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39msome(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· marcada como coincidencia:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· etiquetas:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select etiquetas from imagenes_banco where descripcion&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[d]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;,&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 24 |\u001b[39m  test(\u001b[32m&#39;DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;Regla antigua&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;&#39;[\&quot;regla\&quot;,\&quot;nivel\&quot;]&#39; where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d])\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(()\u001b[33m&#x3D;&gt;\u001b[39msql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;array[&#39;regla&#39;,&#39;nivel&#39;] where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d]))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;regla&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mfind(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;etiquetas guardadas:&#39;\u001b[39m\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m,\u001b[39m\u001b[32m&#39;· sale con «nivel»:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md))\u001b[33m;\u001b[39mexpect(i\u001b[33m.\u001b[39metiquetas)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-1133 · CA-02 límites de la búsqueda&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at qa_ht21_api.test.cjs:23:680\n\n  ● CP-1132 · CA-02 cada etiqueta de una foto la encuentra › DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 22 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;EXTINTOR&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;quimico&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintores&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;evacuacion&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Señalización&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;botiquin&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;  andamio  &#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;gas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;candados&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;oxigeno&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m14\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;eléctrica&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;monta&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;extintor!!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m]])(\u001b[32m&#39;forma de escribir «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39m\u001b[33mDESC\u001b[39m[i]))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBe(\u001b[33mDESC\u001b[39m[i])})\n     \u001b[90m 23 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;nivel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de burbuja sobre una viga&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Pantalla de control del horno&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;módulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Módulo de baterías ventilado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;cápsula&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Cápsula de rescate minero&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;juego&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Juego de llaves aisladas&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto de primeros auxilios&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;paso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Paso peatonal pintado&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nivel de aceite&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Nivel de aceite del motor&#39;\u001b[39m]])(\u001b[32m&#39;DEF-251: buscar «%s» encuentra «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39md)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(b)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(b\u001b[33m,\u001b[39m\u001b[32m&#39;→ aparece entre las 6:&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39msome(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· marcada como coincidencia:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md)\u001b[33m,\u001b[39m\u001b[32m&#39;· etiquetas:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select etiquetas from imagenes_banco where descripcion&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[d]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;,&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m  test(\u001b[32m&#39;DEF-251: una foto guardada antes con la etiqueta «nivel» aparece al buscarla&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m d\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;Regla antigua&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(d)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;&#39;[\&quot;regla\&quot;,\&quot;nivel\&quot;]&#39; where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d])\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(()\u001b[33m&#x3D;&gt;\u001b[39msql(\u001b[32m&#x60;update imagenes_banco set etiquetas&#x3D;array[&#39;regla&#39;,&#39;nivel&#39;] where descripcion&#x3D;$1&#x60;\u001b[39m\u001b[33m,\u001b[39m[d]))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;regla&#39;\u001b[39m))\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mfind(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mdescripcion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;etiquetas guardadas:&#39;\u001b[39m\u001b[33m,\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m,\u001b[39m\u001b[32m&#39;· sale con «nivel»:&#39;\u001b[39m\u001b[33m,\u001b[39msale(r\u001b[33m,\u001b[39md))\u001b[33m;\u001b[39mexpect(i\u001b[33m.\u001b[39metiquetas)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;nivel&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(sale(r\u001b[33m,\u001b[39md))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-1133 · CA-02 límites de la búsqueda&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 27 |\u001b[39m  test(\u001b[32m&#39;9 fotos con la misma etiqueta: salen 6, todas con la etiqueta; con más palabras sale la exacta&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mawait\u001b[39m vaciar()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mlet\u001b[39m i\u001b[33m&#x3D;\u001b[39m\u001b[35m1\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m&lt;&#x3D;\u001b[39m\u001b[35m9\u001b[39m\u001b[33m;\u001b[39mi\u001b[33m++\u001b[39m)\u001b[36mawait\u001b[39m poner(\u001b[32m&#39;Extintor &#39;\u001b[39m\u001b[33m+\u001b[39m[\u001b[32m&#39;rojo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;azul&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;verde&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;blanco&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;negro&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;gris&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;plateado&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;dorado&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;naranja&#39;\u001b[39m][i\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;extintor&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m6\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mevery(i\u001b[33m&#x3D;&gt;\u001b[39mi\u001b[33m.\u001b[39mcoincidencia\u001b[33m&amp;&amp;\u001b[39mi\u001b[33m.\u001b[39metiquetas\u001b[33m.\u001b[39mincludes(\u001b[32m&#39;extintor&#39;\u001b[39m)))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m c \u001b[36mof\u001b[39m [\u001b[32m&#39;rojo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;naranja&#39;\u001b[39m])expect((\u001b[36mawait\u001b[39m buscar(\u001b[32m&#39;extintor &#39;\u001b[39m\u001b[33m+\u001b[39mc))\u001b[33m.\u001b[39mj[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;Extintor &#39;\u001b[39m\u001b[33m+\u001b[39mc)}\u001b[33m,\u001b[39m\u001b[35m60000\u001b[39m)\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht21_api.test.cjs:24:553)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798554444444,
+        &quot;end&quot;: 1798554477197
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

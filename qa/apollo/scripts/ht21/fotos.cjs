@@ -1,0 +1,22 @@
+// QA HT-21 · genera imágenes de ~10 MB con detalle de foto de obra (no hay fotos reales en el repo): img/ht21-*.{jpg,png,webp}
+const fs=require('fs'),sharp=require('module').createRequire('C:/Proyectos/APOLO/Apollo-SAAS/apps/api/package.json')('sharp'),D=__dirname+'/img/ht21-',MAX=10*1024*1024
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,W=4000,H=3000,svg=x=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${x}</svg>`)
+const muchos=(n,f)=>Array.from({length:n},f).join('')
+const ruido=(sigma)=>sharp({create:{width:W,height:H,channels:3,noise:{type:'gaussian',mean:128,sigma}}}).png({compressionLevel:1}).toBuffer()
+const poligono=(x,y,t)=>Array.from({length:7},(_,i)=>{const a=i/7*6.283,q=t*(.6+r()*.5);return (x+Math.cos(a)*q|0)+','+(y+Math.sin(a)*q|0)}).join(' ')
+const grava=muchos(16000,()=>{const x=r()*W,y=r()*H,t=14+r()*26,g=70+r()*140|0;return `<polygon points="${poligono(x+4,y+6,t)}" fill="#1c1a18"/><polygon points="${poligono(x,y,t)}" fill="rgb(${g},${g*.95|0},${g*.86|0})"/>`})
+const hojas=muchos(26000,()=>{const x=r()*W|0,y=r()*H|0,g=60+r()*150|0;return `<ellipse cx="${x}" cy="${y}" rx="${10+r()*26|0}" ry="${4+r()*8|0}" transform="rotate(${r()*360|0} ${x} ${y})" fill="rgb(${g*.45|0},${g},${g*.3|0})"/>`})
+const malla=muchos(80,(_,i)=>`<path d="M${i*100-3000} 0L${i*100} 3000M${i*100} 0L${i*100-3000} 3000" stroke="#9aa0a6" stroke-width="9"/>`)
+const letrero=`<rect x="700" y="500" width="2600" height="1900" rx="40" fill="#f6c400"/><rect x="760" y="560" width="2480" height="430" fill="#111"/><text x="2000" y="870" font-family="Arial" font-weight="bold" font-size="300" fill="#f6c400" text-anchor="middle">PELIGRO</text>${['ALTA TENSIÓN 13 800 V · NO ABRIR SIN PERMISO','1. Bloquear y etiquetar antes de intervenir','2. Verificar ausencia de tensión con probador','3. Usar guantes dieléctricos clase 2 y careta','Responsable: Mantenimiento eléctrico · Anexo 4521'].map((t,i)=>`<text x="820" y="${1180+i*230}" font-family="Arial" font-size="${[92,84,84,84,60][i]}" fill="#111">${t}</text>`).join('')}`
+const plano=`<rect width="${W}" height="${H}" fill="#fff"/>`+muchos(60,(_,i)=>`<path d="M${100+i*64} 100V2900M100 ${100+i*47}H3900" stroke="#446" stroke-width="3"/>`)+muchos(260,(_,i)=>`<text x="${140+(i%13)*290}" y="${180+(i/13|0)*138}" font-family="Arial" font-size="42" fill="#a00">TAB-${100+i} 220V</text>`)
+const guardar=async(n,buf,f)=>{let lo=60,hi=100,b;if(f==='png')b=await sharp(buf).png({compressionLevel:9}).toBuffer();else while(lo<hi){const q=Math.ceil((lo+hi)/2),x=await sharp(buf)[f]({quality:q,...(f==='jpeg'?{chromaSubsampling:'4:4:4'}:{effort:0})}).toBuffer();if(x.length<=MAX){b=x;lo=q}else hi=q-1}
+ if(!b)b=await sharp(buf)[f]({quality:60}).toBuffer();const e={jpeg:'jpg',webp:'webp',png:'png'}[f];fs.writeFileSync(D+n+'.'+e,b);console.log(n+'.'+e,(b.length/1048576).toFixed(2),'MB',b.length<=MAX?'':'PASA DE 10 MB')}
+const esc=async(capas,sigma,extra={})=>{let i=sharp({create:{width:W,height:H,channels:3,background:extra.fondo??'#5a5148'}}).composite([...capas.map(x=>({input:svg(x)})),{input:await ruido(sigma),blend:'soft-light'}]);const b=await i.png({compressionLevel:1}).toBuffer();return extra.oscuro?sharp(b).modulate({brightness:.35}).png({compressionLevel:1}).toBuffer():b}
+;(async()=>{
+ await guardar('grava',await esc([grava],18),'jpeg'); const v=await esc([hojas],14,{fondo:'#16260f'});await guardar('vegetacion',v,'jpeg');await guardar('vegetacion',v,'webp')
+ await guardar('malla-grava',await esc([grava,malla],16),'jpeg'); await guardar('letrero',await esc([hojas,letrero],10,{fondo:'#16260f'}),'jpeg'); await guardar('noche',await esc([grava,letrero],45,{oscuro:1}),'jpeg'); await guardar('plano',await esc([plano],3,{fondo:'#fff'}),'jpeg')
+ for(const [n,p] of [['paisaje','C:/Windows/Web/Wallpaper/ThemeC/img29.jpg'],['ocaso','C:/Windows/Web/Screen/img102.jpg']])await guardar(n,await sharp(await sharp(p).resize(W,H).png().toBuffer()).composite([{input:await ruido(9),blend:'soft-light'}]).png({compressionLevel:1}).toBuffer(),'jpeg')
+ // PNG de ~10 MB: captura/plano y vegetación más pequeña
+ await guardar('plano',await sharp(svg(plano)).png().toBuffer(),'png')
+ for(const w of [2200,2000,1850,1700]){const b=await sharp(v).resize(w,w*.75|0).png({compressionLevel:9}).toBuffer();if(b.length<=MAX){fs.writeFileSync(D+'vegetacion.png',b);console.log('vegetacion.png',w,(b.length/1048576).toFixed(2),'MB');break}}
+})()

@@ -1,0 +1,286 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "laptop"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": {},
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht21_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht21_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht21_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet",
+        "name": "tablet",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht21",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht21_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21",
+        "testIgnore": [],
+        "testMatch": "qa_ht21_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://localhost:5321",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT21\\R1-00fa738/playwright-laptop",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT21\\R1-00fa738/playwright-laptop.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht21_ui.spec.cjs",
+      "file": "qa_ht21_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1125 y CP-1130 subir 10 MB, buscarla, reutilizarla y verla como trabajador: tamaño que baja cada pantalla",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23840,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "laptop    lista de imágenes      se ve a 158 px · densidad 1 · necesita 158 px · baja la de 960 px · SIN ELECCIÓN DE TAMAÑO\n"
+                    },
+                    {
+                      "text": "laptop    banco                  se ve a 302 px · densidad 1 · necesita 302 px · baja la de 960 px · elige tamaño\n"
+                    },
+                    {
+                      "text": "laptop    juego del trabajador   se ve a 313 px · densidad 1 · necesita 313 px · baja la de 480 px · elige tamaño\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T14:31:33.574Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7e2bc2d90d7b5d038ef4-fc6e742fc9d520b00351",
+          "file": "qa_ht21_ui.spec.cjs",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "CP-1132 buscar «nivel» en pantalla",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8263,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"No encontramos fotos parecidas\"\u001b[39m\nReceived string:        \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas \u001b[7mNo encontramos fotos parecidas\u001b[27m a “nivel”. Otras fotos del banco Nivel de burbuja sobre una viga burbuja viga vertical Usar esta imagen Casco amarillo casco amarillo cuadrada Usar esta imagen\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"No encontramos fotos parecidas\"\u001b[39m\nReceived string:        \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas \u001b[7mNo encontramos fotos parecidas\u001b[27m a “nivel”. Otras fotos del banco Nivel de burbuja sobre una viga burbuja viga vertical Usar esta imagen Casco amarillo casco amarillo cuadrada Usar esta imagen\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_ui.spec.cjs:16:858",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_ui.spec.cjs",
+                      "column": 858,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m  \u001b[36mconst\u001b[39m {defaultBrowserType\u001b[33m,\u001b[39m\u001b[33m...\u001b[39mu}\u001b[33m=\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39muse\u001b[33m,\u001b[39mx\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL\u001b[33m:\u001b[39m\u001b[32m'http://localhost:5321'\u001b[39m\u001b[33m,\u001b[39mviewport\u001b[33m:\u001b[39mu\u001b[33m.\u001b[39mviewport\u001b[33m,\u001b[39mdeviceScaleFactor\u001b[33m:\u001b[39mu\u001b[33m.\u001b[39mdeviceScaleFactor\u001b[33m,\u001b[39misMobile\u001b[33m:\u001b[39mu\u001b[33m.\u001b[39misMobile\u001b[33m,\u001b[39mhasTouch\u001b[33m:\u001b[39mu\u001b[33m.\u001b[39mhasTouch\u001b[33m,\u001b[39muserAgent\u001b[33m:\u001b[39mu\u001b[33m.\u001b[39muserAgent})\u001b[33m,\u001b[39mw\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mnewPage()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(w\u001b[33m,\u001b[39m\u001b[32m'trab.a'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mgoto(\u001b[32m`/trabajador/capacitaciones/${o.id}/capsulas/${o.p}/juego`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m i\u001b[33m=\u001b[39mw\u001b[33m.\u001b[39mlocator(\u001b[32m'img[src*=\"imagenes-banco\"]'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(i)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[33mT\u001b[39m[\u001b[32m'juego del trabajador'\u001b[39m]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m usada(i)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1130-trabajador-'\u001b[39m\u001b[33m+\u001b[39mn)})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m dw\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m desborde(w)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mclose()\n \u001b[90m 15 |\u001b[39m  \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [a\u001b[33m,\u001b[39mb] \u001b[36mof\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mentries(\u001b[33mT\u001b[39m))console\u001b[33m.\u001b[39mlog(n\u001b[33m.\u001b[39mpadEnd(\u001b[35m9\u001b[39m)\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mpadEnd(\u001b[35m22\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m`se ve a ${b.ve} px · densidad ${b.densidad} · necesita ${Math.round(b.ve*b.densidad)} px · baja la de ${b.baja} px · ${b.srcset?'elige tamaño':'SIN ELECCIÓN DE TAMAÑO'}`\u001b[39m)\u001b[33m;\u001b[39mexpect([db\u001b[33m,\u001b[39mdw])\u001b[33m.\u001b[39mtoEqual([\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m])})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m test(\u001b[32m'CP-1132 buscar «nivel» en pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m k\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m)\u001b[33m,\u001b[39mn\u001b[33m=\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'delete from imagenes_banco where empresa_id=$1'\u001b[39m\u001b[33m,\u001b[39m[ids\u001b[33m.\u001b[39m\u001b[33mA\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [x\u001b[33m,\u001b[39ma] \u001b[36mof\u001b[39m [[\u001b[32m'Casco amarillo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'cuadrada.png'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'Nivel de burbuja sobre una viga'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'vertical.jpg'\u001b[39m]]){\u001b[36mconst\u001b[39m y\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(k\u001b[33m,\u001b[39m[x])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msubir(k\u001b[33m,\u001b[39my\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39my\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'foto-1'\u001b[39m\u001b[33m,\u001b[39ma)}\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(k\u001b[33m,\u001b[39m[\u001b[32m'Herramienta de medición'\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sel(f)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'searchbox'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'nivel'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sel(f)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Buscar'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sel(f)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1132-nivel-'\u001b[39m\u001b[33m+\u001b[39mn)})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m sel(f)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m330\u001b[39m))\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'No encontramos fotos parecidas'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-1127 PNG con humo: qué ve quien lo sube y qué ve otra empresa @espera'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mbrowser})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m k\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(k\u001b[33m,\u001b[39m[\u001b[32m'Humo saliendo de un tablero'\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL\u001b[33m:\u001b[39m\u001b[32m'http://localhost:5321'\u001b[39m\u001b[33m,\u001b[39mviewport\u001b[33m:\u001b[39m{width\u001b[33m:\u001b[39m\u001b[35m1366\u001b[39m\u001b[33m,\u001b[39mheight\u001b[33m:\u001b[39m\u001b[35m768\u001b[39m}})\u001b[33m,\u001b[39mw\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mnewPage()\u001b[33m,\u001b[39mkb\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(w\u001b[33m,\u001b[39m\u001b[32m'sup.b'\u001b[39m)\u001b[33m,\u001b[39mb\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(kb\u001b[33m,\u001b[39m[\u001b[32m'Casco de la empresa B'\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'sup.b'\u001b[39m\u001b[33m,\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mB\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(w\u001b[33m,\u001b[39m\u001b[32m'sup.b'\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m,\u001b[39mg\u001b[33m=\u001b[39mfila(w)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles(img(\u001b[32m'alfa-humo.png'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles(img(\u001b[32m'horizontal.jpg'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m,\u001b[39ms\u001b[33m=\u001b[39m()\u001b[33m=>\u001b[39m((\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m-\u001b[39mt)\u001b[33m/\u001b[39m\u001b[35m1000\u001b[39m)\u001b[33m.\u001b[39mtoFixed(\u001b[35m0\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m' s'\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m25000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1127-empresa-b-espera'\u001b[39m)})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'a los'\u001b[39m\u001b[33m,\u001b[39ms()\u001b[33m,\u001b[39m\u001b[32m'la empresa B sigue en:'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m g\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Subiendo|Guardar/\u001b[39m})\u001b[33m.\u001b[39minnerText())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m170000\u001b[39m})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'empresa A a los'\u001b[39m\u001b[33m,\u001b[39ms()\u001b[33m,\u001b[39m\u001b[32m'→'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'cp1127-rechazo'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(g\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'empresa B completa a los'\u001b[39m\u001b[33m,\u001b[39ms())})\n \u001b[90m 18 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_ui.spec.cjs",
+                        "column": 858,
+                        "line": 16
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"No encontramos fotos parecidas\"\u001b[39m\nReceived string:        \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas \u001b[7mNo encontramos fotos parecidas\u001b[27m a “nivel”. Otras fotos del banco Nivel de burbuja sobre una viga burbuja viga vertical Usar esta imagen Casco amarillo casco amarillo cuadrada Usar esta imagen\"\u001b[39m\n\n  14 |  const {defaultBrowserType,...u}=info.project.use,x=await browser.newContext({baseURL:'http://localhost:5321',viewport:u.viewport,deviceScaleFactor:u.deviceScaleFactor,isMobile:u.isMobile,hasTouch:u.hasTouch,userAgent:u.userAgent}),w=await x.newPage();await entrar(w,'trab.a');await w.goto(`/trabajador/capacitaciones/${o.id}/capsulas/${o.p}/juego`);const i=w.locator('img[src*=\"imagenes-banco\"]').first();await expect(i).toBeVisible();T['juego del trabajador']=await usada(i);await w.screenshot({path:ev('cp1130-trabajador-'+n)});const dw=await desborde(w);await x.close()\n  15 |  for(const [a,b] of Object.entries(T))console.log(n.padEnd(9),a.padEnd(22),`se ve a ${b.ve} px · densidad ${b.densidad} · necesita ${Math.round(b.ve*b.densidad)} px · baja la de ${b.baja} px · ${b.srcset?'elige tamaño':'SIN ELECCIÓN DE TAMAÑO'}`);expect([db,dw]).toEqual([0,0])})\n> 16 | test('CP-1132 buscar «nivel» en pantalla',async({page},info)=>{const k=await entrar(page,'sup.a'),n=info.project.name;await sql('delete from imagenes_banco where empresa_id=$1',[ids.A]);for(const [x,a] of [['Casco amarillo','cuadrada.png'],['Nivel de burbuja sobre una viga','vertical.jpg']]){const y=await datos(k,[x]);await q.subir(k,y.id,y.p,'foto-1',a)}const d=await datos(k,['Herramienta de medición']);await abrir(page,'sup.a',d.id);const f=fila(page);await f.getByRole('button',{name:'Elegir del banco',exact:true}).click();await sel(f).getByRole('searchbox').fill('nivel');await sel(f).getByRole('button',{name:'Buscar'}).click();await page.waitForTimeout(1200);await sel(f).scrollIntoViewIfNeeded();await page.screenshot({path:ev('cp1132-nivel-'+n)});const t=(await sel(f).innerText()).replace(/\\s+/g,' ');console.log(t.slice(0,330));expect(t).not.toContain('No encontramos fotos parecidas')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^\n  17 | test('CP-1127 PNG con humo: qué ve quien lo sube y qué ve otra empresa @espera',async({page,browser})=>{const k=await entrar(page,'sup.a'),d=await datos(k,['Humo saliendo de un tablero']);const x=await browser.newContext({baseURL:'http://localhost:5321',viewport:{width:1366,height:768}}),w=await x.newPage(),kb=await entrar(w,'sup.b'),b=await datos(kb,['Casco de la empresa B'],'sup.b',ids.B);await abrir(page,'sup.a',d.id);await abrir(w,'sup.b',b.id);const f=fila(page),g=fila(w);await f.locator('input[type=file]').setInputFiles(img('alfa-humo.png'));await g.locator('input[type=file]').setInputFiles(img('horizontal.jpg'));const t=Date.now(),s=()=>((Date.now()-t)/1000).toFixed(0)+' s';await f.getByRole('button',{name:'Guardar imagen'}).click();await page.waitForTimeout(800);await g.getByRole('button',{name:'Guardar imagen'}).click();await page.waitForTimeout(25000);await w.screenshot({path:ev('cp1127-empresa-b-espera')});console.log('a los',s(),'la empresa B sigue en:',await g.getByRole('button',{name:/Subiendo|Guardar/}).innerText());await expect(f.getByRole('alert')).toBeVisible({timeout:170000});console.log('empresa A a los',s(),'→',await f.getByRole('alert').innerText());await page.screenshot({path:ev('cp1127-rechazo')});await expect(g.getByText('Completado')).toBeVisible();console.log('empresa B completa a los',s())})\n  18 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_ui.spec.cjs:16:858"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “nivel”. Otras fotos del banco Nivel de burbuja sobre una viga burbuja viga vertical Usar esta imagen Casco am\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T14:31:58.807Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\pw-laptop\\qa_ht21_ui-CP-1132-buscar-«nivel»-en-pantalla-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht21\\qa_ht21_ui.spec.cjs",
+                    "column": 858,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7e2bc2d90d7b5d038ef4-c97d52fa40c805f27ceb",
+          "file": "qa_ht21_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T14:31:32.246Z",
+    "duration": 40104.392,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

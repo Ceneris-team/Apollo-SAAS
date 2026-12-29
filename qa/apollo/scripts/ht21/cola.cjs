@@ -1,0 +1,6 @@
+// QA HT-21 · CP-1127 por la API: mientras se procesa un PNG semitransparente de otra persona, ¿cuánto espera una foto normal de la empresa B?
+const h=require('./hu31.cjs'),{curso,capsula,juego,guardar,ids}=h,fs=require('fs'),t0=Date.now(),s=()=>((Date.now()-t0)/1000).toFixed(1)+' s'
+;(async()=>{const a=await h.sesion('sup.a'),b=await h.sesion('sup.b'),pre=async(k,u,e)=>{const c=await curso(u,e),p=await capsula(c,'J',1,u,e);await guardar(k,c,p,juego([{id:'foto-1',descripcion:'Prueba de espera'}]));return[c,p]}
+const A=await pre(a,'sup.a',ids.A),B=await pre(b,'sup.b',ids.B),f=fs.readFileSync(h.img('horizontal.jpg')),z=async(k,x,b,n)=>{const t=Date.now(),r=await h.subir(k,...x,'foto-1',b,{},n);return `${r.s} ${r.j.message??'guardada'} · ${((Date.now()-t)/1000).toFixed(1)} s`}
+console.log('empresa B, foto normal sola:',await z(b,B,f,'n.jpg'))
+const png=process.argv[2],p=z(a,A,fs.readFileSync(h.img(png)),png);await new Promise(r=>setTimeout(r,800));const q=z(b,B,fs.readFileSync(h.img('vertical.jpg')),'v.jpg');q.then(x=>console.log('empresa B, foto normal enviada mientras tanto:',x));console.log('empresa A,',png,(fs.statSync(h.img(png)).size/1048576).toFixed(2),'MB:',await p);await q;await h.cerrar()})()
