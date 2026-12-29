@@ -1,5 +1,8 @@
 import { BadRequestException } from '@nestjs/common';
 import { createHash } from 'node:crypto';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import sharp from 'sharp';
 
 /** HU-31: tamaño máximo permitido por imagen (10 MB). */
@@ -231,6 +234,7 @@ export async function procesarImagenJuego(
         sequentialRead: true,
       }).rotate();
 
+      let region: sharp.Region | undefined;
       if (recorte) {
         const dims = dimensionesTrasRotacion(metadatos);
         if (!dims) throw new BadRequestException(MSJ_IMAGEN_INVALIDA);
@@ -244,7 +248,8 @@ export async function procesarImagenJuego(
           1,
           Math.min(dims.height - top, Math.round(recorte.alto * dims.height)),
         );
-        pipeline.extract({ left, top, width, height });
+        region = { left, top, width, height };
+        pipeline.extract(region);
       }
 
       // HT-21 + OBS-158: redimensiona una sola vez al tamaño máximo (960×720) en streaming
@@ -275,50 +280,32 @@ export async function procesarImagenJuego(
         sha256Anteriores.push(sha256Legacy);
       }
 
-      // DEF-243: si hubo recorte manual en JPEG/WebP antes de OBS-158 (< 20 MP), incluir su huella.
-      if (
-        recorte &&
-        (metadatos.format === 'jpeg' || metadatos.format === 'webp') &&
-        pixeles < UMBRAL_FOTO_GRANDE_PIXELES
-      ) {
+      // El recorte anterior a OBS-158 partía de una imagen reorientada y recodificada.
+      if (region && (metadatos.format === 'jpeg' || metadatos.format === 'webp')) {
         const orientada = await sharp(archivo.buffer, {
           limitInputPixels: MAX_PIXELES_ENTRADA,
           failOn: 'error',
-        })
-          .rotate()
-          .toBuffer({ resolveWithObject: true });
-        const leftPrev = Math.max(
-          0,
-          Math.min(orientada.info.width - 1, Math.round(recorte.x * orientada.info.width)),
-        );
-        const topPrev = Math.max(
-          0,
-          Math.min(orientada.info.height - 1, Math.round(recorte.y * orientada.info.height)),
-        );
-        const widthPrev = Math.max(
-          1,
-          Math.min(
-            orientada.info.width - leftPrev,
-            Math.round(recorte.ancho * orientada.info.width),
-          ),
-        );
-        const heightPrev = Math.max(
-          1,
-          Math.min(
-            orientada.info.height - topPrev,
-            Math.round(recorte.alto * orientada.info.height),
-          ),
-        );
-        const legacyRecorte = await sharp(orientada.data, {
-          limitInputPixels: MAX_PIXELES_ENTRADA,
-        })
-          .extract({ left: leftPrev, top: topPrev, width: widthPrev, height: heightPrev })
-          .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, {
-            fit: 'cover',
-            position: 'centre',
+          sequentialRead: true,
+        }).rotate();
+        // Escribe el intermedio de alta resolución en disco dentro de la cola existente.
+        const carpeta = await mkdtemp(join(tmpdir(), 'apollo-imagen-'));
+        let legacyRecorte: Buffer;
+        try {
+          const archivoOrientado = join(carpeta, `orientada.${metadatos.format}`);
+          await orientada.toFile(archivoOrientado);
+          legacyRecorte = await sharp(archivoOrientado, {
+            limitInputPixels: MAX_PIXELES_ENTRADA,
           })
-          .webp({ quality: CALIDAD_WEBP })
-          .toBuffer();
+            .extract(region)
+            .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, {
+              fit: 'cover',
+              position: 'centre',
+            })
+            .webp({ quality: CALIDAD_WEBP })
+            .toBuffer();
+        } finally {
+          await rm(carpeta, { recursive: true, force: true });
+        }
         const sha256LegacyRecorte = createHash('sha256').update(legacyRecorte).digest('hex');
         if (sha256LegacyRecorte !== sha256 && !sha256Anteriores.includes(sha256LegacyRecorte)) {
           sha256Anteriores.push(sha256LegacyRecorte);

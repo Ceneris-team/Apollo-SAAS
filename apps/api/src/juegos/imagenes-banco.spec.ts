@@ -254,6 +254,41 @@ describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
     expect(actualRecorte.sha256Anteriores).toContain(sha256PreObs);
   });
 
+  it.each([
+    { width: 6000, height: 4000, formato: 'jpeg' as const, orientacion: 6 },
+    { width: 8000, height: 6000, formato: 'webp' as const, orientacion: 1 },
+  ])(
+    'DEF-243: reconoce el recorte histórico de $width × $height en $formato',
+    async ({ width, height, formato, orientacion }) => {
+      const entrada = await sharp(
+        Buffer.from(
+          `<svg width="${width}" height="${height}"><defs><linearGradient id="g"><stop stop-color="#121840"/><stop offset="1" stop-color="#aef503"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><circle cx="1600" cy="1900" r="817" fill="#f2a824"/></svg>`,
+        ),
+      )
+        .withMetadata({ orientation: orientacion })
+        .toFormat(formato)
+        .toBuffer();
+      const recorte = { x: 0.23, y: 0.17, ancho: 0.53, alto: 0.51 };
+      const anterior = await sharp(entrada).rotate().toBuffer({ resolveWithObject: true });
+      const webp = await sharp(anterior.data)
+        .extract({
+          left: Math.round(recorte.x * anterior.info.width),
+          top: Math.round(recorte.y * anterior.info.height),
+          width: Math.round(recorte.ancho * anterior.info.width),
+          height: Math.round(recorte.alto * anterior.info.height),
+        })
+        .resize(960, 720, { fit: 'cover', position: 'centre' })
+        .webp({ quality: 82 })
+        .toBuffer();
+      const actual = await procesarImagenJuego(
+        { buffer: entrada, originalname: `foto.${formato}` },
+        recorte,
+      );
+      expect(actual.sha256Anteriores).toContain(createHash('sha256').update(webp).digest('hex'));
+    },
+    30000,
+  );
+
   it('traduce al español los errores 413 y 400 de Multer y conserva los BadRequest propios', () => {
     expect(traducirErrorSubidaImagen('Too many fields')).toBe(
       'Se enviaron demasiados campos en la solicitud.',
