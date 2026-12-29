@@ -1,3 +1,4 @@
+import { formatoNota } from './formatoNota'
 import type { MisCapacitacionesDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { apiFetch } from '../../shared/lib/sesion'
 
@@ -36,4 +37,4 @@ export function duracion(min: number) {
   return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`
 }
 
-export const nota = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1))
+export { formatoNota as nota }

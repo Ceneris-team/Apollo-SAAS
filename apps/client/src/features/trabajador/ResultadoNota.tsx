@@ -9,6 +9,7 @@ import { Alerta } from '../../shared/components/ui/Field'
 import { Esqueleto } from '../../shared/components/ui/Carga'
 import { cn } from '../../shared/lib/cn'
 import { apiFetch } from '../../shared/lib/sesion'
+import { formatoNota } from './formatoNota'
 
 const TIPO_ACTIVIDAD = {
   VIDEO: { etiqueta: 'Preguntas del video', icono: Video },
@@ -16,9 +17,6 @@ const TIPO_ACTIVIDAD = {
   JUEGO: { etiqueta: 'Actividad práctica', icono: Gamepad2 },
   EVALUACION: { etiqueta: 'Evaluación final', icono: ClipboardCheck },
 } as const
-
-/** Nota con coma decimal y hasta dos decimales (13,75), como los pesos (DEF-147). */
-const formatoNota = (n: number) => String(Math.round(n * 100) / 100).replace('.', ',')
 
 /**
  * HU-55: mi nota (la del mejor intento) y si aprobé (CA1); al abrir el detalle, la nota de
@@ -81,7 +79,7 @@ export function ResultadoNota({
       className="rounded-ds-card border border-ds-border p-5"
     >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div className="min-w-0 flex-1">
+        <div className="w-full min-w-0 sm:w-auto sm:flex-1">
           <h3 id={`${idDetalle}-titulo`} className="text-[15px] font-semibold text-ds-text">
             Tu resultado
           </h3>

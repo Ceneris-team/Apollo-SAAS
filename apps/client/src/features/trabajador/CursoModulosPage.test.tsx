@@ -21,7 +21,11 @@ const { recorrido } = vi.hoisted(() => ({
 vi.mock('../../shared/components/layout/TrabajadorLayout', () => ({
   TrabajadorLayout: ({ children }: { children: ReactNode }) => <>{children}</>,
 }))
-vi.mock('../../shared/lib/sesion', () => ({ apiFetch: async () => Response.json(recorrido) }))
+vi.mock('../../shared/lib/sesion', () => ({
+  apiFetch: async () => Response.json(recorrido),
+  RUTA_PERFIL: '/perfil',
+}))
+vi.mock('./ResultadoNota', () => ({ ResultadoNota: () => null }))
 vi.mock('./misCapacitaciones', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./misCapacitaciones')>()),
   cargarMisCapacitaciones: async () => ({
@@ -113,4 +117,38 @@ test('DEF-183: con los datos ya recibidos, el curso sale sin «Cargando» y solo
   } finally {
     vi.unstubAllGlobals()
   }
+})
+
+test('DEF-5011: la evaluación final muestra la mejor nota con coma, como «Tu resultado»', async () => {
+  const { datosCurso } = await import('./cursoDirecto')
+  datosCurso.actual = {
+    cursoId: 'curso',
+    recorrido: {
+      ...recorrido,
+      juegosCompletados: ['revision', 'cierre'],
+      puntoGuardado: { seccionId: 'cierre', completadas: ['intro', 'revision', 'cierre'] },
+    },
+    mias: {
+      capacitaciones: [
+        {
+          id: 'curso',
+          estado: 'APROBADA',
+          avance: { completadas: 3, porcentaje: 100 },
+          nota: { mejor: 14.4, minima: 10.5, intentosUsados: 1, intentosMaximos: 3 },
+        },
+      ],
+    },
+  } as unknown as typeof datosCurso.actual
+  vi.stubGlobal('requestIdleCallback', (cb: () => void) => {
+    cb()
+    return 1
+  })
+  vi.stubGlobal('cancelIdleCallback', () => {})
+  const { container } = render(<CursoModulosPage cursoId="curso" capsulaInicial="revision" />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Contenido' }))
+  fireEvent.click(screen.getAllByRole('button', { name: /Evaluación final/ })[0])
+  expect(await screen.findByText('14,4')).toBeTruthy()
+  expect(screen.getByText('10,5 / 20')).toBeTruthy()
+  expect(container.textContent).not.toMatch(/14\.4|10\.5/)
+  vi.unstubAllGlobals()
 })

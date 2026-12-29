@@ -22,6 +22,7 @@ import type {
   PuntoGuardadoDto,
 } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { unirPuntos, type Progreso, type ProgresoLocal } from './puntoGuardado'
+import { formatoNota } from './formatoNota'
 import type { RecorridoDto } from '@apollo/shared/src/dtos/capsula.dto'
 import type { OpcionesReproductorDto } from '@apollo/shared/src/dtos/revision-curso.dto'
 import type { EvaluatedGame } from '@apollo/schemas'
@@ -763,9 +764,7 @@ function Reproductor({
                 : 'Aprobaste la capacitación. Tu certificado queda retenido hasta que se verifique tu identidad.'
               : 'Tu avance y tu nota se guardaron. Para obtener el certificado debes alcanzar la nota mínima.'}
           </p>
-          <p className="text-xl font-semibold">
-            {cierre.nota.toLocaleString('es-PE', { maximumFractionDigits: 2 })} de 20
-          </p>
+          <p className="text-xl font-semibold">{formatoNota(cierre.nota)} de 20</p>
           <nav
             aria-label="Acciones al finalizar el curso"
             className="flex flex-wrap justify-center gap-3"

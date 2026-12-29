@@ -270,6 +270,8 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
   fireEvent.click(dentro.getByRole('button', { name: 'Siguiente' }))
   fireEvent.click(await dentro.findByRole('button', { name: 'Finalizar curso' }))
   expect(await dentro.findByText('¡Felicitaciones!')).toBeTruthy()
+  // DEF-5011: el cierre muestra la nota con coma, como el resultado.
+  expect(dentro.getByText('18,33 de 20')).toBeTruthy()
   expect(dentro.getByRole('link', { name: 'Ver certificado' }).getAttribute('href')).toBe(
     '/certificados/codigo-demo/documento',
   )

@@ -392,7 +392,7 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
         <StatCard destacada etiqueta="Aprobadas" valor={resumen.aprobadas} icono={<Award />} />
         <StatCard
           etiqueta="Nota promedio"
-          valor={promedio === null ? null : Math.round(promedio * 10) / 10}
+          valor={promedio === null ? null : nota(Math.round(promedio * 10) / 10)}
           icono={<GraduationCap />}
           nota={promedio === null ? 'Aún sin notas' : 'sobre 20'}
         />

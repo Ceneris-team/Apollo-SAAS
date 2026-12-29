@@ -188,3 +188,17 @@ test('descarga el certificado emitido directamente desde el progreso', async () 
     ),
   )
 })
+
+test('DEF-5011: las notas con decimales usan coma en mis capacitaciones y en mi progreso', async () => {
+  const curso = {
+    ...datos.capacitaciones[1],
+    nota: { ...datos.capacitaciones[1].nota, mejor: 14.4 },
+  }
+  vi.mocked(cargarMisCapacitaciones).mockResolvedValue({ ...datos, capacitaciones: [curso] })
+  const { container, rerender } = render(<MisCapacitacionesPage vista="progreso" />)
+  await screen.findByText('Nota promedio')
+  await waitFor(() => expect(container.textContent).toContain('14,4'))
+  expect(container.textContent).not.toContain('14.4')
+  rerender(<MisCapacitacionesPage vista="cursos" />)
+  expect(container.textContent).not.toContain('14.4')
+})
