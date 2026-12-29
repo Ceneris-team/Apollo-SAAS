@@ -94,6 +94,62 @@ describe('OBS-24: mensajes de validación en español', () => {
     ).resolves.toMatchObject({ maxArchivoBytes: 5_000_000_000 });
   });
 
+  /**
+   * DEF-253 (APO-516): el límite viaja en bytes y la pantalla lo pide en MB, así
+   * que ningún mensaje puede hablar de bytes, cualquiera que sea el valor inválido.
+   * La prueba anterior solo cubría un límite mayor que 5 GB; por eso no vio el
+   * mensaje «El límite debe expresarse en bytes enteros.».
+   */
+  describe('DEF-253: ningún mensaje del límite habla de bytes', () => {
+    const RANGO = 'Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).';
+
+    it.each([
+      ['un decimal', 1.5, RANGO],
+      ['un texto', 'mucho', RANGO],
+      ['una lista', [1], RANGO],
+      ['cero', 0, 'El límite debe ser mayor que cero.'],
+      ['un negativo', -1, 'El límite debe ser mayor que cero.'],
+      ['más de 5 GB', 5_000_000_001, 'El límite máximo por archivo es 5 GB (5000 MB).'],
+    ])('%s da un solo mensaje en español y sin bytes', async (_caso, valor, esperado) => {
+      expect(await mensajes(LimiteMaterialDto, { maxArchivoBytes: valor })).toEqual([esperado]);
+    });
+
+    /**
+     * Con el campo ausente o nulo no hay regla de «obligatorio» en el DTO, así que
+     * el pipe responde el primer mensaje propio del campo (hoy, el del tope). No se
+     * fija cuál es: lo que CA-04 exige es que esté en español y no hable de bytes.
+     */
+    it.each([
+      ['ausente', {}],
+      ['nulo', { maxArchivoBytes: null }],
+    ])('el campo %s da un solo mensaje y tampoco habla de bytes', async (_caso, cuerpo) => {
+      const r = await mensajes(LimiteMaterialDto, cuerpo);
+      expect(r).toHaveLength(1);
+      expect(r[0]).not.toMatch(/bytes/i);
+      expect(r[0]).toMatch(/MB|GB|cero/);
+    });
+
+    it('ningún valor inválido menciona bytes ni deja inglés', async () => {
+      for (const valor of [1.5, 'mucho', [1], null, 0, -1, 5_000_000_001]) {
+        for (const m of await mensajes(LimiteMaterialDto, { maxArchivoBytes: valor })) {
+          expect(m).not.toMatch(/bytes/i);
+          expect(m).not.toMatch(/\b(should|must|property)\b/);
+          // Si nombra una unidad, es la de la pantalla: MB o GB.
+          if (/\b\d+\s*(B|KB|MiB|GiB)\b/.test(m)) throw new Error(`unidad ajena: ${m}`);
+        }
+      }
+    });
+
+    it('el límite válido de 5 GB se sigue aceptando', async () => {
+      await expect(
+        crearValidationPipe().transform(
+          { maxArchivoBytes: 5_000_000_000 },
+          { type: 'body', metatype: LimiteMaterialDto },
+        ),
+      ).resolves.toMatchObject({ maxArchivoBytes: 5_000_000_000 });
+    });
+  });
+
   it('DEF-66: un campo ausente o vacío da un solo mensaje claro', async () => {
     const id = '11111111-1111-4111-8111-111111111111';
     expect(await mensajes(ReordenarCapsulasDto, { ids: [id] })).toEqual([
