@@ -459,7 +459,7 @@ export class CierreCursoService {
         );
         if (desde)
           throw new ConflictException(
-            `Podrás empezar otro intento desde el ${fechaHoraPeru(desde)}.`,
+            `Podrás empezar otro intento desde el ${fechaHoraPeru(desde)}`,
           );
       }
       if (modo === 'ADICIONAL') {

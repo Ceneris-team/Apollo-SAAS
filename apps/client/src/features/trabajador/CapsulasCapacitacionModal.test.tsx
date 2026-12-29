@@ -371,7 +371,8 @@ test('HU-54: mientras corre la espera entre intentos avisa desde cuándo y no de
     companySubdomain: null,
     debeCambiarPassword: false,
   })
-  const desde = new Date(Date.now() + 5 * 3_600_000).toISOString()
+  // 02:30 UTC son las 9:30 p. m. del día anterior en Lima.
+  const desde = '2099-01-15T02:30:00.000Z'
   vi.mocked(apiFetch).mockImplementation(async (path) => {
     if (path.endsWith('/capsulas'))
       return Response.json({
@@ -384,7 +385,8 @@ test('HU-54: mientras corre la espera entre intentos avisa desde cuándo y no de
     throw new Error(path)
   })
   render(<CapsulasCapacitacionModal capacitacion={{ id: 'curso' }} onCerrar={vi.fn()} />)
-  expect(await screen.findByText(/Podrás empezar un nuevo intento desde el/)).toBeTruthy()
+  const aviso = await screen.findByText(/Podrás empezar un nuevo intento desde el/)
+  expect(aviso.textContent).toMatch(/14\/0?1\/.*\b0?9:30\sp\.\sm\. \(hora de Perú\)$/)
   expect(screen.queryByRole('button', { name: 'Empezar un nuevo intento' })).toBeNull()
 })
 
