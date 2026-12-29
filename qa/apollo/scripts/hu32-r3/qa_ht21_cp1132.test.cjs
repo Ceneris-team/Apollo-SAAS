@@ -1,0 +1,10 @@
+// CP-1132 (HT-21, APO-413) repetido en HU-32 R3 · cada etiqueta de una foto la encuentra · dev 8f06acb
+const q=require('./lib.cjs'),{empresa,llenar,sugerir,sql}=q;let e;afterAll(q.cerrar)
+const DESC=['Extintor de polvo químico colgado en la pared','Tablero eléctrico con candado de bloqueo','Trabajador con arnés sobre un andamio','Señalización de evacuación iluminada','Botiquín de primeros auxilios abierto','Guantes dieléctricos clase dos','Montacargas cargando tarimas','Derrame de aceite en el piso','Lentes de seguridad empañados','Escalera telescópica asegurada','Detector de gases portátil','Casco amarillo con barbiquejo','Soldador con careta y mandil','Ducha lavaojos de emergencia','Cilindro de oxígeno encadenado']
+const sale=(r,d)=>r.j.some(i=>i.descripcion===d&&i.coincidencia)
+describe('CP-1132 · cada etiqueta de una foto la encuentra',()=>{
+ beforeAll(async()=>{e=await empresa(['sup']);await llenar(e,DESC.map(d=>[d]))},90000)
+ test('las etiquetas de 15 fotos, buscadas una por una',async()=>{const l=(await sugerir(e.K.sup,'',50)).j;let n=0;const mal=[];for(const i of l)for(const t of i.etiquetas){n++;if(!sale(await sugerir(e.K.sup,t),i.descripcion))mal.push(t+' → '+i.descripcion)}console.log('fotos',l.length,'etiquetas buscadas',n,'no encontradas',mal);expect(l).toHaveLength(15);expect(mal).toEqual([])})
+ test.each([['nivel','Nivel de burbuja sobre una viga'],['pantalla','Pantalla de control del horno'],['módulo','Módulo de baterías ventilado'],['cápsula','Cápsula de rescate minero'],['juego','Juego de llaves aisladas'],['puesto','Puesto de primeros auxilios'],['paso','Paso peatonal pintado'],['nivel de aceite','Nivel de aceite del motor']])('DEF-251: buscar «%s» encuentra «%s»',async(b,d)=>{await llenar(e,[[d]]);expect(sale(await sugerir(e.K.sup,b),d)).toBe(true)})
+ test('una foto guardada antes con la etiqueta «nivel» aparece al buscarla',async()=>{await llenar(e,[['Regla antigua']]);await sql("update imagenes_banco set etiquetas='{regla,nivel}' where empresa_id=$1 and descripcion='Regla antigua'",[e.id]);expect(sale(await sugerir(e.K.sup,'nivel'),'Regla antigua')).toBe(true)})
+})
