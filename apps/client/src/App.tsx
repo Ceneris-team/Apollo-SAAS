@@ -121,6 +121,11 @@ const PesosNotaPage = lazy(() =>
     default: m.PesosNotaPage,
   })),
 )
+const ConsumoIaPage = lazy(() =>
+  import('./features/admin/capacitaciones/ConsumoIaPage').then((m) => ({
+    default: m.ConsumoIaPage,
+  })),
+)
 const FirmasPage = lazy(() =>
   import('./features/firmas/FirmasPage').then((m) => ({ default: m.FirmasPage })),
 )
@@ -297,7 +302,7 @@ function Ruta({ ruta }: { ruta: string }) {
       />
     )
   const curso = ruta.match(
-    /^\/(admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|imagenes|recorrido|preguntas|nota|revision|resultados)$/i,
+    /^\/(admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|imagenes|recorrido|preguntas|nota|revision|resultados|consumo)$/i,
   )
   if (curso) {
     const [, espacio, id, seccion] = curso
@@ -313,6 +318,7 @@ function Ruta({ ruta }: { ruta: string }) {
       )
     if (seccion === 'preguntas') return <PreguntasPage key={id} cursoId={id} />
     if (seccion === 'nota') return <PesosNotaPage key={id} cursoId={id} />
+    if (seccion === 'consumo') return <ConsumoIaPage key={id} cursoId={id} />
     if (seccion === 'revision' || seccion === 'resultados') {
       const rol = espacio === 'admin' ? 'ADMINISTRADOR_EMPRESA' : 'SUPERVISOR'
       if (seccion === 'resultados' && rol !== 'ADMINISTRADOR_EMPRESA')

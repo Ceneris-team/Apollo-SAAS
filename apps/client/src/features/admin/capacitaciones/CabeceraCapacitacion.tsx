@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import {
   BarChart3,
   CircleHelp,
+  Coins,
   Eye,
   FileUp,
   Image,
@@ -39,6 +40,7 @@ export type SeccionCapacitacion =
   | 'recorrido'
   | 'resultados'
   | 'revision'
+  | 'consumo'
 const clasePestana =
   'inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-colors'
 
@@ -51,6 +53,7 @@ const SECCIONES: { id: SeccionCapacitacion; etiqueta: string; icono: typeof File
   { id: 'recorrido', etiqueta: 'Recorrido', icono: Eye },
   { id: 'resultados', etiqueta: 'Resultados', icono: BarChart3 },
   { id: 'revision', etiqueta: 'Configuración', icono: Settings },
+  { id: 'consumo', etiqueta: 'Consumo de IA', icono: Coins },
 ]
 
 /**

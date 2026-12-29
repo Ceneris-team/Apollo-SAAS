@@ -62,6 +62,78 @@ export class CapacitacionesService {
       orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
     });
   }
+
+  /** HU-29: consumo real registrado por el AiGateway para esta capacitación. */
+  async consumoIa(sesion: UsuarioSesion, id: string) {
+    const curso = await this.prisma.capacitacion.findFirst({
+      where: filtroCapacitacion(sesion, id),
+      select: { id: true, titulo: true },
+    });
+    if (!curso) throw new NotFoundException('No se encontró la capacitación.');
+
+    const usos = await this.prisma.usoIaModelo.findMany({
+      where: { empresaId: this.empresa(sesion), capacitacionId: curso.id },
+      orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
+      select: {
+        id: true,
+        generacionId: true,
+        propuestaId: true,
+        proveedor: true,
+        modelo: true,
+        operacion: true,
+        tokensEntrada: true,
+        tokensSalida: true,
+        tokensCacheLectura: true,
+        tokensCacheEscritura: true,
+        costoUsd: true,
+        creadoEn: true,
+      },
+    });
+    const generaciones = usos.map((uso) => {
+      const tokensEntrada = uso.tokensEntrada;
+      const tokensSalida = uso.tokensSalida;
+      const tokensCacheLectura = uso.tokensCacheLectura;
+      const tokensCacheEscritura = uso.tokensCacheEscritura;
+      return {
+        id: uso.id,
+        generacionId: uso.generacionId,
+        propuestaId: uso.propuestaId,
+        proveedor: uso.proveedor,
+        modelo: uso.modelo,
+        operacion: uso.operacion,
+        tokensEntrada,
+        tokensSalida,
+        tokensCacheLectura,
+        tokensCacheEscritura,
+        tokensTotales: tokensEntrada + tokensSalida + tokensCacheLectura + tokensCacheEscritura,
+        costoEstimadoUsd: Number(uso.costoUsd),
+        creadoEn: uso.creadoEn.toISOString(),
+      };
+    });
+    const totales = generaciones.reduce(
+      (suma, uso) => ({
+        llamadas: suma.llamadas + 1,
+        tokensEntrada: suma.tokensEntrada + uso.tokensEntrada,
+        tokensSalida: suma.tokensSalida + uso.tokensSalida,
+        tokensCacheLectura: suma.tokensCacheLectura + uso.tokensCacheLectura,
+        tokensCacheEscritura: suma.tokensCacheEscritura + uso.tokensCacheEscritura,
+        tokensTotales: suma.tokensTotales + uso.tokensTotales,
+        costoEstimadoUsd: suma.costoEstimadoUsd + uso.costoEstimadoUsd,
+      }),
+      {
+        llamadas: 0,
+        tokensEntrada: 0,
+        tokensSalida: 0,
+        tokensCacheLectura: 0,
+        tokensCacheEscritura: 0,
+        tokensTotales: 0,
+        costoEstimadoUsd: 0,
+      },
+    );
+    totales.costoEstimadoUsd = Number(totales.costoEstimadoUsd.toFixed(12));
+    return { capacitacion: curso, generaciones, totales };
+  }
+
   crear(sesion: UsuarioSesion, dto: CrearCapacitacion) {
     const empresaId = this.empresa(sesion);
     const creada = this.prisma.capacitacion.create({
