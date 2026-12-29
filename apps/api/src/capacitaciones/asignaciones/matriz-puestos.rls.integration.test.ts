@@ -199,4 +199,134 @@ describe('HU-49 · Matriz de capacitaciones por puesto', () => {
       ),
     ).rejects.toBe(revertirDatos);
   });
+
+  it('DEF-209: reporta el plazo vencido en Lima sin adelantarse ni atrasarse por la hora de ingreso', async () => {
+    const matriz = new AsignacionesService(db);
+    const revertirDatos = new Error('Revertir datos DEF-209');
+
+    await expect(
+      db.withTenantContext(empresaId, false, () =>
+        db.$transaction(async (tx) => {
+          const area = await tx.area.create({ data: { empresaId, nombre: 'Operaciones DEF-209' } });
+          const puesto = await tx.puesto.create({
+            data: { empresaId, areaId: area.id, nombre: 'Operador DEF-209' },
+          });
+          const admin = await tx.usuario.create({
+            data: {
+              empresaId,
+              usuario: `admin-def209-${randomUUID().slice(0, 8)}`,
+              rol: 'ADMINISTRADOR_EMPRESA',
+              nombres: 'Admin',
+              apellidos: 'DEF-209',
+              passwordHash: 'usuario de prueba',
+            },
+            select: { id: true, usuario: true, rol: true, empresaId: true, email: true },
+          });
+          const datosBase = {
+            empresaId,
+            creadoPorId: admin.id,
+            descripcion: 'Prueba de zona horaria',
+            categoria: 'Seguridad',
+            duracionMinutos: 10,
+            intentos: 3,
+          };
+          const curso22 = await tx.capacitacion.create({
+            data: {
+              ...datosBase,
+              titulo: 'Curso vence 22/12',
+              estado: 'PUBLISHED',
+              fechaLimite: new Date('2026-12-22T00:00:00Z'),
+              publicadaEn: new Date('2026-12-20T12:00:00Z'),
+              publicadaPorId: admin.id,
+            },
+          });
+          const curso10 = await tx.capacitacion.create({
+            data: {
+              ...datosBase,
+              titulo: 'Curso venció antes del ingreso',
+              estado: 'PUBLISHED',
+              fechaLimite: new Date('2026-12-10T00:00:00Z'),
+              publicadaEn: new Date('2026-12-09T12:00:00Z'),
+              publicadaPorId: admin.id,
+            },
+          });
+
+          await matriz.guardarMatriz(admin, {
+            cambios: [
+              { puestoId: puesto.id, capacitacionId: curso22.id, obligatoria: true },
+              { puestoId: puesto.id, capacitacionId: curso10.id, obligatoria: true },
+            ],
+          });
+
+          const ingresos = [
+            ['10:00 Lima', new Date('2026-12-22T15:00:00Z')],
+            ['13:59 Lima', new Date('2026-12-22T18:59:00Z')],
+            ['14:00 Lima', new Date('2026-12-22T19:00:00Z')],
+            ['15:00 Lima', new Date('2026-12-22T20:00:00Z')],
+            ['20:00 Lima', new Date('2026-12-23T01:00:00Z')],
+            ['23/12 00:30 Lima', new Date('2026-12-23T05:30:00Z')],
+          ] as const;
+          const trabajadores: Array<UsuarioSesion & { nombres: string; apellidos: string }> = [];
+          for (const [nombre, creadoEn] of ingresos) {
+            trabajadores.push(
+              await tx.usuario.create({
+                data: {
+                  empresaId,
+                  usuario: `def209-${nombre.replace(/[^a-zA-Z0-9]/g, '-').slice(0, 20)}-${randomUUID().slice(0, 6)}`,
+                  rol: 'TRABAJADOR',
+                  puestoId: puesto.id,
+                  areaId: area.id,
+                  creadoEn,
+                  nombres: nombre,
+                  apellidos: 'Pruebas',
+                  passwordHash: 'usuario de prueba',
+                },
+                select: {
+                  id: true,
+                  usuario: true,
+                  rol: true,
+                  empresaId: true,
+                  email: true,
+                  nombres: true,
+                  apellidos: true,
+                },
+              }),
+            );
+          }
+
+          const filas = await tx.$queryRaw<FilaFormacionBD[]>(
+            consultaFormacion({ empresaId }, '2026-12-23', 1, 25, true),
+          );
+          const reporte = filas
+            .filter((fila) => fila.capacitacion === curso22.titulo)
+            .map((fila) => filaFormacion(fila, '2026-12-23'));
+
+          for (const trabajador of trabajadores.slice(0, 5)) {
+            expect(reporte).toEqual(
+              expect.arrayContaining([
+                expect.objectContaining({
+                  trabajador: `${trabajador.nombres ?? ''} Pruebas`,
+                  fechaLimite: '2026-12-22',
+                  estado: 'PENDIENTE',
+                  urgencia: 'VENCIDA',
+                }),
+              ]),
+            );
+          }
+          expect(reporte).not.toEqual(
+            expect.arrayContaining([
+              expect.objectContaining({ trabajador: '23/12 00:30 Lima Pruebas' }),
+            ]),
+          );
+
+          const reporteCurso10 = filas
+            .filter((fila) => fila.capacitacion === curso10.titulo)
+            .map((fila) => filaFormacion(fila, '2026-12-23'));
+          expect(reporteCurso10).toEqual([]);
+
+          throw revertirDatos;
+        }),
+      ),
+    ).rejects.toBe(revertirDatos);
+  });
 });
