@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">1 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">42 passed, 42 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU04\\R2-6d13976b\\jest-stare&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-17 · HU-04 · API ronda 2&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-17 · HU-04 · API ronda 2&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 1,
+  &quot;numPassedTests&quot;: 42,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 42,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798569538414,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu04\\qa_hu04_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido&quot;
+          ],
+          &quot;duration&quot;: 46,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido B y C suman exactamente sus registros de noviembre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;B y C suman exactamente sus registros de noviembre&quot;,
+          &quot;startAt&quot;: 1798569539488
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido&quot;
+          ],
+          &quot;duration&quot;: 34,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido los totales son la suma de las filas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;los totales son la suma de las filas&quot;,
+          &quot;startAt&quot;: 1798569539535
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido&quot;
+          ],
+          &quot;duration&quot;: 29,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1089 · CA-01 tokens y costo por empresa del mes elegido otro mes no arrastra datos: septiembre en cero&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otro mes no arrastra datos: septiembre en cero&quot;,
+          &quot;startAt&quot;: 1798569539569
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03 lo usado el 31&#x2F;10 a las 23:30 (Perú) cuenta en octubre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lo usado el 31&#x2F;10 a las 23:30 (Perú) cuenta en octubre&quot;,
+          &quot;startAt&quot;: 1798569539599
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03 lo usado el 30&#x2F;11 a las 20:00 (Perú) cuenta en noviembre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lo usado el 30&#x2F;11 a las 20:00 (Perú) cuenta en noviembre&quot;,
+          &quot;startAt&quot;: 1798569539623
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03&quot;
+          ],
+          &quot;duration&quot;: 32,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1090 · CA-01 el mes se corta en hora de Perú, como los créditos de HU-03 lo usado el 31&#x2F;12&#x2F;2025 a las 21:00 (Perú) cuenta en diciembre de 2025&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lo usado el 31&#x2F;12&#x2F;2025 a las 21:00 (Perú) cuenta en diciembre de 2025&quot;,
+          &quot;startAt&quot;: 1798569539646
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1091 · CA-01 los GB corresponden al mes elegido&quot;
+          ],
+          &quot;duration&quot;: 128,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1091 · CA-01 los GB corresponden al mes elegido empresa A: septiembre 0 GB, octubre y noviembre 2,5 GB, diciembre 3,75 GB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;empresa A: septiembre 0 GB, octubre y noviembre 2,5 GB, diciembre 3,75 GB&quot;,
+          &quot;startAt&quot;: 1798569539678
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1092 · CA-01 los GB actuales coinciden con Empresas (HU-03)&quot;
+          ],
+          &quot;duration&quot;: 94,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1092 · CA-01 los GB actuales coinciden con Empresas (HU-03) mismo valor que «Plan y uso» y sin contar los cancelados&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mismo valor que «Plan y uso» y sin contar los cancelados&quot;,
+          &quot;startAt&quot;: 1798569539806
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1093 · Detalle 1 una llamada por el AiGateway llega al panel&quot;
+          ],
+          &quot;duration&quot;: 226,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1093 · Detalle 1 una llamada por el AiGateway llega al panel el costo sube lo mismo que registró la llamada y la fila es de la empresa que la hizo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el costo sube lo mismo que registró la llamada y la fila es de la empresa que la hizo&quot;,
+          &quot;startAt&quot;: 1798569539900
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1093 · Detalle 1 una llamada por el AiGateway llega al panel&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1093 · Detalle 1 una llamada por el AiGateway llega al panel la cantidad de tokens incluye los de caché, que sí se cobran (julio, empresa B: 100 + 50 + 40 000)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la cantidad de tokens incluye los de caché, que sí se cobran (julio, empresa B: 100 + 50 + 40 000)&quot;,
+          &quot;startAt&quot;: 1798569540126
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1094 · CA-01 casos límite de empresas y cantidades&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1094 · CA-01 casos límite de empresas y cantidades aparecen todas las empresas, también la suspendida y la que no tiene consumo, ordenadas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;aparecen todas las empresas, también la suspendida y la que no tiene consumo, ordenadas&quot;,
+          &quot;startAt&quot;: 1798569540153
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1094 · CA-01 casos límite de empresas y cantidades&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1094 · CA-01 casos límite de empresas y cantidades sumas mayores de 2 147 483 647 tokens&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sumas mayores de 2 147 483 647 tokens&quot;,
+          &quot;startAt&quot;: 1798569540176
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1094 · CA-01 casos límite de empresas y cantidades&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1094 · CA-01 casos límite de empresas y cantidades mes futuro: 200 con ceros de IA&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mes futuro: 200 con ceros de IA&quot;,
+          &quot;startAt&quot;: 1798569540199
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 40,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos  → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot; → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540222
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 45,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D; → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D; → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540262
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 45,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-13 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-13 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540308
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 44,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-00 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-00 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540353
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 41,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-1 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-1 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540398
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 44,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-11-05 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-11-05 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540439
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 35,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;diciembre → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;diciembre → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540483
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 37,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;1999-12 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;1999-12 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540518
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 45,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;9999-01 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;9999-01 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540555
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 40,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-11%27%20or%201&#x3D;1 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-11%27%20or%201&#x3D;1 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540600
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 37,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes&#x3D;2026-11&amp;mes&#x3D;2026-12 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes&#x3D;2026-11&amp;mes&#x3D;2026-12 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540640
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1095 · CA-01 meses inválidos&quot;
+          ],
+          &quot;duration&quot;: 37,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1095 · CA-01 meses inválidos ?mes[a]&#x3D;1 → 400 en español, sin detalles internos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;?mes[a]&#x3D;1 → 400 en español, sin detalles internos&quot;,
+          &quot;startAt&quot;: 1798569540677
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel&quot;
+          ],
+          &quot;duration&quot;: 91,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel 2026-11: filas, orden y totales iguales&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2026-11: filas, orden y totales iguales&quot;,
+          &quot;startAt&quot;: 1798569540714
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel&quot;
+          ],
+          &quot;duration&quot;: 63,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel 2026-08: filas, orden y totales iguales&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2026-08: filas, orden y totales iguales&quot;,
+          &quot;startAt&quot;: 1798569540805
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel&quot;
+          ],
+          &quot;duration&quot;: 64,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel 2026-07: filas, orden y totales iguales&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2026-07: filas, orden y totales iguales&quot;,
+          &quot;startAt&quot;: 1798569540868
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel&quot;
+          ],
+          &quot;duration&quot;: 66,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1096 · CA-02 el Excel trae la misma información que el panel 2026-09: filas, orden y totales iguales&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2026-09: filas, orden y totales iguales&quot;,
+          &quot;startAt&quot;: 1798569540932
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1097 · CA-02 casos límite del Excel&quot;
+          ],
+          &quot;duration&quot;: 39,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1097 · CA-02 casos límite del Excel un nombre que empieza con «&#x3D;» queda como texto, no como fórmula; tildes intactas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un nombre que empieza con «&#x3D;» queda como texto, no como fórmula; tildes intactas&quot;,
+          &quot;startAt&quot;: 1798569540998
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1097 · CA-02 casos límite del Excel&quot;
+          ],
+          &quot;duration&quot;: 39,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1097 · CA-02 casos límite del Excel la hora de consulta está en hora de Perú&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la hora de consulta está en hora de Perú&quot;,
+          &quot;startAt&quot;: 1798569541037
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador sin sesión: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;startAt&quot;: 1798569541076
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 97,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador administrador A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;administrador A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;startAt&quot;: 1798569541081
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 91,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador supervisor A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;supervisor A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;startAt&quot;: 1798569541178
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 93,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador trabajador A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trabajador A: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;startAt&quot;: 1798569541269
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 80,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador administrador B: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;administrador B: consulta y exportación bloqueadas, sin datos&quot;,
+          &quot;startAt&quot;: 1798569541362
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1098 · Seguridad: solo el superadministrador&quot;
+          ],
+          &quot;duration&quot;: 46,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1098 · Seguridad: solo el superadministrador cookie alterada → 401; respuestas sin caché compartida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cookie alterada → 401; respuestas sin caché compartida&quot;,
+          &quot;startAt&quot;: 1798569541442
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1154 · CA-01 GB de cada mes con materiales cancelados y límites de medianoche (Perú)&quot;
+          ],
+          &quot;duration&quot;: 98,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1154 · CA-01 GB de cada mes con materiales cancelados y límites de medianoche (Perú) febrero 0; marzo 0.6; abril 1.4; mayo 1.2; junio 2.8 GB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;febrero 0; marzo 0.6; abril 1.4; mayo 1.2; junio 2.8 GB&quot;,
+          &quot;startAt&quot;: 1798569541520
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1154 · CA-01 GB de cada mes con materiales cancelados y límites de medianoche (Perú)&quot;
+          ],
+          &quot;duration&quot;: 113,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1154 · CA-01 GB de cada mes con materiales cancelados y límites de medianoche (Perú) el Excel trae esos mismos GB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el Excel trae esos mismos GB&quot;,
+          &quot;startAt&quot;: 1798569541618
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1154 · CA-01 GB de cada mes con materiales cancelados y límites de medianoche (Perú)&quot;
+          ],
+          &quot;duration&quot;: 82,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1154 · CA-01 GB de cada mes con materiales cancelados y límites de medianoche (Perú) el mes actual coincide con «Plan y uso»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el mes actual coincide con «Plan y uso»&quot;,
+          &quot;startAt&quot;: 1798569541731
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1154 · CA-01 GB de cada mes con materiales cancelados y límites de medianoche (Perú)&quot;
+          ],
+          &quot;duration&quot;: 481,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1154 · CA-01 GB de cada mes con materiales cancelados y límites de medianoche (Perú) cancelar de verdad una subida la quita del mes actual y no cambia los anteriores&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cancelar de verdad una subida la quita del mes actual y no cambia los anteriores&quot;,
+          &quot;startAt&quot;: 1798569541813
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1155 · CA-01 llamadas de IA justo antes y después de la medianoche (Perú)&quot;
+          ],
+          &quot;duration&quot;: 49,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1155 · CA-01 llamadas de IA justo antes y después de la medianoche (Perú) 28&#x2F;02 23:59:59 cuenta en febrero y 01&#x2F;03 00:00:00 en marzo; lectura y escritura de caché suman&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;28&#x2F;02 23:59:59 cuenta en febrero y 01&#x2F;03 00:00:00 en marzo; lectura y escritura de caché suman&quot;,
+          &quot;startAt&quot;: 1798569542343
+        }
+      ],
+      &quot;numPassingTests&quot;: 42,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798569538519,
+        &quot;end&quot;: 1798569542402
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

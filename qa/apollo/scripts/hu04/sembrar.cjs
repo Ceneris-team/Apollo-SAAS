@@ -1,4 +1,4 @@
-// QA HU-04 (APO-17): datos propios sobre la copia hu04_r1. Horas en Perú (-05). Todo ficticio.
+// QA HU-04 (APO-17): datos propios sobre la copia hu04_r2. Horas en Perú (-05). Todo ficticio.
 const q=require('./lib.cjs'),{E,sql,uuid}=q
 const U=[ // empresa, fecha en hora de Perú, entrada, salida, caché lectura, caché escritura, costo
  ['A','2026-11-05T10:00-05',1000,250,0,0,'0.002250000000'],['A','2026-11-20T15:30-05',5000,1200,0,0,'0.011000000000'],
@@ -15,6 +15,6 @@ const M=[['A','manual.pdf','LISTO',2500000000,'2026-10-10T10:00-05'],['A','video
  const curC=uuid();await sql(`insert into capacitaciones(id,empresa_id,creado_por_id,titulo,descripcion,categoria,duracion_minutos,intentos) values($1,$2,'04040000-0000-4000-8000-000000000103','Curso C','QA','SST',30,2)`,[curC,E.C])
  const cur={A:q.b.ids.cursosA[0],B:q.b.ids.cursoB,C:curC},aut={A:'34ad882a-67e1-4e50-9407-000000000006',B:'7a7a0000-0000-4000-8000-000000000011',C:'04040000-0000-4000-8000-000000000103'}
  for(const [e,f,i,o,cl,ce,c] of U)await sql(`insert into usos_ia_modelo(id,empresa_id,proveedor,modelo,operacion,tokens_entrada,tokens_salida,tokens_cache_lectura,tokens_cache_escritura,costo_usd,creado_en) values($1,$2,'bedrock','qa.modelo','QA',$3,$4,$5,$6,$7,$8)`,[uuid(),E[e],i,o,cl,ce,c,f])
- for(const [e,n,s,by,f] of M){const id=uuid();await sql(`insert into materiales_capacitacion(id,empresa_id,capacitacion_id,creado_por_id,cliente_id,nombre,extension,bytes,hashes,clave_s3,estado,creado_en,actualizado_en) values($1,$2,$3,$4,$5,$6,$7,$8,'[]',$9,$10::"EstadoMaterial",($11::timestamptz at time zone 'utc'),now())`,[id,E[e],cur[e],aut[e],uuid(),n,n.split('.')[1],by,'qa/'+id,s,f])}
+ for(const [e,n,s,by,f] of M){const id=uuid();await sql(`insert into materiales_capacitacion(id,empresa_id,capacitacion_id,creado_por_id,cliente_id,nombre,extension,bytes,hashes,clave_s3,estado,creado_en,actualizado_en) values($1,$2,$3,$4,$5,$6,$7,$8,'[]',$9,$10::"EstadoMaterial",($11::timestamptz at time zone 'utc'),(($11::timestamptz + interval '1 hour') at time zone 'utc'))`,[id,E[e],cur[e],aut[e],uuid(),n,n.split('.')[1],by,'qa/'+id,s,f])}
  console.log('usos',U.length,'materiales',M.length,'empresas',(await sql('select count(*)::int n from empresas'))[0].n);await q.cerrar()
 })().catch(e=>{console.error(e.message);process.exit(1)})
