@@ -1,0 +1,17 @@
+// QA APO-516 R2 · CP-1163: límite menor de 1 MB en el flujo real (ventana del superadministrador → pantalla de materiales → API). Un proyecto a la vez: cambia el límite de la empresa.
+const {test,expect}=require('../../../../apps/api/node_modules/playwright/test'),fs=require('fs'),T=process.env.QA_TMP,EV=process.env.QA_EV,PASS=fs.readFileSync(T+'/.env.qa.ui','utf8').match(/^QA_UI_PASSWORD="?([^"\r\n]*)/m)[1]
+const id=n=>`19190000-0000-4000-8000-${String(n).padStart(12,'0')}`,LM=`/api/empresas/${id(1)}/limite-material`
+const foto=(p,n)=>p.screenshot({path:`${EV}/EV-${n}_${test.info().project.name}.png`})
+const entrar=async(p,u,s)=>expect((await p.request.post('/api/auth/login',{data:{usuario:u,password:PASS,...(s?{subdominio:s}:{})}})).status()).toBe(200)
+const archivo={name:'charla.pdf',mimeType:'application/pdf',buffer:Buffer.alloc(600000,'%PDF-1.4 ')},materiales=`/admin/capacitaciones/${id(208)}/materiales`
+const nuevo=async(b)=>{const c=await b.newContext({baseURL:process.env.QA_WEB,locale:'es-PE'});return c.newPage()}
+const fijar=async(b,n)=>{const p=await nuevo(b);await entrar(p,'super.qa');expect((await p.request.patch(LM,{data:{maxArchivoBytes:n}})).status()).toBe(200);await p.context().close()}
+test.afterEach(async({browser})=>fijar(browser,5e9))
+test('CP-1163 · La ventana guarda 0.5 MB y la pantalla de materiales lo informa sin bytes',async({page:p,browser})=>{
+ await entrar(p,'super.qa');await p.goto('/superadmin/empresas');const fila=p.getByRole('row',{name:/QA HU19 Empresa A/}).or(p.locator('li,article').filter({hasText:'QA HU19 Empresa A'})).first();await fila.waitFor();await fila.getByRole('button',{name:/acciones|más|opciones/i}).first().click();await p.getByRole('menuitem',{name:'Límite por archivo'}).or(p.getByRole('button',{name:'Límite por archivo'})).first().click()
+ const c=p.locator('#max-archivo');await expect(c).toBeEnabled();await c.fill('0.5');await foto(p,'CP-1163-A_limite-medio-mb');await p.getByRole('button',{name:'Guardar límite'}).click();await expect(c).toHaveCount(0);expect((await (await p.request.get(LM)).json()).maxArchivoBytes).toBe(500000)
+ const q=p.viewportSize(),a=await browser.newContext({baseURL:process.env.QA_WEB,locale:'es-PE',viewport:q}),m=await a.newPage();await entrar(m,'hu19.admin.a','qa-hu19-a');await m.goto(materiales);await expect(m.getByText(/Máximo 500 KB/).first()).toBeVisible()
+ await m.locator('input[type=file]').first().setInputFiles(archivo);const e=m.getByText(/El archivo debe tener contenido/).first();await expect(e).toBeVisible();const t=await e.innerText();console.log('PANTALLA',test.info().project.name,'→',t);await e.scrollIntoViewIfNeeded();await foto(m,'CP-1163-B_pantalla');await a.close();expect.soft(t,'la pantalla no repite el límite en bytes').not.toMatch(/bytes/i)})
+test('CP-1163 · El límite baja mientras la pantalla está abierta: el mensaje de la API usa la unidad de la pantalla',async({page:p,browser})=>{
+ await entrar(p,'hu19.admin.a','qa-hu19-a');await p.goto(materiales);await expect(p.getByText(/Máximo 5 GB/).first()).toBeVisible();await p.locator('input[type=file]').first().setInputFiles(archivo);await fijar(browser,500000)
+ await p.getByRole('button',{name:/^(Subir|Iniciar|Comenzar)/}).first().click();const e=p.getByText(/El tamaño máximo por archivo de tu empresa es/).first();await expect(e).toBeVisible();const t=await e.innerText();console.log('API EN PANTALLA',test.info().project.name,'→',t);await e.scrollIntoViewIfNeeded();await foto(p,'CP-1163-C_api');expect.soft(t,'usa KB, como la pantalla').toMatch(/es 500 KB\.$/)})

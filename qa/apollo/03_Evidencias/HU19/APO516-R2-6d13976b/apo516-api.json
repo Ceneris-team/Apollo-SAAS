@@ -1,0 +1,818 @@
+[
+  {
+    "cp": "CP-163",
+    "ca": "CA-01",
+    "caso": "Título vacío",
+    "esperado": "400 · /^«titulo» es obligatorio\\.$/",
+    "obtenido": "400 · «titulo» es obligatorio.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-163",
+    "ca": "CA-01",
+    "caso": "Título de 121 caracteres",
+    "esperado": "400 · /^«titulo» admite hasta 120 caracteres\\.$/",
+    "obtenido": "400 · «titulo» admite hasta 120 caracteres.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-166",
+    "ca": "CA-01",
+    "caso": "Ids duplicados",
+    "esperado": "400 · /^«ids» no puede tener elementos repetidos\\.$/",
+    "obtenido": "400 · «ids» no puede tener elementos repetidos.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-163",
+    "ca": "CA-01",
+    "caso": "Campo no permitido",
+    "esperado": "400 · /^El campo «orden» no está permitido\\.$/",
+    "obtenido": "400 · El campo «orden» no está permitido.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-166",
+    "ca": "CA-01",
+    "caso": "Reordenar sin versión",
+    "esperado": "400 · /^«version» es obligatorio\\.$/",
+    "obtenido": "400 · «version» es obligatorio.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Editar: título vacío",
+    "esperado": "400 en español",
+    "obtenido": "400 · «titulo» es obligatorio.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Editar: título de 121",
+    "esperado": "400 en español",
+    "obtenido": "400 · «titulo» admite hasta 120 caracteres.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Editar: campo no permitido",
+    "esperado": "400 en español",
+    "obtenido": "400 · El campo «orden» no está permitido.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Editar: versión de texto",
+    "esperado": "400 en español",
+    "obtenido": "400 · «version» debe ser un número entero.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Título numérico",
+    "esperado": "400 en español",
+    "obtenido": "400 · «titulo» debe ser un texto.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Descripción de 1001",
+    "esperado": "400 en español",
+    "obtenido": "400 · «descripcion» admite hasta 1000 caracteres.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "materialId no es UUID",
+    "esperado": "400 en español",
+    "obtenido": "400 · «materialId» no es un identificador válido.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Tipo inexistente",
+    "esperado": "400 en español",
+    "obtenido": "400 · «tipo» debe ser uno de estos valores: VIDEO, DIAPOSITIVAS, JUEGO.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "inicioSeg texto",
+    "esperado": "400 en español",
+    "obtenido": "400 · «inicioSeg» debe ser un número.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "inicioSeg negativo",
+    "esperado": "400 en español",
+    "obtenido": "400 · «inicioSeg» no puede ser menor que 0.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "4 decimales",
+    "esperado": "400 en español",
+    "obtenido": "400 · «inicioSeg» debe ser un número.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "desde 0",
+    "esperado": "400 en español",
+    "obtenido": "400 · «desde» no puede ser menor que 1.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "desde decimal",
+    "esperado": "400 en español",
+    "obtenido": "400 · «desde» debe ser un número entero.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Pantalla sin texto",
+    "esperado": "400 en español",
+    "obtenido": "400 · «pantalla.texto» es obligatorio.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Pantalla: dirección de imagen inválida",
+    "esperado": "400 en español",
+    "obtenido": "400 · «pantalla.imagenUrl» debe ser una URL válida.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Pantalla: campo extra",
+    "esperado": "400 en español",
+    "obtenido": "400 · El campo «pantalla.otro» no está permitido.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Ordenar: ids no es lista",
+    "esperado": "400 en español",
+    "obtenido": "400 · Cada elemento de «ids» no es un identificador válido.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Ordenar: id inválido",
+    "esperado": "400 en español",
+    "obtenido": "400 · Cada elemento de «ids» no es un identificador válido.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Ordenar: 51 ids",
+    "esperado": "400 en español",
+    "obtenido": "400 · «ids» admite hasta 50 elementos.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Ordenar: cuerpo vacío",
+    "esperado": "400 en español",
+    "obtenido": "400 · «version» es obligatorio. | «ids» es obligatorio.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Eliminar: versión de texto",
+    "esperado": "400 en español",
+    "obtenido": "400 · «version» debe ser un número entero.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Material: cuerpo vacío",
+    "esperado": "400 en español",
+    "obtenido": "400 · «clienteId» es obligatorio. | «nombre» es obligatorio. | «bytes» es obligatorio. | «hashes» es obligatorio.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Material: huella inválida",
+    "esperado": "400 en español",
+    "obtenido": "400 · Cada elemento de «hashes» no tiene el formato esperado.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Material: sin huellas",
+    "esperado": "400 en español",
+    "obtenido": "400 · «hashes» debe tener al menos 1 elementos.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Material: nombre de 241",
+    "esperado": "400 en español",
+    "obtenido": "400 · «nombre» admite hasta 240 caracteres.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Material: bytes de texto",
+    "esperado": "400 en español",
+    "obtenido": "400 · «bytes» debe ser un número entero.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Identificador de curso inválido en la URL",
+    "esperado": "400 en español",
+    "obtenido": "400 · El identificador enviado no es válido.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1114",
+    "ca": "CA-01",
+    "caso": "Número de parte inválido en la URL",
+    "esperado": "400 en español",
+    "obtenido": "400 · El número enviado no es válido.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "JSON",
+    "ca": "Exploratorio",
+    "caso": "Cuerpo que no es JSON válido",
+    "esperado": "400",
+    "obtenido": "400 · El cuerpo de la solicitud no es un JSON válido.",
+    "resultado": "Informativo"
+  },
+  {
+    "cp": "CP-1115",
+    "ca": "CA-02",
+    "caso": "Crear 70 → 10",
+    "esperado": "400 · /^El inicio debe ser menor que el fin\\.$/",
+    "obtenido": "400 · El inicio debe ser menor que el fin.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1115",
+    "ca": "CA-02",
+    "caso": "Editar 70 → 10",
+    "esperado": "400 · /^El inicio debe ser menor que el fin\\.$/",
+    "obtenido": "400 · El inicio debe ser menor que el fin.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1115",
+    "ca": "CA-02",
+    "caso": "Crear 10 → 10",
+    "esperado": "400 · /^El inicio debe ser menor que el fin\\.$/",
+    "obtenido": "400 · El inicio debe ser menor que el fin.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1115",
+    "ca": "CA-02",
+    "caso": "Editar 10 → 10",
+    "esperado": "400 · /^El inicio debe ser menor que el fin\\.$/",
+    "obtenido": "400 · El inicio debe ser menor que el fin.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1115",
+    "ca": "CA-02",
+    "caso": "Crear 12 → 10",
+    "esperado": "400 · /^El inicio debe ser menor que el fin\\.$/",
+    "obtenido": "400 · El inicio debe ser menor que el fin.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1115",
+    "ca": "CA-02",
+    "caso": "Editar 12 → 10",
+    "esperado": "400 · /^El inicio debe ser menor que el fin\\.$/",
+    "obtenido": "400 · El inicio debe ser menor que el fin.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1115",
+    "ca": "CA-02",
+    "caso": "Crear 10 → 12",
+    "esperado": "400 · /^El fragmento debe durar al menos 5 segundos\\.$/",
+    "obtenido": "400 · El fragmento debe durar al menos 5 segundos.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1115",
+    "ca": "CA-02",
+    "caso": "Editar 10 → 12",
+    "esperado": "400 · /^El fragmento debe durar al menos 5 segundos\\.$/",
+    "obtenido": "400 · El fragmento debe durar al menos 5 segundos.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1115",
+    "ca": "CA-02",
+    "caso": "Editar solo el inicio (70) con fin guardado en 60",
+    "esperado": "400 · /^El inicio debe ser menor que el fin\\.$/",
+    "obtenido": "400 · El inicio debe ser menor que el fin.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1115",
+    "ca": "CA-02",
+    "caso": "Crear solo con inicio después del final del video (400 de 300)",
+    "esperado": "400 · /menor que el fin/",
+    "obtenido": "400 · El inicio debe ser menor que el fin.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-162",
+    "ca": "CA-03",
+    "caso": "PDF de 20, desde 999",
+    "esperado": "400 · /^El material solo tiene 20 diapositivas\\.$/",
+    "obtenido": "400 · El material solo tiene 20 diapositivas.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-162",
+    "ca": "CA-03",
+    "caso": "PDF de 20, desde 21",
+    "esperado": "400 · /^El material solo tiene 20 diapositivas\\.$/",
+    "obtenido": "400 · El material solo tiene 20 diapositivas.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-162",
+    "ca": "CA-03",
+    "caso": "PPTX de 15, desde 999",
+    "esperado": "400 · /^El material solo tiene 15 diapositivas\\.$/",
+    "obtenido": "400 · El material solo tiene 15 diapositivas.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-162",
+    "ca": "CA-03",
+    "caso": "PPTX de 15, 10 a 16",
+    "esperado": "400 · /^El material solo tiene 15 diapositivas\\.$/",
+    "obtenido": "400 · El material solo tiene 15 diapositivas.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-162",
+    "ca": "CA-03",
+    "caso": "PPT sin contar, desde 999",
+    "esperado": "400 · /^Todavía no se conoce cuántas diapositivas tiene este PPT/",
+    "obtenido": "400 · Todavía no se conoce cuántas diapositivas tiene este PPT: usa la presentación completa o espera a que termine de prepararse para elegir un grupo.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-162",
+    "ca": "CA-03",
+    "caso": "PPT sin contar, 1 a 5",
+    "esperado": "400 · /^Todavía no se conoce cuántas diapositivas tiene este PPT/",
+    "obtenido": "400 · Todavía no se conoce cuántas diapositivas tiene este PPT: usa la presentación completa o espera a que termine de prepararse para elegir un grupo.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-162",
+    "ca": "CA-03",
+    "caso": "Editar cápsula de PDF: desde 999",
+    "esperado": "400 · /^El material solo tiene 20 diapositivas\\.$/",
+    "obtenido": "400 · El material solo tiene 20 diapositivas.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-162",
+    "ca": "CA-03",
+    "caso": "Editar: cambiar a PPT sin contar con rango",
+    "esperado": "400 · /^Todavía no se conoce cuántas diapositivas tiene este PPT/",
+    "obtenido": "400 · Todavía no se conoce cuántas diapositivas tiene este PPT: usa la presentación completa o espera a que termine de prepararse para elegir un grupo.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-163",
+    "ca": "CA-01",
+    "caso": "Ningún rechazo guardó cápsulas",
+    "esperado": "3",
+    "obtenido": "200 · 3 cápsulas",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-163",
+    "ca": "CA-01",
+    "caso": "La versión y las cápsulas no cambiaron",
+    "esperado": "iguales",
+    "obtenido": "200 · versión 0",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-152",
+    "ca": "CA-04",
+    "caso": "Límite: 5 GB + 1 byte",
+    "esperado": "400 · /^El límite máximo por archivo es 5 GB \\(5000 MB\\)\\.$/",
+    "obtenido": "400 · El límite máximo por archivo es 5 GB (5000 MB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-152",
+    "ca": "CA-04",
+    "caso": "Límite: Cero",
+    "esperado": "400 · /mayor que cero/",
+    "obtenido": "400 · El límite debe ser mayor que cero.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-152",
+    "ca": "CA-04",
+    "caso": "Límite: Negativo",
+    "esperado": "400 · /mayor que cero/",
+    "obtenido": "400 · El límite debe ser mayor que cero.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-152",
+    "ca": "CA-04",
+    "caso": "Límite: Decimal",
+    "esperado": "400 · /^Ingresa un límite mayor que cero y de hasta 5000 MB \\(5 GB\\)\\.$/",
+    "obtenido": "400 · Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-152",
+    "ca": "CA-04",
+    "caso": "Límite: Texto",
+    "esperado": "400 · /./",
+    "obtenido": "400 · Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-152",
+    "ca": "CA-04",
+    "caso": "Límite: Nulo",
+    "esperado": "400 · /./",
+    "obtenido": "400 · El límite máximo por archivo es 5 GB (5000 MB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite decimal (1.5): el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite texto: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite lista vacía: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite lista con número: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite nulo: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · El límite máximo por archivo es 5 GB (5000 MB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite ausente: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · El límite máximo por archivo es 5 GB (5000 MB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite cero: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · El límite debe ser mayor que cero.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite negativo: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · El límite debe ser mayor que cero.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite 5 GB + 1: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · El límite máximo por archivo es 5 GB (5000 MB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite objeto: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite verdadero: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite texto vacío: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · El límite máximo por archivo es 5 GB (5000 MB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1118",
+    "ca": "CA-04",
+    "caso": "Límite número como texto: el mensaje usa la unidad de la pantalla",
+    "esperado": "400 · en MB o GB, sin hablar de bytes",
+    "obtenido": "400 · Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-152",
+    "ca": "CA-04",
+    "caso": "Límite: sin el campo",
+    "esperado": "400 · /./",
+    "obtenido": "400 · El límite máximo por archivo es 5 GB (5000 MB).",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-151",
+    "ca": "CA-04",
+    "caso": "Archivo mayor al límite de 5 GB (límite guardado: 200)",
+    "esperado": "413 · /es 5 GB\\.$/",
+    "obtenido": "413 · El tamaño máximo por archivo de tu empresa es 5 GB.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-151",
+    "ca": "CA-04",
+    "caso": "Archivo mayor al límite de 1.5 GB (límite guardado: 200)",
+    "esperado": "413 · /es 1[.,]5 GB\\.$/",
+    "obtenido": "413 · El tamaño máximo por archivo de tu empresa es 1.5 GB.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-151",
+    "ca": "CA-04",
+    "caso": "Archivo mayor al límite de 750 MB (límite guardado: 200)",
+    "esperado": "413 · /es 750 MB\\.$/",
+    "obtenido": "413 · El tamaño máximo por archivo de tu empresa es 750 MB.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-151",
+    "ca": "CA-04",
+    "caso": "Archivo mayor al límite de 1.5 MB (límite guardado: 200)",
+    "esperado": "413 · /es 1[.,]5 MB\\.$/",
+    "obtenido": "413 · El tamaño máximo por archivo de tu empresa es 1.5 MB.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1163",
+    "ca": "CA-04",
+    "caso": "Límite de 0.999999 MB (guardado: 200); la pantalla lo muestra como 1,000 KB",
+    "esperado": "413 · /es 1,?000 KB\\.$/",
+    "obtenido": "413 · El tamaño máximo por archivo de tu empresa es 999,999 bytes.",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-1163",
+    "ca": "CA-04",
+    "caso": "Límite de 0.5 MB (guardado: 200); la pantalla lo muestra como 500 KB",
+    "esperado": "413 · /es 500 KB\\.$/",
+    "obtenido": "413 · El tamaño máximo por archivo de tu empresa es 500,000 bytes.",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-1163",
+    "ca": "CA-04",
+    "caso": "Límite de 0.001 MB (guardado: 200); la pantalla lo muestra como 1 KB",
+    "esperado": "413 · /es 1 KB\\.$/",
+    "obtenido": "413 · El tamaño máximo por archivo de tu empresa es 1,000 bytes.",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Sin sesión crea cápsula",
+    "esperado": "401",
+    "obtenido": "401 · Tu sesión no es válida o expiró. Inicia sesión nuevamente.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Trabajador crea cápsula",
+    "esperado": "403",
+    "obtenido": "403 · No tienes permiso para realizar esta acción",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Empresa B crea en curso de A",
+    "esperado": "404",
+    "obtenido": "404 · La capacitación no existe o no tienes acceso.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Empresa B edita cápsula de A",
+    "esperado": "404",
+    "obtenido": "404 · La capacitación no existe o no tienes acceso.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Empresa B reordena curso de A",
+    "esperado": "404",
+    "obtenido": "404 · La capacitación no existe o no tienes acceso.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Empresa B elimina cápsula de A",
+    "esperado": "404",
+    "obtenido": "404 · La capacitación no existe o no tienes acceso.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Empresa B usa material de A en su curso",
+    "esperado": "404",
+    "obtenido": "404 · El material no pertenece a esta capacitación.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Supervisor edita curso que no es suyo",
+    "esperado": "403/404",
+    "obtenido": "404 · La capacitación no existe o no tienes acceso.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Administrador cambia el límite",
+    "esperado": "403",
+    "obtenido": "403 · No tienes permiso para realizar esta acción",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Sin sesión cambia el límite",
+    "esperado": "401",
+    "obtenido": "401 · Tu sesión no es válida o expiró. Inicia sesión nuevamente.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1119",
+    "ca": "Transversal",
+    "caso": "Nada cambió en la empresa A",
+    "esperado": "iguales",
+    "obtenido": "200 · 3 cápsulas · límite 5000000000",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1116",
+    "ca": "CA-03",
+    "caso": "ppt real, antes de terminar de prepararse: desde 999",
+    "esperado": "400 en español",
+    "obtenido": "400 · Todavía no se conoce cuántas diapositivas tiene este PPT: usa la presentación completa o espera a que termine de prepararse para elegir un grupo.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1116",
+    "ca": "CA-03",
+    "caso": "pptx real, antes de terminar de prepararse: desde 999",
+    "esperado": "400 en español",
+    "obtenido": "400 · El material solo tiene 50 diapositivas.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1116",
+    "ca": "CA-03",
+    "caso": "ppt real de 50: se procesa y se cuenta",
+    "esperado": "LISTO",
+    "obtenido": "200 · completar 201 · LISTO/LISTO · {\"formato\":\"PPT\",\"diapositivas\":50,\"estructuraValidada\":true} · 133 s",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1116",
+    "ca": "CA-03",
+    "caso": "ppt real contado: desde 999",
+    "esperado": "400 · solo tiene 50",
+    "obtenido": "400 · El material solo tiene 50 diapositivas.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1116",
+    "ca": "CA-03",
+    "caso": "ppt real contado: desde 51",
+    "esperado": "400 · solo tiene 50",
+    "obtenido": "400 · El material solo tiene 50 diapositivas.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1116",
+    "ca": "CA-03",
+    "caso": "ppt real contado: 3 a 50 se acepta",
+    "esperado": "201 · {3, 50}",
+    "obtenido": "201 · {\"desde\":3,\"hasta\":50}",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1116",
+    "ca": "CA-03",
+    "caso": "pptx real de 50: se procesa y se cuenta",
+    "esperado": "LISTO",
+    "obtenido": "200 · completar 201 · LISTO/LISTO · {\"formato\":\"PPTX\",\"diapositivas\":50} · 232 s",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1116",
+    "ca": "CA-03",
+    "caso": "pptx real contado: desde 999",
+    "esperado": "400 · solo tiene 50",
+    "obtenido": "400 · El material solo tiene 50 diapositivas.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1116",
+    "ca": "CA-03",
+    "caso": "pptx real contado: desde 51",
+    "esperado": "400 · solo tiene 50",
+    "obtenido": "400 · El material solo tiene 50 diapositivas.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-1116",
+    "ca": "CA-03",
+    "caso": "pptx real contado: 3 a 50 se acepta",
+    "esperado": "201 · {3, 50}",
+    "obtenido": "201 · {\"desde\":3,\"hasta\":50}",
+    "resultado": "Aprobado"
+  }
+]

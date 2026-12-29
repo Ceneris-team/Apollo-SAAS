@@ -1,0 +1,8 @@
+// QA APO-516 R2 · smoke (API, web, sesión por rol, endpoint del ticket) y sanity (límite válido y uno decimal). Uso, en la carpeta de la copia: node smoke.mjs <api> <web>
+import { readFileSync } from 'node:fs'
+const [api, web] = process.argv.slice(2), PASS = readFileSync('.env.qa.ui', 'utf8').match(/^QA_UI_PASSWORD="?([^"\r\n]*)/m)[1], LM = '/api/empresas/19190000-0000-4000-8000-000000000001/limite-material'
+let mal = 0; const ok = (n, v, d) => { if (!v) mal++; console.log(v ? 'OK  ' : 'FAIL', n, '→', d) }
+for (const r of ['/login', '/superadmin/empresas']) { const x = await fetch(web + r); ok('SMOKE web ' + r, x.status === 200, x.status) }
+let su; for (const [u, s] of [['super.qa'], ['hu19.admin.a', 'qa-hu19-a'], ['hu19.sup1.a', 'qa-hu19-a'], ['hu19.trab.a', 'qa-hu19-a']]) { const x = await fetch(api + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usuario: u, password: PASS, ...(s ? { subdominio: s } : {}) }) }); su ??= x.headers.getSetCookie().map((c) => c.split(';')[0]).join('; '); ok('SMOKE sesión ' + u, x.status === 200, x.status) }
+const p = async (m, v) => { const x = await fetch(api + LM, { method: m, headers: { Cookie: su, 'Content-Type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify({ maxArchivoBytes: v }) }); return [x.status, await x.text()] }
+let r = await p('GET'); ok('SMOKE límite del ticket', r[0] === 200, r.join(' ')); r = await p('PATCH', 5e9); ok('SANITY límite válido de 5 GB', r[0] === 200 && r[1].includes('5000000000'), r.join(' ')); r = await p('PATCH', 1.5); ok('SANITY límite decimal', r[0] === 400 && !/bytes/i.test(r[1]), r.join(' ')); process.exit(mal ? 1 : 0)

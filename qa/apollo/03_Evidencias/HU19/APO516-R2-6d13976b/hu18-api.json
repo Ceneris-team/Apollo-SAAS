@@ -1,0 +1,1169 @@
+{
+  "resumen": {
+    "fecha": "2026-12-29T19:27:08.683Z",
+    "base": "http://127.0.0.1:3516",
+    "total": 43,
+    "aprobados": 43,
+    "fallidos": 0
+  },
+  "resultados": [
+    {
+      "cp": "CP-153",
+      "id": "a",
+      "descripcion": "Límite por defecto de una empresa nueva",
+      "esperado": "maxArchivoBytes = 5 000 000 000 (5 GB, HU-18 detalle 1)",
+      "status": 200,
+      "respuesta": {
+        "maxArchivoBytes": 5000000000
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-153",
+      "id": "b",
+      "descripcion": "Superadmin configura 5 GB para una empresa",
+      "esperado": "200 y límite = 5 GB",
+      "status": 200,
+      "respuesta": {
+        "maxArchivoBytes": 5000000000
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-153",
+      "id": "c",
+      "descripcion": "Archivo de 2 GB con el límite por defecto de la HU (5 GB)",
+      "esperado": "Pasa validación (503 almacén sin configurar)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "a",
+      "descripcion": "Superadmin fija 50 MB a la empresa A",
+      "esperado": "200 · maxArchivoBytes 50 000 000",
+      "status": 200,
+      "respuesta": {
+        "maxArchivoBytes": 50000000
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "b",
+      "descripcion": "Administrador de empresa intenta cambiar su límite",
+      "esperado": "403",
+      "status": 403,
+      "respuesta": {
+        "message": "No tienes permiso para realizar esta acción",
+        "error": "Forbidden",
+        "statusCode": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "c",
+      "descripcion": "Supervisor consulta el endpoint de límite",
+      "esperado": "403",
+      "status": 403,
+      "respuesta": {
+        "message": "No tienes permiso para realizar esta acción",
+        "error": "Forbidden",
+        "statusCode": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "d",
+      "descripcion": "Superadmin envía límite 0",
+      "esperado": "400",
+      "status": 400,
+      "respuesta": {
+        "message": [
+          "El límite debe ser mayor que cero."
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "e",
+      "descripcion": "Superadmin configura una empresa inexistente",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "Empresa no encontrada.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "f",
+      "descripcion": "Admin A ve el límite de su empresa en la vista de materiales",
+      "esperado": "maxArchivoBytes 50 000 000",
+      "status": 200,
+      "respuesta": {
+        "capacitacion": {
+          "id": "18180000-0000-4000-8000-000000000205",
+          "titulo": "HU18 Observada A",
+          "estado": "OBSERVED"
+        },
+        "maxArchivoBytes": 50000000,
+        "parteBytes": 16777216,
+        "materiales": []
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "g",
+      "descripcion": "Empresa B no se ve afectada por el límite de A",
+      "esperado": "maxArchivoBytes distinto de 50 000 000",
+      "status": 200,
+      "respuesta": {
+        "capacitacion": {
+          "id": "18180000-0000-4000-8000-000000000204",
+          "titulo": "HU18 Borrador B",
+          "estado": "DRAFT"
+        },
+        "maxArchivoBytes": 5000000000,
+        "parteBytes": 16777216,
+        "materiales": [
+          {
+            "id": "690157c7-2144-4700-b3c0-1049c7caec7c",
+            "clienteId": "65eaaba5-c52d-4e64-a0b8-213c2c16f4a6",
+            "nombre": "video-2gb.mp4",
+            "extension": "mp4",
+            "bytes": 2000000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:02.676Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          }
+        ]
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-151",
+      "id": "a",
+      "descripcion": "PDF de exactamente 50 000 000 bytes (= límite)",
+      "esperado": "Pasa validación (503 almacén sin configurar)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-151",
+      "id": "b",
+      "descripcion": "PDF de 50 000 001 bytes (límite + 1)",
+      "esperado": "413 e indica el tamaño máximo",
+      "status": 413,
+      "respuesta": {
+        "message": "El tamaño máximo por archivo de tu empresa es 50 MB.",
+        "error": "Payload Too Large",
+        "statusCode": 413
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-151",
+      "id": "c",
+      "descripcion": "Archivo vacío (0 bytes)",
+      "esperado": "400",
+      "status": 400,
+      "respuesta": {
+        "message": [
+          "«bytes» no puede ser menor que 1.",
+          "«hashes» debe tener al menos 1 elementos."
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-151",
+      "id": "d",
+      "descripcion": "Cantidad de hashes no coincide con las partes",
+      "esperado": "400",
+      "status": 400,
+      "respuesta": {
+        "message": "La verificación del archivo está incompleta. Selecciónalo nuevamente.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-151",
+      "id": "e",
+      "descripcion": "Empresa B sube 60 MB (supera el límite de A, no el de B)",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.ppt",
+      "descripcion": "Formato permitido clase.ppt",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.pptx",
+      "descripcion": "Formato permitido clase.pptx",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.pdf",
+      "descripcion": "Formato permitido clase.pdf",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.mp4",
+      "descripcion": "Formato permitido clase.mp4",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.mov",
+      "descripcion": "Formato permitido clase.mov",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "CLASE.MP4",
+      "descripcion": "Formato permitido CLASE.MP4",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.docx",
+      "descripcion": "Formato no permitido clase.docx",
+      "esperado": "400 Formato no permitido",
+      "status": 400,
+      "respuesta": {
+        "message": "Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "malware.exe",
+      "descripcion": "Formato no permitido malware.exe",
+      "esperado": "400 Formato no permitido",
+      "status": 400,
+      "respuesta": {
+        "message": "Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.pdf.exe",
+      "descripcion": "Formato no permitido clase.pdf.exe",
+      "esperado": "400 Formato no permitido",
+      "status": 400,
+      "respuesta": {
+        "message": "Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "sin-extension",
+      "descripcion": "Formato no permitido sin-extension",
+      "esperado": "400 Formato no permitido",
+      "status": 400,
+      "respuesta": {
+        "message": "Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.mkv",
+      "descripcion": "Formato no permitido clase.mkv",
+      "esperado": "400 Formato no permitido",
+      "status": 400,
+      "respuesta": {
+        "message": "Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "a",
+      "descripcion": "Trabajador lista materiales",
+      "esperado": "403",
+      "status": 403,
+      "respuesta": {
+        "message": "No tienes permiso para realizar esta acción",
+        "error": "Forbidden",
+        "statusCode": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "b",
+      "descripcion": "Trabajador inicia una subida",
+      "esperado": "403",
+      "status": 403,
+      "respuesta": {
+        "message": "No tienes permiso para realizar esta acción",
+        "error": "Forbidden",
+        "statusCode": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "c",
+      "descripcion": "Supervisor A2 lista material del curso de A1",
+      "esperado": "404 (no tiene acceso)",
+      "status": 404,
+      "respuesta": {
+        "message": "La capacitación no existe o no tienes acceso.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "d",
+      "descripcion": "Supervisor A2 sube a un curso de A1",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "La capacitación no existe o no tienes acceso.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "e",
+      "descripcion": "Admin A lista material del curso de su supervisor",
+      "esperado": "200",
+      "status": 200,
+      "respuesta": {
+        "capacitacion": {
+          "id": "18180000-0000-4000-8000-000000000201",
+          "titulo": "HU18 Borrador Sup A1",
+          "estado": "DRAFT"
+        },
+        "maxArchivoBytes": 50000000,
+        "parteBytes": 16777216,
+        "materiales": [
+          {
+            "id": "9883a395-3478-421d-8121-9fe95327dcd0",
+            "clienteId": "55319cbe-824c-4e59-bf35-689bb048505c",
+            "nombre": "CLASE.MP4",
+            "extension": "mp4",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:04.818Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "567aa355-43e7-4cd1-a048-50abac6709a0",
+            "clienteId": "46d303fa-df4c-4f0e-b51d-7d1a7957a50e",
+            "nombre": "clase.mov",
+            "extension": "mov",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:04.599Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": false,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "b9f41afe-af78-425b-8403-4d96abe9157e",
+            "clienteId": "97fa9af6-6b27-4207-85f4-5d722008f289",
+            "nombre": "clase.mp4",
+            "extension": "mp4",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:04.371Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "ea433484-e517-470d-b2de-fdb9ba5b5725",
+            "clienteId": "73966b65-3763-4197-a5fe-812e8fd1e3ea",
+            "nombre": "clase.pdf",
+            "extension": "pdf",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:04.152Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "9fd93c27-cc11-4cc4-a7ba-2020017669c8",
+            "clienteId": "f674b349-c65b-44ff-8bf8-e3c0d8ff0e39",
+            "nombre": "clase.pptx",
+            "extension": "pptx",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:03.941Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "eeb3c7c3-53f3-4c4b-af4e-ec47d58e6161",
+            "clienteId": "fc8b985f-aae7-4ee8-b89d-867c12b98e57",
+            "nombre": "clase.ppt",
+            "extension": "ppt",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:03.794Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "678b36bf-113b-4d04-861d-ed8328e915d7",
+            "clienteId": "0b73337e-8847-476d-b447-c5d4f1e15fa2",
+            "nombre": "limite-exacto.pdf",
+            "extension": "pdf",
+            "bytes": 50000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:03.348Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "18180000-0000-4000-8000-000000000301",
+            "clienteId": "18180000-0000-4000-8000-000000000401",
+            "nombre": "sembrado.pdf",
+            "extension": "pdf",
+            "bytes": 1000,
+            "estado": "SUBIENDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:25:19.693Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          }
+        ]
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "f",
+      "descripcion": "Admin B (otra empresa) lista material de la empresa A",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "La capacitación no existe o no tienes acceso.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "g",
+      "descripcion": "Admin B consulta un material de la empresa A",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "La capacitación no existe o no tienes acceso.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "h",
+      "descripcion": "Admin B usa su curso con el id de material de A",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "Material no encontrado.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "i",
+      "descripcion": "Admin B cancela un material de la empresa A",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "La capacitación no existe o no tienes acceso.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "j",
+      "descripcion": "Superadmin lista materiales de un curso de empresa",
+      "esperado": "403",
+      "status": 403,
+      "respuesta": {
+        "message": "No tienes permiso para realizar esta acción",
+        "error": "Forbidden",
+        "statusCode": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "k",
+      "descripcion": "Subir material a un curso En revisión",
+      "esperado": "409",
+      "status": 409,
+      "respuesta": {
+        "message": "Solo puedes modificar el material de un borrador o una capacitación observada.",
+        "error": "Conflict",
+        "statusCode": 409
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "l",
+      "descripcion": "Consultar material de un curso En revisión",
+      "esperado": "200 (solo lectura)",
+      "status": 200,
+      "respuesta": {
+        "capacitacion": {
+          "id": "18180000-0000-4000-8000-000000000203",
+          "titulo": "HU18 En revisión A",
+          "estado": "IN_REVIEW"
+        },
+        "maxArchivoBytes": 50000000,
+        "parteBytes": 16777216,
+        "materiales": []
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "m",
+      "descripcion": "Subir material a un curso Observado",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "n",
+      "descripcion": "Sin sesión",
+      "esperado": "401",
+      "status": 401,
+      "respuesta": {
+        "message": "Tu sesión no es válida o expiró. Inicia sesión nuevamente.",
+        "error": "Unauthorized",
+        "statusCode": 401
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-159",
+      "id": "a",
+      "descripcion": "La respuesta pública no expone claveS3, uploadId ni lease",
+      "esperado": "Sin claveS3/uploadId/lease*",
+      "status": 200,
+      "respuesta": {
+        "capacitacion": {
+          "id": "18180000-0000-4000-8000-000000000201",
+          "titulo": "HU18 Borrador Sup A1",
+          "estado": "DRAFT"
+        },
+        "maxArchivoBytes": 50000000,
+        "parteBytes": 16777216,
+        "materiales": [
+          {
+            "id": "9883a395-3478-421d-8121-9fe95327dcd0",
+            "clienteId": "55319cbe-824c-4e59-bf35-689bb048505c",
+            "nombre": "CLASE.MP4",
+            "extension": "mp4",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:04.818Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "567aa355-43e7-4cd1-a048-50abac6709a0",
+            "clienteId": "46d303fa-df4c-4f0e-b51d-7d1a7957a50e",
+            "nombre": "clase.mov",
+            "extension": "mov",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:04.599Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": false,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "b9f41afe-af78-425b-8403-4d96abe9157e",
+            "clienteId": "97fa9af6-6b27-4207-85f4-5d722008f289",
+            "nombre": "clase.mp4",
+            "extension": "mp4",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:04.371Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "ea433484-e517-470d-b2de-fdb9ba5b5725",
+            "clienteId": "73966b65-3763-4197-a5fe-812e8fd1e3ea",
+            "nombre": "clase.pdf",
+            "extension": "pdf",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:04.152Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "9fd93c27-cc11-4cc4-a7ba-2020017669c8",
+            "clienteId": "f674b349-c65b-44ff-8bf8-e3c0d8ff0e39",
+            "nombre": "clase.pptx",
+            "extension": "pptx",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:03.941Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "eeb3c7c3-53f3-4c4b-af4e-ec47d58e6161",
+            "clienteId": "fc8b985f-aae7-4ee8-b89d-867c12b98e57",
+            "nombre": "clase.ppt",
+            "extension": "ppt",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:03.794Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "678b36bf-113b-4d04-861d-ed8328e915d7",
+            "clienteId": "0b73337e-8847-476d-b447-c5d4f1e15fa2",
+            "nombre": "limite-exacto.pdf",
+            "extension": "pdf",
+            "bytes": 50000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:27:03.348Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          },
+          {
+            "id": "18180000-0000-4000-8000-000000000301",
+            "clienteId": "18180000-0000-4000-8000-000000000401",
+            "nombre": "sembrado.pdf",
+            "extension": "pdf",
+            "bytes": 1000,
+            "estado": "SUBIENDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-29T19:25:19.693Z",
+            "renderEstado": "NO_APLICA",
+            "renderMotivo": null,
+            "renderReprocesable": false,
+            "transcripcionDisponible": false,
+            "transcripcionEstado": "NO_APLICA",
+            "transcripcionMotivo": null,
+            "transcripcionReintentable": true,
+            "videoEstado": "NO_APLICA",
+            "videoMotivo": null,
+            "videoJobId": null,
+            "videoIntentos": 0,
+            "videoManifestKey": null,
+            "videoThumbnailKey": null
+          }
+        ]
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-159",
+      "id": "b",
+      "descripcion": "Firmar la parte 0",
+      "esperado": "400 número de parte inválido",
+      "status": 400,
+      "respuesta": {
+        "message": "Número de parte inválido.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-159",
+      "id": "c",
+      "descripcion": "Firmar una parte mayor al total",
+      "esperado": "400",
+      "status": 400,
+      "respuesta": {
+        "message": "Número de parte inválido.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    }
+  ]
+}
