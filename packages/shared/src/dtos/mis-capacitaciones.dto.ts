@@ -38,6 +38,10 @@ export interface MiCapacitacionDto {
   /** HU-62: aprobada sin identidad verificada; el certificado queda retenido hasta aprobarla. */
   certificadoRetenido?: boolean
   constancia?: { nota: number; aprobadoEn: string }
+  /** HU-77: hay que volver a aprobarla porque venció ese día (AAAA-MM-DD). */
+  recertificacion?: { vencioEn: string }
+  /** HU-77: aprobada; día en que termina su vigencia (AAAA-MM-DD). */
+  venceEn?: string
   completadoEn?: string
   /** De un puesto anterior (no asignada al actual): aprobada (historial) o solo consulta. */
   historial: boolean

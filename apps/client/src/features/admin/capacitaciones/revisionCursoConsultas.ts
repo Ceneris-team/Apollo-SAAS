@@ -3,6 +3,7 @@ import type {
   ResultadosCursoDto,
   RevisionCursoDto,
 } from '@apollo/shared/src/dtos/revision-curso.dto'
+import type { VigenciaCursoDto } from '@apollo/shared/src/dtos/vigencia.dto'
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { revisionCursoApi } from './revisionCursoApi'
 
@@ -17,6 +18,16 @@ export function revisionCursoConsulta(cursoId: string) {
   return queryOptions({
     queryKey: [...claveCurso(cursoId), 'revision'],
     queryFn: () => revisionCursoApi<RevisionCursoDto>(cursoId, 'revision'),
+    staleTime: vigentePor,
+    retry: false,
+  })
+}
+
+/** HU-77: vigencia del curso (solo administrador). */
+export function vigenciaCursoConsulta(cursoId: string) {
+  return queryOptions({
+    queryKey: [...claveCurso(cursoId), 'vigencia'],
+    queryFn: () => revisionCursoApi<VigenciaCursoDto>(cursoId, 'vigencia'),
     staleTime: vigentePor,
     retry: false,
   })

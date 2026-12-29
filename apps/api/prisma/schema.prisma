@@ -23,6 +23,7 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
+  recertificaciones Recertificacion[]
   firmas              FirmaCertificado[]
   certificados              Certificado[]
   firmantesCertificado      FirmanteCertificado[]
@@ -257,6 +258,7 @@ model CambioLimitesEmpresa {
 }
 
 model Usuario {
+  recertificaciones Recertificacion[]
   certificados               Certificado[]
   firmantesEditados          FirmanteCertificado[]
   verificacionesRealizadas   VerificacionIdentidad[]
@@ -634,6 +636,9 @@ enum EstadoGeneracionPaqueteIa {
 }
 
 model Capacitacion {
+  /// HU-77: meses que vale una aprobación (1 a 120). Null: no vence.
+  vigenciaMeses      Int?      @map("vigencia_meses")
+  recertificaciones  Recertificacion[]
   fechaLimite        DateTime? @map("fecha_limite") @db.Date
   firmasCertificado  FirmaCapacitacion[]
   certificados          Certificado[]
@@ -1188,6 +1193,34 @@ model AvanceCapacitacion {
   @@map("avances_capacitacion")
 }
 
+/// HU-77: aprobación vencida que originó una recertificación. Conserva sus datos,
+/// porque el avance del trabajador vuelve a empezar. Única por aprobación: repetir
+/// el proceso no duplica.
+model Recertificacion {
+  id                String       @id @default(uuid()) @db.Uuid
+  empresaId         String       @map("empresa_id") @db.Uuid
+  usuarioId         String       @map("usuario_id") @db.Uuid
+  capacitacionId    String       @map("capacitacion_id") @db.Uuid
+  aprobadoEn        DateTime     @map("aprobado_en") @db.Timestamptz(6)
+  nota              Float
+  intentosUsados    Int          @map("intentos_usados")
+  /// Null: el certificado sigue retenido hasta verificar la identidad (HU-62).
+  certificadoCodigo String?      @unique @map("certificado_codigo") @db.Uuid
+  vigenciaMeses     Int          @map("vigencia_meses")
+  /// Primer día sin vigencia (calendario de Perú).
+  vencioEn          DateTime     @map("vencio_en") @db.Date
+  creadoEn          DateTime     @default(now()) @map("creado_en") @db.Timestamptz(6)
+  empresa           Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario           Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  capacitacion      Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  certificado       Certificado? @relation(fields: [certificadoCodigo], references: [codigo], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([usuarioId, capacitacionId, aprobadoEn])
+  @@index([capacitacionId])
+  @@index([empresaId])
+  @@map("recertificaciones")
+}
+
 model CertificadoAnterior {
   codigo   String               @id @db.Uuid
   avanceId String               @map("avance_id") @db.Uuid
@@ -1243,6 +1276,7 @@ model Certificado {
   usuario      Usuario             @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
   capacitacion Capacitacion        @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   avance       AvanceCapacitacion?
+  recertificacion Recertificacion?
 
   reemplazaCodigo String? @unique @map("reemplaza_codigo") @db.Uuid
   reemplaza Certificado? @relation("ReemisionCertificado", fields: [reemplazaCodigo], references: [codigo], onDelete: Restrict, onUpdate: Restrict)

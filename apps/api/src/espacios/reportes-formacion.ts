@@ -69,7 +69,12 @@ export function consultaFormacion(
           WHEN p.vigente THEN
             CASE
               WHEN COALESCE(p.fecha_limite, c.fecha_limite) IS NOT NULL
-               AND COALESCE(p.fecha_limite, c.fecha_limite) < (t.creado_en AT TIME ZONE 'UTC' AT TIME ZONE 'America/Lima')::date
+               AND COALESCE(p.fecha_limite, c.fecha_limite) < GREATEST(
+                 (t.creado_en AT TIME ZONE 'UTC' AT TIME ZONE 'America/Lima')::date,
+                 -- HU-77: una recertificación no hereda el plazo que venció antes de asignarse.
+                 (SELECT MAX(r.creado_en AT TIME ZONE 'America/Lima')::date FROM recertificaciones r
+                  WHERE r.usuario_id = t.id AND r.capacitacion_id = c.id)
+               )
               THEN NULL
               ELSE COALESCE(p.fecha_limite, c.fecha_limite)
             END
