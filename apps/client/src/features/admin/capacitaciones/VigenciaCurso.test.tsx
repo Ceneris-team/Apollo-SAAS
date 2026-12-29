@@ -10,6 +10,7 @@ const api = vi.mocked(revisionCursoApi)
 
 afterEach(() => {
   cleanup()
+  vi.restoreAllMocks()
   vi.clearAllMocks()
 })
 
@@ -77,4 +78,58 @@ test('CA-1b: avisa cuántos vencen de inmediato; cancelar no guarda y confirmar 
     expect(guardados()[0]?.[3]).toEqual({ vigenciaMeses: 6, trabajadoresConfirmados: 3 }),
   )
   await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+})
+
+const sinRed = (mensaje: string, enLinea: boolean) => {
+  vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(enLinea)
+  return new TypeError(mensaje)
+}
+
+test.each([
+  ['Failed to fetch', false, 'Sin conexión. Comprueba tu conexión de red'],
+  ['Load failed', false, 'Sin conexión. Comprueba tu conexión de red'],
+  ['Failed to fetch', true, 'No se pudo conectar con el servidor'],
+  ['Load failed', true, 'No se pudo conectar con el servidor'],
+])(
+  'DEF-267: «%s» (en línea: %s) se avisa en español y conserva lo escrito',
+  async (m, enLinea, esperado) => {
+    const campo = await abrir(12)
+    api.mockRejectedValueOnce(sinRed(m, enLinea))
+    escribir(campo, '6')
+    const aviso = (await screen.findByRole('alert')).textContent
+    expect(aviso).toContain(esperado)
+    expect(aviso).not.toContain(m)
+    expect(campo.value).toBe('6')
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar vigencia' }))
+    expect(await screen.findByText('Vigencia guardada.')).toBeTruthy()
+  },
+)
+
+test('DEF-267: si la conexión se pierde al confirmar, avisa en español en el diálogo', async () => {
+  escribir(await abrir(null, 3), '6')
+  await screen.findByRole('alertdialog')
+  api.mockRejectedValueOnce(sinRed('Failed to fetch', false))
+  fireEvent.click(screen.getAllByRole('button', { name: 'Guardar vigencia' }).at(-1)!)
+  expect(await screen.findByText(/^Sin conexión\. Comprueba/)).toBeTruthy()
+  expect(screen.getByRole('alertdialog')).toBeTruthy()
+})
+
+test('DEF-267: si falla la carga, avisa en español y permite reintentar', async () => {
+  api.mockRejectedValueOnce(sinRed('Failed to fetch', true))
+  api.mockResolvedValueOnce({ vigenciaMeses: 12 })
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <VigenciaCurso cursoId="curso" />
+    </QueryClientProvider>,
+  )
+  expect((await screen.findByRole('alert')).textContent).toContain('No se pudo conectar')
+  fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
+  expect(((await screen.findByLabelText(/Vigencia en meses/)) as HTMLInputElement).value).toBe('12')
+})
+
+test('DEF-267: un error de la API se muestra sin cambios', async () => {
+  const campo = await abrir(12)
+  api.mockRejectedValueOnce(new Error('El curso ya no está publicado.'))
+  escribir(campo, '6')
+  expect((await screen.findByRole('alert')).textContent).toContain('El curso ya no está publicado.')
 })
