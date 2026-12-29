@@ -1,0 +1,365 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r5",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/hu25r5-pw-iphone",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iphone",
+        "name": "iphone",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "ui.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-iphone",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iphone",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5",
+        "testIgnore": [],
+        "testMatch": "ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "locale": "es-PE",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "launchOptions": {
+            "executablePath": "C:\\Users\\Elliot\\AppData\\Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iphone"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R5-f882c5f\\playwright-iphone",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R5-f882c5f\\playwright-iphone.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui.spec.cjs",
+      "file": "ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-879 y CP-882 · fuente de video: muestra 0:10 y «Ir al minuto» reproduce desde ahí @esc @ios",
+          "ok": true,
+          "tags": [
+            "esc",
+            "ios"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone",
+              "projectName": "iphone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6828,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   video: {\"t\":11.4133724,\"listo\":4,\"pausado\":false,\"src\":\"http://127.0.0.1:4566/apollo-qa-hu25-r5/empresas/25250000-00\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T16:05:13.417Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "01-lista",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-iphone\\ui-CP-879-y-CP-882-·-fuent-6f415-reproduce-desde-ahí-esc-ios-iphone\\attachments\\01-lista-24eaf8ae41259a16167b3e7501dc9ff4ed9cbff0.png"
+                    },
+                    {
+                      "name": "02-fuente-video",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-iphone\\ui-CP-879-y-CP-882-·-fuent-6f415-reproduce-desde-ahí-esc-ios-iphone\\attachments\\02-fuente-video-7291a12346a173bdeb5ca3f04de5d23e8364573c.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "text/plain",
+                      "body": "eyJ0IjoxMS40MTMzNzI0LCJsaXN0byI6NCwicGF1c2FkbyI6ZmFsc2UsInNyYyI6Imh0dHA6Ly8xMjcuMC4wLjE6NDU2Ni9hcG9sbG8tcWEtaHUyNS1yNS9lbXByZXNhcy8yNTI1MDAwMC0wMCJ9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-9fad562edc60481435cd",
+          "file": "ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-884 (DEF-171) · pregunta de IA sin fuente: la API dice IA_SIN_FUENTE y el panel, «Generada por IA» @esc @movil",
+          "ok": true,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone",
+              "projectName": "iphone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2691,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   respuesta de la API: {\"tipo\":\"IA_SIN_FUENTE\",\"etiqueta\":\"Sin fuente registrada\",\"capsula\":null}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T16:05:21.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiSUFfU0lOX0ZVRU5URSIsImV0aXF1ZXRhIjoiU2luIGZ1ZW50ZSByZWdpc3RyYWRhIiwiY2Fwc3VsYSI6bnVsbH0="
+                    },
+                    {
+                      "name": "05-ia-sin-fuente",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-iphone\\ui-CP-884-DEF-171-·-pregun-47b55-«Generada-por-IA»-esc-movil-iphone\\attachments\\05-ia-sin-fuente-3194dd8d51e834e4ba7f72c70da3448b04a1900d.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-cbe0e23185fd0906c118",
+          "file": "ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-894 y CP-898 · sin desborde, abre el detalle y su fuente; Esc lo cierra @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone",
+              "projectName": "iphone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3067,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T16:05:24.448Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "19-lista",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-iphone\\ui-CP-894-y-CP-898-·-sin-d-0294d--fuente-Esc-lo-cierra-movil-iphone\\attachments\\19-lista-9b983622daeca8da9e22c805f0824b21bbeb4f35.png"
+                    },
+                    {
+                      "name": "20-detalle",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-iphone\\ui-CP-894-y-CP-898-·-sin-d-0294d--fuente-Esc-lo-cierra-movil-iphone\\attachments\\20-detalle-421d3f44a19e9274f4bb5fdb57075457e7253f04.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-1ff6703b4a5f2fd97452",
+          "file": "ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-1080 · mover dos veces una pregunta de IA sin fuente no le atribuye un origen @esc @movil",
+          "ok": true,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone",
+              "projectName": "iphone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10167,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   fuente guardada: null\n"
+                    },
+                    {
+                      "text": "   panel Fuente: Volver a la lista Pregunta 6 IA Marcar revisada Editar Regenerar Eliminar Esta pregunta no tiene una fuente asociada. Pregunta Fuente Generada por IA · sin fuente registrada Esta pregunta fue creada por la IA, pero no tiene una diapositiva ni un minuto de video de origen registrado.\n"
+                    },
+                    {
+                      "text": "   Regenerar habilitado: false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T16:05:27.521Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente guardada",
+                      "contentType": "text/plain",
+                      "body": "bnVsbA=="
+                    },
+                    {
+                      "name": "panel Fuente",
+                      "contentType": "text/plain",
+                      "body": "Vm9sdmVyIGEgbGEgbGlzdGEgUHJlZ3VudGEgNiBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBFc3RhIHByZWd1bnRhIG5vIHRpZW5lIHVuYSBmdWVudGUgYXNvY2lhZGEuIFByZWd1bnRhIEZ1ZW50ZSBHZW5lcmFkYSBwb3IgSUEgwrcgc2luIGZ1ZW50ZSByZWdpc3RyYWRhIEVzdGEgcHJlZ3VudGEgZnVlIGNyZWFkYSBwb3IgbGEgSUEsIHBlcm8gbm8gdGllbmUgdW5hIGRpYXBvc2l0aXZhIG5pIHVuIG1pbnV0byBkZSB2aWRlbyBkZSBvcmlnZW4gcmVnaXN0cmFkby4="
+                    },
+                    {
+                      "name": "22-sin-fuente-movida-dos-veces",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-iphone\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-iphone\\attachments\\22-sin-fuente-movida-dos-veces-54b0dd22ebabaf6236c93bc86b5acca9d8f48eac.png"
+                    },
+                    {
+                      "name": "Regenerar habilitado",
+                      "contentType": "text/plain",
+                      "body": "ZmFsc2U="
+                    },
+                    {
+                      "name": "22b-regenerar",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-iphone\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-iphone\\attachments\\22b-regenerar-8a82903926c6adb4e34185f816e47bf1f47a634e.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-89599da67824079cd53d",
+          "file": "ui.spec.cjs",
+          "line": 32,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T16:05:12.719Z",
+    "duration": 25266.678,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

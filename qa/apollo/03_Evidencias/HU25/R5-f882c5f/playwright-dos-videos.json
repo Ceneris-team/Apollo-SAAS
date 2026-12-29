@@ -1,0 +1,564 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r5",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/hu25r5-pw-dos-videos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dos-videos",
+        "name": "dos-videos",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "dos.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-dos-videos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "dos-videos",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5",
+        "testIgnore": [],
+        "testMatch": "dos.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "locale": "es-PE",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "dos-videos"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R5-f882c5f\\playwright-dos-videos",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R5-f882c5f\\playwright-dos-videos.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "dos.spec.cjs",
+      "file": "dos.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1037a · «Añadir preguntas con IA»: una pregunta de Escaleras.mp4 muestra ese video",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dos-videos",
+              "projectName": "dos-videos",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6974,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   fuente guardada: {\"tipo\": \"VIDEO\", \"texto\": \"Escaleras, frase 2: revisa peldaños y zapatas antes de subir.\", \"finSeg\": 20, \"inicioSeg\": 10, \"materialId\": \"25250000-0000-4000-8000-000000000302\"}\n"
+                    },
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"VIDEO\",\"etiqueta\":\"Minuto 0:10\",\"capsula\":\"Uso de escaleras\",\"material\":\"302\",\"frase\":[\"Escaleras, frase 2: revisa peldaños y zapatas antes de subir.\"]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:53:39.442Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente guardada",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjogIlZJREVPIiwgInRleHRvIjogIkVzY2FsZXJhcywgZnJhc2UgMjogcmV2aXNhIHBlbGRhw7FvcyB5IHphcGF0YXMgYW50ZXMgZGUgc3ViaXIuIiwgImZpblNlZyI6IDIwLCAiaW5pY2lvU2VnIjogMTAsICJtYXRlcmlhbElkIjogIjI1MjUwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDMwMiJ9"
+                    },
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiVklERU8iLCJldGlxdWV0YSI6Ik1pbnV0byAwOjEwIiwiY2Fwc3VsYSI6IlVzbyBkZSBlc2NhbGVyYXMiLCJtYXRlcmlhbCI6IjMwMiIsImZyYXNlIjpbIkVzY2FsZXJhcywgZnJhc2UgMjogcmV2aXNhIHBlbGRhw7FvcyB5IHphcGF0YXMgYW50ZXMgZGUgc3ViaXIuIl19"
+                    },
+                    {
+                      "name": "1037a-otro-video",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-dos-videos\\dos-CP-1037a-·-«Añadir-pre-1358c-leras-mp4-muestra-ese-video-dos-videos\\attachments\\1037a-otro-video-afcd6e9039537a1b6e399f5a7ff339f7a4a11138.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54f46d81f09e328f4c5c-62a59f1c9f6bc1fe44ef",
+          "file": "dos.spec.cjs",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "CP-1037b · «Añadir preguntas con IA»: una pregunta del Manual del arnés muestra su diapositiva 3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dos-videos",
+              "projectName": "dos-videos",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6855,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   fuente guardada: {\"tipo\": \"DIAPOSITIVA\", \"numero\": 3, \"materialId\": \"25250000-0000-4000-8000-000000000303\"}\n"
+                    },
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"DIAPOSITIVA\",\"etiqueta\":\"Diapositiva 3\",\"capsula\":\"Manual del arnés\",\"material\":\"303\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:53:46.678Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente guardada",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjogIkRJQVBPU0lUSVZBIiwgIm51bWVybyI6IDMsICJtYXRlcmlhbElkIjogIjI1MjUwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDMwMyJ9"
+                    },
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiRElBUE9TSVRJVkEiLCJldGlxdWV0YSI6IkRpYXBvc2l0aXZhIDMiLCJjYXBzdWxhIjoiTWFudWFsIGRlbCBhcm7DqXMiLCJtYXRlcmlhbCI6IjMwMyJ9"
+                    },
+                    {
+                      "name": "1037b-diapositiva",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-dos-videos\\dos-CP-1037b-·-«Añadir-pre-200fb-és-muestra-su-diapositiva-3-dos-videos\\attachments\\1037b-diapositiva-b4da661545e7d5b7edbee3fd98c8764cf2e4d04b.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54f46d81f09e328f4c5c-a812907558f0631e04c6",
+          "file": "dos.spec.cjs",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "CP-1038 · al quitar la cápsula de una pregunta de Altura.mp4, su fuente sigue siendo ese video",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dos-videos",
+              "projectName": "dos-videos",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4052,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"VIDEO\",\"etiqueta\":\"Minuto 0:10\",\"capsula\":\"Inspección del arnés\",\"material\":\"301\",\"frase\":[\"Frase 2 (segundo 10 a 20): revisa el arnés y el punto de anclaje número 2.\"]}\n"
+                    },
+                    {
+                      "text": "   eliminar cápsula: 200 {\"capacitacion\":{\"id\":\"25250000-0000-4000-8000-000000000201\",\"titulo\":\"QA HU25 Trabajo en altura\",\"estado\":\"DRAFT\",\"editable\":true},\"version\":1,\"maxCapsulas\n"
+                    },
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"VIDEO\",\"etiqueta\":\"Minuto 0:10\",\"capsula\":\"Anclaje seguro\",\"material\":\"301\",\"frase\":[\"Frase 2 (segundo 10 a 20): revisa el arnés y el punto de anclaje número 2.\"]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:53:53.537Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiVklERU8iLCJldGlxdWV0YSI6Ik1pbnV0byAwOjEwIiwiY2Fwc3VsYSI6Ikluc3BlY2Npw7NuIGRlbCBhcm7DqXMiLCJtYXRlcmlhbCI6IjMwMSIsImZyYXNlIjpbIkZyYXNlIDIgKHNlZ3VuZG8gMTAgYSAyMCk6IHJldmlzYSBlbCBhcm7DqXMgeSBlbCBwdW50byBkZSBhbmNsYWplIG7Dum1lcm8gMi4iXX0="
+                    },
+                    {
+                      "name": "eliminar cápsula",
+                      "contentType": "text/plain",
+                      "body": "MjAwIHsiY2FwYWNpdGFjaW9uIjp7ImlkIjoiMjUyNTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMjAxIiwidGl0dWxvIjoiUUEgSFUyNSBUcmFiYWpvIGVuIGFsdHVyYSIsImVzdGFkbyI6IkRSQUZUIiwiZWRpdGFibGUiOnRydWV9LCJ2ZXJzaW9uIjoxLCJtYXhDYXBzdWxhcw=="
+                    },
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiVklERU8iLCJldGlxdWV0YSI6Ik1pbnV0byAwOjEwIiwiY2Fwc3VsYSI6IkFuY2xhamUgc2VndXJvIiwibWF0ZXJpYWwiOiIzMDEiLCJmcmFzZSI6WyJGcmFzZSAyIChzZWd1bmRvIDEwIGEgMjApOiByZXZpc2EgZWwgYXJuw6lzIHkgZWwgcHVudG8gZGUgYW5jbGFqZSBuw7ptZXJvIDIuIl19"
+                    },
+                    {
+                      "name": "CP-1038-capsula-eliminada",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-dos-videos\\dos-CP-1038-·-al-quitar-la-f35ea-ente-sigue-siendo-ese-video-dos-videos\\attachments\\CP-1038-capsula-eliminada-42a897d2bfd390b3c00a25e2689c574b391c9f1d.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54f46d81f09e328f4c5c-35c8e6aaa547739e46a9",
+          "file": "dos.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-1038b · con los datos exactos de la ronda 3 (fuente sin video guardado) no muestra otro video",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dos-videos",
+              "projectName": "dos-videos",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4162,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"IA_SIN_FUENTE\",\"etiqueta\":\"Sin fuente registrada\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:53:57.592Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiSUFfU0lOX0ZVRU5URSIsImV0aXF1ZXRhIjoiU2luIGZ1ZW50ZSByZWdpc3RyYWRhIn0="
+                    },
+                    {
+                      "name": "CP-1038b-sin-material",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-dos-videos\\dos-CP-1038b-·-con-los-dat-b8c0a-rdado-no-muestra-otro-video-dos-videos\\attachments\\CP-1038b-sin-material-700f28ad38d89e20006a0f583030da74eac968c0.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54f46d81f09e328f4c5c-c21d69f71580357e6ced",
+          "file": "dos.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-1081a · «Añadir preguntas con IA» cuando Escaleras.mp4 no tiene cápsula: el panel muestra ese video",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dos-videos",
+              "projectName": "dos-videos",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7869,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"VIDEO\",\"etiqueta\":\"Minuto 0:10\",\"material\":\"302\",\"frase\":[\"Escaleras, frase 2: revisa peldaños y zapatas antes de subir.\"]}\n"
+                    },
+                    {
+                      "text": "   video en pantalla: {\"listo\":4,\"src\":\"302.mp4\"}\n"
+                    },
+                    {
+                      "text": "   panel: Pregunta 9 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Minuto 0:10 Ir al minuto 0:10 Transcripción del tramo 0:10Escaleras, frase 2: revisa peldaños y zapatas antes de subir.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:54:01.762Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiVklERU8iLCJldGlxdWV0YSI6Ik1pbnV0byAwOjEwIiwibWF0ZXJpYWwiOiIzMDIiLCJmcmFzZSI6WyJFc2NhbGVyYXMsIGZyYXNlIDI6IHJldmlzYSBwZWxkYcOxb3MgeSB6YXBhdGFzIGFudGVzIGRlIHN1YmlyLiJdfQ=="
+                    },
+                    {
+                      "name": "video en pantalla",
+                      "contentType": "text/plain",
+                      "body": "eyJsaXN0byI6NCwic3JjIjoiMzAyLm1wNCJ9"
+                    },
+                    {
+                      "name": "panel",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgOSBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgTWludXRvIDA6MTAgSXIgYWwgbWludXRvIDA6MTAgVHJhbnNjcmlwY2nDs24gZGVsIHRyYW1vIDA6MTBFc2NhbGVyYXMsIGZyYXNlIDI6IHJldmlzYSBwZWxkYcOxb3MgeSB6YXBhdGFzIGFudGVzIGRlIHN1YmlyLg=="
+                    },
+                    {
+                      "name": "CP-1081a-sin-capsula",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-dos-videos\\dos-CP-1081a-·-«Añadir-pre-7e31a--el-panel-muestra-ese-video-dos-videos\\attachments\\CP-1081a-sin-capsula-44346af3c5b9eb8d110f9aa536de672f4d2a9ba9.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54f46d81f09e328f4c5c-a504026d1553648db2cf",
+          "file": "dos.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-1081b · al quitar todas las cápsulas de Altura.mp4, la pregunta sigue mostrando ese video",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dos-videos",
+              "projectName": "dos-videos",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4166,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"VIDEO\",\"etiqueta\":\"Minuto 0:10\",\"material\":\"301\",\"frase\":[\"Frase 2 (segundo 10 a 20): revisa el arnés y el punto de anclaje número 2.\"]}\n"
+                    },
+                    {
+                      "text": "   video en pantalla: {\"listo\":4,\"src\":\"301.mp4\"}\n"
+                    },
+                    {
+                      "text": "   panel: Pregunta 1 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Minuto 0:10 Ir al minuto 0:10 Transcripción del tramo 0:10Frase 2 (segundo 10 a 20): revisa el arnés y el punto de anclaje número 2.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:54:09.634Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiVklERU8iLCJldGlxdWV0YSI6Ik1pbnV0byAwOjEwIiwibWF0ZXJpYWwiOiIzMDEiLCJmcmFzZSI6WyJGcmFzZSAyIChzZWd1bmRvIDEwIGEgMjApOiByZXZpc2EgZWwgYXJuw6lzIHkgZWwgcHVudG8gZGUgYW5jbGFqZSBuw7ptZXJvIDIuIl19"
+                    },
+                    {
+                      "name": "video en pantalla",
+                      "contentType": "text/plain",
+                      "body": "eyJsaXN0byI6NCwic3JjIjoiMzAxLm1wNCJ9"
+                    },
+                    {
+                      "name": "panel",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgMSBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgTWludXRvIDA6MTAgSXIgYWwgbWludXRvIDA6MTAgVHJhbnNjcmlwY2nDs24gZGVsIHRyYW1vIDA6MTBGcmFzZSAyIChzZWd1bmRvIDEwIGEgMjApOiByZXZpc2EgZWwgYXJuw6lzIHkgZWwgcHVudG8gZGUgYW5jbGFqZSBuw7ptZXJvIDIu"
+                    },
+                    {
+                      "name": "CP-1081b-sin-capsulas",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-dos-videos\\dos-CP-1081b-·-al-quitar-t-0a57e-a-sigue-mostrando-ese-video-dos-videos\\attachments\\CP-1081b-sin-capsulas-02936f705290d9850be5b757d70c2b86256c7c86.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54f46d81f09e328f4c5c-30f2d2f0579f7e8c6737",
+          "file": "dos.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-1083 · cápsulas generadas con IA (HU-24) en un curso con dos videos: la pregunta guarda y muestra su video",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dos-videos",
+              "projectName": "dos-videos",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4527,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   generar cápsulas: 201 {\"capacitacion\":{\"id\":\"25250000-0000-4000-8000-000000000201\",\"titulo\":\"QA HU25 Trabajo en altura\",\"estado\":\"DRAFT\",\"editable\":true},\"version\":6,\"maxCapsulas\":50,\"capsulas\":[{\"id\":\"25250000-0000-4000-8\n"
+                    },
+                    {
+                      "text": "   fuente guardada: {\"tipo\": \"VIDEO\", \"texto\": \"Escaleras, frase 2: revisa peldaños y zapatas antes de subir.\", \"finSeg\": 20, \"inicioSeg\": 10, \"materialId\": \"25250000-0000-4000-8000-000000000302\"}\n"
+                    },
+                    {
+                      "text": "   fuente que responde la API: {\"tipo\":\"VIDEO\",\"etiqueta\":\"Minuto 0:10\",\"capsula\":\"Escaleras completas\",\"material\":\"302\",\"frase\":[\"Escaleras, frase 2: revisa peldaños y zapatas antes de subir.\"]}\n"
+                    },
+                    {
+                      "text": "   video en pantalla: {\"listo\":1,\"src\":\"302.mp4\"}\n"
+                    },
+                    {
+                      "text": "   panel: Pregunta 9 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Minuto 0:10 Ir al minuto 0:10 Cápsula: Escaleras completas Transcripción del tramo 0:00Escaleras, frase 1: revisa peldaños y zapatas antes de subir. 0:10Escaleras, frase 2: revisa peldaños y zapatas antes de subir. 0:20Escaleras\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:54:13.803Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "generar cápsulas",
+                      "contentType": "text/plain",
+                      "body": "MjAxIHsiY2FwYWNpdGFjaW9uIjp7ImlkIjoiMjUyNTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMjAxIiwidGl0dWxvIjoiUUEgSFUyNSBUcmFiYWpvIGVuIGFsdHVyYSIsImVzdGFkbyI6IkRSQUZUIiwiZWRpdGFibGUiOnRydWV9LCJ2ZXJzaW9uIjo2LCJtYXhDYXBzdWxhcyI6NTAsImNhcHN1bGFzIjpbeyJpZCI6IjI1MjUwMDAwLTAwMDAtNDAwMC04"
+                    },
+                    {
+                      "name": "fuente guardada",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjogIlZJREVPIiwgInRleHRvIjogIkVzY2FsZXJhcywgZnJhc2UgMjogcmV2aXNhIHBlbGRhw7FvcyB5IHphcGF0YXMgYW50ZXMgZGUgc3ViaXIuIiwgImZpblNlZyI6IDIwLCAiaW5pY2lvU2VnIjogMTAsICJtYXRlcmlhbElkIjogIjI1MjUwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDMwMiJ9"
+                    },
+                    {
+                      "name": "fuente que responde la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiVklERU8iLCJldGlxdWV0YSI6Ik1pbnV0byAwOjEwIiwiY2Fwc3VsYSI6IkVzY2FsZXJhcyBjb21wbGV0YXMiLCJtYXRlcmlhbCI6IjMwMiIsImZyYXNlIjpbIkVzY2FsZXJhcywgZnJhc2UgMjogcmV2aXNhIHBlbGRhw7FvcyB5IHphcGF0YXMgYW50ZXMgZGUgc3ViaXIuIl19"
+                    },
+                    {
+                      "name": "video en pantalla",
+                      "contentType": "text/plain",
+                      "body": "eyJsaXN0byI6MSwic3JjIjoiMzAyLm1wNCJ9"
+                    },
+                    {
+                      "name": "panel",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgOSBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgTWludXRvIDA6MTAgSXIgYWwgbWludXRvIDA6MTAgQ8OhcHN1bGE6IEVzY2FsZXJhcyBjb21wbGV0YXMgVHJhbnNjcmlwY2nDs24gZGVsIHRyYW1vIDA6MDBFc2NhbGVyYXMsIGZyYXNlIDE6IHJldmlzYSBwZWxkYcOxb3MgeSB6YXBhdGFzIGFudGVzIGRlIHN1YmlyLiAwOjEwRXNjYWxlcmFzLCBmcmFzZSAyOiByZXZpc2EgcGVsZGHDsW9zIHkgemFwYXRhcyBhbnRlcyBkZSBzdWJpci4gMDoyMEVzY2FsZXJhcw=="
+                    },
+                    {
+                      "name": "CP-1083-capsula-ia",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-dos-videos\\dos-CP-1083-·-cápsulas-gen-4adc2-a-guarda-y-muestra-su-video-dos-videos\\attachments\\CP-1083-capsula-ia-76331d44da5778ca382570c576695b405c819eb2.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54f46d81f09e328f4c5c-e238f936879e51cfdd55",
+          "file": "dos.spec.cjs",
+          "line": 18,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T15:53:39.068Z",
+    "duration": 40049.877,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

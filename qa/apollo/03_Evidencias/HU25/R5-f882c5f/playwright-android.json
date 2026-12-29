@@ -1,0 +1,358 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r5",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/hu25r5-pw-android",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "android",
+        "name": "android",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "ui.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-android",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "android",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5",
+        "testIgnore": [],
+        "testMatch": "ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "locale": "es-PE",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "android"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R5-f882c5f\\playwright-android",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R5-f882c5f\\playwright-android.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui.spec.cjs",
+      "file": "ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-884 (DEF-171) · pregunta de IA sin fuente: la API dice IA_SIN_FUENTE y el panel, «Generada por IA» @esc @movil",
+          "ok": true,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android",
+              "projectName": "android",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2404,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   respuesta de la API: {\"tipo\":\"IA_SIN_FUENTE\",\"etiqueta\":\"Sin fuente registrada\",\"capsula\":null}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T16:03:16.266Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJ0aXBvIjoiSUFfU0lOX0ZVRU5URSIsImV0aXF1ZXRhIjoiU2luIGZ1ZW50ZSByZWdpc3RyYWRhIiwiY2Fwc3VsYSI6bnVsbH0="
+                    },
+                    {
+                      "name": "05-ia-sin-fuente",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-android\\ui-CP-884-DEF-171-·-pregun-47b55-«Generada-por-IA»-esc-movil-android\\attachments\\05-ia-sin-fuente-e92ffbcc78067180f725ab6d6de5b59b0307883e.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-ec36d36b52d966d32558",
+          "file": "ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-1035 · video HLS con el reproductor nuevo: «Ir al minuto» reproduce desde 0:10 @esc @mse",
+          "ok": true,
+          "tags": [
+            "esc",
+            "mse"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android",
+              "projectName": "android",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4281,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   video HLS: {\"t\":10.3732,\"listo\":4,\"pausado\":false,\"src\":\"blob:http://localhost:5527/5f0a3938-8b53-4b88-abcd-385430210\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T16:03:20.156Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video HLS",
+                      "contentType": "text/plain",
+                      "body": "eyJ0IjoxMC4zNzMyLCJsaXN0byI6NCwicGF1c2FkbyI6ZmFsc2UsInNyYyI6ImJsb2I6aHR0cDovL2xvY2FsaG9zdDo1NTI3LzVmMGEzOTM4LThiNTMtNGI4OC1hYmNkLTM4NTQzMDIxMCJ9"
+                    },
+                    {
+                      "name": "08-video-hls",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-android\\ui-CP-1035-·-video-HLS-con-1a59f-eproduce-desde-0-10-esc-mse-android\\attachments\\08-video-hls-d1131f782ec98e946cd3e6eae73648e3a3679205.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-980a09ed5996e31cbaa4",
+          "file": "ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-894 y CP-898 · sin desborde, abre el detalle y su fuente; Esc lo cierra @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android",
+              "projectName": "android",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3214,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T16:03:24.442Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "19-lista",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-android\\ui-CP-894-y-CP-898-·-sin-d-0294d--fuente-Esc-lo-cierra-movil-android\\attachments\\19-lista-6bc4917b8685982d123f1208d9baecc56b27e253.png"
+                    },
+                    {
+                      "name": "20-detalle",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-android\\ui-CP-894-y-CP-898-·-sin-d-0294d--fuente-Esc-lo-cierra-movil-android\\attachments\\20-detalle-58a25672d1d5fd95199aaa296d2826916f99019c.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-bf301284683744aa274b",
+          "file": "ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-1080 · mover dos veces una pregunta de IA sin fuente no le atribuye un origen @esc @movil",
+          "ok": true,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android",
+              "projectName": "android",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10553,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   fuente guardada: null\n"
+                    },
+                    {
+                      "text": "   panel Fuente: Volver a la lista Pregunta 6 IA Marcar revisada Editar Regenerar Eliminar Esta pregunta no tiene una fuente asociada. Pregunta Fuente Generada por IA · sin fuente registrada Esta pregunta fue creada por la IA, pero no tiene una diapositiva ni un minuto de video de origen registrado.\n"
+                    },
+                    {
+                      "text": "   Regenerar habilitado: false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T16:03:27.664Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fuente guardada",
+                      "contentType": "text/plain",
+                      "body": "bnVsbA=="
+                    },
+                    {
+                      "name": "panel Fuente",
+                      "contentType": "text/plain",
+                      "body": "Vm9sdmVyIGEgbGEgbGlzdGEgUHJlZ3VudGEgNiBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBFc3RhIHByZWd1bnRhIG5vIHRpZW5lIHVuYSBmdWVudGUgYXNvY2lhZGEuIFByZWd1bnRhIEZ1ZW50ZSBHZW5lcmFkYSBwb3IgSUEgwrcgc2luIGZ1ZW50ZSByZWdpc3RyYWRhIEVzdGEgcHJlZ3VudGEgZnVlIGNyZWFkYSBwb3IgbGEgSUEsIHBlcm8gbm8gdGllbmUgdW5hIGRpYXBvc2l0aXZhIG5pIHVuIG1pbnV0byBkZSB2aWRlbyBkZSBvcmlnZW4gcmVnaXN0cmFkby4="
+                    },
+                    {
+                      "name": "22-sin-fuente-movida-dos-veces",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-android\\attachments\\22-sin-fuente-movida-dos-veces-8d40666c51d403f6fcfbe48ce7dbcbbd8bcbc9fe.png"
+                    },
+                    {
+                      "name": "Regenerar habilitado",
+                      "contentType": "text/plain",
+                      "body": "ZmFsc2U="
+                    },
+                    {
+                      "name": "22b-regenerar",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-android\\ui-CP-1080-·-mover-dos-vec-e9a37-tribuye-un-origen-esc-movil-android\\attachments\\22b-regenerar-c0ec3b6a5d3077cc98335c034d82d4c052bea6d1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-261a91d65d9fd3887333",
+          "file": "ui.spec.cjs",
+          "line": 32,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T16:03:15.517Z",
+    "duration": 48946.174,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

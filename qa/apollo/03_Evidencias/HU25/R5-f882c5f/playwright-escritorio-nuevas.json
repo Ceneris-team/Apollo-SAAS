@@ -1,0 +1,608 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r5",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/hu25r5-pw-escritorio",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "escritorio",
+        "name": "escritorio",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu25-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "nuevas.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "escritorio",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5",
+        "testIgnore": [],
+        "testMatch": "nuevas.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "locale": "es-PE",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "escritorio"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R5-f882c5f\\playwright-escritorio-nuevas",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R5-f882c5f\\playwright-escritorio-nuevas.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "nuevas.spec.cjs",
+      "file": "nuevas.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1141a · mover «Antigua de diapositivas» a otra cápsula del mismo PDF no cambia su origen @esc @movil",
+          "ok": false,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9252,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs:15:696",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs",
+                      "column": 696,
+                      "line": 15
+                    },
+                    "snippet": " \u001b[90m 13 |\u001b[39m \u001b[36mconst\u001b[39m partes\u001b[33m=\u001b[39m()\u001b[33m=>\u001b[39mpsql(\u001b[32m`update capsulas set titulo='Arnés parte 1',contenido='{\"desde\":1,\"hasta\":2}' where id='${id(503)}'; insert into capsulas(empresa_id,id,capacitacion_id,material_id,creado_por_id,tipo,titulo,orden,contenido,actualizado_en) select empresa_id,'${id(506)}',capacitacion_id,material_id,creado_por_id,tipo,'Arnés parte 2',9,'{\"desde\":3,\"hasta\":5}',now() from capsulas where id='${id(503)}'; update preguntas set fuente='{\"tipo\":\"DIAPOSITIVA\",\"desde\":1,\"hasta\":2,\"materialId\":\"${id(303)}\"}' where id='${id(604)}'`\u001b[39m)\n \u001b[90m 14 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m[k\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39mqid]\u001b[36mof\u001b[39m[[\u001b[32m'a'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Antigua de diapositivas'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m604\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'b'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'sobre las hebillas'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m603\u001b[39m]])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 15 |\u001b[39m test(\u001b[32m`CP-1141${k} · mover «${x}» a otra cápsula del mismo PDF no cambia su origen @esc @movil`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{partes()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(p)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(p\u001b[33m,\u001b[39mx)\u001b[33m,\u001b[39mi\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mlocator(\u001b[32m'img'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'src'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'antes'\u001b[39m\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m260\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m`24${k}-antes`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mover(p\u001b[33m,\u001b[39m\u001b[32m'Arnés parte 2'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpsql(\u001b[32m`select capsula_id from preguntas where id='${id(qid)}'`\u001b[39m))\u001b[33m.\u001b[39mtoBe(id(\u001b[35m506\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(p)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(p\u001b[33m,\u001b[39mx)\u001b[33m,\u001b[39mj\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mlocator(\u001b[32m'img'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'src'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'después'\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m260\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m`24${k}-despues`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pag\u001b[33m=\u001b[39mu\u001b[33m=>\u001b[39mu\u001b[33m.\u001b[39mmatch(\u001b[35m/qa\\/(\\d+)-/\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'diapositiva mostrada'\u001b[39m\u001b[33m,\u001b[39mpag(i)\u001b[33m+\u001b[39m\u001b[32m' -> '\u001b[39m\u001b[33m+\u001b[39mpag(j))\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(pag(j))\u001b[33m.\u001b[39mtoBe(pag(i))\u001b[33m;\u001b[39mexpect(b)\u001b[33m.\u001b[39mtoContain(\u001b[32m'Arnés parte 1'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 16 |\u001b[39m test(\u001b[32m'CP-1081c · video sin cápsulas: carga y «Ir al minuto 0:10» reproduce desde ahí @esc @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{sinCapsulas()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(p)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(p\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m)\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Cargando fragmento'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mp\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'aside video'\u001b[39m)\u001b[33m?.\u001b[39mreadyState\u001b[33m??\u001b[39m\u001b[35m0\u001b[39m)\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Ir al minuto 0:10/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'aside video'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m{t\u001b[33m:\u001b[39mv\u001b[33m.\u001b[39mcurrentTime\u001b[33m,\u001b[39mpausado\u001b[33m:\u001b[39mv\u001b[33m.\u001b[39mpaused}})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'video'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(v))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'25-sin-capsulas'\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mt)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m10\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mt)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m20\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mpausado)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)})\n \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-1142 · video HLS sin cápsulas: «Ir al minuto» reproduce desde 0:10 @esc @mse'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{sinCapsulas()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mroute(u\u001b[33m=>\u001b[39mu\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39mstartsWith(\u001b[32m'/qa-hls/'\u001b[39m)\u001b[33m,\u001b[39mr\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m__dirname\u001b[33m+\u001b[39m\u001b[32m'/hls/'\u001b[39m\u001b[33m+\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(r\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39msplit(\u001b[32m'/'\u001b[39m)\u001b[33m.\u001b[39mpop()\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m r\u001b[33m.\u001b[39mfulfill({path\u001b[33m:\u001b[39mf\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39mf\u001b[33m.\u001b[39mendsWith(\u001b[32m'.ts'\u001b[39m)\u001b[33m?\u001b[39m\u001b[32m'video/mp2t'\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'application/vnd.apple.mpegurl'\u001b[39m})})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mroute(\u001b[32m'**/materiales/*/video'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m r\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mfetch()\u001b[33m,\u001b[39mj\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mfulfill({response\u001b[33m:\u001b[39ma\u001b[33m,\u001b[39mjson\u001b[33m:\u001b[39m{\u001b[33m...\u001b[39mj\u001b[33m,\u001b[39murl\u001b[33m:\u001b[39mq\u001b[33m.\u001b[39m\u001b[33mWEB\u001b[39m\u001b[33m+\u001b[39m\u001b[32m'/qa-hls/index.m3u8'\u001b[39m\u001b[33m,\u001b[39mtipo\u001b[33m:\u001b[39m\u001b[32m'application/vnd.apple.mpegurl'\u001b[39m}})})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(p)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(p\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mp\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'aside video'\u001b[39m)\u001b[33m?.\u001b[39mreadyState\u001b[33m??\u001b[39m\u001b[35m0\u001b[39m)\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Ir al minuto 0:10/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mp\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'aside video'\u001b[39m)\u001b[33m.\u001b[39mcurrentTime)\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m10000\u001b[39m})\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m10.2\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'26-hls-sin-capsulas'\u001b[39m)})\n \u001b[90m 18 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m[k\u001b[33m,\u001b[39msql\u001b[33m,\u001b[39mmsg]\u001b[36mof\u001b[39m[[\u001b[32m'a-proceso'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`update materiales_capacitacion set video_estado='PROCESANDO' where id='${id(301)}'`\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'no está disponible'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'b-error'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`update materiales_capacitacion set video_estado='ERROR',video_motivo='El video no tiene un formato compatible.' where id='${id(301)}'`\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'El video no tiene un formato compatible.'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'c-eliminado'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`update preguntas set fuente=jsonb_set(fuente,'{materialId}','\"${id(998)}\"') where id='${id(601)}'`\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'no está disponible'\u001b[39m]])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs",
+                        "column": 696,
+                        "line": 15
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m\n\n  13 | const partes=()=>psql(`update capsulas set titulo='Arnés parte 1',contenido='{\"desde\":1,\"hasta\":2}' where id='${id(503)}'; insert into capsulas(empresa_id,id,capacitacion_id,material_id,creado_por_id,tipo,titulo,orden,contenido,actualizado_en) select empresa_id,'${id(506)}',capacitacion_id,material_id,creado_por_id,tipo,'Arnés parte 2',9,'{\"desde\":3,\"hasta\":5}',now() from capsulas where id='${id(503)}'; update preguntas set fuente='{\"tipo\":\"DIAPOSITIVA\",\"desde\":1,\"hasta\":2,\"materialId\":\"${id(303)}\"}' where id='${id(604)}'`)\n  14 | for(const[k,x,qid]of[['a','Antigua de diapositivas',604],['b','sobre las hebillas',603]])\n> 15 | test(`CP-1141${k} · mover «${x}» a otra cápsula del mismo PDF no cambia su origen @esc @movil`,async({page:p},t)=>{partes();await banco(p);const a=await abrir(p,x),i=await panel(p).locator('img').getAttribute('src');await nota(t,'antes',a.slice(0,260));await foto(p,t,`24${k}-antes`);await mover(p,'Arnés parte 2');await expect.poll(()=>psql(`select capsula_id from preguntas where id='${id(qid)}'`)).toBe(id(506));await banco(p);const b=await abrir(p,x),j=await panel(p).locator('img').getAttribute('src');await nota(t,'después',b.slice(0,260));await foto(p,t,`24${k}-despues`);const pag=u=>u.match(/qa\\/(\\d+)-/)[1];await nota(t,'diapositiva mostrada',pag(i)+' -> '+pag(j));expect.soft(pag(j)).toBe(pag(i));expect(b).toContain('Arnés parte 1')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  16 | test('CP-1081c · video sin cápsulas: carga y «Ir al minuto 0:10» reproduce desde ahí @esc @movil',async({page:p},t)=>{sinCapsulas();await banco(p);const x=await abrir(p,'¿Qué se revisa antes');expect(x).not.toContain('Cargando fragmento');await expect.poll(()=>p.evaluate(()=>document.querySelector('aside video')?.readyState??0),{timeout:15000}).toBeGreaterThan(0);await panel(p).getByRole('button',{name:/Ir al minuto 0:10/}).click();await p.waitForTimeout(1500);const v=await p.evaluate(()=>{const v=document.querySelector('aside video');return{t:v.currentTime,pausado:v.paused}});await nota(t,'video',JSON.stringify(v));await foto(p,t,'25-sin-capsulas');expect(v.t).toBeGreaterThanOrEqual(10);expect(v.t).toBeLessThan(20);expect(v.pausado).toBe(false)})\n  17 | test('CP-1142 · video HLS sin cápsulas: «Ir al minuto» reproduce desde 0:10 @esc @mse',async({page:p},t)=>{sinCapsulas();await p.route(u=>u.pathname.startsWith('/qa-hls/'),r=>{const f=__dirname+'/hls/'+new URL(r.request().url()).pathname.split('/').pop();return r.fulfill({path:f,contentType:f.endsWith('.ts')?'video/mp2t':'application/vnd.apple.mpegurl'})});await p.route('**/materiales/*/video',async r=>{const a=await r.fetch(),j=await a.json();await r.fulfill({response:a,json:{...j,url:q.WEB+'/qa-hls/index.m3u8',tipo:'application/vnd.apple.mpegurl'}})});await banco(p);await abrir(p,'¿Qué se revisa antes');await expect.poll(()=>p.evaluate(()=>document.querySelector('aside video')?.readyState??0),{timeout:15000}).toBeGreaterThan(0);await panel(p).getByRole('button',{name:/Ir al minuto 0:10/}).click();await expect.poll(()=>p.evaluate(()=>document.querySelector('aside video').currentTime),{timeout:10000}).toBeGreaterThan(10.2);await foto(p,t,'26-hls-sin-capsulas')})\n  18 | for(const[k,sql,msg]of[['a-proceso',`update materiales_capacitacion set video_estado='PROCESANDO' where id='${id(301)}'`,'no está disponible'],['b-error',`update materiales_capacitacion set video_estado='ERROR',video_motivo='El video no tiene un formato compatible.' where id='${id(301)}'`,'El video no tiene un formato compatible.'],['c-eliminado',`update preguntas set fuente=jsonb_set(fuente,'{materialId}','\"${id(998)}\"') where id='${id(601)}'`,'no está disponible']])\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs:15:696"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs",
+                        "column": 719,
+                        "line": 15
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Arnés parte 1\"\u001b[39m\nReceived string:    \u001b[31m\"Pregunta 4 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositivas 1–2 Ver en cápsulas Cápsula: Arnés parte 2 Fuente aproximada: esta pregunta proviene del rango de diapositivas 3–5.\"\u001b[39m\n\n  13 | const partes=()=>psql(`update capsulas set titulo='Arnés parte 1',contenido='{\"desde\":1,\"hasta\":2}' where id='${id(503)}'; insert into capsulas(empresa_id,id,capacitacion_id,material_id,creado_por_id,tipo,titulo,orden,contenido,actualizado_en) select empresa_id,'${id(506)}',capacitacion_id,material_id,creado_por_id,tipo,'Arnés parte 2',9,'{\"desde\":3,\"hasta\":5}',now() from capsulas where id='${id(503)}'; update preguntas set fuente='{\"tipo\":\"DIAPOSITIVA\",\"desde\":1,\"hasta\":2,\"materialId\":\"${id(303)}\"}' where id='${id(604)}'`)\n  14 | for(const[k,x,qid]of[['a','Antigua de diapositivas',604],['b','sobre las hebillas',603]])\n> 15 | test(`CP-1141${k} · mover «${x}» a otra cápsula del mismo PDF no cambia su origen @esc @movil`,async({page:p},t)=>{partes();await banco(p);const a=await abrir(p,x),i=await panel(p).locator('img').getAttribute('src');await nota(t,'antes',a.slice(0,260));await foto(p,t,`24${k}-antes`);await mover(p,'Arnés parte 2');await expect.poll(()=>psql(`select capsula_id from preguntas where id='${id(qid)}'`)).toBe(id(506));await banco(p);const b=await abrir(p,x),j=await panel(p).locator('img').getAttribute('src');await nota(t,'después',b.slice(0,260));await foto(p,t,`24${k}-despues`);const pag=u=>u.match(/qa\\/(\\d+)-/)[1];await nota(t,'diapositiva mostrada',pag(i)+' -> '+pag(j));expect.soft(pag(j)).toBe(pag(i));expect(b).toContain('Arnés parte 1')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^\n  16 | test('CP-1081c · video sin cápsulas: carga y «Ir al minuto 0:10» reproduce desde ahí @esc @movil',async({page:p},t)=>{sinCapsulas();await banco(p);const x=await abrir(p,'¿Qué se revisa antes');expect(x).not.toContain('Cargando fragmento');await expect.poll(()=>p.evaluate(()=>document.querySelector('aside video')?.readyState??0),{timeout:15000}).toBeGreaterThan(0);await panel(p).getByRole('button',{name:/Ir al minuto 0:10/}).click();await p.waitForTimeout(1500);const v=await p.evaluate(()=>{const v=document.querySelector('aside video');return{t:v.currentTime,pausado:v.paused}});await nota(t,'video',JSON.stringify(v));await foto(p,t,'25-sin-capsulas');expect(v.t).toBeGreaterThanOrEqual(10);expect(v.t).toBeLessThan(20);expect(v.pausado).toBe(false)})\n  17 | test('CP-1142 · video HLS sin cápsulas: «Ir al minuto» reproduce desde 0:10 @esc @mse',async({page:p},t)=>{sinCapsulas();await p.route(u=>u.pathname.startsWith('/qa-hls/'),r=>{const f=__dirname+'/hls/'+new URL(r.request().url()).pathname.split('/').pop();return r.fulfill({path:f,contentType:f.endsWith('.ts')?'video/mp2t':'application/vnd.apple.mpegurl'})});await p.route('**/materiales/*/video',async r=>{const a=await r.fetch(),j=await a.json();await r.fulfill({response:a,json:{...j,url:q.WEB+'/qa-hls/index.m3u8',tipo:'application/vnd.apple.mpegurl'}})});await banco(p);await abrir(p,'¿Qué se revisa antes');await expect.poll(()=>p.evaluate(()=>document.querySelector('aside video')?.readyState??0),{timeout:15000}).toBeGreaterThan(0);await panel(p).getByRole('button',{name:/Ir al minuto 0:10/}).click();await expect.poll(()=>p.evaluate(()=>document.querySelector('aside video').currentTime),{timeout:10000}).toBeGreaterThan(10.2);await foto(p,t,'26-hls-sin-capsulas')})\n  18 | for(const[k,sql,msg]of[['a-proceso',`update materiales_capacitacion set video_estado='PROCESANDO' where id='${id(301)}'`,'no está disponible'],['b-error',`update materiales_capacitacion set video_estado='ERROR',video_motivo='El video no tiene un formato compatible.' where id='${id(301)}'`,'El video no tiene un formato compatible.'],['c-eliminado',`update preguntas set fuente=jsonb_set(fuente,'{materialId}','\"${id(998)}\"') where id='${id(601)}'`,'no está disponible']])\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs:15:719"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "   antes: Pregunta 4 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositivas 1–2 Ver en cápsulas Cápsula: Arnés parte 1 Fuente aproximada: esta pregunta proviene del rango de diapositivas 1–2.\n"
+                    },
+                    {
+                      "text": "   después: Pregunta 4 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositivas 1–2 Ver en cápsulas Cápsula: Arnés parte 2 Fuente aproximada: esta pregunta proviene del rango de diapositivas 3–5.\n"
+                    },
+                    {
+                      "text": "   diapositiva mostrada: 1 -> 3\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:56:46.570Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "antes",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgNCBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgRGlhcG9zaXRpdmFzIDHigJMyIFZlciBlbiBjw6Fwc3VsYXMgQ8OhcHN1bGE6IEFybsOpcyBwYXJ0ZSAxIEZ1ZW50ZSBhcHJveGltYWRhOiBlc3RhIHByZWd1bnRhIHByb3ZpZW5lIGRlbCByYW5nbyBkZSBkaWFwb3NpdGl2YXMgMeKAkzIu"
+                    },
+                    {
+                      "name": "24a-antes",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1141a-·-mover-«A-9829f--cambia-su-origen-esc-movil-escritorio\\attachments\\24a-antes-a74e3fd30cfd65840bc45bc7474883099fd51e66.png"
+                    },
+                    {
+                      "name": "después",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgNCBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgRGlhcG9zaXRpdmFzIDHigJMyIFZlciBlbiBjw6Fwc3VsYXMgQ8OhcHN1bGE6IEFybsOpcyBwYXJ0ZSAyIEZ1ZW50ZSBhcHJveGltYWRhOiBlc3RhIHByZWd1bnRhIHByb3ZpZW5lIGRlbCByYW5nbyBkZSBkaWFwb3NpdGl2YXMgM+KAkzUu"
+                    },
+                    {
+                      "name": "24a-despues",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1141a-·-mover-«A-9829f--cambia-su-origen-esc-movil-escritorio\\attachments\\24a-despues-44c796aa959369e7bd204d92fce2e0a110d63fb0.png"
+                    },
+                    {
+                      "name": "diapositiva mostrada",
+                      "contentType": "text/plain",
+                      "body": "MSAtPiAz"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1141a-·-mover-«A-9829f--cambia-su-origen-esc-movil-escritorio\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1141a-·-mover-«A-9829f--cambia-su-origen-esc-movil-escritorio\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1141a-·-mover-«A-9829f--cambia-su-origen-esc-movil-escritorio\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs",
+                    "column": 696,
+                    "line": 15
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c9a85f1adb04676c1403-62ffd027fbd1c50d0dfd",
+          "file": "nuevas.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-1141b · mover «sobre las hebillas» a otra cápsula del mismo PDF no cambia su origen @esc @movil",
+          "ok": false,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9554,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Arnés parte 1\"\u001b[39m\nReceived string:    \u001b[31m\"Pregunta 3 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositiva 2 de 5 Ver en cápsulas Cápsula: Arnés parte 2\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Arnés parte 1\"\u001b[39m\nReceived string:    \u001b[31m\"Pregunta 3 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositiva 2 de 5 Ver en cápsulas Cápsula: Arnés parte 2\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs:15:719",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs",
+                      "column": 719,
+                      "line": 15
+                    },
+                    "snippet": " \u001b[90m 13 |\u001b[39m \u001b[36mconst\u001b[39m partes\u001b[33m=\u001b[39m()\u001b[33m=>\u001b[39mpsql(\u001b[32m`update capsulas set titulo='Arnés parte 1',contenido='{\"desde\":1,\"hasta\":2}' where id='${id(503)}'; insert into capsulas(empresa_id,id,capacitacion_id,material_id,creado_por_id,tipo,titulo,orden,contenido,actualizado_en) select empresa_id,'${id(506)}',capacitacion_id,material_id,creado_por_id,tipo,'Arnés parte 2',9,'{\"desde\":3,\"hasta\":5}',now() from capsulas where id='${id(503)}'; update preguntas set fuente='{\"tipo\":\"DIAPOSITIVA\",\"desde\":1,\"hasta\":2,\"materialId\":\"${id(303)}\"}' where id='${id(604)}'`\u001b[39m)\n \u001b[90m 14 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m[k\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39mqid]\u001b[36mof\u001b[39m[[\u001b[32m'a'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Antigua de diapositivas'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m604\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'b'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'sobre las hebillas'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m603\u001b[39m]])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 15 |\u001b[39m test(\u001b[32m`CP-1141${k} · mover «${x}» a otra cápsula del mismo PDF no cambia su origen @esc @movil`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{partes()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(p)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(p\u001b[33m,\u001b[39mx)\u001b[33m,\u001b[39mi\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mlocator(\u001b[32m'img'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'src'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'antes'\u001b[39m\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m260\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m`24${k}-antes`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m mover(p\u001b[33m,\u001b[39m\u001b[32m'Arnés parte 2'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpsql(\u001b[32m`select capsula_id from preguntas where id='${id(qid)}'`\u001b[39m))\u001b[33m.\u001b[39mtoBe(id(\u001b[35m506\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(p)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(p\u001b[33m,\u001b[39mx)\u001b[33m,\u001b[39mj\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mlocator(\u001b[32m'img'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'src'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'después'\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m260\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m`24${k}-despues`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pag\u001b[33m=\u001b[39mu\u001b[33m=>\u001b[39mu\u001b[33m.\u001b[39mmatch(\u001b[35m/qa\\/(\\d+)-/\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'diapositiva mostrada'\u001b[39m\u001b[33m,\u001b[39mpag(i)\u001b[33m+\u001b[39m\u001b[32m' -> '\u001b[39m\u001b[33m+\u001b[39mpag(j))\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(pag(j))\u001b[33m.\u001b[39mtoBe(pag(i))\u001b[33m;\u001b[39mexpect(b)\u001b[33m.\u001b[39mtoContain(\u001b[32m'Arnés parte 1'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 16 |\u001b[39m test(\u001b[32m'CP-1081c · video sin cápsulas: carga y «Ir al minuto 0:10» reproduce desde ahí @esc @movil'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{sinCapsulas()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(p)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(p\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m)\u001b[33m;\u001b[39mexpect(x)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Cargando fragmento'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mp\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'aside video'\u001b[39m)\u001b[33m?.\u001b[39mreadyState\u001b[33m??\u001b[39m\u001b[35m0\u001b[39m)\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Ir al minuto 0:10/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'aside video'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m{t\u001b[33m:\u001b[39mv\u001b[33m.\u001b[39mcurrentTime\u001b[33m,\u001b[39mpausado\u001b[33m:\u001b[39mv\u001b[33m.\u001b[39mpaused}})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m\u001b[32m'video'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(v))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'25-sin-capsulas'\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mt)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m10\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mt)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m20\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mpausado)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)})\n \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-1142 · video HLS sin cápsulas: «Ir al minuto» reproduce desde 0:10 @esc @mse'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m:\u001b[39mp}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{sinCapsulas()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mroute(u\u001b[33m=>\u001b[39mu\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39mstartsWith(\u001b[32m'/qa-hls/'\u001b[39m)\u001b[33m,\u001b[39mr\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m__dirname\u001b[33m+\u001b[39m\u001b[32m'/hls/'\u001b[39m\u001b[33m+\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(r\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39msplit(\u001b[32m'/'\u001b[39m)\u001b[33m.\u001b[39mpop()\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m r\u001b[33m.\u001b[39mfulfill({path\u001b[33m:\u001b[39mf\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39mf\u001b[33m.\u001b[39mendsWith(\u001b[32m'.ts'\u001b[39m)\u001b[33m?\u001b[39m\u001b[32m'video/mp2t'\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'application/vnd.apple.mpegurl'\u001b[39m})})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mroute(\u001b[32m'**/materiales/*/video'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m r\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mfetch()\u001b[33m,\u001b[39mj\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mfulfill({response\u001b[33m:\u001b[39ma\u001b[33m,\u001b[39mjson\u001b[33m:\u001b[39m{\u001b[33m...\u001b[39mj\u001b[33m,\u001b[39murl\u001b[33m:\u001b[39mq\u001b[33m.\u001b[39m\u001b[33mWEB\u001b[39m\u001b[33m+\u001b[39m\u001b[32m'/qa-hls/index.m3u8'\u001b[39m\u001b[33m,\u001b[39mtipo\u001b[33m:\u001b[39m\u001b[32m'application/vnd.apple.mpegurl'\u001b[39m}})})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m banco(p)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(p\u001b[33m,\u001b[39m\u001b[32m'¿Qué se revisa antes'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mp\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'aside video'\u001b[39m)\u001b[33m?.\u001b[39mreadyState\u001b[33m??\u001b[39m\u001b[35m0\u001b[39m)\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m panel(p)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Ir al minuto 0:10/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mp\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'aside video'\u001b[39m)\u001b[33m.\u001b[39mcurrentTime)\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m10000\u001b[39m})\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m10.2\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(p\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'26-hls-sin-capsulas'\u001b[39m)})\n \u001b[90m 18 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m[k\u001b[33m,\u001b[39msql\u001b[33m,\u001b[39mmsg]\u001b[36mof\u001b[39m[[\u001b[32m'a-proceso'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`update materiales_capacitacion set video_estado='PROCESANDO' where id='${id(301)}'`\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'no está disponible'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'b-error'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`update materiales_capacitacion set video_estado='ERROR',video_motivo='El video no tiene un formato compatible.' where id='${id(301)}'`\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'El video no tiene un formato compatible.'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'c-eliminado'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`update preguntas set fuente=jsonb_set(fuente,'{materialId}','\"${id(998)}\"') where id='${id(601)}'`\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'no está disponible'\u001b[39m]])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs",
+                        "column": 719,
+                        "line": 15
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Arnés parte 1\"\u001b[39m\nReceived string:    \u001b[31m\"Pregunta 3 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositiva 2 de 5 Ver en cápsulas Cápsula: Arnés parte 2\"\u001b[39m\n\n  13 | const partes=()=>psql(`update capsulas set titulo='Arnés parte 1',contenido='{\"desde\":1,\"hasta\":2}' where id='${id(503)}'; insert into capsulas(empresa_id,id,capacitacion_id,material_id,creado_por_id,tipo,titulo,orden,contenido,actualizado_en) select empresa_id,'${id(506)}',capacitacion_id,material_id,creado_por_id,tipo,'Arnés parte 2',9,'{\"desde\":3,\"hasta\":5}',now() from capsulas where id='${id(503)}'; update preguntas set fuente='{\"tipo\":\"DIAPOSITIVA\",\"desde\":1,\"hasta\":2,\"materialId\":\"${id(303)}\"}' where id='${id(604)}'`)\n  14 | for(const[k,x,qid]of[['a','Antigua de diapositivas',604],['b','sobre las hebillas',603]])\n> 15 | test(`CP-1141${k} · mover «${x}» a otra cápsula del mismo PDF no cambia su origen @esc @movil`,async({page:p},t)=>{partes();await banco(p);const a=await abrir(p,x),i=await panel(p).locator('img').getAttribute('src');await nota(t,'antes',a.slice(0,260));await foto(p,t,`24${k}-antes`);await mover(p,'Arnés parte 2');await expect.poll(()=>psql(`select capsula_id from preguntas where id='${id(qid)}'`)).toBe(id(506));await banco(p);const b=await abrir(p,x),j=await panel(p).locator('img').getAttribute('src');await nota(t,'después',b.slice(0,260));await foto(p,t,`24${k}-despues`);const pag=u=>u.match(/qa\\/(\\d+)-/)[1];await nota(t,'diapositiva mostrada',pag(i)+' -> '+pag(j));expect.soft(pag(j)).toBe(pag(i));expect(b).toContain('Arnés parte 1')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^\n  16 | test('CP-1081c · video sin cápsulas: carga y «Ir al minuto 0:10» reproduce desde ahí @esc @movil',async({page:p},t)=>{sinCapsulas();await banco(p);const x=await abrir(p,'¿Qué se revisa antes');expect(x).not.toContain('Cargando fragmento');await expect.poll(()=>p.evaluate(()=>document.querySelector('aside video')?.readyState??0),{timeout:15000}).toBeGreaterThan(0);await panel(p).getByRole('button',{name:/Ir al minuto 0:10/}).click();await p.waitForTimeout(1500);const v=await p.evaluate(()=>{const v=document.querySelector('aside video');return{t:v.currentTime,pausado:v.paused}});await nota(t,'video',JSON.stringify(v));await foto(p,t,'25-sin-capsulas');expect(v.t).toBeGreaterThanOrEqual(10);expect(v.t).toBeLessThan(20);expect(v.pausado).toBe(false)})\n  17 | test('CP-1142 · video HLS sin cápsulas: «Ir al minuto» reproduce desde 0:10 @esc @mse',async({page:p},t)=>{sinCapsulas();await p.route(u=>u.pathname.startsWith('/qa-hls/'),r=>{const f=__dirname+'/hls/'+new URL(r.request().url()).pathname.split('/').pop();return r.fulfill({path:f,contentType:f.endsWith('.ts')?'video/mp2t':'application/vnd.apple.mpegurl'})});await p.route('**/materiales/*/video',async r=>{const a=await r.fetch(),j=await a.json();await r.fulfill({response:a,json:{...j,url:q.WEB+'/qa-hls/index.m3u8',tipo:'application/vnd.apple.mpegurl'}})});await banco(p);await abrir(p,'¿Qué se revisa antes');await expect.poll(()=>p.evaluate(()=>document.querySelector('aside video')?.readyState??0),{timeout:15000}).toBeGreaterThan(0);await panel(p).getByRole('button',{name:/Ir al minuto 0:10/}).click();await expect.poll(()=>p.evaluate(()=>document.querySelector('aside video').currentTime),{timeout:10000}).toBeGreaterThan(10.2);await foto(p,t,'26-hls-sin-capsulas')})\n  18 | for(const[k,sql,msg]of[['a-proceso',`update materiales_capacitacion set video_estado='PROCESANDO' where id='${id(301)}'`,'no está disponible'],['b-error',`update materiales_capacitacion set video_estado='ERROR',video_motivo='El video no tiene un formato compatible.' where id='${id(301)}'`,'El video no tiene un formato compatible.'],['c-eliminado',`update preguntas set fuente=jsonb_set(fuente,'{materialId}','\"${id(998)}\"') where id='${id(601)}'`,'no está disponible']])\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs:15:719"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "   antes: Pregunta 3 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositiva 2 de 5 Ver en cápsulas Cápsula: Arnés parte 1\n"
+                    },
+                    {
+                      "text": "   después: Pregunta 3 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Diapositiva 2 de 5 Ver en cápsulas Cápsula: Arnés parte 2\n"
+                    },
+                    {
+                      "text": "   diapositiva mostrada: 2 -> 2\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:56:59.924Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "antes",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgMyBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgRGlhcG9zaXRpdmEgMiBkZSA1IFZlciBlbiBjw6Fwc3VsYXMgQ8OhcHN1bGE6IEFybsOpcyBwYXJ0ZSAx"
+                    },
+                    {
+                      "name": "24b-antes",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1141b-·-mover-«s-e2920--cambia-su-origen-esc-movil-escritorio\\attachments\\24b-antes-38997d94291cb2ac0ba5ac407961c4ba832c52c9.png"
+                    },
+                    {
+                      "name": "después",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgMyBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgRGlhcG9zaXRpdmEgMiBkZSA1IFZlciBlbiBjw6Fwc3VsYXMgQ8OhcHN1bGE6IEFybsOpcyBwYXJ0ZSAy"
+                    },
+                    {
+                      "name": "24b-despues",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1141b-·-mover-«s-e2920--cambia-su-origen-esc-movil-escritorio\\attachments\\24b-despues-f8cebb3e243bef971842343eb9985cf0438db082.png"
+                    },
+                    {
+                      "name": "diapositiva mostrada",
+                      "contentType": "text/plain",
+                      "body": "MiAtPiAy"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1141b-·-mover-«s-e2920--cambia-su-origen-esc-movil-escritorio\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1141b-·-mover-«s-e2920--cambia-su-origen-esc-movil-escritorio\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1141b-·-mover-«s-e2920--cambia-su-origen-esc-movil-escritorio\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu25-r5\\nuevas.spec.cjs",
+                    "column": 719,
+                    "line": 15
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c9a85f1adb04676c1403-daf60242c5def3674c1a",
+          "file": "nuevas.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-1081c · video sin cápsulas: carga y «Ir al minuto 0:10» reproduce desde ahí @esc @movil",
+          "ok": true,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5977,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   video: {\"t\":11.5161,\"pausado\":false}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:57:13.132Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "text/plain",
+                      "body": "eyJ0IjoxMS41MTYxLCJwYXVzYWRvIjpmYWxzZX0="
+                    },
+                    {
+                      "name": "25-sin-capsulas",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1081c-·-video-si-ad832-produce-desde-ahí-esc-movil-escritorio\\attachments\\25-sin-capsulas-dbe586189f44e5bad3f3fede6069d85089aefefd.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c9a85f1adb04676c1403-ba2bdb0be302dadfe31e",
+          "file": "nuevas.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-1142 · video HLS sin cápsulas: «Ir al minuto» reproduce desde 0:10 @esc @mse",
+          "ok": true,
+          "tags": [
+            "esc",
+            "mse"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4828,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:57:21.273Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "26-hls-sin-capsulas",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1142-·-video-HLS-a5bdb-eproduce-desde-0-10-esc-mse-escritorio\\attachments\\26-hls-sin-capsulas-16cbbfbcf55f826918ba42c1d275512c4105a2a2.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c9a85f1adb04676c1403-bccae6ec0d70a39176fc",
+          "file": "nuevas.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-1143a-proceso · video sin cápsulas no disponible: lo dice y no ofrece «Ir al minuto» @esc @movil",
+          "ok": true,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4433,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   panel: Pregunta 1 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Minuto 0:10 El video de origen no está disponible para reproducirse. Transcripción del tramo 0:10Frase 2 (segundo 10 a 20): revisa el arnés y el punto de anclaje número 2.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:57:26.109Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "panel",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgMSBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgTWludXRvIDA6MTAgRWwgdmlkZW8gZGUgb3JpZ2VuIG5vIGVzdMOhIGRpc3BvbmlibGUgcGFyYSByZXByb2R1Y2lyc2UuIFRyYW5zY3JpcGNpw7NuIGRlbCB0cmFtbyAwOjEwRnJhc2UgMiAoc2VndW5kbyAxMCBhIDIwKTogcmV2aXNhIGVsIGFybsOpcyB5IGVsIHB1bnRvIGRlIGFuY2xhamUgbsO6bWVybyAyLg=="
+                    },
+                    {
+                      "name": "27a-proceso",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1143a-proceso-·--8852a-ce-«Ir-al-minuto»-esc-movil-escritorio\\attachments\\27a-proceso-7f5eec9fa61236f0cabcda78d022619972b9c527.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c9a85f1adb04676c1403-6a1adb9dc135510cadb2",
+          "file": "nuevas.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-1143b-error · video sin cápsulas no disponible: lo dice y no ofrece «Ir al minuto» @esc @movil",
+          "ok": true,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4371,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   panel: Pregunta 1 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Minuto 0:10 El video no tiene un formato compatible. Transcripción del tramo 0:10Frase 2 (segundo 10 a 20): revisa el arnés y el punto de anclaje número 2.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:57:30.554Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "panel",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgMSBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgTWludXRvIDA6MTAgRWwgdmlkZW8gbm8gdGllbmUgdW4gZm9ybWF0byBjb21wYXRpYmxlLiBUcmFuc2NyaXBjacOzbiBkZWwgdHJhbW8gMDoxMEZyYXNlIDIgKHNlZ3VuZG8gMTAgYSAyMCk6IHJldmlzYSBlbCBhcm7DqXMgeSBlbCBwdW50byBkZSBhbmNsYWplIG7Dum1lcm8gMi4="
+                    },
+                    {
+                      "name": "27b-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1143b-error-·-vi-c8954-ce-«Ir-al-minuto»-esc-movil-escritorio\\attachments\\27b-error-140e54383aa14b6344d761aedc90e735be6d9798.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c9a85f1adb04676c1403-58507892a31123d7097a",
+          "file": "nuevas.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-1143c-eliminado · video sin cápsulas no disponible: lo dice y no ofrece «Ir al minuto» @esc @movil",
+          "ok": true,
+          "tags": [
+            "esc",
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "escritorio",
+              "projectName": "escritorio",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4771,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "   panel: Pregunta 1 IA Marcar revisada Editar Regenerar Eliminar Pregunta Fuente Minuto 0:10 El video de origen no está disponible para reproducirse. Frase 2 (segundo 10 a 20): revisa el arnés y el punto de anclaje número 2.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T15:57:34.929Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "panel",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgMSBJQSBNYXJjYXIgcmV2aXNhZGEgRWRpdGFyIFJlZ2VuZXJhciBFbGltaW5hciBQcmVndW50YSBGdWVudGUgTWludXRvIDA6MTAgRWwgdmlkZW8gZGUgb3JpZ2VuIG5vIGVzdMOhIGRpc3BvbmlibGUgcGFyYSByZXByb2R1Y2lyc2UuIEZyYXNlIDIgKHNlZ3VuZG8gMTAgYSAyMCk6IHJldmlzYSBlbCBhcm7DqXMgeSBlbCBwdW50byBkZSBhbmNsYWplIG7Dum1lcm8gMi4="
+                    },
+                    {
+                      "name": "27c-eliminado",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\hu25r5-pw-escritorio\\nuevas-CP-1143c-eliminado--57bdc-ce-«Ir-al-minuto»-esc-movil-escritorio\\attachments\\27c-eliminado-26cf983adef8fd8db1d11843ce4f6a56225e85db.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c9a85f1adb04676c1403-948418419d0c4b3faa8b",
+          "file": "nuevas.spec.cjs",
+          "line": 19,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T15:56:45.764Z",
+    "duration": 55788.491,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
