@@ -6,6 +6,7 @@ import { Button } from '../../../shared/components/ui/Button'
 import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { notify } from '../../../shared/lib/toast'
+import { mensajeDeFallo } from './pesosNota'
 import { revisionCursoApi } from './revisionCursoApi'
 import { vigenciaCursoConsulta } from './revisionCursoConsultas'
 
@@ -47,7 +48,7 @@ export function VigenciaCurso({ cursoId }: { cursoId: string }) {
     try {
       await accion()
     } catch (fallo) {
-      const detalle = fallo instanceof Error ? fallo.message : 'No se pudo guardar la vigencia.'
+      const detalle = mensajeDeFallo(fallo)
       setError(detalle)
       notify.error('No se pudo guardar la vigencia', { message: detalle })
     } finally {
@@ -91,7 +92,7 @@ export function VigenciaCurso({ cursoId }: { cursoId: string }) {
       </h2>
       {errorCarga ? (
         <div className="grid justify-items-start gap-3">
-          <Alerta>{errorCarga.message}</Alerta>
+          <Alerta>{mensajeDeFallo(errorCarga)}</Alerta>
           <Button
             type="button"
             variante="outline"
