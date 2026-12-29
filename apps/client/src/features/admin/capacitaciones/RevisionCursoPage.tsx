@@ -18,6 +18,7 @@ import { Button } from '../../../shared/components/ui/Button'
 import { Avatar } from '../../../shared/components/ui/DataDisplay'
 import { ResumenRevision, RevisionSupervisor } from './RevisionSupervisor'
 import { PendientesRevision } from './PendientesRevision'
+import { VigenciaCurso } from './VigenciaCurso'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 import { Modal } from '../../../shared/components/ui/Modal'
@@ -282,6 +283,7 @@ export default function RevisionCursoPage({
           <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div className="grid gap-5">
               {administrador && <ConfiguracionCertificado key={cursoId} cursoId={cursoId} />}
+              <VigenciaCurso key={cursoId} cursoId={cursoId} />
               {administrador && (
                 <OpcionesDelCurso
                   key={cursoId}

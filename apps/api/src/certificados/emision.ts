@@ -152,6 +152,31 @@ export async function emitirCertificadosRetenidos(
       data: { certificadoCodigo },
     });
   }
+  // HU-77: aprobaciones que vencieron con el certificado todavía retenido.
+  const vencidas = await tx.recertificacion.findMany({
+    where: { empresaId, usuarioId, certificadoCodigo: null },
+    orderBy: { aprobadoEn: 'asc' },
+    select: {
+      id: true,
+      capacitacionId: true,
+      aprobadoEn: true,
+      nota: true,
+      capacitacion: { select: { titulo: true } },
+    },
+  });
+  for (const vencida of vencidas) {
+    const certificadoCodigo = await emitirCertificado(tx, {
+      usuarioId,
+      capacitacionId: vencida.capacitacionId,
+      capacitacionTitulo: vencida.capacitacion.titulo,
+      nota: vencida.nota,
+      aprobadoEn: vencida.aprobadoEn,
+      identidad,
+      avisarLiberacion: true,
+      firmasCurso: await firmasDelCurso(tx, empresaId, vencida.capacitacionId),
+    });
+    await tx.recertificacion.update({ where: { id: vencida.id }, data: { certificadoCodigo } });
+  }
 }
 
 /**

@@ -91,6 +91,7 @@ describe('HU20: diapositivas de una cápsula', () => {
           { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'trab' } } },
           { asignaciones: { some: { puestoId: 'puesto' } } },
           { avances: { some: { usuarioId: 'trab', aprobadoEn: { not: null } } } },
+          { recertificaciones: { some: { usuarioId: 'trab' } } },
           {
             asignaciones: { some: { puestoId: { in: ['antes'] } } },
             avances: { some: { usuarioId: 'trab' } },
@@ -107,6 +108,7 @@ describe('HU20: diapositivas de una cápsula', () => {
         { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'trab' } } },
         // DEF-67: solo lo que ya aprobó, para consulta.
         { avances: { some: { usuarioId: 'trab', aprobadoEn: { not: null } } } },
+        { recertificaciones: { some: { usuarioId: 'trab' } } },
       ]);
     });
 

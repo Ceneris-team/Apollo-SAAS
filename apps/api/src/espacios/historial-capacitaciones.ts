@@ -7,6 +7,7 @@ import type { PrismaService } from '../prisma/prisma.service';
 import { estadoDe, porcentaje } from '../mis-capacitaciones/politica';
 import { leerCalificacion, notaDelIntento } from '../mis-capacitaciones/detalle-nota';
 import { z } from '@apollo/schemas';
+import { datosEstadoCertificado, estadoCertificado } from '../capacitaciones/vigencia';
 
 const certificadoAnteriorSchema = z.object({
   curso: z.string(),
@@ -123,7 +124,7 @@ export async function historialCapacitaciones(
             nota: true,
             aprobadoEn: true,
             emitidoEn: true,
-            reemplazadoPor: { select: { codigo: true } },
+            ...datosEstadoCertificado,
           },
         },
       },
@@ -148,7 +149,8 @@ export async function historialCapacitaciones(
           nota: c.nota,
           aprobadoEn: c.aprobadoEn.toISOString(),
           emitidoEn: c.emitidoEn.toISOString(),
-          vigente: !c.reemplazadoPor,
+          vigente: estadoCertificado(c) === 'Vigente',
+          ...(estadoCertificado(c) === 'Vencido' ? { vencido: true } : {}),
         }));
         const anteriores = (avance?.certificadosAnteriores ?? []).flatMap((c) => {
           const datos = certificadoAnteriorSchema.safeParse(c.datos);

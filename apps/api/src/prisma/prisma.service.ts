@@ -59,6 +59,8 @@ export const DELEGATES = new Set([
   'asignacionTrabajador',
   'avanceCapacitacion',
   'certificadoAnterior',
+  // HU-77: aprobaciones vencidas (RLS por empresa).
+  'recertificacion',
   'avanceCapsula',
   'eventoAprendizaje',
   // APO-411: auditoría de intentos de manipulación del avance (RLS por empresa).

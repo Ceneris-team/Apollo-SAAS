@@ -30,6 +30,7 @@ import { obtenerUsuarioSesion, RUTA_PERFIL } from '../../shared/lib/sesion'
 import {
   cargarMisCapacitaciones,
   duracion,
+  fechaConAnio,
   fechaCortaEnLima,
   nota,
   rutaCursoTrabajador,
@@ -452,6 +453,13 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                               De un puesto anterior
                             </span>
                           )}
+                          {(c.recertificacion || c.venceEn) && (
+                            <span className="block text-[12px] text-ds-text-secondary">
+                              {c.recertificacion
+                                ? `Venció el ${fechaConAnio(c.recertificacion.vencioEn)}`
+                                : `Vence el ${fechaConAnio(c.venceEn!)}`}
+                            </span>
+                          )}
                         </span>
                       </span>
                     </th>
@@ -719,6 +727,15 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
       <h3 className="break-words text-[17px] font-bold leading-6 tracking-[-0.01em] text-ds-text">
         {c.titulo}
       </h3>
+      {c.recertificacion && (
+        <p className="flex items-start gap-1.5 text-sm font-medium text-ds-warning">
+          <RotateCcw className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <span>
+            Recertificación: tu aprobación anterior venció el{' '}
+            {fechaConAnio(c.recertificacion.vencioEn)}
+          </span>
+        </p>
+      )}
       {c.examenVencido && (
         <p className="flex items-center gap-1.5 text-sm font-medium text-ds-danger">
           <Clock className="size-4" aria-hidden /> Tiempo de examen agotado
@@ -774,6 +791,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
           <span className="text-ds-text-secondary">
             Nota {c.nota.mejor === null ? '—' : nota(c.nota.mejor)}
             {c.aprobadoEn && <> · aprobada el {fechaCortaEnLima(c.aprobadoEn)}</>}
+            {c.venceEn && <> · vence el {fechaConAnio(c.venceEn)}</>}
           </span>
         ) : fechaLimite ? (
           <PlazoCurso fecha={fechaLimite} />

@@ -49,6 +49,8 @@ import { JobsModule } from '../jobs/jobs.module';
 import { MaterialesModule } from '../materiales/materiales.module';
 import { REDONDEOS, type PesosNota } from './pesos-nota';
 import { PesosNotaService } from './pesos-nota.service';
+import { VigenciaController } from './vigencia.controller';
+import { VigenciaService } from './vigencia.service';
 
 export class EvaluarDto {
   @IsNumber({ maxDecimalPlaces: 2 })
@@ -247,6 +249,7 @@ export class CapacitacionesController {
     MatrizPuestosController,
     RevisionCursoController,
     CertificadosConfiguracionController,
+    VigenciaController,
   ],
   providers: [
     CapacitacionesService,
@@ -255,6 +258,7 @@ export class CapacitacionesController {
     AsignacionesService,
     RevisionCursoService,
     CertificadosConfiguracionService,
+    VigenciaService,
   ],
 })
 export class CapacitacionesModule {}

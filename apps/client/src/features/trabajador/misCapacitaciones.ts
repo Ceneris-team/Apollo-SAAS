@@ -23,6 +23,16 @@ export function fechaCortaEnLima(iso: string) {
   }).format(new Date(iso))
 }
 
+/** "2026-12-04" → "4 dic 2026": los vencimientos (HU-77) pueden ser de otro año. */
+export function fechaConAnio(iso: string) {
+  return new Intl.DateTimeFormat('es-PE', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`))
+}
+
 /** "2026-12-04" → "4 dic" (sin desfase de zona horaria). Solo para fechas sin hora. */
 export function fechaCorta(iso: string) {
   const [a, m, d] = iso.slice(0, 10).split('-').map(Number)

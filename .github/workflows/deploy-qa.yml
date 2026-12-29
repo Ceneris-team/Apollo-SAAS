@@ -29,6 +29,7 @@ jobs:
       CAPACITACION_IA_MODELO: ${{ vars.CAPACITACION_IA_MODELO }}
       CAPACITACION_IA_API_KEY_SECRET_ARN: ${{ vars.CAPACITACION_IA_API_KEY_SECRET_ARN }}
       AI_GATEWAY_PROVIDER: ${{ vars.AI_GATEWAY_PROVIDER }}
+      HT16_PROMPT_VERSION: ${{ vars.HT16_PROMPT_VERSION || 'prompt-del-repositorio-v1' }}
       AI_GATEWAY_MODEL_ID: ${{ vars.AI_GATEWAY_MODEL_ID }}
       AI_GATEWAY_SCENARIO_MODEL_ID: ${{ vars.AI_GATEWAY_SCENARIO_MODEL_ID }}
       AI_GATEWAY_SCENARIO_INPUT_USD_PER_MILLION: ${{ vars.AI_GATEWAY_SCENARIO_INPUT_USD_PER_MILLION }}
@@ -109,6 +110,9 @@ jobs:
 
       - name: Set CDK account
         run: echo "CDK_DEFAULT_ACCOUNT=$(aws sts get-caller-identity --query Account --output text)" >> "$GITHUB_ENV"
+
+      - name: HT-16 evaluate AI quality before deployment
+        run: pnpm --filter api evaluacion:ia -- --real --block --report ht16-informe.json
 
       - name: Deploy QA stacks
         run: >-

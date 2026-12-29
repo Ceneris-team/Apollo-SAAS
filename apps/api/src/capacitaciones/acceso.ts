@@ -95,6 +95,8 @@ export function filtroCapacitacionTrabajador(
       // DEF-67 (HU-16 CA2): la que aprobó sigue abierta para consulta aunque se
       // haya quitado de los puestos que tuvo.
       { avances: { some: { usuarioId: s.id, aprobadoEn: { not: null } } } },
+      // HU-77: lo que aprobó y venció se conserva para consulta, como cualquier aprobada.
+      { recertificaciones: { some: { usuarioId: s.id } } },
       ...(puestos.anteriores.length
         ? [
             {
