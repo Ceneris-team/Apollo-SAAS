@@ -69,7 +69,7 @@ export function consultaFormacion(
           WHEN p.vigente THEN
             CASE
               WHEN COALESCE(p.fecha_limite, c.fecha_limite) IS NOT NULL
-               AND COALESCE(p.fecha_limite, c.fecha_limite) < (t.creado_en AT TIME ZONE 'America/Lima')::date
+               AND COALESCE(p.fecha_limite, c.fecha_limite) < (t.creado_en AT TIME ZONE 'UTC' AT TIME ZONE 'America/Lima')::date
               THEN NULL
               ELSE COALESCE(p.fecha_limite, c.fecha_limite)
             END
@@ -88,7 +88,7 @@ export function consultaFormacion(
       f.nota_minima AS "notaMinima", f.intentos,
       (SELECT COUNT(*)::int FROM capsulas WHERE capacitacion_id = f.curso_id) AS "totalCapsulas",
       TO_CHAR(f.fecha_limite, 'YYYY-MM-DD') AS "fechaLimite",
-      TO_CHAR((f.creado_en AT TIME ZONE 'America/Lima')::date, 'YYYY-MM-DD') AS "creadoEn"
+      TO_CHAR((f.creado_en AT TIME ZONE 'UTC' AT TIME ZONE 'America/Lima')::date, 'YYYY-MM-DD') AS "creadoEn"
     FROM filas f
     ${soloVencidas ? Prisma.sql`WHERE ${vencida}` : Prisma.empty}
     ORDER BY (${vencida}) DESC NULLS LAST, f.fecha_limite ASC NULLS LAST,

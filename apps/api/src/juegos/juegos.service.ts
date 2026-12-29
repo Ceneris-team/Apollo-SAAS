@@ -19,9 +19,8 @@ import {
   orderGame,
   publicEvaluationContent,
   generarValidado,
-  seleccionSchema,
+  escenarioIaSchema,
   seleccionPublicaSchema,
-  validarEspaciosImagenPendientes,
   z,
 } from '@apollo/schemas';
 import { randomUUID } from 'node:crypto';
@@ -912,15 +911,15 @@ export class JuegosService {
     });
     if (!curso) throw new NotFoundException('No se encontró la capacitación.');
 
-    const esquema = seleccionSchema.superRefine(validarEspaciosImagenPendientes);
     let contenido;
     try {
-      contenido = await generarValidado(esquema, async (correcciones) => {
+      contenido = await generarValidado(escenarioIaSchema, async (correcciones) => {
         const messages = [
           {
             role: 'system' as const,
             content: [
               'Eres un diseñador de capacitaciones laborales en español. Crea un juego de decisión para un trabajador. Devuelve únicamente JSON válido con templateId decision_scenario, version 1.1, config y data. data.opciones debe tener entre 2 y 4 opciones globales, cada opción con id, texto y consecuencia. data.items debe tener situaciones con id, texto, opcionesIds y correctaId, y cada situación puede usar entre 2 y 4 opciones; cada item debe incluir explanation. Toda consecuencia debe explicar qué ocurre al elegir esa opción. No inventes datos fuera del tema ni declares una única opción correcta si el material no la determina.',
+              'En config incluye pointsPerHit (puntos por acierto), passingScore (puntaje mínimo) y requireCompletion (booleano). Usa 1 punto por acierto y un mínimo entre 1 y el número de situaciones. Para una situación usa {"pointsPerHit":1,"passingScore":1,"requireCompletion":true}.',
               `Agrega espaciosImagen al mismo nivel que data. ${INSTRUCCION_ESPACIOS_IMAGEN}`,
             ].join(' '),
           },
@@ -971,8 +970,6 @@ export class JuegosService {
         { cause: error instanceof Error ? error : undefined },
       );
     }
-    if (contenido.templateId !== 'decision_scenario')
-      throw new BadGatewayException('La IA no devolvió un escenario de decisión válido.');
     return this.guardar(s, cursoId, capsulaId, contenido, { reiniciarEspaciosImagen: true });
   }
 

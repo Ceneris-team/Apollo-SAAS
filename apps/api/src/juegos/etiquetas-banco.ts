@@ -93,8 +93,6 @@ const PALABRAS_VACIAS = new Set([
   'colocados',
   'colocadas',
   'etapa',
-  'modulo',
-  'capsula',
   'actividad',
   'escena',
   'situacion',
@@ -114,7 +112,6 @@ const PALABRAS_VACIAS = new Set([
   'forma',
   'manera',
   'tipo',
-  'nivel',
   'vez',
   'veces',
   'correcto',
@@ -134,7 +131,6 @@ const PALABRAS_VACIAS = new Set([
   'whatsapp',
   'image',
   'captura',
-  'pantalla',
   'archivo',
 ]);
 
@@ -186,7 +182,6 @@ function tieneDiacriticos(palabra: string): boolean {
 function esRuidoTecnico(clave: string, esNombreArchivo: boolean): boolean {
   if (clave.length < 3) return true;
   if (/^\d+$/.test(clave)) return true;
-  if (PALABRAS_VACIAS.has(clave)) return true;
   if (PALABRAS_RUIDO_ARCHIVO.has(clave)) return true;
   if (CODIGO_CAMARA_REGEX.test(clave)) return true;
   if (/\d{4,}/.test(clave)) return true;
@@ -199,6 +194,7 @@ function esRuidoTecnico(clave: string, esNombreArchivo: boolean): boolean {
 function tokenizarConDisplay(
   texto: string,
   esNombreArchivo: boolean,
+  incluirPalabrasVacias = false,
 ): {
   clave: string;
   display: string;
@@ -215,6 +211,7 @@ function tokenizarConDisplay(
     if (!token) continue;
     const clave = claveEtiqueta(token);
     if (esRuidoTecnico(clave, esNombreArchivo)) continue;
+    if (!incluirPalabrasVacias && PALABRAS_VACIAS.has(clave)) continue;
     const indicePrevio = vistos.get(clave);
     if (indicePrevio !== undefined) {
       if (!tieneDiacriticos(resultado[indicePrevio].display) && tieneDiacriticos(token)) {
@@ -364,22 +361,26 @@ export function sugerirImagenesConCoincidencia<T extends CandidatoImagenBanco>(
   consulta: string,
   limite = LIMITE_SUGERENCIAS_BANCO,
 ): SugerenciaImagenBanco<T>[] {
-  const tokensConsulta = normalizarTextoEtiquetas(consulta);
+  const literal = claveEtiqueta(consulta.trim());
+  const palabraExplicita = PALABRAS_VACIAS.has(literal) ? literal : undefined;
+  const tokensConsulta = palabraExplicita ? [palabraExplicita] : normalizarTextoEtiquetas(consulta);
   const preparadas = imagenes.map((imagen) => {
-    const etiquetasFuente =
-      imagen.etiquetas.length > 0
-        ? imagen.etiquetas
-        : extraerEtiquetasImagen({
-            descripcion: imagen.descripcion,
-            nombreOriginal: imagen.nombreOriginal,
-          });
-    const claves = Array.from(
-      new Set(
-        etiquetasFuente
-          .map((etiqueta) => claveEtiqueta(etiqueta))
-          .filter((clave) => !esRuidoTecnico(clave, false)),
-      ),
-    );
+    if (palabraExplicita) {
+      const coincide =
+        [...imagen.etiquetas, imagen.descripcion ?? ''].some((texto) =>
+          tokenizarConDisplay(texto, false, true).some(({ clave }) => clave === palabraExplicita),
+        ) ||
+        tokenizarConDisplay(imagen.nombreOriginal.replace(/\.[^./\\]+$/, ''), true, true).some(
+          ({ clave }) => clave === palabraExplicita,
+        );
+      return { imagen, claves: coincide ? [palabraExplicita] : [] };
+    }
+    // Las fotos antiguas pueden tener etiquetas parciales. Sus datos originales siguen disponibles.
+    const claves = extraerEtiquetasImagen({
+      descripcion: imagen.descripcion,
+      nombreOriginal: imagen.nombreOriginal,
+      etiquetasPrevias: imagen.etiquetas,
+    }).map(claveEtiqueta);
     return { imagen, claves };
   });
 

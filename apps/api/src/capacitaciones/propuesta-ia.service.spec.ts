@@ -113,6 +113,47 @@ test('el worker guarda cápsula, pregunta y revisión de juego cuando la correcc
   );
 });
 
+test.each([true, false])(
+  'DEF-5020: reintenta una propuesta sin reloj y solo guarda si se corrige (%s)',
+  async (corregida) => {
+    const { db, tx, ejecutar, servicio, previsualizarPropuesta, corregirPropuesta, json } =
+      escenario('valido');
+    const ficha = propuestaCursoIaSchema.parse(JSON.parse(json)).ficha;
+    const valida = salidaEjemplo(ficha, 'valido', false, { todosLosMinijuegos: true });
+    const propuesta = propuestaCursoIaSchema.parse(JSON.parse(valida));
+    const juego = propuesta.juegos.find((j) => j.contenido.templateId === 'true_false')!;
+    delete juego.contenido.data.segundos;
+    const invalida = JSON.stringify({ ...propuesta, juegos: [juego] });
+    previsualizarPropuesta.mockImplementationOnce((_empresa, _usuario, _tema, guardar) =>
+      guardar(invalida),
+    );
+    corregirPropuesta.mockResolvedValueOnce(corregida ? valida : invalida);
+    await servicio.vistaPrevia(
+      {
+        id: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00001',
+        empresaId: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00002',
+        rol: 'ADMINISTRADOR_EMPRESA',
+        usuario: 'admin',
+        email: null,
+      },
+      'Control de riesgos',
+    );
+    const { payload } = db.trabajoAsync.create.mock.calls[0][0].data;
+    db.trabajoAsync.findFirst.mockResolvedValueOnce({ payload });
+    await ejecutar();
+    expect(previsualizarPropuesta).toHaveBeenCalledTimes(1);
+    expect(corregirPropuesta).toHaveBeenCalledTimes(1);
+    expect(corregirPropuesta.mock.calls[0][4]).toContain('juegos.0.contenido.data.segundos');
+    expect(db.trabajoAsync.updateMany.mock.calls.map(([c]) => c.data.resultado.paso)).toEqual([
+      'VALIDANDO',
+      'REINTENTANDO',
+      corregida ? 'GUARDANDO' : 'FALLIDO',
+    ]);
+    expect(tx.capacitacion.create).toHaveBeenCalledTimes(corregida ? 1 : 0);
+    expect(tx.capsula.create).toHaveBeenCalledTimes(corregida ? 5 : 0);
+  },
+);
+
 test('dos salidas inválidas dejan el informe y no crean contenido', async () => {
   const { db, tx, ejecutar } = escenario('invalido');
   await ejecutar();

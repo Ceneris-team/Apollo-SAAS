@@ -1,9 +1,10 @@
 import { z } from 'zod'
 import { CapsulaTeoriaSchema } from './contenido.js'
 import {
-  gameTemplateReferenceSchema,
-  getEvaluationSchema,
+  gameContractSchema,
+  type GameContract,
   validarEspaciosImagenPendientes,
+  validarJuegoAutor,
 } from './juegos/index.js'
 
 export const jobMessageSchema = z
@@ -107,27 +108,25 @@ export const fichaCapacitacionIaSchema = crearCapacitacionSchema
 
 export type FichaCapacitacionIa = z.output<typeof fichaCapacitacionIaSchema>
 
-const juegoPropuestoSchema = z.unknown().transform((contenido, ctx) => {
-  const referencia = gameTemplateReferenceSchema.safeParse(contenido)
-  const esquema = referencia.success ? getEvaluationSchema(referencia.data) : undefined
-  if (!esquema) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['templateId'],
-      message: 'Plantilla o versión de juego no disponible.',
-    })
+// El reintento de IA necesita los errores de autoría con la ruta de cada campo.
+function validarJuegoIa(contenido: GameContract, ctx: z.RefinementCtx): GameContract {
+  try {
+    return validarJuegoAutor(contenido)
+  } catch (error) {
+    if (!(error instanceof z.ZodError)) throw error
+    for (const issue of error.issues) ctx.addIssue(issue)
     return z.NEVER
   }
-  const validado = esquema.safeParse(contenido)
-  if (validado.success) {
-    validarEspaciosImagenPendientes(validado.data, ctx)
-    return validado.data.templateId === 'decision_scenario'
-      ? { ...validado.data, version: '1.1' }
-      : validado.data
-  }
-  for (const issue of validado.error.issues) ctx.addIssue(issue)
-  return z.NEVER
-})
+}
+
+const contratoJuegoIa = gameContractSchema.superRefine(validarEspaciosImagenPendientes)
+const juegoPropuestoSchema = contratoJuegoIa.transform(validarJuegoIa)
+export const escenarioIaSchema = contratoJuegoIa
+  .refine((juego) => juego.templateId === 'decision_scenario', {
+    path: ['templateId'],
+    message: 'El escenario de decisión requiere la plantilla decision_scenario.',
+  })
+  .transform(validarJuegoIa)
 
 export const propuestaCursoIaSchema = z
   .object({

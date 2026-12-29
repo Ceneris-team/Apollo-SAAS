@@ -5,6 +5,7 @@ import { getPublicGameSchema, normalizeEvaluationContent } from '@apollo/schemas
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import type { App } from 'supertest/types';
+import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
 import { AuthService } from '../auth/auth.service';
 import { SesionGuard } from '../auth/sesion.guard';
 import { JobProcessorRegistry } from '../jobs/job-processor.registry';
@@ -15,6 +16,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { TenantRlsInterceptor } from '../prisma/tenant-rls.interceptor';
 import { crearValidationPipe } from '../validacion';
 import { ContenidoIaService } from './contenido-ia.service';
+import { salidaEjemplo } from './propuesta-ia.ejemplos';
 import { PropuestaIaController } from './propuesta-ia.module';
 import { PropuestaIaService } from './propuesta-ia.service';
 
@@ -25,6 +27,8 @@ describe('APO-384: validar una propuesta por HTTP con el worker local y Prisma',
   const cookie = 'apollo_access=admin-propuesta';
   const ruta = '/api/capacitaciones/propuestas-ia';
   const corregirPropuesta = jest.fn().mockResolvedValue('{}');
+  const generarSalida = jest.fn().mockReturnValue('{}');
+  const completar = jest.fn();
   let app: INestApplication<App> | undefined;
   let db: PrismaService | undefined;
   let worker: PropuestaIaService;
@@ -52,7 +56,7 @@ describe('APO-384: validar una propuesta por HTTP con el worker local y Prisma',
               _usuario: string,
               _tema: string,
               guardar: (json: string) => Promise<unknown>,
-            ) => guardar('{}'),
+            ) => guardar(generarSalida()),
             corregirPropuesta,
           },
         },
@@ -76,7 +80,10 @@ describe('APO-384: validar una propuesta por HTTP con el worker local y Prisma',
         { provide: APP_GUARD, useClass: SesionGuard },
         { provide: APP_INTERCEPTOR, useClass: TenantRlsInterceptor },
       ],
-    }).compile();
+    })
+      .overrideProvider(AiGatewayService)
+      .useValue({ completar })
+      .compile();
     const prisma = modulo.get<PrismaService>(PrismaService);
     db = prisma;
     await prisma.withTenantContext(null, true, () =>
@@ -217,6 +224,55 @@ describe('APO-384: validar una propuesta por HTTP con el worker local y Prisma',
     expect(corregirPropuesta).not.toHaveBeenCalled();
   });
 
+  it('DEF-5021: conserva el borrador tras dos fallos y solo escribe el escenario corregido', async () => {
+    const { cursoId } = await validar({ ejemplo: true });
+    const leerRevisiones = () =>
+      db!.withTenantContext(empresaId, false, () =>
+        db!.juegoRevision.findMany({
+          where: { empresaId, capsula: { capacitacionId: cursoId } },
+          orderBy: { id: 'asc' },
+        }),
+      );
+    const antes = await leerRevisiones();
+    const escenario = antes.find(
+      (r) => normalizeEvaluationContent(r.contenido).templateId === 'decision_scenario',
+    )!;
+    const otro = antes.find(
+      (r) => normalizeEvaluationContent(r.contenido).templateId === 'true_false',
+    )!;
+    const valido = normalizeEvaluationContent(escenario.contenido);
+    const imposible = JSON.stringify({ ...valido, config: { ...valido.config, passingScore: 70 } });
+    const generar = () =>
+      request(app!.getHttpServer())
+        .post(
+          `/api/capacitaciones/${cursoId}/capsulas/${escenario.capsulaId}/juego/generar-escenario`,
+        )
+        .set('Cookie', cookie)
+        .send({ tema: 'Control de riesgos' });
+    completar
+      .mockResolvedValueOnce(imposible)
+      .mockResolvedValueOnce(JSON.stringify(otro.contenido));
+    await generar().expect(502);
+    expect(completar).toHaveBeenCalledTimes(2);
+    expect(await leerRevisiones()).toEqual(antes);
+
+    completar.mockClear();
+    completar.mockResolvedValueOnce(imposible).mockResolvedValueOnce(
+      JSON.stringify({
+        ...valido,
+        config: { ...valido.config, passingScore: 1 },
+      }),
+    );
+    await generar().expect(201);
+    expect(completar).toHaveBeenCalledTimes(2);
+    const despues = await leerRevisiones();
+    expect(despues).toHaveLength(antes.length);
+    expect(despues.find((r) => r.id === escenario.id)?.contenido).toMatchObject({
+      templateId: 'decision_scenario',
+      config: { passingScore: 1 },
+    });
+  });
+
   it('informa dos salidas inválidas sin guardar otro curso', async () => {
     const contarCursos = () =>
       db!.withTenantContext(empresaId, false, () =>
@@ -227,6 +283,41 @@ describe('APO-384: validar una propuesta por HTTP con el worker local y Prisma',
     expect(resultado.paso).toBe('FALLIDO');
     expect(resultado.informe.map(({ intento }: { intento: number }) => intento)).toEqual([1, 2]);
     expect(corregirPropuesta).toHaveBeenCalledTimes(1);
+    expect(await contarCursos()).toBe(antes);
+  });
+
+  it('DEF-5020: dos propuestas con un juego sin tiempo no crean un curso en PostgreSQL', async () => {
+    const valida = salidaEjemplo(
+      {
+        titulo: 'Seguridad',
+        descripcion: 'Prevención',
+        categoria: 'SST',
+        duracionMinutos: 10,
+        intentos: 1,
+        notaMinima: 11,
+      },
+      'valido',
+      false,
+      { todosLosMinijuegos: true },
+    );
+    const sinTiempo = JSON.stringify(JSON.parse(valida), (clave, valor) =>
+      clave === 'segundos' ? undefined : valor,
+    );
+    generarSalida.mockReturnValueOnce(sinTiempo);
+    corregirPropuesta.mockResolvedValueOnce(sinTiempo);
+    const contarCursos = () =>
+      db!.withTenantContext(empresaId, false, () =>
+        db!.capacitacion.count({ where: { empresaId } }),
+      );
+    const antes = await contarCursos();
+    const resultado = await validar({ tema: 'Juego sin tiempo' });
+    expect(resultado.paso).toBe('FALLIDO');
+    expect(resultado.informe).toEqual(
+      [1, 2].map((intento) => ({
+        intento,
+        errores: [expect.objectContaining({ ruta: 'juegos.3.contenido.data.segundos' })],
+      })),
+    );
     expect(await contarCursos()).toBe(antes);
   });
 });

@@ -8,6 +8,52 @@ import {
 } from './etiquetas-banco';
 
 describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas', () => {
+  it.each([
+    ['nivel', 'Nivel de burbuja sobre una viga'],
+    ['modulo', 'Módulo de control'],
+    ['cápsula', 'Cápsula de protección'],
+    ['pantalla', 'Pantalla de la máquina'],
+  ])('DEF-251: encuentra %s en fotos antiguas entre seis sugerencias', (consulta, descripcion) => {
+    const etiqueta = descripcion.split(' ')[0].toLowerCase();
+    const historica = {
+      id: 'historica',
+      nombreOriginal: 'IMG_123456.webp',
+      descripcion,
+      etiquetas: ['seguridad'],
+      creadoEn: new Date(0),
+    };
+    const banco = [
+      historica,
+      ...Array.from({ length: 7 }, (_, indice) => ({
+        ...historica,
+        id: `otra-${indice}`,
+        descripcion: 'Casco de seguridad',
+        creadoEn: new Date(indice + 1),
+      })),
+    ];
+    const sugerencias = sugerirImagenesConCoincidencia(banco, consulta);
+    expect(sugerencias).toHaveLength(6);
+    expect(sugerencias[0]).toEqual({ imagen: historica, coincidencia: true });
+    expect(extraerEtiquetasImagen({ descripcion })).toContain(etiqueta);
+    expect(extraerEtiquetasImagen({ nombreOriginal: `${etiqueta}-industrial.webp` })).toContain(
+      etiqueta,
+    );
+  });
+
+  it('DEF-251: admite una palabra de relleno explícita y conserva el filtro en frases', () => {
+    const foto = {
+      id: 'paso',
+      nombreOriginal: 'IMG_20261223.webp',
+      descripcion: 'Paso de acceso',
+      etiquetas: ['acceso'],
+      creadoEn: new Date(0),
+    };
+    expect(sugerirImagenesConCoincidencia([foto], 'Paso')[0].coincidencia).toBe(true);
+    for (const consulta of ['paso con foto', 'IMG_20261223', '20261223', 'volcán']) {
+      expect(sugerirImagenesConCoincidencia([foto], consulta)[0].coincidencia).toBe(false);
+    }
+  });
+
   it('normaliza textos en español quitando tildes, stopwords, números y duplicados', () => {
     expect(
       normalizarTextoEtiquetas('Foto de señalización eléctrica para tablero 123 con candado rojo'),

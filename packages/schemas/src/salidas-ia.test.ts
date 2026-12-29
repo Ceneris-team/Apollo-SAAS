@@ -20,6 +20,7 @@ import {
   getGameContractSchema,
   idsEvaluacionRegistrada,
   normalizeEvaluationContent,
+  propuestaCursoIaSchema,
   validarJuegoAutor,
   validarEspaciosImagenPendientes,
   gameContractSchema,
@@ -87,32 +88,97 @@ test('DEF-5016: conserva las imágenes a ambos lados al mezclar y publicar las p
   assert.ok(publico.items.every((p) => !('correctaId' in p) && !('explanation' in p)))
 })
 
-test('HU-36, HU-38 y HU-39: la autoría exige las cantidades y el reloj definidos en Jira', () => {
+function juegoSeleccion(templateId: string, n: number, m: number, segundos?: number) {
   const base = {
     version: '1.0',
     config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
   }
-  const juego = (templateId: string, n: number, m: number, segundos?: number) => {
-    const opciones = Array.from({ length: m }, (_, i) => ({
-      id: `o${i}`,
-      texto: templateId === 'true_false' ? ['Verdadero', 'Falso'][i] : `Opción ${i}`,
-    }))
-    return {
-      ...base,
-      templateId,
-      data: {
-        opciones,
-        items: Array.from({ length: n }, (_, i) => ({
-          id: `i${i}`,
-          texto: `Elemento ${i}`,
-          correctaId: opciones[i % m].id,
-          opcionesIds: opciones.map((o) => o.id),
-          explanation: 'Motivo',
-        })),
-        ...(segundos ? { segundos } : {}),
-      },
-    }
+  const opciones = Array.from({ length: m }, (_, i) => ({
+    id: `o${i}`,
+    texto: templateId === 'true_false' ? ['Verdadero', 'Falso'][i] : `Opción ${i}`,
+  }))
+  return {
+    ...base,
+    templateId,
+    data: {
+      opciones,
+      items: Array.from({ length: n }, (_, i) => ({
+        id: `i${i}`,
+        texto: `Elemento ${i}`,
+        correctaId: opciones[i % m].id,
+        opcionesIds: opciones.map((o) => o.id),
+        explanation: 'Motivo',
+      })),
+      ...(segundos ? { segundos } : {}),
+    },
   }
+}
+
+test('DEF-5020: la propuesta IA valida los cinco juegos con las reglas de autoría', () => {
+  const propuesta = (contenidos: unknown[]) =>
+    propuestaCursoIaSchema.safeParse({
+      ficha: {
+        titulo: 'Seguridad',
+        descripcion: 'Prevención',
+        categoria: 'SST',
+        duracionMinutos: 10,
+        intentos: 1,
+      },
+      capsulas: [
+        {
+          title: 'Inicio',
+          sourceReference: {},
+          summaryText: 'Repaso',
+          questions: [],
+          scenarios: [],
+        },
+      ],
+      juegos: contenidos.map((contenido) => ({ titulo: 'Práctica', contenido })),
+    })
+  const decision = juegoSeleccion('decision_scenario', 1, 2)
+  const valido = propuesta([
+    juegoSeleccion('match_pairs', 3, 3),
+    juegoSeleccion('classify_blocks', 4, 2),
+    juegoSeleccion('true_false', 5, 2, 20),
+    {
+      templateId: 'drag_drop_blocks',
+      version: '1.0',
+      config: decision.config,
+      data: { steps: elementos(3).map((paso) => ({ ...paso, explanation: 'Motivo' })) },
+    },
+    {
+      ...decision,
+      data: {
+        ...decision.data,
+        opciones: decision.data.opciones.map((o) => ({ ...o, consecuencia: 'Resultado' })),
+      },
+    },
+  ])
+  assert.ok(valido.success, valido.error?.message)
+  assert.equal(valido.data.juegos[4].contenido.version, '1.1')
+
+  const siNo = juegoSeleccion('true_false', 5, 2, 20)
+  siNo.data.opciones[0].texto = 'Sí'
+  siNo.data.opciones[1].texto = 'No'
+  for (const contenido of [
+    juegoSeleccion('match_pairs', 2, 2),
+    juegoSeleccion('match_pairs', 9, 9),
+    juegoSeleccion('classify_blocks', 3, 2),
+    juegoSeleccion('classify_blocks', 13, 4),
+    juegoSeleccion('classify_blocks', 5, 5),
+    juegoSeleccion('true_false', 4, 2, 20),
+    juegoSeleccion('true_false', 16, 2, 20),
+    juegoSeleccion('true_false', 5, 2),
+    siNo,
+  ]) {
+    assert.throws(() => validarJuegoAutor(contenido))
+    const resultado = propuesta([contenido])
+    assert.ok(!resultado.success, JSON.stringify(contenido))
+    assert.deepEqual(resultado.error.issues[0].path.slice(0, 4), ['juegos', 0, 'contenido', 'data'])
+  }
+})
+
+test('HU-36, HU-38 y HU-39: la autoría exige las cantidades y el reloj definidos en Jira', () => {
   for (const [tipo, n, m, segundos] of [
     ['match_pairs', 3, 3],
     ['match_pairs', 8, 8],
@@ -121,19 +187,8 @@ test('HU-36, HU-38 y HU-39: la autoría exige las cantidades y el reloj definido
     ['true_false', 5, 2, 20],
     ['true_false', 15, 2, 120],
   ] as const)
-    assert.doesNotThrow(() => validarJuegoAutor(juego(tipo, n, m, segundos)))
-  for (const [tipo, n, m, segundos] of [
-    ['match_pairs', 2, 2],
-    ['match_pairs', 9, 9],
-    ['classify_blocks', 3, 2],
-    ['classify_blocks', 13, 4],
-    ['classify_blocks', 5, 5],
-    ['true_false', 4, 2, 20],
-    ['true_false', 16, 2, 20],
-    ['true_false', 5, 2],
-  ] as const)
-    assert.throws(() => validarJuegoAutor(juego(tipo, n, m, segundos)))
-  const imagenes = juego('match_pairs', 3, 3)
+    assert.doesNotThrow(() => validarJuegoAutor(juegoSeleccion(tipo, n, m, segundos)))
+  const imagenes = juegoSeleccion('match_pairs', 3, 3)
   const repetidas = {
     ...imagenes,
     data: {
