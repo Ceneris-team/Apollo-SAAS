@@ -12,6 +12,7 @@ export * from './dtos/empresa.dto.js'
 export * from './dtos/usuario.dto.js'
 export * from './dtos/upload.dto.js'
 export * from './dtos/consumo-plataforma.dto.js'
+export * from './dtos/bitacora.dto.js'
 
 export * from './interfaces/ai-generated.interface.js'
 export * from './interfaces/sqs-payload.interface.js'

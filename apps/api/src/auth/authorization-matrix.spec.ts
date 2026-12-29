@@ -44,6 +44,7 @@ import { CertificadosController } from '../mis-capacitaciones/cierre-curso.servi
 import { ConfiguracionCertificadoController } from '../certificados/configuracion.controller';
 import { PdfCertificadoController } from '../certificados/pdf.controller';
 import { ImagenesBancoController, ImagenesJuegosController } from '../juegos/juegos.module';
+import { BitacoraController } from '../bitacora/bitacora.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -92,6 +93,7 @@ const verificador: EntradaMatriz = {
 };
 
 const matriz: Record<string, EntradaMatriz> = {
+  'BitacoraController.consultar': gestoresFirmas,
   'CertificadosConfiguracionController.listar': gestoresFirmas,
   'CertificadosConfiguracionController.crear': gestoresFirmas,
   'CertificadosConfiguracionController.editar': gestoresFirmas,
@@ -419,6 +421,7 @@ const controladores = [
   MatrizPuestosController,
   ImagenesJuegosController,
   ImagenesBancoController,
+  BitacoraController,
 ] satisfies Type<unknown>[];
 
 const rutas = controladores.flatMap((controlador) =>
