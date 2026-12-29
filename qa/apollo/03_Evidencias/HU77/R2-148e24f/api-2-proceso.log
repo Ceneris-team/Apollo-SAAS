@@ -1,0 +1,22 @@
+PASA  CP-1167 · la API en marcha reasigna sola, sin intervención · generada 2026-12-29T22:48:22.598Z
+PASA  CP-1169 · el trabajador aún vigente no se toca
+PASA  CP-1169 · otra empresa sin vigencia no se toca
+
+3 de 3 comprobaciones pasan
+PASA  CP-1169 · activo, asignado y vencido: se reasigna
+PASA  CP-1169 · inactivo: no
+PASA  CP-1169 · nunca aprobó: no
+PASA  CP-1169 · curso que ya no tiene asignado: no
+PASA  CP-1169 · curso sin vigencia: no
+PASA  CP-1169 · curso no publicado: no
+PASA  CP-1169 · al reactivarlo, recibe una sola
+PASA  CP-1170 · repetir 3 veces no agrega ninguna · 3 antes y después
+PASA  CP-1170 · el trabajador avanza en la recertificación · HTTP 200
+PASA  CP-1170 · repetir no borra lo que el trabajador ya empezó · EN_CURSO 100% → EN_CURSO 100%
+PASA  CP-1170 · el trabajador ve el curso una sola vez
+
+11 de 11 comprobaciones pasan
+PASA  CP-1170 · 250 vencidas y dos procesos a la vez: una por trabajador · 250 + 0 en 5.7 s
+PASA  CP-1170 · una tercera pasada no genera nada
+
+2 de 2 comprobaciones pasan

@@ -1,0 +1,34 @@
+PASA  CP-1173 · supervisor de la empresa: GET vigencia · HTTP 403
+PASA  CP-1173 · supervisor de la empresa: GET impacto · HTTP 403
+PASA  CP-1173 · supervisor de la empresa: PUT vigencia · HTTP 403
+PASA  CP-1173 · trabajador: GET vigencia · HTTP 403
+PASA  CP-1173 · trabajador: GET impacto · HTTP 403
+PASA  CP-1173 · trabajador: PUT vigencia · HTTP 403
+PASA  CP-1173 · superadmin de plataforma: GET vigencia · HTTP 403
+PASA  CP-1173 · superadmin de plataforma: GET impacto · HTTP 403
+PASA  CP-1173 · superadmin de plataforma: PUT vigencia · HTTP 403
+PASA  CP-1173 · administrador de otra empresa: GET vigencia · HTTP 404
+PASA  CP-1173 · administrador de otra empresa: GET impacto · HTTP 404
+PASA  CP-1173 · administrador de otra empresa: PUT vigencia · HTTP 404
+PASA  CP-1173 · sin sesión: GET vigencia · HTTP 401
+PASA  CP-1173 · sin sesión: GET impacto · HTTP 401
+PASA  CP-1173 · sin sesión: PUT vigencia · HTTP 401
+PASA  CP-1173 · la vigencia no cambió
+PASA  CP-1174 · la empresa A ve solo las suyas · 8 filas
+PASA  CP-1174 · la empresa B no ve ninguna de A
+PASA  CP-1174 · sin empresa no ve nada
+PASA  CP-1174 · B no puede escribir en A · new row violates row-level security policy for table "recertificacione
+PASA  CP-1174 · el historial no se puede editar la nota · El historial de recertificación no se puede modificar
+PASA  CP-1174 · el historial no se puede borrar · El historial de recertificación no se puede eliminar
+
+22 de 22 comprobaciones pasan
+PASA  CP-1175 · reactivar una recertificación pendiente no pierde lo anterior · HTTP 201
+PASA  CP-1175 · y el proceso no duplica
+PASA  CP-1175 · aprueba con certificado propio
+PASA  CP-1175 · resultados del curso responden · {"total":2,"aprobados":2,"promedio":19,"notaMinima":14,"pagina":1,"paginas":1,"trabajadores":[{"id":"77770000-0000-4000-8000-000000000209","nombres":"María José
+PASA  CP-1175 · agota los intentos: sin intentos y conserva su constancia · SIN_INTENTOS
+PASA  CP-1175 · con un intento adicional aprueba
+PASA  CP-1176 · ampliar la vigencia no borra lo ya generado
+PASA  CP-1176 · quitar la vigencia tampoco, y deja de vencer
+
+8 de 8 comprobaciones pasan

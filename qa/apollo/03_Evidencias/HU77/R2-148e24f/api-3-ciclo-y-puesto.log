@@ -1,0 +1,34 @@
+PASA  CP-1171 · antes: certificado sin aviso de vencido · Vigente
+PASA  CP-1171 · configura 12 meses
+PASA  CP-1171 · vencido aunque el proceso no haya corrido
+PASA  CP-1167 · recertificación pendiente y con intentos completos · {"estado":"PENDIENTE","vencioEn":"2026-02-10","intentos":3}
+PASA  CP-1171 · sigue viendo su nota y certificado anteriores
+PASA  CP-1171 · eventos y certificado anteriores idénticos
+PASA  CP-1171 · desaprueba la recertificación · nota 10
+PASA  CP-1171 · tras desaprobar conserva lo anterior
+PASA  CP-1167 · puede reintentar · HTTP 201
+PASA  CP-1167 · aprueba y recibe un certificado nuevo · nota 18
+PASA  CP-1171 · estados: anterior vencido, nuevo vigente · Vencido / Vigente
+PASA  CP-1171 · el PDF anterior es el mismo archivo
+PASA  CP-1171 · el PDF nuevo se genera
+PASA  CP-1171 · eventos y certificado anteriores idénticos al final
+PASA  CP-1167 · la nueva aprobación vence 12 meses después de hoy · 2027-12-29
+PASA  CP-1170 · el proceso no vuelve a reasignar lo recién aprobado
+DATO  historial del administrador · HTTP 404
+PASA  CP-1172 · retenido y vencido: se reasigna y conserva la constancia
+PASA  CP-1167 · el segundo vencimiento parte de la nueva aprobación y genera otra · 2026-11-05 y 2027-01-29
+
+18 de 18 comprobaciones pasan
+PASA  CP-1181 · asigna el puesto Operador · HTTP 200
+PASA  CP-1181 · asigna el curso al puesto · HTTP 200
+PASA  CP-1181 · por puesto también se reasigna
+PASA  CP-1181 · no hereda la fecha límite que ya pasó · [null,null]
+PASA  CP-1181 · el reporte de formación la muestra una vez, pendiente · [{"id":"0be96dda-c121-484f-9411-e77fb2dece08","trabajador":"María José Núñez Ibáñez L","sede":"Sede QA","area":"Área QA","capacitacion":"Izaje de cargas","nota":null,"aprobada":false,"estado":"PENDIENTE","avance":0,"fechaLimite":null,"diasRestantes":null,"urge
+PASA  CP-1181 · cambia de puesto: queda como historial aprobado con su nota y certificado · {"estado":"APROBADA","nota":16,"historial":true}
+PASA  CP-1181 · vuelve al puesto: pendiente otra vez, sin duplicar
+PASA  CP-1180 · historial del administrador: las dos aprobaciones de t007
+DATO   {"titulo":"Trabajo en caliente","nota":17,"notaMinima":14,"version":"1:1","aprobadoEn":"2025-02-10T15:00:00.000Z","completadoEn":"2025-02-10T15:00:00.000Z","iniciadoEn":"2025-02-10T15:00:00.000Z","asignadaEn":null,"intentosUsados":1,"intentosMaximos":3} {"titulo":"Trabajo en caliente","nota":18,"notaMinima":14,"version":"0:0","aprobadoEn":"2026-12-29T22:48:23.749Z","completadoEn":"2026-12-29T22:48:23.749Z","iniciadoEn":"2026-12-29T22:48:23.567Z","asignadaEn":"2026-12-29T22:48:05.681Z","intentosUsados":2,"intentosMaximos":3} {"codigo":"37ced215-1c5f-40b7-a5a6-311f89a73883","titulo":"Trabajo en 
+PASA  CP-1180 · el PDF del historial dice Vencido y Vigente · HTTP 200
+PASA  CP-1173 · otra empresa no ve ese historial · HTTP 404
+
+10 de 10 comprobaciones pasan

@@ -1,0 +1,12 @@
+// QA HU-77 R1 · tercera empresa (reloj adelantado), roles que faltan y el escenario del proceso automático.
+const L=require('./lib.cjs')
+;(async()=>{await L.sql("insert into empresas(id,razon_social,ruc,subdominio,actualizado_en) values($1,'Cobre QA S.A.','20777700003','qa-hu77-c',now())",[L.id(3)])
+ for(const[n,e,u,rol,doc]of[[102,3,'admin.c','ADMINISTRADOR_EMPRESA',null],[303,3,'tc01','TRABAJADOR','70777903'],[301,2,'tb01','TRABAJADOR','70777901'],[302,1,'sup.a','SUPERVISOR',null]])await L.sql(`insert into usuarios(id,empresa_id,nombres,apellidos,usuario,password_hash,rol,debe_cambiar_password,activo,tipo_documento,numero_documento) select $1,$2,'Ficticio','QA',$3,password_hash,$4::"Rol",false,true,case when $5::text is null then null else 'DNI'::"TipoDocumento" end,$5 from usuarios where id=$6`,[L.id(n),L.id(e),u,rol,doc,L.id(100)])
+ // Identidad verificada para el trabajador de la empresa C, igual que en preparar.cjs
+ await L.sql(`insert into consentimientos_biometricos(usuario_id,empresa_id,version,texto) select $1,$2,version,texto from consentimientos_biometricos limit 1`,[L.id(303),L.id(3)])
+ await L.sql(`insert into envios_identidad(empresa_id,usuario_id,version,anverso,reverso,selfie,estado,version_datos) select $2,$1,version,'x','x','x','APROBADA',(select version_datos_identidad from usuarios where id=$1) from consentimientos_biometricos where usuario_id=$1`,[L.id(303),L.id(3)])
+ await L.sql(`insert into verificaciones_identidad(empresa_id,usuario_id,version,enviado_en,estado,verificado_por_id,nombre_verificado,tipo_documento_verificado,numero_documento_verificado) select e.empresa_id,e.usuario_id,e.version,e.enviado_en,'APROBADA',$2,u.nombres||' '||u.apellidos,u.tipo_documento,u.numero_documento from envios_identidad e join usuarios u on u.id=e.usuario_id where u.id=$1`,[L.id(303),L.id(102)])
+ // Escenario del proceso automático: t001 venció, t003 aún vigente, tb01 de otra empresa sin vigencia.
+ await L.curso(601,'Espacios confinados',{vig:12,asignar:['t001','t003']});const cod=await L.aprobado('t001',601,'2025-03-10T15:00:00Z',17);await L.aprobado('t003',601,'2026-12-01T15:00:00Z',18)
+ await L.curso(651,'Izaje de cargas B',{emp:2,asignar:['tb01']});await L.aprobado('tb01',651,'2024-01-10T15:00:00Z',16)
+ require('fs').writeFileSync(L.T+'/auto.json',JSON.stringify({cod}));console.log('escenario sembrado')})().catch(e=>{console.error(e);process.exit(1)})

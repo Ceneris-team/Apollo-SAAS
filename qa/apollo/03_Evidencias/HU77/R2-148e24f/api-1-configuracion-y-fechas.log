@@ -1,0 +1,46 @@
+PASA  CP-1164 · sin configurar: no vence · {"vigenciaMeses":null}
+PASA  CP-1164 · guarda y consulta 1 · HTTP 200
+PASA  CP-1164 · guarda y consulta 12 · HTTP 200
+PASA  CP-1164 · guarda y consulta 120 · HTTP 200
+PASA  CP-1164 · guarda y consulta vacío · HTTP 200
+PASA  CP-1164 · guarda y consulta 24 · HTTP 200
+PASA  CP-1165 · rechaza 0 con el motivo · HTTP 400
+PASA  CP-1165 · rechaza -1 con el motivo · HTTP 400
+PASA  CP-1165 · rechaza 121 con el motivo · HTTP 400
+PASA  CP-1165 · rechaza 1.5 con el motivo · HTTP 400
+PASA  CP-1165 · rechaza "12" con el motivo · HTTP 400
+PASA  CP-1165 · rechaza "doce" con el motivo · HTTP 400
+PASA  CP-1165 · rechaza "" con el motivo · HTTP 400
+PASA  CP-1165 · rechaza true con el motivo · HTTP 400
+PASA  CP-1165 · rechaza [] con el motivo · HTTP 400
+PASA  CP-1165 · rechaza {} con el motivo · HTTP 400
+PASA  CP-1165 · rechaza 1000000000 con el motivo · HTTP 400
+PASA  CP-1165 · rechaza el cuerpo sin vigencia · HTTP 400
+PASA  CP-1165 · impacto con «0» se rechaza · HTTP 400 "La vigencia debe ser un número entero de 1 a 120 meses, o quedar vacía si no vence."
+PASA  CP-1165 · impacto con «121» se rechaza · HTTP 400 "La vigencia debe ser un número entero de 1 a 120 meses, o quedar vacía si no vence."
+PASA  CP-1165 · impacto con «abc» se rechaza · HTTP 400 "El número enviado no es válido."
+PASA  CP-1165 · impacto con «» se rechaza · HTTP 400 "La vigencia debe ser un número entero de 1 a 120 meses, o quedar vacía si no vence."
+PASA  CP-1165 · impacto con «1.5» se rechaza · HTTP 400 "El número enviado no es válido."
+PASA  CP-1165 · tras los rechazos se conserva 24
+PASA  CP-1166 · impacto de 12 meses · 2 (esperado 2)
+PASA  CP-1166 · impacto de 24 meses · 1 (esperado 1)
+PASA  CP-1166 · impacto de 25 meses · 0 (esperado 0)
+PASA  CP-1166 · impacto de 1 meses · 2 (esperado 2)
+PASA  CP-1166 · impacto de 120 meses · 0 (esperado 0)
+PASA  CP-1166 · sin confirmar no guarda y dice cuántos · Con esta vigencia 2 trabajadores quedarían vencidos de inmediato. Revisa el número y confirma.
+PASA  CP-1166 · con un número que ya no es el actual no guarda
+PASA  CP-1166 · sigue sin vigencia
+PASA  CP-1166 · con el número exacto guarda
+PASA  CP-1166 · guardar no genera por sí mismo: lo hace el proceso
+
+34 de 34 comprobaciones pasan
+PASA  CP-1168 · 31 ene + 1 mes, febrero corto · vence 2026-02-28: el día anterior 0, ese día 1
+PASA  CP-1168 · cambio de año · vence 2027-01-15: el día anterior 0, ese día 1
+PASA  CP-1168 · 29 feb + 36 meses, año no bisiesto · vence 2027-02-28: el día anterior 0, ese día 1
+PASA  CP-1168 · 31 ago + 6 meses · vence 2027-02-28: el día anterior 0, ese día 1
+PASA  CP-1168 · aprobó 23:59:59 del 10 mar en Perú · vence 2027-03-10: el día anterior 0, ese día 1
+PASA  CP-1168 · aprobó 00:00 del 11 mar en Perú · vence 2027-03-11: el día anterior 0, ese día 1
+PASA  CP-1168 · 31 ene + 1 mes, bisiesto · vence 2028-02-29: el día anterior 0, ese día 1
+PASA  CP-1168 · máximo de 120 meses · vence 2036-12-29: el día anterior 0, ese día 1
+
+8 de 8 comprobaciones pasan
