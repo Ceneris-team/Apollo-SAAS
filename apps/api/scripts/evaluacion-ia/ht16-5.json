@@ -1,0 +1,15 @@
+{
+  "id": "ht16-5",
+  "titulo": "Sustancias químicas",
+  "material": "Consulta la hoja de seguridad, usa guantes compatibles y lava los ojos con agua si existe contacto.",
+  "preguntasEsperadas": [
+    {
+      "questionText": "¿Qué documento debe consultarse antes de manejar la sustancia?",
+      "clave": "hoja de seguridad",
+      "correcta": "La hoja de seguridad",
+      "distractor": "El calendario de mantenimiento",
+      "fuente": "hoja de seguridad",
+      "explicacion": "La hoja de seguridad contiene los controles necesarios."
+    }
+  ]
+}
