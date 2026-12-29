@@ -8,6 +8,24 @@ import {
 } from './etiquetas-banco';
 
 describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas', () => {
+  it.each(['nivel', 'pantalla', 'modulo', 'capsula', 'juego', 'puesto', 'paso'])(
+    'DEF-251: una etiqueta antigua «%s» sigue siendo buscable',
+    (etiqueta) => {
+      const foto = {
+        id: 'foto-antigua',
+        nombreOriginal: 'IMG_123456.webp',
+        descripcion: `Foto técnica para ${etiqueta}`,
+        etiquetas: [etiqueta],
+        creadoEn: new Date(0),
+      };
+      const sugerencias = sugerirImagenesConCoincidencia([foto], etiqueta);
+      expect(sugerencias[0]).toEqual({ imagen: foto, coincidencia: true });
+      expect(
+        extraerEtiquetasImagen({ descripcion: foto.descripcion, etiquetasPrevias: foto.etiquetas }),
+      ).toContain(etiqueta);
+    },
+  );
+
   it.each([
     ['nivel', 'Nivel de burbuja sobre una viga'],
     ['modulo', 'Módulo de control'],
