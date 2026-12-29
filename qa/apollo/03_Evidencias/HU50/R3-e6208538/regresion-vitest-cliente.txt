@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 C:/Proyectos/APOLO/Apollo-SAAS/apps/client
+
+
+ Test Files  18 passed (18)
+      Tests  68 passed (68)
+   Start at  11:45:38
+   Duration  22.23s (environment 54%, import 29%, transform 10%, tests 6%)
+
+    Isolate  18 workers spawned · ~8.45s startup each (spawn + environment, per file)
+             at least ~1.69s faster with isolate: false — reuses workers across files instead of one per file
+

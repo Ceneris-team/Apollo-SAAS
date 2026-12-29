@@ -1,0 +1,14 @@
+
+All migrations have been successfully applied.
+(node:34248) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34248) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(node:34248) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+
+Test Suites: 8 passed, 8 total
+Tests:       49 passed, 49 total
+Snapshots:   0 total
+Time:        44.102 s, estimated 67 s
+Ran all test suites.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU50\R3-e6208538\regresion-rls-jest.json
+prueba del dev sin el arreglo: exit 1 (se espera 1)

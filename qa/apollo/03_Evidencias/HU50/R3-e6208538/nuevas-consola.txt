@@ -1,0 +1,17 @@
+$ node nuevas.cjs   (API http://localhost:3150/api, dev e6208538, 2026-12-29T16:45:12.642Z)
+
+Hoy en Perú: 2026-12-29
+PASA  CP-1145 · creado_en del último alta por API está en UTC (hace 0 min)
+PASA  CP-1145 · Ingreso 23.59 plazo ese dia: trabajador=2026-12-28/VENCIDA · reporte=2026-12-28/VENCIDA · «Solo vencidas»=sí (esperado 2026-12-28, vencida)
+PASA  CP-1145 · Ingreso 00.00 dia siguiente: trabajador=sin fecha/sin urgencia · reporte=sin fecha/sin urgencia · «Solo vencidas»=no (esperado sin fecha, no vencida)
+PASA  CP-1145 · Ingreso 00.30 dia siguiente: trabajador=sin fecha/sin urgencia · reporte=sin fecha/sin urgencia · «Solo vencidas»=no (esperado sin fecha, no vencida)
+PASA  CP-1145 · Plazo del curso ingreso 15.00: trabajador=2026-12-28/VENCIDA · reporte=2026-12-28/VENCIDA · «Solo vencidas»=sí (esperado 2026-12-28, vencida)
+PASA  CP-1145 · Asignacion directa ingreso 20.00: trabajador=2026-12-28/VENCIDA · reporte=2026-12-28/VENCIDA · «Solo vencidas»=sí (esperado 2026-12-28, vencida)
+PASA  CP-1145 · Alta hoy con plazo hoy: trabajador=2026-12-29/HOY · reporte=2026-12-29/HOY · «Solo vencidas»=no (esperado 2026-12-29, no vencida)
+PASA  CP-1144 · Vencido de Mantenimiento: trabajador=2026-12-28/VENCIDA · reporte=2026-12-28/VENCIDA · «Solo vencidas»=sí (esperado 2026-12-28, vencida)
+PASA  CP-1144 · Supervisor de Operaciones: 9 vencidas, las mismas que ve el administrador en su área (9); de otras áreas: 0; el administrador ve 10
+PASA  CP-1144 · Supervisor pide el área Mantenimiento por la dirección: 403, 0 filas ajenas
+PASA  CP-1144 · Un trabajador no abre el reporte: 403
+PASA  CP-1146 · PDF 200: 10 filas en pantalla; altas del día del plazo en el PDF: 10:00 sí, 13:59 sí, 14:00 sí, 15:00 sí, 20:00 sí; fecha 28/12/2026 aparece 9 veces
+
+Total: 12/12 pasan

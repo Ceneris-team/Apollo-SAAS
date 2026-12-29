@@ -1,0 +1,18 @@
+$ prisma migrate deploy (base vacía)
+  └─ 20261228120000_ht21_imagenes_variantes/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+
+$ prisma migrate deploy (segunda vez)
+
+No pending migrations to apply.
+
+
+$ prisma migrate status
+
+Database schema is up to date!
+
+
+Fixture: 2 empresas, 3 usuarios (admin A, admin B, supervisor A), 6 puestos, 7 capacitaciones, 6 asignaciones de matriz.

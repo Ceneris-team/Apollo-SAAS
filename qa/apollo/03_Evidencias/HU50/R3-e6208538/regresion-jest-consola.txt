@@ -1,0 +1,21 @@
+(node:30908) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2456) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Nest] 21428  - 29/12/2026, 11:45:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 21428  - 29/12/2026, 11:45:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 21428  - 29/12/2026, 11:45:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 21428  - 29/12/2026, 11:45:58 a. m.   ERROR [IntentoManipulacion] No se pudo auditar el intento de manipulación: Error: caída
+[Nest] 21428  - 29/12/2026, 11:45:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=20 validado=0
+[Nest] 2456  - 29/12/2026, 11:45:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=40 validado=0
+[Nest] 2456  - 29/12/2026, 11:45:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=40 validado=39
+[Nest] 2456  - 29/12/2026, 11:45:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=90 validado=40.5
+[Nest] 2456  - 29/12/2026, 11:45:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=40 validado=0
+[Nest] 2456  - 29/12/2026, 11:45:58 a. m.   ERROR [IntentoManipulacion] No se pudo auditar el intento de manipulación: Error: caída
+
+Test Suites: 18 passed, 18 total
+Tests:       303 passed, 303 total
+Snapshots:   0 total
+Time:        27.419 s, estimated 50 s
+Ran all test suites matching src/espacios|src/mis-capacitaciones|src/capacitaciones/asignaciones|src/usuarios.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU50\R3-e6208538\regresion-jest.json

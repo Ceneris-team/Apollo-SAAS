@@ -1,0 +1,8 @@
+PASA  GET http://localhost:5350/ → 200
+PASA  GET http://localhost:3150/api/ → 200
+PASA  POST /api/auth/login hu50.admin → 200
+PASA  GET /api/capacitaciones/matriz-puestos → 200
+PASA  Sanity · GET /api/espacios/reportes → 200
+PASA  Sanity · PDF del reporte → 200
+PASA  Sanity · GET /api/mis-capacitaciones como admin (negativa) → 403
+PASA  Sanity · alta sin puesto (negativa) → 400

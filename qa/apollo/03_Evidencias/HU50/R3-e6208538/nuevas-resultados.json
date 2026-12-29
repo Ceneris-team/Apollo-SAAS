@@ -1,0 +1,62 @@
+[
+  {
+    "cp": "CP-1145",
+    "ok": true,
+    "d": "creado_en del último alta por API está en UTC (hace 0 min)"
+  },
+  {
+    "cp": "CP-1145",
+    "ok": true,
+    "d": "Ingreso 23.59 plazo ese dia: trabajador=2026-12-28/VENCIDA · reporte=2026-12-28/VENCIDA · «Solo vencidas»=sí (esperado 2026-12-28, vencida)"
+  },
+  {
+    "cp": "CP-1145",
+    "ok": true,
+    "d": "Ingreso 00.00 dia siguiente: trabajador=sin fecha/sin urgencia · reporte=sin fecha/sin urgencia · «Solo vencidas»=no (esperado sin fecha, no vencida)"
+  },
+  {
+    "cp": "CP-1145",
+    "ok": true,
+    "d": "Ingreso 00.30 dia siguiente: trabajador=sin fecha/sin urgencia · reporte=sin fecha/sin urgencia · «Solo vencidas»=no (esperado sin fecha, no vencida)"
+  },
+  {
+    "cp": "CP-1145",
+    "ok": true,
+    "d": "Plazo del curso ingreso 15.00: trabajador=2026-12-28/VENCIDA · reporte=2026-12-28/VENCIDA · «Solo vencidas»=sí (esperado 2026-12-28, vencida)"
+  },
+  {
+    "cp": "CP-1145",
+    "ok": true,
+    "d": "Asignacion directa ingreso 20.00: trabajador=2026-12-28/VENCIDA · reporte=2026-12-28/VENCIDA · «Solo vencidas»=sí (esperado 2026-12-28, vencida)"
+  },
+  {
+    "cp": "CP-1145",
+    "ok": true,
+    "d": "Alta hoy con plazo hoy: trabajador=2026-12-29/HOY · reporte=2026-12-29/HOY · «Solo vencidas»=no (esperado 2026-12-29, no vencida)"
+  },
+  {
+    "cp": "CP-1144",
+    "ok": true,
+    "d": "Vencido de Mantenimiento: trabajador=2026-12-28/VENCIDA · reporte=2026-12-28/VENCIDA · «Solo vencidas»=sí (esperado 2026-12-28, vencida)"
+  },
+  {
+    "cp": "CP-1144",
+    "ok": true,
+    "d": "Supervisor de Operaciones: 9 vencidas, las mismas que ve el administrador en su área (9); de otras áreas: 0; el administrador ve 10"
+  },
+  {
+    "cp": "CP-1144",
+    "ok": true,
+    "d": "Supervisor pide el área Mantenimiento por la dirección: 403, 0 filas ajenas"
+  },
+  {
+    "cp": "CP-1144",
+    "ok": true,
+    "d": "Un trabajador no abre el reporte: 403"
+  },
+  {
+    "cp": "CP-1146",
+    "ok": true,
+    "d": "PDF 200: 10 filas en pantalla; altas del día del plazo en el PDF: 10:00 sí, 13:59 sí, 14:00 sí, 15:00 sí, 20:00 sí; fecha 28/12/2026 aparece 9 veces"
+  }
+]

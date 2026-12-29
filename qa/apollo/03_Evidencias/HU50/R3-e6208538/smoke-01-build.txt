@@ -1,0 +1,40 @@
+client:build: dist/assets/AreasPuestosPage-DVuLK6ct.js                                17.43 kB │ gzip:   5.65 kB
+client:build: dist/assets/VideoTrabajador-DFNGKxoW.js                                 18.26 kB │ gzip:   6.48 kB
+client:build: dist/assets/CapacitacionesPage-U_hTwObs.js                              19.52 kB │ gzip:   6.72 kB
+client:build: dist/assets/MaterialesPage-B1HiLtN_.js                                  19.62 kB │ gzip:   5.86 kB
+client:build: dist/assets/CursoModulosPage-TsBvFu2g.js                                19.68 kB │ gzip:   6.26 kB
+client:build: dist/assets/VisorDiapositivasPage-BSH-aH-W.js                           20.26 kB │ gzip:   7.40 kB
+client:build: dist/assets/MisCapacitacionesPage-C5BwPg8x.js                           21.09 kB │ gzip:   6.00 kB
+client:build: dist/assets/ImagenesJuegosPage-B0ARiNNh.js                              22.26 kB │ gzip:   6.92 kB
+client:build: dist/assets/JuegoAutorPage-S6sqTbc7.js                                  23.60 kB │ gzip:   7.72 kB
+client:build: dist/assets/CapsulasCapacitacionModal-qPFtZ9Ov.js                       26.22 kB │ gzip:   9.11 kB
+client:build: dist/assets/index-D6j1cA9n.js                                           29.83 kB │ gzip:  10.56 kB
+client:build: dist/assets/JuegoTrabajadorPage-BNisFeu4.js                             29.91 kB │ gzip:  10.04 kB
+client:build: dist/assets/CapsulasPage-Bpw3Ij4o.js                                    33.66 kB │ gzip:  11.25 kB
+client:build: dist/assets/PerfilPage-CXc2azH7.js                                      34.40 kB │ gzip:  10.61 kB
+client:build: dist/assets/ResultadosCurso-C-TBYi9N.js                                 35.50 kB │ gzip:  10.24 kB
+client:build: dist/assets/MenuPerfil-7B_fWmU5.js                                      37.56 kB │ gzip:  12.19 kB
+client:build: dist/assets/CertificadoPage-BbhSoIYV.js                                 41.07 kB │ gzip:  15.43 kB
+client:build: dist/assets/PreguntasPage-jOn5rmSK.js                                   42.29 kB │ gzip:  12.04 kB
+client:build: dist/assets/EmpresasPage-DF02u7cn.js                                    43.90 kB │ gzip:  13.48 kB
+client:build: dist/assets/UsuariosPage-DYE6v7Xe.js                                    49.70 kB │ gzip:  15.31 kB
+client:build: dist/assets/sortable.esm-BrnJlFe-.js                                    50.58 kB │ gzip:  16.73 kB
+client:build: dist/assets/iconos-D7QkfeCD.js                                          50.71 kB │ gzip:  16.59 kB
+client:build: dist/assets/index-DZOoMAwq.js                                           78.38 kB │ gzip:  19.91 kB
+client:build: dist/assets/pdf.worker.min-C2rNBfL7.js                                 364.11 kB │ gzip: 107.41 kB
+client:build: dist/assets/index-BViX1k_i.js                                          397.90 kB │ gzip: 125.68 kB
+client:build: dist/assets/es-BYdOxFJh.js                                             438.02 kB │ gzip: 181.27 kB
+client:build: dist/assets/esm-De5X_jNQ.js                                            484.14 kB │ gzip: 163.30 kB
+client:build: dist/assets/hls-C9EIuWUG.js                                            599.92 kB │ gzip: 187.37 kB
+client:build: 
+client:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+client:build: - Using dynamic import() to code-split the application
+client:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+client:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+client:build: ✓ built in 15.36s
+api:build: $ nest build
+
+ Tasks:    6 successful, 6 total
+Cached:    5 cached, 6 total
+  Time:    28.861s 
+
