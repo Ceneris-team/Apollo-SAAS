@@ -1,0 +1,29 @@
+// QA HU-31 (APO-147) · ronda 3 · casos nuevos (CP-1084 a CP-1086) y variantes de los arreglos · dev e620853
+const h=require('./hu31.cjs'),{sql,pide,curso,capsula,juego,imagenes,guardar,ids,subir,bajar,F1,F2,sharp}=h,fs=require('fs'),crypto=require('crypto')
+let admin,sup,trab,adminB
+beforeAll(async()=>{[admin,sup,trab,adminB]=await Promise.all([['admin.a','qa-hu31-a'],['sup.a','qa-hu31-a'],['trab.a','qa-hu31-a'],['admin.b','qa-hu31-b']].map(x=>h.sesion(...x)))})
+afterAll(h.cerrar)
+const nuevo=async(j=juego([F1,F2]),autor='sup.a',k=sup,emp=ids.A)=>{const c=await curso(autor,emp),p=await capsula(c,'Bloqueo',1,autor,emp);const g=await guardar(k,c,p,j);expect([g.s,g.j.message]).toEqual([200,undefined]);return{c,p,rev:g.j}}
+const unica=(o={})=>{const n=()=>Math.random()*255|0;return sharp({create:{width:800,height:600,channels:3,background:{r:n(),g:n(),b:n()}}}).composite([{input:{create:{width:200+n(),height:150+n(),channels:3,background:{r:n(),g:n(),b:n()}}},left:n(),top:n()}]).png(o).toBuffer()}
+const leer=(k,c,p)=>pide(k,'GET',`/capacitaciones/${c}/capsulas/${p}/juego`),solo=(k,c,p,e)=>pide(k,'POST',`/capacitaciones/${c}/imagenes-juegos/${p}/${e}/solo-texto`)
+const estado=l=>l.map(i=>i.imagenUrl?'foto':i.soloTexto?'solo texto':'pendiente')
+describe('CP-1009 · DEF-217 variantes',()=>{
+  test('«solo texto» marcado en otra pestaña se conserva al guardar el editor viejo',async()=>{const {c,p}=await nuevo();await subir(sup,c,p,'foto-1','horizontal.jpg');const viejo=(await leer(sup,c,p)).j.contenido;expect((await solo(sup,c,p,'foto-1')).s).toBeLessThan(300);const g=await guardar(sup,c,p,viejo);const e=estado((await imagenes(sup,c)).j.imagenes);console.log('PUT',g.s,'queda',e.join(' / '));expect(e[0]).toBe('solo texto')})
+  test('de «solo texto» a foto en otra pestaña: queda la foto',async()=>{const {c,p}=await nuevo();await solo(sup,c,p,'foto-1');const viejo=(await leer(sup,c,p)).j.contenido;const b=await subir(sup,c,p,'foto-1','horizontal.jpg');await guardar(sup,c,p,viejo);const i=(await imagenes(sup,c)).j.imagenes[0];console.log('queda',estado([i])[0]);expect(i.imagenUrl).toBe(b.j.imagen.url)})
+  test('dos espacios: se cambia uno y se marca el otro; se conservan ambos',async()=>{const {c,p}=await nuevo();await subir(sup,c,p,'foto-1','horizontal.jpg');await subir(sup,c,p,'foto-2','horizontal.jpg');const viejo=(await leer(sup,c,p)).j.contenido;const b=await subir(sup,c,p,'foto-1','cuadrada.png');await solo(sup,c,p,'foto-2');await guardar(sup,c,p,viejo);const l=(await imagenes(sup,c)).j.imagenes;console.log(estado(l).join(' / '));expect(l[0].imagenUrl).toBe(b.j.imagen.url);expect(estado(l)[1]).toBe('solo texto')})
+  test('guardar el editor y subir la foto a la vez, 8 veces: no se pierde la foto',async()=>{let perdidas=0;for(let i=0;i<8;i++){const {c,p,rev}=await nuevo();const [s,g]=await Promise.all([subir(sup,c,p,'foto-1','horizontal.jpg'),guardar(sup,c,p,rev.contenido)]);const l=(await imagenes(sup,c)).j.imagenes[0];if(s.s===201&&!l.imagenUrl)perdidas++}console.log('fotos perdidas',perdidas,'de 8');expect(perdidas).toBe(0)})
+})
+describe('CP-1010 · DEF-218 con más repeticiones',()=>{
+  test('10 veces, 4 cursos a la vez: 201 y un solo registro',async()=>{const cs=await Promise.all([1,2,3,4].map(()=>nuevo()));let rep=0;const malos=[];for(let i=0;i<10;i++){const m=await unica();const r=await Promise.all(cs.map(x=>subir(sup,x.c,x.p,'foto-1',m)));malos.push(...r.filter(z=>z.s!==201).map(z=>z.s));if(new Set(r.map(z=>z.j.imagen?.id)).size!==1)rep++}const d=await sql('select 1 from imagenes_banco group by empresa_id,sha256 having count(*)>1');console.log('repetidas',rep,'de 10 · respuestas distintas de 201:',malos.length,'· repetidos en la base:',d.length);expect([rep,malos.length,d.length]).toEqual([0,0,0])})
+})
+describe('CP-1085 · fotos en fila',()=>{
+  test('una dañada y una grande a la vez no frenan ni alteran a las demás',async()=>{const xs=await Promise.all([1,2,3,4].map(()=>nuevo()));const ar=['108mp-progresiva.jpg','danada.jpg','horizontal.jpg','cuadrada.png'];const t=Date.now();const r=await Promise.all(xs.map((x,i)=>subir(sup,x.c,x.p,'foto-1',ar[i]).then(z=>({...z,ms:Date.now()-t}))));console.log(r.map((z,i)=>ar[i]+' '+z.s+' '+z.ms+' ms').join(' | '));expect(r.map(z=>z.s)).toEqual([201,400,201,201]);const d=await subir(sup,xs[1].c,xs[1].p,'foto-1','horizontal.jpg');expect(d.s).toBe(201);expect(d.j.imagen.id).toBe(r[2].j.imagen.id)})
+})
+describe('CP-1086 · versión para celular (HT-21)',()=>{
+  let r;beforeAll(async()=>{const {c,p}=await nuevo();r=await subir(sup,c,p,'foto-1','detalle.jpg')})
+  test('480×360 en WebP, mismo encuadre y menos peso',async()=>{const g=await bajar(sup,r.j.imagen.url),m=await bajar(sup,r.j.imagen.urlMovil),d=await sharp(m.b).metadata();console.log('PC',g.b.length,'bytes · celular',m.b.length,'bytes');expect([m.s,d.format,d.width,d.height]).toEqual([200,'webp',480,360]);expect(m.b.length).toBeLessThan(g.b.length);expect(g.b.length).toBeLessThan(200*1024);const [a,b]=await Promise.all([g.b,m.b].map(x=>sharp(x).removeAlpha().resize(48,36,{fit:'fill'}).raw().toBuffer()));let s=0;for(let i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i]);console.log('diferencia media',(s/a.length).toFixed(2));expect(s/a.length).toBeLessThan(8)})
+  test('CP-974 permisos de la versión para celular',async()=>{const x=[];for(const k of [sup,trab,adminB,null])x.push((await bajar(k,r.j.imagen.urlMovil)).s);expect(x).toEqual([200,200,404,401])})
+})
+describe('CP-968 · foto girada con recorte manual',()=>{
+  test('EXIF y cada esquina',async()=>{const {c,p}=await nuevo();const v=[];for(const [x,y] of [[0,0],[.5,0],[0,.5],[.5,.5]]){const r=await subir(sup,c,p,'foto-1','exif-girada.jpg',{x,y,ancho:.5,alto:.5});expect(r.s).toBe(201);v.push([...new Set((await h.esquinas((await bajar(sup,r.j.imagen.url)).b)).split(','))].join('+'))}console.log(v.join(' | '));expect(v).toEqual(['azul','rojo','amarillo','verde'])})
+})

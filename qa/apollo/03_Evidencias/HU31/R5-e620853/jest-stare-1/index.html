@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">3 passed, 3 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">51 passed, 51 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R5-e620853\\jest-stare-1&#x2F;&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 3,
+  &quot;numPassedTests&quot;: 51,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 3,
+  &quot;numTotalTests&quot;: 51,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798564504492,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_api3.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-971 · CA2 recorte inválido&quot;
+          ],
+          &quot;duration&quot;: 263,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-971 · CA2 recorte inválido {\&quot;x\&quot;:0} → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;x\&quot;:0} → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1798564506290
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-971 · CA2 recorte inválido&quot;
+          ],
+          &quot;duration&quot;: 105,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-971 · CA2 recorte inválido {\&quot;x\&quot;:-1,\&quot;y\&quot;:0,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;x\&quot;:-1,\&quot;y\&quot;:0,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1798564506554
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-971 · CA2 recorte inválido&quot;
+          ],
+          &quot;duration&quot;: 145,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-971 · CA2 recorte inválido {\&quot;x\&quot;:0.8,\&quot;y\&quot;:0,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;x\&quot;:0.8,\&quot;y\&quot;:0,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1798564506659
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-971 · CA2 recorte inválido&quot;
+          ],
+          &quot;duration&quot;: 147,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-971 · CA2 recorte inválido {\&quot;x\&quot;:0,\&quot;y\&quot;:0,\&quot;ancho\&quot;:0,\&quot;alto\&quot;:1} → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;x\&quot;:0,\&quot;y\&quot;:0,\&quot;ancho\&quot;:0,\&quot;alto\&quot;:1} → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1798564506804
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-971 · CA2 recorte inválido&quot;
+          ],
+          &quot;duration&quot;: 108,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-971 · CA2 recorte inválido {\&quot;x\&quot;:\&quot;a\&quot;,\&quot;y\&quot;:0,\&quot;ancho\&quot;:1,\&quot;alto\&quot;:1} → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;x\&quot;:\&quot;a\&quot;,\&quot;y\&quot;:0,\&quot;ancho\&quot;:1,\&quot;alto\&quot;:1} → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1798564506951
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-971 · CA2 recorte inválido&quot;
+          ],
+          &quot;duration&quot;: 100,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-971 · CA2 recorte inválido {\&quot;x\&quot;:\&quot;NaN\&quot;,\&quot;y\&quot;:0,\&quot;ancho\&quot;:1,\&quot;alto\&quot;:1} → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;x\&quot;:\&quot;NaN\&quot;,\&quot;y\&quot;:0,\&quot;ancho\&quot;:1,\&quot;alto\&quot;:1} → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1798564507059
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-972 · CA3 WebP optimizado y registrado en el banco&quot;
+          ],
+          &quot;duration&quot;: 790,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-972 · CA3 WebP optimizado y registrado en el banco detalle.jpg: pesa menos, es WebP y figura en el banco con sus datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;detalle.jpg: pesa menos, es WebP y figura en el banco con sus datos&quot;,
+          &quot;startAt&quot;: 1798564507160
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-972 · CA3 WebP optimizado y registrado en el banco&quot;
+          ],
+          &quot;duration&quot;: 441,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-972 · CA3 WebP optimizado y registrado en el banco el WebP no conserva metadatos (EXIF&#x2F;GPS)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el WebP no conserva metadatos (EXIF&#x2F;GPS)&quot;,
+          &quot;startAt&quot;: 1798564507950
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-973 · CA3 duplicados y nombres&quot;
+          ],
+          &quot;duration&quot;: 616,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-973 · CA3 duplicados y nombres la misma foto en dos espacios no se duplica en el banco&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la misma foto en dos espacios no se duplica en el banco&quot;,
+          &quot;startAt&quot;: 1798564508391
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-973 · CA3 duplicados y nombres&quot;
+          ],
+          &quot;duration&quot;: 289,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-973 · CA3 duplicados y nombres nombre con tildes y eñe&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;nombre con tildes y eñe&quot;,
+          &quot;startAt&quot;: 1798564509007
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-974 · permisos y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 945,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-974 · permisos y aislamiento subir: administrador 201; otro supervisor y otra empresa 404; trabajador y superadmin 403; sin sesión 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subir: administrador 201; otro supervisor y otra empresa 404; trabajador y superadmin 403; sin sesión 401&quot;,
+          &quot;startAt&quot;: 1798564509633
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-974 · permisos y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 122,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-974 · permisos y aislamiento ver la foto: empresa 200; otra empresa 404; superadmin 403; sin sesión 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ver la foto: empresa 200; otra empresa 404; superadmin 403; sin sesión 401&quot;,
+          &quot;startAt&quot;: 1798564510578
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-974 · permisos y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 67,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-974 · permisos y aislamiento banco: otra empresa no ve nada; trabajador 403; no se guarda en caché&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;banco: otra empresa no ve nada; trabajador 403; no se guarda en caché&quot;,
+          &quot;startAt&quot;: 1798564510700
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-974 · permisos y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 306,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-974 · permisos y aislamiento cápsula de otro curso: 404&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cápsula de otro curso: 404&quot;,
+          &quot;startAt&quot;: 1798564510767
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-975 · estados del curso y subidas simultáneas&quot;
+          ],
+          &quot;duration&quot;: 295,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-975 · estados del curso y subidas simultáneas curso en revisión: 409 y no guarda en el banco&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;curso en revisión: 409 y no guarda en el banco&quot;,
+          &quot;startAt&quot;: 1798564511073
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-975 · estados del curso y subidas simultáneas&quot;
+          ],
+          &quot;duration&quot;: 270,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-975 · estados del curso y subidas simultáneas juego en revisión: 409&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;juego en revisión: 409&quot;,
+          &quot;startAt&quot;: 1798564511368
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-975 · estados del curso y subidas simultáneas&quot;
+          ],
+          &quot;duration&quot;: 260,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-975 · estados del curso y subidas simultáneas juego publicado: crea un borrador y no altera lo publicado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;juego publicado: crea un borrador y no altera lo publicado&quot;,
+          &quot;startAt&quot;: 1798564511639
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-975 · estados del curso y subidas simultáneas&quot;
+          ],
+          &quot;duration&quot;: 2333,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-975 · estados del curso y subidas simultáneas dos espacios a la vez: se conservan ambas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 15,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;dos espacios a la vez: se conservan ambas&quot;,
+          &quot;startAt&quot;: 1798564511899
+        }
+      ],
+      &quot;numPassingTests&quot;: 18,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798564504747,
+        &quot;end&quot;: 1798564514239
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_api2.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-966 · la foto asignada llega al juego&quot;
+          ],
+          &quot;duration&quot;: 441,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-966 · la foto asignada llega al juego drag_drop_blocks: vista previa y trabajador reciben la foto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;drag_drop_blocks: vista previa y trabajador reciben la foto&quot;,
+          &quot;startAt&quot;: 1798564514456
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-966 · la foto asignada llega al juego&quot;
+          ],
+          &quot;duration&quot;: 408,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-966 · la foto asignada llega al juego classify_blocks: vista previa y trabajador reciben la foto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;classify_blocks: vista previa y trabajador reciben la foto&quot;,
+          &quot;startAt&quot;: 1798564514897
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-966 · la foto asignada llega al juego&quot;
+          ],
+          &quot;duration&quot;: 340,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-966 · la foto asignada llega al juego match_pairs: vista previa y trabajador reciben la foto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;match_pairs: vista previa y trabajador reciben la foto&quot;,
+          &quot;startAt&quot;: 1798564515306
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-966 · la foto asignada llega al juego&quot;
+          ],
+          &quot;duration&quot;: 352,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-966 · la foto asignada llega al juego true_false: vista previa y trabajador reciben la foto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;true_false: vista previa y trabajador reciben la foto&quot;,
+          &quot;startAt&quot;: 1798564515647
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-966 · la foto asignada llega al juego&quot;
+          ],
+          &quot;duration&quot;: 351,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-966 · la foto asignada llega al juego decision_scenario: vista previa y trabajador reciben la foto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;decision_scenario: vista previa y trabajador reciben la foto&quot;,
+          &quot;startAt&quot;: 1798564515999
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-967 · cambiar la foto y editar el juego&quot;
+          ],
+          &quot;duration&quot;: 617,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-967 · cambiar la foto y editar el juego cambiar la foto reemplaza la asignada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cambiar la foto reemplaza la asignada&quot;,
+          &quot;startAt&quot;: 1798564516350
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-967 · cambiar la foto y editar el juego&quot;
+          ],
+          &quot;duration&quot;: 377,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-967 · cambiar la foto y editar el juego guardar el juego recién abierto conserva la foto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;guardar el juego recién abierto conserva la foto&quot;,
+          &quot;startAt&quot;: 1798564516967
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-967 · cambiar la foto y editar el juego&quot;
+          ],
+          &quot;duration&quot;: 321,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-967 · cambiar la foto y editar el juego editor abierto desde antes: al guardar no borra la foto en silencio&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editor abierto desde antes: al guardar no borra la foto en silencio&quot;,
+          &quot;startAt&quot;: 1798564517345
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 304,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte automático horizontal.jpg: 4:3, centrado y sin deformar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;automático horizontal.jpg: 4:3, centrado y sin deformar&quot;,
+          &quot;startAt&quot;: 1798564517667
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 328,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte automático vertical.jpg: 4:3, centrado y sin deformar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;automático vertical.jpg: 4:3, centrado y sin deformar&quot;,
+          &quot;startAt&quot;: 1798564517971
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 314,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte automático cuadrada.png: 4:3, centrado y sin deformar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;automático cuadrada.png: 4:3, centrado y sin deformar&quot;,
+          &quot;startAt&quot;: 1798564518299
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 316,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte automático ancha.webp: 4:3, centrado y sin deformar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;automático ancha.webp: 4:3, centrado y sin deformar&quot;,
+          &quot;startAt&quot;: 1798564518613
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 309,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte automático cuatro-tercios.jpg: 4:3, centrado y sin deformar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;automático cuatro-tercios.jpg: 4:3, centrado y sin deformar&quot;,
+          &quot;startAt&quot;: 1798564518929
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 352,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte automático panoramica.jpg: 4:3, centrado y sin deformar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;automático panoramica.jpg: 4:3, centrado y sin deformar&quot;,
+          &quot;startAt&quot;: 1798564519238
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 531,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte manual {\&quot;x\&quot;:0,\&quot;y\&quot;:0,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → rojo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;manual {\&quot;x\&quot;:0,\&quot;y\&quot;:0,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → rojo&quot;,
+          &quot;startAt&quot;: 1798564519590
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 452,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte manual {\&quot;x\&quot;:0.5,\&quot;y\&quot;:0,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → verde&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;manual {\&quot;x\&quot;:0.5,\&quot;y\&quot;:0,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → verde&quot;,
+          &quot;startAt&quot;: 1798564520121
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 395,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte manual {\&quot;x\&quot;:0,\&quot;y\&quot;:0.5,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → azul&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;manual {\&quot;x\&quot;:0,\&quot;y\&quot;:0.5,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → azul&quot;,
+          &quot;startAt&quot;: 1798564520573
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 376,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte manual {\&quot;x\&quot;:0.5,\&quot;y\&quot;:0.5,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → amarillo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;manual {\&quot;x\&quot;:0.5,\&quot;y\&quot;:0.5,\&quot;ancho\&quot;:0.5,\&quot;alto\&quot;:0.5} → amarillo&quot;,
+          &quot;startAt&quot;: 1798564520968
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-968 y CP-969 · CA2 recorte&quot;
+          ],
+          &quot;duration&quot;: 307,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-968 y CP-969 · CA2 recorte CP-970 foto girada por EXIF queda derecha&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-970 foto girada por EXIF queda derecha&quot;,
+          &quot;startAt&quot;: 1798564521344
+        }
+      ],
+      &quot;numPassingTests&quot;: 19,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798564514249,
+        &quot;end&quot;: 1798564521656
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_api1.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-962 · CA1 JPG, PNG y WebP se asignan al espacio elegido&quot;
+          ],
+          &quot;duration&quot;: 359,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-962 · CA1 JPG, PNG y WebP se asignan al espacio elegido horizontal.jpg&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;horizontal.jpg&quot;,
+          &quot;startAt&quot;: 1798564521860
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-962 · CA1 JPG, PNG y WebP se asignan al espacio elegido&quot;
+          ],
+          &quot;duration&quot;: 290,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-962 · CA1 JPG, PNG y WebP se asignan al espacio elegido cuadrada.png&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cuadrada.png&quot;,
+          &quot;startAt&quot;: 1798564522219
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-962 · CA1 JPG, PNG y WebP se asignan al espacio elegido&quot;
+          ],
+          &quot;duration&quot;: 271,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-962 · CA1 JPG, PNG y WebP se asignan al espacio elegido ancha.webp&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ancha.webp&quot;,
+          &quot;startAt&quot;: 1798564522509
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-963 · CA1 límite de 10 MB&quot;
+          ],
+          &quot;duration&quot;: 329,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-963 · CA1 límite de 10 MB 10 MB exactos se acepta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;10 MB exactos se acepta&quot;,
+          &quot;startAt&quot;: 1798564522780
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-963 · CA1 límite de 10 MB&quot;
+          ],
+          &quot;duration&quot;: 135,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-963 · CA1 límite de 10 MB 10 MB + 1 byte se rechaza y no guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;10 MB + 1 byte se rechaza y no guarda&quot;,
+          &quot;startAt&quot;: 1798564523109
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-964 · CA1 archivos no válidos&quot;
+          ],
+          &quot;duration&quot;: 86,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-964 · CA1 archivos no válidos foto.gif: 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;foto.gif: 400 en español&quot;,
+          &quot;startAt&quot;: 1798564523244
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-964 · CA1 archivos no válidos&quot;
+          ],
+          &quot;duration&quot;: 80,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-964 · CA1 archivos no válidos documento.jpg: 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;documento.jpg: 400 en español&quot;,
+          &quot;startAt&quot;: 1798564523331
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-964 · CA1 archivos no válidos&quot;
+          ],
+          &quot;duration&quot;: 80,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-964 · CA1 archivos no válidos vacia.jpg: 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;vacia.jpg: 400 en español&quot;,
+          &quot;startAt&quot;: 1798564523411
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-964 · CA1 archivos no válidos&quot;
+          ],
+          &quot;duration&quot;: 89,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-964 · CA1 archivos no válidos danada.jpg: 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;danada.jpg: 400 en español&quot;,
+          &quot;startAt&quot;: 1798564523492
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-964 · CA1 archivos no válidos&quot;
+          ],
+          &quot;duration&quot;: 81,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-964 · CA1 archivos no válidos animada.webp: 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;animada.webp: 400 en español&quot;,
+          &quot;startAt&quot;: 1798564523581
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-964 · CA1 archivos no válidos&quot;
+          ],
+          &quot;duration&quot;: 295,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-964 · CA1 archivos no válidos sin archivo, espacio inexistente y espacio mal escrito&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin archivo, espacio inexistente y espacio mal escrito&quot;,
+          &quot;startAt&quot;: 1798564523662
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-965 · CA1 fotos de cámara de celular de menos de 10 MB&quot;
+          ],
+          &quot;duration&quot;: 276,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-965 · CA1 fotos de cámara de celular de menos de 10 MB 12mp.jpg se asigna&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;12mp.jpg se asigna&quot;,
+          &quot;startAt&quot;: 1798564523958
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-965 · CA1 fotos de cámara de celular de menos de 10 MB&quot;
+          ],
+          &quot;duration&quot;: 292,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-965 · CA1 fotos de cámara de celular de menos de 10 MB 48mp.jpg se asigna&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;48mp.jpg se asigna&quot;,
+          &quot;startAt&quot;: 1798564524234
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-965 · CA1 fotos de cámara de celular de menos de 10 MB&quot;
+          ],
+          &quot;duration&quot;: 303,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-965 · CA1 fotos de cámara de celular de menos de 10 MB 50mp.jpg se asigna&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;50mp.jpg se asigna&quot;,
+          &quot;startAt&quot;: 1798564524526
+        }
+      ],
+      &quot;numPassingTests&quot;: 14,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798564521663,
+        &quot;end&quot;: 1798564524834
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

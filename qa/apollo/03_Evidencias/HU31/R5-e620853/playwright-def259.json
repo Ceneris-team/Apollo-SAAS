@@ -1,0 +1,327 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "laptop",
+      "--workers",
+      "1"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5/pw-def259",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def259_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5/pw-def259",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def259_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5/pw-def259",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def259_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5/pw-def259",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def259_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\pw-def259",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5",
+        "testIgnore": [],
+        "testMatch": "qa_hu31_def259_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5331",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R5-e620853\\playwright-def259-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R5-e620853\\playwright-def259.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu31_def259_ui.spec.cjs",
+      "file": "qa_hu31_def259_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "control: una foto vertical de 12 MP se asigna",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def259_ui.spec.cjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24096,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "12 MP: Completado · API running · salida 0 · sin memoria: false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T17:34:13.660Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def259_ui.spec.cjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f08c1b642908092cdcc1-76a4ded6fbe27b110276",
+          "file": "qa_hu31_def259_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-1149 (DEF-259) foto vertical de 108 MP y 8,9 MB, sin tocar el recorte: se asigna y la API sigue en pie",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def259_ui.spec.cjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 28424,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"running\"\u001b[39m\nReceived string:    \u001b[31m\"exited · salida 137 · sin memoria: true\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"running\"\u001b[39m\nReceived string:    \u001b[31m\"exited · salida 137 · sin memoria: true\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def259_ui.spec.cjs:17:774",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def259_ui.spec.cjs",
+                      "column": 774,
+                      "line": 17
+                    },
+                    "snippet": " \u001b[90m 15 |\u001b[39m test\u001b[33m.\u001b[39mdescribe\u001b[33m.\u001b[39mconfigure({mode\u001b[33m:\u001b[39m\u001b[32m'serial'\u001b[39m})\n \u001b[90m 16 |\u001b[39m test(\u001b[32m'control: una foto vertical de 12 MP se asigna'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF1\u001b[39m]))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m\u001b[32m'12mp.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Vista previa del recorte 4:3'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m guardarFoto(f)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'12 MP: Completado · API'\u001b[39m\u001b[33m,\u001b[39mestado())})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-1149 (DEF-259) foto vertical de 108 MP y 8,9 MB, sin tocar el recorte: se asigna y la API sigue en pie'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF1\u001b[39m]))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m\u001b[32m'108mp-vertical2.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Vista previa del recorte 4:3'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m)\u001b[33m.\u001b[39mor(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m45000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39mestado()\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'108 MP:'\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'API:'\u001b[39m\u001b[33m,\u001b[39me)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'def259-api-caida'\u001b[39m)})\u001b[33m;\u001b[39mexpect(e)\u001b[33m.\u001b[39mtoContain(\u001b[32m'running'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 18 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def259_ui.spec.cjs",
+                        "column": 774,
+                        "line": 17
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"running\"\u001b[39m\nReceived string:    \u001b[31m\"exited · salida 137 · sin memoria: true\"\u001b[39m\n\n  15 | test.describe.configure({mode:'serial'})\n  16 | test('control: una foto vertical de 12 MP se asigna',async({page})=>{const c=await entrar(page,'sup'),d=await datos(c,'sup.a',q.juego([F1]));await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,'12mp.jpg');await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible();await guardarFoto(f);console.log('12 MP: Completado · API',estado())})\n> 17 | test('CP-1149 (DEF-259) foto vertical de 108 MP y 8,9 MB, sin tocar el recorte: se asigna y la API sigue en pie',async({page})=>{const c=await entrar(page,'sup'),d=await datos(c,'sup.a',q.juego([F1]));await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,'108mp-vertical2.jpg');await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible({timeout:30000});await f.getByRole('button',{name:'Guardar imagen'}).click();await expect(f.getByText('Completado').or(f.getByRole('alert'))).toBeVisible({timeout:45000});await page.waitForTimeout(800);const e=estado();console.log('108 MP:',(await f.innerText()).replace(/\\s+/g,' ').slice(0,400));console.log('API:',e);await f.scrollIntoViewIfNeeded();await page.screenshot({path:ev('def259-api-caida')});expect(e).toContain('running');await expect(f.getByText('Completado')).toBeVisible()})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n  18 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def259_ui.spec.cjs:17:774"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "108 MP: Ordena el bloqueo de energía Foto del tablero con el candado puesto. Pendiente 108mp-vertical2.jpg (8.9 MB) Se recortará a proporción 4:3 y se guardará optimizada en WebP en el banco de la empresa. Guardar imagen Elegir otra Cancelar Recorte 4:3 para tarjeta del juego La imagen original (9000×12000) tiene otra proporción y se recortó automáticamente a 4:3. Arrastra la imagen o usa los controles pa\n"
+                    },
+                    {
+                      "text": "API: exited · salida 137 · sin memoria: true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T17:34:38.607Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def259_ui.spec.cjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\pw-def259\\qa_hu31_def259_ui-CP-1149--a9fab-signa-y-la-API-sigue-en-pie-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\pw-def259\\qa_hu31_def259_ui-CP-1149--a9fab-signa-y-la-API-sigue-en-pie-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def259_ui.spec.cjs",
+                    "column": 774,
+                    "line": 17
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f08c1b642908092cdcc1-8f0e056a7b2706ced448",
+          "file": "qa_hu31_def259_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T17:34:12.681Z",
+    "duration": 64198.845,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,4 @@
+// Tiempo de procesar un PNG de menos de 10 MB con transparencia muy irregular (caso extremo), fuera de la API
+const R='C:/Proyectos/APOLO/Apollo-SAAS/apps/api',sharp=require('module').createRequire(R+'/package.json')('sharp'),{procesarImagenJuego}=require(R+'/dist/juegos/imagenes-banco.js')
+;(async()=>{const w=1600,h=1200,q=Buffer.alloc(w*h*4);for(let i=0;i<w*h;i++){const x=i%w,y=i/w|0;q[i*4]=x*255/w;q[i*4+1]=y*255/h;q[i*4+2]=120;q[i*4+3]=Math.random()*255}
+const b=await sharp(q,{raw:{width:w,height:h,channels:4}}).png().toBuffer(),t=Date.now(),seg=()=>((Date.now()-t)/1000).toFixed(1)+' s';const lim=setTimeout(()=>{console.log('sigue sin terminar tras',seg());process.exit(0)},75000);console.log('PNG',(b.length/1e6).toFixed(1),'MB');try{const r=await procesarImagenJuego({buffer:b,originalname:'x.png'});console.log('aceptada',r.bytes,'bytes en',seg())}catch(e){console.log('rechazada en',seg(),'·',e.message)}clearTimeout(lim)})()

@@ -1,0 +1,349 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 16,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 16,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798564393611,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_api4.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "CP-1009 · la foto se cambia en otra pestaña con el editor abierto"
+          ],
+          "duration": 861,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1009 · la foto se cambia en otra pestaña con el editor abierto guardar el editor viejo no devuelve la foto anterior en silencio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "guardar el editor viejo no devuelve la foto anterior en silencio",
+          "startAt": 1798564394365
+        },
+        {
+          "ancestorTitles": [
+            "CP-1009 · la foto se cambia en otra pestaña con el editor abierto"
+          ],
+          "duration": 815,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1009 · la foto se cambia en otra pestaña con el editor abierto dos espacios: el que se subió después se conserva",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "dos espacios: el que se subió después se conserva",
+          "startAt": 1798564395227
+        },
+        {
+          "ancestorTitles": [
+            "CP-1009 · variante con «solo texto»"
+          ],
+          "duration": 578,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1009 · variante con «solo texto» informativo: marcar solo texto en otra pestaña y guardar el editor viejo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "informativo: marcar solo texto en otra pestaña y guardar el editor viejo",
+          "startAt": 1798564396042
+        },
+        {
+          "ancestorTitles": [
+            "CP-1010 · la misma foto a la vez y entre empresas"
+          ],
+          "duration": 2928,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1010 · la misma foto a la vez y entre empresas dos juegos a la vez, 5 veces: una sola copia en el banco",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 16,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "dos juegos a la vez, 5 veces: una sola copia en el banco",
+          "startAt": 1798564396620
+        },
+        {
+          "ancestorTitles": [
+            "CP-1010 · la misma foto a la vez y entre empresas"
+          ],
+          "duration": 1004,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1010 · la misma foto a la vez y entre empresas otra empresa sube la misma foto: tiene su propia copia y no ve la ajena",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "otra empresa sube la misma foto: tiene su propia copia y no ve la ajena",
+          "startAt": 1798564399549
+        },
+        {
+          "ancestorTitles": [
+            "CP-1011 · fotos muy grandes"
+          ],
+          "duration": 294,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1011 · fotos muy grandes 64mp.jpg se asigna",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "64mp.jpg se asigna",
+          "startAt": 1798564400554
+        },
+        {
+          "ancestorTitles": [
+            "CP-1011 · fotos muy grandes"
+          ],
+          "duration": 317,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1011 · fotos muy grandes 108mp.jpg se asigna",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "108mp.jpg se asigna",
+          "startAt": 1798564400849
+        },
+        {
+          "ancestorTitles": [
+            "CP-1011 · fotos muy grandes"
+          ],
+          "duration": 700,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1011 · fotos muy grandes 108mp-progresiva.jpg se asigna",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "108mp-progresiva.jpg se asigna",
+          "startAt": 1798564401166
+        },
+        {
+          "ancestorTitles": [
+            "CP-1011 · fotos muy grandes"
+          ],
+          "duration": 1246,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1011 · fotos muy grandes 108mp.png se asigna",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "108mp.png se asigna",
+          "startAt": 1798564401866
+        },
+        {
+          "ancestorTitles": [
+            "CP-1011 · fotos muy grandes"
+          ],
+          "duration": 55,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1011 · fotos muy grandes 122 MP: rechazo que dice el límite real",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "122 MP: rechazo que dice el límite real",
+          "startAt": 1798564403112
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 181,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador sin fotos o con el espacio pendiente: el juego abre y no muestra el pedido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin fotos o con el espacio pendiente: el juego abre y no muestra el pedido",
+          "startAt": 1798564403168
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 284,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador drag_drop_blocks con foto: no revela la respuesta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "drag_drop_blocks con foto: no revela la respuesta",
+          "startAt": 1798564403349
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 302,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador classify_blocks con foto: no revela la respuesta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "classify_blocks con foto: no revela la respuesta",
+          "startAt": 1798564403633
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 307,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador match_pairs con foto: no revela la respuesta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "match_pairs con foto: no revela la respuesta",
+          "startAt": 1798564403935
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 336,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador true_false con foto: no revela la respuesta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "true_false con foto: no revela la respuesta",
+          "startAt": 1798564404242
+        },
+        {
+          "ancestorTitles": [
+            "CP-1012 · lo que recibe el trabajador"
+          ],
+          "duration": 358,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1012 · lo que recibe el trabajador decision_scenario con foto: no revela la respuesta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "decision_scenario con foto: no revela la respuesta",
+          "startAt": 1798564404579
+        }
+      ],
+      "numPassingTests": 16,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798564393887,
+        "end": 1798564404945
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

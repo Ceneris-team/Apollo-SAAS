@@ -1,0 +1,289 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "laptop"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5/pw-defectos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5/pw-defectos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5/pw-defectos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5/pw-defectos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r5",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\pw-defectos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5",
+        "testIgnore": [],
+        "testMatch": "qa_hu31_def_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5331",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R5-e620853\\playwright-defectos-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R5-e620853\\playwright-defectos.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu31_def_ui.spec.cjs",
+      "file": "qa_hu31_def_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1124 (DEF-243) foto de 48 MP con recorte manual, guardada antes de HT-21 y subida de nuevo por pantalla: una sola en el banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8544,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "recorte enviado por la pantalla {\"x\":0.166667,\"y\":0.166667,\"ancho\":0.666667,\"alto\":0.666667}\n"
+                    },
+                    {
+                      "text": "copias en el banco: \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T17:15:43.114Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5d33075e7c9fe09a9d0c-7b55679a95609104eda0",
+          "file": "qa_hu31_def_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-1123 (DEF-227) el trabajador abre un juego de una base ya actualizada con la primera versión: ve su foto",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 5194,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def_ui.spec.cjs:25:459",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def_ui.spec.cjs",
+                      "column": 459,
+                      "line": 25
+                    },
+                    "snippet": " \u001b[90m 23 |\u001b[39m  \u001b[90m// mismo estado que deja la primera versión de la migración (CP-1123 en consola): el juego apunta a una copia ya borrada\u001b[39m\n \u001b[90m 24 |\u001b[39m  \u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m\"update juegos_revisiones set contenido=jsonb_set(contenido,'{assets,foto-1}',to_jsonb($2::text)),estado='PUBLISHED',publicado_en=now(),publicado_por_id=$3 where capsula_id=$1\"\u001b[39m\u001b[33m,\u001b[39m[d\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m'/api/imagenes-banco/'\u001b[39m\u001b[33m+\u001b[39mrequire(\u001b[32m'crypto'\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mU\u001b[39m[\u001b[32m'sup.a'\u001b[39m]])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m\"update capacitaciones set estado='PUBLISHED' where id=$1\"\u001b[39m\u001b[33m,\u001b[39m[d\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m q\u001b[33m.\u001b[39msql(\u001b[32m'insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) values($1,$2,$3)'\u001b[39m\u001b[33m,\u001b[39m[q\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mA\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mU\u001b[39m[\u001b[32m'trab.a'\u001b[39m]])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m  \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/trabajador/capacitaciones/${d.id}/capsulas/${d.p}/juego`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForLoadState(\u001b[32m'networkidle'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'def227-foto-rota'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m i\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'img[src*=\"imagenes-banco\"]'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m w\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m i\u001b[33m.\u001b[39mcount()\u001b[33m?\u001b[39m\u001b[36mawait\u001b[39m i\u001b[33m.\u001b[39mevaluate(x\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39mnaturalWidth)\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'ancho de la foto cargada:'\u001b[39m\u001b[33m,\u001b[39mw)\u001b[33m;\u001b[39mexpect(w)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def_ui.spec.cjs",
+                        "column": 459,
+                        "line": 25
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  23 |  // mismo estado que deja la primera versión de la migración (CP-1123 en consola): el juego apunta a una copia ya borrada\n  24 |  await q.sql(\"update juegos_revisiones set contenido=jsonb_set(contenido,'{assets,foto-1}',to_jsonb($2::text)),estado='PUBLISHED',publicado_en=now(),publicado_por_id=$3 where capsula_id=$1\",[d.p,'/api/imagenes-banco/'+require('crypto').randomUUID(),q.ids.U['sup.a']]);await q.sql(\"update capacitaciones set estado='PUBLISHED' where id=$1\",[d.id]);await q.sql('insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) values($1,$2,$3)',[q.ids.A,d.id,q.ids.U['trab.a']])\n> 25 |  await entrar(page,'trab');await page.goto(`/trabajador/capacitaciones/${d.id}/capsulas/${d.p}/juego`);await expect(page.getByRole('dialog')).toBeVisible();await page.waitForLoadState('networkidle');await page.waitForTimeout(1500);await page.screenshot({path:ev('def227-foto-rota')});const i=page.locator('img[src*=\"imagenes-banco\"]').first();const w=await i.count()?await i.evaluate(x=>x.naturalWidth):0;console.log('ancho de la foto cargada:',w);expect(w).toBeGreaterThan(0)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  26 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def_ui.spec.cjs:25:459"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "ancho de la foto cargada: \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T17:15:43.120Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\pw-defectos\\qa_hu31_def_ui-CP-1123-DEF-03e5a--primera-versión-ve-su-foto-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\pw-defectos\\qa_hu31_def_ui-CP-1123-DEF-03e5a--primera-versión-ve-su-foto-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r5\\qa_hu31_def_ui.spec.cjs",
+                    "column": 459,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5d33075e7c9fe09a9d0c-552033165a67c4483231",
+          "file": "qa_hu31_def_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T17:15:42.466Z",
+    "duration": 13777.108999999999,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
