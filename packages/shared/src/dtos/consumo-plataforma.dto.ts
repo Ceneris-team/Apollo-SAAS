@@ -5,6 +5,8 @@ export interface ConsumoEmpresaDto {
   ruc: string
   tokensEntrada: number
   tokensSalida: number
+  tokensCacheLectura: number
+  tokensCacheEscritura: number
   tokensTotales: number
   costoEstimadoUsd: number
   almacenamientoBytes: number
@@ -18,6 +20,8 @@ export interface ConsumoPlataformaDto {
   totales: {
     tokensEntrada: number
     tokensSalida: number
+    tokensCacheLectura: number
+    tokensCacheEscritura: number
     tokensTotales: number
     costoEstimadoUsd: number
     almacenamientoBytes: number

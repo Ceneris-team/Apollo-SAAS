@@ -1,7 +1,11 @@
 import * as ExcelJS from 'exceljs';
 import { Prisma } from '../generated/prisma/client';
 import type { PrismaService } from '../prisma/prisma.service';
-import { ConsumoPlataformaService, MSJ_MES_CONSUMO_INVALIDO } from './consumo-plataforma.service';
+import {
+  ConsumoPlataformaService,
+  horaConsultaPeru,
+  MSJ_MES_CONSUMO_INVALIDO,
+} from './consumo-plataforma.service';
 
 describe('HU-04: consumo mensual de IA y almacenamiento', () => {
   const prisma = {
@@ -23,6 +27,8 @@ describe('HU-04: consumo mensual de IA y almacenamiento', () => {
         _sum: {
           tokensEntrada: 1000,
           tokensSalida: 250,
+          tokensCacheLectura: 40000,
+          tokensCacheEscritura: 500,
           costoUsd: new Prisma.Decimal('0.001234'),
         },
       },
@@ -41,18 +47,26 @@ describe('HU-04: consumo mensual de IA y almacenamiento', () => {
       by: ['empresaId'],
       where: {
         creadoEn: {
-          gte: new Date('2026-12-01T00:00:00.000Z'),
-          lt: new Date('2027-01-01T00:00:00.000Z'),
+          gte: new Date('2026-12-01T05:00:00.000Z'),
+          lt: new Date('2027-01-01T05:00:00.000Z'),
         },
       },
-      _sum: { tokensEntrada: true, tokensSalida: true, costoUsd: true },
+      _sum: {
+        tokensEntrada: true,
+        tokensSalida: true,
+        tokensCacheLectura: true,
+        tokensCacheEscritura: true,
+        costoUsd: true,
+      },
     });
     expect(resultado.empresas).toEqual([
       expect.objectContaining({
         empresaId: 'e1',
         tokensEntrada: 1000,
         tokensSalida: 250,
-        tokensTotales: 1250,
+        tokensCacheLectura: 40000,
+        tokensCacheEscritura: 500,
+        tokensTotales: 41750,
         costoEstimadoUsd: 0.001234,
         almacenamientoGb: 2,
       }),
@@ -66,7 +80,7 @@ describe('HU-04: consumo mensual de IA y almacenamiento', () => {
     expect(resultado.totales).toMatchObject({
       tokensEntrada: 1000,
       tokensSalida: 250,
-      tokensTotales: 1250,
+      tokensTotales: 41750,
       costoEstimadoUsd: 0.001234,
       almacenamientoGb: 2.5,
     });
@@ -94,9 +108,11 @@ describe('HU-04: consumo mensual de IA y almacenamiento', () => {
       'Mes de IA',
       'Tokens de entrada',
       'Tokens de salida',
+      'Tokens caché lectura',
+      'Tokens caché escritura',
       'Tokens totales',
       'Costo estimado (USD)',
-      'Almacenamiento actual (GB)',
+      'Almacenamiento del mes (GB)',
     ]);
     expect(hoja?.getRow(2).values).toEqual([
       undefined,
@@ -105,11 +121,36 @@ describe('HU-04: consumo mensual de IA y almacenamiento', () => {
       '2026-12',
       1000,
       250,
-      1250,
+      40000,
+      500,
+      41750,
       0.001234,
       2,
     ]);
     expect(hoja?.getRow(4).getCell(1).value).toBe('TOTAL');
-    expect(hoja?.getRow(4).getCell(6).value).toBe(1250);
+    expect(hoja?.getRow(4).getCell(8).value).toBe(41750);
+  });
+
+  it.each([
+    ['2026-11', '2026-11-01T05:00:00.000Z', '2026-12-01T05:00:00.000Z'],
+    ['2026-12', '2026-12-01T05:00:00.000Z', '2027-01-01T05:00:00.000Z'],
+  ])('DEF-246: corta el mes %s en medianoche de Perú', async (mes, desde, hasta) => {
+    await servicio.consultar(mes);
+    expect(prisma.usoIaModelo.groupBy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          creadoEn: {
+            gte: new Date(desde),
+            lt: new Date(hasta),
+          },
+        },
+      }),
+    );
+  });
+
+  it('DEF-248: muestra la hora de consulta en Lima aunque el servidor use UTC', async () => {
+    expect(horaConsultaPeru('2026-12-29T20:00:00.000Z')).toContain('29/12/26');
+    expect(horaConsultaPeru('2026-12-29T20:00:00.000Z')).toContain('3:00:00 p. m.');
+    expect(horaConsultaPeru('2026-12-29T02:00:00.000Z')).toContain('28/12/26');
   });
 });
