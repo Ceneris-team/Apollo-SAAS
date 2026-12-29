@@ -75,6 +75,7 @@ if (sv.necesario) {
 }
 lista(d.puede_afectar, 'puede_afectar', 0, 5).forEach((x, i) => texto(x, `puede_afectar[${i}]`, 140))
 lista(d.pendiente, 'pendiente', 0, 6).forEach((x, i) => texto(x, `pendiente[${i}]`, 160))
+if (d.observaciones !== undefined) lista(d.observaciones, 'observaciones', 0, 6).forEach((x, i) => texto(x, `observaciones[${i}]`, 240))
 const carpeta = carpetaTicket(raiz, /^[A-Z][A-Z0-9]*-\d+$/.test(d.clave ?? '') ? d.clave : 'sin-clave')
 const rutaResumen = join(carpeta, 'resumen.json')
 if (!existsSync(rutaResumen)) errores.push('primero ejecuta pruebas.mjs: no hay resultados de pruebas de este ticket')
@@ -116,6 +117,14 @@ for (const f of p.filas.filter((x) => x.estado === 'En CI')) Object.assign(f, { 
 const malos = (items) => items.filter((x) => x.resultado !== 'Pasa').map((x) => x.id)
 // Lo que no funciona o no se probó: se corrige.
 const fallas = [...d.pendiente]
+// Lo que depende de otra persona (desplegar, confirmar una regla) se avisa arriba, pero no bloquea:
+// los criterios, las pruebas, el recorrido y la CI siguen decidiendo.
+const planGuardado = existsSync(join(carpeta, 'plan.json')) ? JSON.parse(readFileSync(join(carpeta, 'plan.json'), 'utf8').replace(/^\uFEFF/, '')) : {}
+const observaciones = [...new Set([
+  ...(sv.necesario && sv.estado !== 'Desplegado' ? [`Falta ${sv.estado === 'Por desplegar' ? 'desplegar' : 'confirmar el despliegue'} en ${perfil.servidor?.nombre ?? 'el servidor de pruebas'}${perfil.servidor?.despliega ? ` (${perfil.servidor.despliega})` : ''}. Sin probar en el servidor: ${sv.que_probar.map((x) => x[0].toLowerCase() + x.slice(1).replace(/\.$/, '')).join('; ')}.`] : []),
+  ...(planGuardado.observaciones ?? []),
+  ...(d.observaciones ?? []),
+])]
 const referencia = p.evidencia_ci
 if (p.filas.some(f=>f.en_ci)) {
   const rutaCi = join(carpeta,'ci.json')
@@ -127,7 +136,6 @@ if (p.filas.some(f=>f.en_ci)) {
   }
 }
 if (p.ticket !== d.clave || !p.verde || !p.filas.some(f=>f.estado==='Pasa')) fallas.push('corrida sin confirmar para el ticket')
-if (sv.necesario && sv.estado !== 'Desplegado') fallas.push('servidor requerido pendiente')
 if (hechos.some(h=>!h.fotos?.length || h.fotos.some(f=>!existsSync(join(carpeta,f.archivo))))) fallas.push('faltan capturas del recorrido')
 if (referencia && referencia.enlace !== d.ci?.enlace) fallas.push('confirmar enlace de CI en datos.json')
 if (existsSync(join(carpeta,'plan.json'))) {
@@ -153,7 +161,7 @@ const cambio = p.arbol !== arbol || (hechos.length > 0 && rec.arbol !== arbol)
 if (cambio) entrega.push('repetir las pruebas y el recorrido: el código cambió después de probarlo')
 const listo = !fallas.length && !entrega.length
 const tono = listo ? 'ok' : fallas.length ? 'no' : 'am'
-const veredicto = { ok: 'LISTO PARA QA', no: 'NO LISTO', am: integrado ? `INTEGRADO EN ${integracion.toUpperCase()}, FALTA ${cambio ? 'REPETIR LAS PRUEBAS' : 'CONFIRMAR LA CI'}` : `PRUEBAS APROBADAS, FALTA INTEGRAR EN ${integracion.toUpperCase()}` }[tono]
+const veredicto = { ok: observaciones.length ? 'LISTO PARA QA, CON OBSERVACIONES' : 'LISTO PARA QA', no: 'NO LISTO', am: integrado ? `INTEGRADO EN ${integracion.toUpperCase()}, FALTA ${cambio ? 'REPETIR LAS PRUEBAS' : 'CONFIRMAR LA CI'}` : `PRUEBAS APROBADAS, FALTA INTEGRAR EN ${integracion.toUpperCase()}` }[tono]
 const motivos = [...fallas, ...entrega.map((x) => `falta ${x}`)]
 rmSync(join(carpeta,'motivos.json'),{force:true})
 if (!listo) {
@@ -161,7 +169,6 @@ if (!listo) {
  salir('NO LISTO · '+motivos.join(' · ')+' · Registra impedimento con flujo.mjs')
 }
 const avisos = p.filas.filter((f) => f.estado === 'Aviso' && !f.en_ci).map((f) => `${f.paso.toLowerCase()} (${f.detalle})`)
-const faltaServidor = sv.necesario && sv.estado !== 'Desplegado'
 const mayuscula = (t) => t[0].toUpperCase() + t.slice(1)
 const fecha = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date())
 const nombrePdf = `POST_DEV_${d.clave}_${d.codigo}_${commit}_${listo ? 'LISTO_PARA_QA' : 'BORRADOR'}.pdf`
@@ -195,6 +202,7 @@ const comentario = [
   ...(noAplica.length ? [noAplica.join(' · ')] : []),
   '',
   ...(d.defectos.length ? ['**Defectos corregidos**', ...d.defectos.map((x) => `- ${x.resultado === 'Pasa' ? '✅' : '❌'} ${x.id}: ${x.arreglo}${x.resultado === 'Pasa' ? '' : ` (${x.resultado.toLowerCase()})`} · ${corto(x.prueba)}`), ''] : []),
+  ...(observaciones.length ? ['**Observaciones**', ...observaciones.map((x) => `- ⚠️ ${x}`), ''] : []),
   '**Qué cambió**',
   ...d.que_cambio.map((x) => `- ${x}`),
   '',
@@ -301,7 +309,8 @@ th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{text-al
 <dl>${dato('Desarrollador', d.dev)}${dato('Fecha', fecha)}${dato('Rama y commit', `${d.rama} @ ${commit}`)}${dato('Pull request', d.pr || 'Sin PR')}${ci ? dato('CI del PR', ci.estado) : ''}${dato(`Integrado en ${integracion}`, integrado ? 'Sí' : 'No')}</dl>
 <div class="tipos"><p>Pruebas realizadas</p><div>${tipos.map((x) => `<span>${marca(x.tono)}${x.tipo}${cuenta(x) ? `<i>${cuenta(x)}</i>` : ''}</span>`).join('')}</div></div>
 </header>
-<div class="veredicto ${tono}">${marca(tono)}<div><h2>${listo ? 'Listo para QA' : tono === 'am' ? integrado ? `Borrador: ya integrado, falta ${cambio ? 'repetir las pruebas' : 'confirmar la CI'}` : `Borrador: pruebas aprobadas, falta integrar en ${e(integracion)}` : `Borrador. No listo para QA: ${motivos.length === 1 ? '1 punto' : `${motivos.length} puntos`} por resolver`}</h2><p>${listo ? (faltaServidor ? 'Se puede probar en local. Falta confirmar el despliegue en el servidor de pruebas.' : avisos.length ? 'Pasa, pero con avisos.' : 'Todo lo que le toca al ticket está probado e integrado.') : `${e(motivos.map(mayuscula).join('. '))}.`}${avisos.length ? ` <b>Avisos:</b> ${e(avisos.join('. '))}.` : ''}</p></div><div class="totales">${total('criterios', d.criterios)}${total('defectos', d.defectos)}${hechos.length ? total('en pantalla', hechos) : d.sin_recorrido ? '' : '<div class="total no"><b>0</b>en pantalla</div>'}</div></div>
+<div class="veredicto ${tono}">${marca(tono)}<div><h2>${listo ? (observaciones.length ? 'Listo para QA, con observaciones' : 'Listo para QA') : tono === 'am' ? integrado ? `Borrador: ya integrado, falta ${cambio ? 'repetir las pruebas' : 'confirmar la CI'}` : `Borrador: pruebas aprobadas, falta integrar en ${e(integracion)}` : `Borrador. No listo para QA: ${motivos.length === 1 ? '1 punto' : `${motivos.length} puntos`} por resolver`}</h2><p>${listo ? (observaciones.length ? 'Cumple los criterios. Las observaciones dependen de otras personas.' : avisos.length ? 'Pasa, pero con avisos.' : 'Todo lo que le toca al ticket está probado e integrado.') : `${e(motivos.map(mayuscula).join('. '))}.`}${avisos.length ? ` <b>Avisos:</b> ${e(avisos.join('. '))}.` : ''}</p></div><div class="totales">${total('criterios', d.criterios)}${total('defectos', d.defectos)}${hechos.length ? total('en pantalla', hechos) : d.sin_recorrido ? '' : '<div class="total no"><b>0</b>en pantalla</div>'}</div></div>
+${observaciones.length ? seccion('Observaciones', puntos(observaciones)) : ''}
 ${seccion('Qué cambió', puntos(d.que_cambio))}
 ${seccion('Dónde probarlo', d.donde.map((x, i) => `<div class="lugar"><div class="num">${i + 1}</div><div><div class="camino">${camino(x.lugar)}</div><p>${e(x.que_mirar)}</p><div class="ruta">${e(x.ruta)}</div></div><div class="rol">${e(x.rol)}</div></div>`).join('') + `<p class="nota"><b>Datos necesarios:</b> ${e(d.datos_para_probar)}</p>`, d.donde.length > 3 ? 9 : 0)}
 ${seccion('¿Hay que probarlo en el servidor de pruebas?', servidor)}

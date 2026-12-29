@@ -104,8 +104,8 @@ async function prepararBase(ctx) {
   const puerto = docker('port', nombre, '5432').stdout.trim().split(':').pop()
   const lista = await ctx.esperar(async () => docker('exec', nombre, 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'apollo').status === 0, 60)
   if (!lista) throw new Error('PostgreSQL no respondió en 60 s')
-  const url = (usuario) => `postgresql://${usuario}:${clave}@127.0.0.1:${puerto}/apollo?schema=public`
-  const datos = { duena: url('postgres'), restringida: url('apollo_runtime') }
+  const url = (usuario, nombreBase = 'apollo') => `postgresql://${usuario}:${clave}@127.0.0.1:${puerto}/${nombreBase}?schema=public`
+  const datos = { duena: url('postgres'), restringida: url('apollo_runtime'), smoke: { duena: url('postgres', 'apollo_smoke'), restringida: url('apollo_runtime', 'apollo_smoke') } }
 
   const env = { DATABASE_URL: datos.duena, APP_DB_USER: 'apollo_runtime', APP_DB_PASSWORD: clave }
   const rol = [join(api, 'scripts/configure-rls-role.cjs')]
@@ -113,6 +113,9 @@ async function prepararBase(ctx) {
     const resultado = await ctx.ejecutar(`base-${paso}`, args, { cwd: api, env })
     if (!resultado.ok) throw Object.assign(new Error('las migraciones no se aplican en una base vacía'), { log: resultado.log })
   }
+  // El smoke siembra la empresa demo y hay pruebas de integración que exigen que no exista: cada uno usa su copia.
+  const copia = docker('exec', nombre, 'psql', '-U', 'postgres', '-d', 'postgres', '-c', 'CREATE DATABASE apollo_smoke TEMPLATE apollo')
+  if (copia.status !== 0) throw new Error(`no se pudo preparar la base del smoke: ${copia.stderr.trim()}`)
   return datos
 }
 
@@ -132,11 +135,12 @@ async function integracionCorta(ctx) {
 }
 
 // Solo las e2e que edita el ticket: la CI no las corre y la suite completa está desactualizada.
-const e2eDelTicket = (archivos) => archivos.filter((f) => /^apps\/api\/test\/.*\.e2e-spec\.ts$/.test(f)).map((f) => f.slice('apps/api/'.length))
+// Las `qa-*` son de QA, viven en su rama y cada una pide su propia base.
+const e2eDelTicket = (archivos) => archivos.filter((f) => /^apps\/api\/test\/(?!qa-).*\.e2e-spec\.ts$/.test(f)).map((f) => f.slice('apps/api/'.length))
 const e2e = async (ctx) => simple(ctx, await ctx.ejecutar('e2e', ['--experimental-vm-modules', 'node_modules/jest/bin/jest.js', '--config', './test/jest-e2e.json', '--runTestsByPath', ...e2eDelTicket(ctx.existentes)], { cwd: join(ctx.raiz, 'apps/api') }), 'API por HTTP, las del ticket', 'E2E')
 
 async function smoke(ctx) {
-  const datos = await conBase(ctx)
+  const datos = (await conBase(ctx))?.smoke
   if (!datos) return
   const api = join(ctx.raiz, 'apps/api')
   const client = join(ctx.raiz, 'apps/client')

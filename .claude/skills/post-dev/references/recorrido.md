@@ -65,6 +65,6 @@ Para repetir el recorrido tras un arreglo, sin gastar una corrida completa, vuel
 
 ## Cuando no se puede
 
-- Cámara, teléfono real, AWS, correo o IA reales: va en `servidor_pruebas` o en `pendiente`.
+- Cámara, teléfono real, AWS, correo o IA reales: va en `servidor_pruebas`; si falta desplegar, sale como observación.
 - HT sin nada visible: escribe el motivo en `sin_recorrido`. En una HU o un bug no se acepta.
 - La app no abre: es una falla. Se corrige o el ticket queda NO LISTO.

@@ -14,6 +14,18 @@ En la raíz del repo, F significa `node .claude/dev/flujo.mjs`. Reemplaza F y la
 3. Detecta el proceso real, incluso sin CI. Usa el perfil existente o [configura los comandos](references/perfil.md) según el proyecto. El perfil de ejemplo es solo para Apollo. No omitas una CI existente por falta de perfil. Comprueba controles requeridos, SHA y pasos ejecutados (incluidos omitidos). Para proveedores externos usa ci.proveedor en el perfil y en datos.json ci.estado, ci.commit completo y ci.enlace de la ejecución verificada. Usa Verde, Roja, En curso o Sin confirmar. Sin CI ejecuta los controles locales. Confirma integración con referencias actualizadas. No hagas push, merge ni despliegue.
 4. Completa datos.json según la guía con resultados reales y sin secretos. En caso de impedimento ve directamente a Bloqueo aunque no existan resultados. Si todo pasa ejecuta `F informe CLAVE-147`. Revisa el PDF, evidencias legibles, versión, cambios, pruebas, roles y resultados. Ante error corrige el problema o registra bloqueo. No presentes archivos de otra ejecución.
 
+## Qué bloquea y qué se observa
+
+- **Bloquea:** un criterio que falla o no se probó, una prueba o recorrido en falla, CI roja o sin confirmar, cambios sin commit o sin integrar, una duda activa del plan y todo lo de `pendiente`.
+- **Es observación y no bloquea:** lo que depende de otra persona si los criterios se cumplen, como desplegar en el servidor de pruebas o confirmar una regla que el ticket no detalla. El veredicto es «Listo para QA, con observaciones» y salen arriba de «Qué cambió».
+- El despliegue pendiente se agrega solo desde `servidor_pruebas`, con lo que falta probar ahí. Nunca pongas `Desplegado` ni `necesario: false` para evitarlo.
+- Las reglas sin confirmar llegan del plan de pre-dev; agrega otras en `observaciones`. No escondas ahí un criterio incumplido.
+- Si el servidor ya tiene el cambio y algo falla en él, es una falla del criterio, no una observación.
+
+## Si la rama no trae estas herramientas
+
+`.claude` puede existir solo en la rama de QA. Con el cambio ya integrado, no pruebes mezclando ramas: crea una carpeta aparte con `git worktree add --detach <carpeta> <commit integrado>`, copia ahí `.claude/dev`, `.claude/pre-qa`, `.claude/skills/post-dev` y `.pre-qa/CLAVE-147`, instala las dependencias y ejecuta todo desde ella con `--base <commit anterior al ticket>`. No cambies la rama de la carpeta del dev.
+
 ## Entrega a Jira
 
 Usa el conector autorizado o la interfaz disponible. Para escribir en Jira, adjuntar o cambiar estado necesitas autorización explícita para esas acciones y ese ticket. Si falta, solicita en conjunto lo pendiente. La ejecución local por sí sola no autoriza publicar. Nunca marques la subtarea de QA.

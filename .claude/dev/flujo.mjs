@@ -15,7 +15,7 @@ const plan='plan.json', status='entrega.json', comment='comentario-jira.md'
 const pending=()=>save(status,{clave:key,estado:'PENDIENTE'})
 if(op==='plan'){
  const d=input()
- check(d.clave===key && text(d.objetivo)&&Array.isArray(d.casos)&&d.casos.length&&d.casos.every(c=>[c.id,c.riesgo,c.prueba].every(text))&&new Set(d.casos.map(c=>c.id)).size===d.casos.length&&Array.isArray(d.dudas),'Plan incompleto o duplicado')
+ check(d.clave===key && text(d.objetivo)&&Array.isArray(d.casos)&&d.casos.length&&d.casos.every(c=>[c.id,c.riesgo,c.prueba].every(text))&&new Set(d.casos.map(c=>c.id)).size===d.casos.length&&Array.isArray(d.dudas)&&(d.observaciones===undefined||Array.isArray(d.observaciones)&&d.observaciones.every(x=>text(x)&&x.length<=240)),'Plan incompleto o duplicado')
  pending();save(plan,{...d,base:d.base||sha});console.log(path(plan))
 }else if(op==='leer'){
  console.log(has(path(plan))?read(path(plan),'utf8'):'Sin plan. Analiza solo el alcance actual.')

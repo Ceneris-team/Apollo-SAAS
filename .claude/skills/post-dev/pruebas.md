@@ -94,7 +94,8 @@ Decídelo siempre y anótalo en `servidor_pruebas`. **Sí**, si en local algo se
 - cámara, instalación u otras funciones que exigen HTTPS o un teléfono real.
 
 **No**, si el resultado es igual en local. Si es sí, escribe qué probar ahí y qué hace falta antes de
-desplegar. `Desplegado` solo si comprobaste que el servidor tiene este commit. `--plan` sugiere; tú decides.
+desplegar. `Desplegado` solo si comprobaste que el servidor tiene este commit. Si falta desplegar, no bloquea:
+el informe lo pone como observación con lo que falta probar. `--plan` sugiere; tú decides.
 
 ## 5. Corregir y repetir
 

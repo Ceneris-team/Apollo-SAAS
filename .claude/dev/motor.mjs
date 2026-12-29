@@ -7,7 +7,7 @@ import { basename, dirname, join, relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 /** Sale en el PDF y el comentario: súbela en cada entrega a los devs. */
-export const VERSION = '6'
+export const VERSION = '7'
 
 export function salir(mensaje) {
   console.error(mensaje)

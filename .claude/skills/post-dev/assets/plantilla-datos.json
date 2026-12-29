@@ -44,5 +44,6 @@
     "estado": "<Desplegado | Por desplegar | Sin confirmar>"
   },
   "puede_afectar": ["<otra parte que usa lo mismo y conviene revisar>"],
-  "pendiente": ["<qué no se verificó y por qué>"]
+  "observaciones": ["<lo que depende de otra persona y no incumple un criterio: regla sin confirmar y por quién. El despliegue pendiente se agrega solo; lista vacía si no hay>"],
+  "pendiente": ["<lo que te falta a ti y sí bloquea: qué no se verificó y por qué; lista vacía si no hay>"]
 }
