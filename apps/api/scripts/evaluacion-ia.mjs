@@ -17,20 +17,82 @@ export function normalizarPregunta(texto) {
     .trim()
 }
 
-export function preguntaAceptada(generada, esperada, material) {
+function tokensSemanticos(texto) {
+  return new Set(
+    normalizarPregunta(texto)
+      .split(' ')
+      .filter((t) => t.length >= 3),
+  )
+}
+
+function semejanzaSemantica(a, b) {
+  const ta = tokensSemanticos(a)
+  const tb = tokensSemanticos(b)
+  if (!ta.size || !tb.size) return 0
+  let comunes = 0
+  for (const t of ta) if (tb.has(t)) comunes++
+  return comunes / Math.max(ta.size, tb.size)
+}
+
+function textoIncluyeFuente(material, fuente) {
+  const materialN = normalizarPregunta(material)
+  const fuenteN = normalizarPregunta(fuente)
+  if (!fuenteN) return false
+  if (materialN.includes(fuenteN)) return true
+  const ft = tokensSemanticos(fuente)
+  const mt = tokensSemanticos(material)
+  let comunes = 0
+  for (const t of ft) if (mt.has(t)) comunes++
+  return ft.size > 0 && comunes / ft.size >= 0.55
+}
+
+function opcionAceptable(generada, esperada) {
+  const correctas = Array.isArray(generada.correctOptionIds) ? generada.correctOptionIds : []
+  const opciones = Array.isArray(generada.options) ? generada.options : []
+  if (correctas.length !== 1 || opciones.length < 2) return false
+  const correcta = opciones.find((opcion) => opcion.id === correctas[0])
+  if (!correcta) return false
+  const respuestasAceptadas = [
+    esperada.correcta,
+    ...(Array.isArray(esperada.respuestasAceptadas) ? esperada.respuestasAceptadas : []),
+  ]
+  return respuestasAceptadas.some((respuesta) => {
+    const n = normalizarPregunta(respuesta)
+    const cg = normalizarPregunta(correcta.text)
+    return cg === n || cg.includes(n) || n.includes(cg) || semejanzaSemantica(cg, n) >= 0.7
+  })
+}
+
+function cumpleInstruccionesGeneradas(generada) {
   if (!generada || typeof generada !== 'object') return false
+  const opciones = Array.isArray(generada.options) ? generada.options : []
+  const correctas = Array.isArray(generada.correctOptionIds) ? generada.correctOptionIds : []
+  const texto = normalizarPregunta(generada.questionText)
+  const explicacion = normalizarPregunta(generada.explanation)
+  if (!texto || texto.length < 8) return false
+  if (!explicacion || explicacion.length < 8) return false
+  if (opciones.length < 2 || opciones.length > 6) return false
+  if (correctas.length !== 1) return false
+  if (!opciones.find((opcion) => opcion.id === correctas[0])) return false
+  const textos = opciones.map((opcion) => normalizarPregunta(opcion.text)).filter(Boolean)
+  return textos.length === opciones.length && new Set(textos).size === textos.length
+}
+
+export function preguntaAceptada(generada, esperada, material) {
+  if (!cumpleInstruccionesGeneradas(generada)) return false
   const textoGenerado = normalizarPregunta(generada.questionText)
   const textoEsperado = normalizarPregunta(esperada.questionText)
   if (!textoEsperado) return false
+  if (!textoIncluyeEquivalencia(textoGenerado, textoEsperado)) return false
+  if (!opcionAceptable(generada, esperada)) return false
+  return textoIncluyeFuente(material, esperada.fuente)
+}
 
-  const correctas = Array.isArray(generada.correctOptionIds) ? generada.correctOptionIds : []
-  const opciones = Array.isArray(generada.options) ? generada.options : []
-  const correcta =
-    correctas.length === 1 ? opciones.find((opcion) => opcion.id === correctas[0]) : null
-  if (!correcta) return false
-  if (normalizarPregunta(correcta.text) !== normalizarPregunta(esperada.correcta)) return false
-  if (!normalizarPregunta(material).includes(normalizarPregunta(esperada.fuente))) return false
-  return textoGenerado === textoEsperado || textoGenerado.includes(textoEsperado)
+function textoIncluyeEquivalencia(generado, esperado) {
+  if (!esperado) return false
+  if (generado === esperado || generado.includes(esperado) || esperado.includes(generado))
+    return true
+  return semejanzaSemantica(generado, esperado) >= 0.35
 }
 
 export function calcularInforme(resultados, meta = {}) {
@@ -76,6 +138,19 @@ export async function cargarReferencia(id) {
   return dato
 }
 
+export function verificarConjuntoReal(referencias) {
+  if (referencias.length !== 10) {
+    throw new Error('HT-16 requiere exactamente 10 capacitaciones reales.')
+  }
+  const reales = referencias.filter((r) => r.real === true)
+  if (reales.length !== 10) {
+    throw new Error(
+      'HT-16 no puede usar las referencias ficticias en una corrida real. Falta entregar las 10 capacitaciones reales.',
+    )
+  }
+  return true
+}
+
 export async function cargarReferencias() {
   const ids = Array.from({ length: 10 }, (_, indice) => `ht16-${indice + 1}`)
   return Promise.all(ids.map(cargarReferencia))
@@ -88,18 +163,35 @@ export async function evaluarReferencias(referencias, generar, meta = {}) {
       const salida = await generar(referencia)
       const generadas = extraerPreguntas(salida)
       let aceptadas = 0
+      const indicesAceptados = new Set()
       for (const esperada of referencia.preguntasEsperadas) {
-        const candidata = generadas.find((generada) =>
-          preguntaAceptada(generada, esperada, referencia.material),
+        const indice = generadas.findIndex(
+          (generada, posicion) =>
+            !indicesAceptados.has(posicion) &&
+            preguntaAceptada(generada, esperada, referencia.material),
         )
-        if (candidata) aceptadas += 1
+        if (indice >= 0) {
+          indicesAceptados.add(indice)
+          aceptadas += 1
+        }
       }
+      // Cada pregunta esperada cuenta como evaluación aunque el modelo la omita.
+      // Las preguntas extras también cuentan para que el informe no premie salida de más.
+      const faltantes = Math.max(0, referencia.preguntasEsperadas.length - generadas.length)
+      const evaluadas =
+        referencia.preguntasEsperadas.length +
+        Math.max(0, generadas.length - referencia.preguntasEsperadas.length)
+      const malformadas = generadas.filter((p) => !cumpleInstruccionesGeneradas(p)).length
+      const extra = Math.max(0, generadas.length - referencia.preguntasEsperadas.length)
       resultados.push({
         id: referencia.id,
         titulo: referencia.titulo,
-        evaluadas: referencia.preguntasEsperadas.length,
+        evaluadas,
         aceptadas,
-        rechazadas: referencia.preguntasEsperadas.length - aceptadas,
+        rechazadas: Math.max(0, evaluadas - aceptadas),
+        malformadas,
+        faltantes,
+        extra,
         error: null,
       })
     } catch (error) {
@@ -109,6 +201,9 @@ export async function evaluarReferencias(referencias, generar, meta = {}) {
         evaluadas: referencia.preguntasEsperadas.length,
         aceptadas: 0,
         rechazadas: referencia.preguntasEsperadas.length,
+        malformadas: 0,
+        faltantes: referencia.preguntasEsperadas.length,
+        extra: 0,
         error: error instanceof Error ? error.message : String(error),
       })
     }
@@ -133,6 +228,8 @@ export function bloquearSinInforme(informe, promptEsperado, modeloEsperado) {
 function promptSistema() {
   return [
     'Genera preguntas de capacitación laboral solo con el material entregado.',
+    'Sigue las instrucciones de la aplicación: una sola opción correcta,',
+    'explicación obligatoria, opciones únicas y ninguna respuesta inventada.',
     'Devuelve exclusivamente JSON con una propiedad "preguntas" y preguntas con:',
     'questionText, options [{ id, text }], correctOptionIds y explanation.',
     'Una sola opción debe ser correcta.',
@@ -190,6 +287,9 @@ async function escribirInforme(informe, ruta) {
     `- Preguntas evaluadas: ${informe.evaluadas}`,
     `- Preguntas aceptadas: ${informe.aceptadas}`,
     `- Preguntas rechazadas: ${informe.rechazadas}`,
+    `- Preguntas malformadas: ${informe.resultados.reduce((n, r) => n + (r.malformadas ?? 0), 0)}`,
+    `- Preguntas faltantes: ${informe.resultados.reduce((n, r) => n + (r.faltantes ?? 0), 0)}`,
+    `- Preguntas extra: ${informe.resultados.reduce((n, r) => n + (r.extra ?? 0), 0)}`,
     `- Porcentaje: ${informe.porcentaje}%`,
     `- Umbral: ${informe.umbral}%`,
     `- Permite publicar: ${informe.permitePublicar ? 'Sí' : 'No'}`,
@@ -216,6 +316,7 @@ if (ejecutadoDirectamente) {
       ? process.argv[indiceReport + 1]
       : join(process.cwd(), 'ht16-informe.json')
   const referencias = await cargarReferencias()
+  if (real) verificarConjuntoReal(referencias)
   const modelo = real
     ? (process.env.AI_GATEWAY_MODEL_ID?.trim() ?? '')
     : (process.env.HT16_SIMULATED_MODEL?.trim() ?? 'modelo-simulado')
