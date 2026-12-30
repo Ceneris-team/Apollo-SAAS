@@ -1,0 +1,2 @@
+# bash jest.sh <nombre> <patrón>
+cd "$(dirname "$0")"; node C:/Proyectos/APOLO/Apollo-SAAS/apps/api/node_modules/jest/bin/jest.js --rootDir "$(pwd -W)" --testMatch "**/$2.test.cjs" --testEnvironment node --testTimeout 90000 -i --json --outputFile=C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU31/R6-b36a01a/jest-$1.json > C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU31/R6-b36a01a/jest-$1.log 2>&1; echo "$1 exit $?"; grep -aE '^(Tests|Time):|●.*›|✕' C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU31/R6-b36a01a/jest-$1.log | sort -u | head -20

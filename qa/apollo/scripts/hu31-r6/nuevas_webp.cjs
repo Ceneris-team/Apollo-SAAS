@@ -1,0 +1,2 @@
+const sharp=require('module').createRequire('C:/Proyectos/APOLO/Apollo-SAAS/apps/api/package.json')('sharp'),fs=require('fs'),d=n=>__dirname+'/img/'+n
+;(async()=>{const b=await sharp(d('108mp-vertical2.jpg'),{limitInputPixels:false}).resize(4000,3000).png().toBuffer();for(const [n,w,h] of [['12mp.webp',4000,3000],['24mp.webp',6000,4000],['36mp.webp',7000,5143]]){await sharp(b).resize(w,h,{fit:'fill'}).webp({quality:70,effort:2}).toFile(d(n));console.log(n,(fs.statSync(d(n)).size/1048576).toFixed(1)+' MB')}})()

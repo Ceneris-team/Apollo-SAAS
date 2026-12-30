@@ -1,0 +1,5 @@
+# bash api-r6.sh puerto cpus [imagen] : API completa en Linux, 1024 MB sin swap
+cd "$(dirname "$0")"; export MSYS_NO_PATHCONV=1; N=qa-hu31-r6-$1; docker rm -f $N >/dev/null 2>&1
+export DATABASE_URL=$(node -p "const u=new URL(require('./secretos.json').run);u.hostname='host.docker.internal';u.href") JWT_ACCESS_SECRET=$(node -p "require('crypto').createHash('sha256').update('hu31'+require('./secretos.json').rol).digest('hex')")
+docker run -d --name $N --memory=1024m --memory-swap=1024m --cpus=$2 --read-only --tmpfs /tmp -p 127.0.0.1:$1:3131 -e DATABASE_URL -e JWT_ACCESS_SECRET -e PORT=3131 -e LOG_LEVEL=warn -e PUBLIC_APP_URL=http://localhost:5331 -e SQS_WORKER_ENABLED=false -e MATERIALES_WORKER=false -e RENDER_WORKER=false -e VIDEO_HLS_WORKER=false -e TRANSCRIBE_WORKER=false -e CERTIFICADOS_WORKER=false -e AWS_REGION=us-east-1 --entrypoint node ${3:-apollo-qa-hu31-r6:b36a01a} dist/main.js >/dev/null
+for i in $(seq 90); do curl -sf -o /dev/null http://127.0.0.1:$1/api/ && break; sleep .5; done

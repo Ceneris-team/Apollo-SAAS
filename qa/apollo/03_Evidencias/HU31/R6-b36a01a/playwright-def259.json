@@ -1,0 +1,407 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "laptop",
+      "--workers",
+      "1"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r6",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r6/pw-def259",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r6",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def259_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r6/pw-def259",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r6",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def259_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r6/pw-def259",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r6",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def259_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r6/pw-def259",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r6",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu31_def259_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\pw-def259",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6",
+        "testIgnore": [],
+        "testMatch": "qa_hu31_def259_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5331",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R6-b36a01a\\playwright-def259-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R6-b36a01a\\playwright-def259.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu31_def259_ui.spec.cjs",
+      "file": "qa_hu31_def259_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "control: una foto vertical de 12 MP se asigna",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5502,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "12 MP: Completado · API running · salida 0 · sin memoria: false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T16:09:48.680Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f08c1b642908092cdcc1-76a4ded6fbe27b110276",
+          "file": "qa_hu31_def259_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-1149 (DEF-259) foto vertical de 108 MP y 8,9 MB, sin tocar el recorte: se asigna y la API sigue en pie",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11960,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "108 MP: Ordena el bloqueo de energía Foto del tablero con el candado puesto. Completado Arrastra una imagen aquí o selecciónala desde tu equipo. Formatos JPG, PNG o WebP (máximo 10 MB). Se recomienda no subir fotos con rostros reconocibles sin autorización. Cambiar imagen Elegir del banco Solo texto\n"
+                    },
+                    {
+                      "text": "API: running · salida 0 · sin memoria: false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T16:09:55.703Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f08c1b642908092cdcc1-8f0e056a7b2706ced448",
+          "file": "qa_hu31_def259_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-1229 foto WebP de 48 MP y 4,5 MB: se asigna",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15453,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Imágenes de los juegos' }).getByRole('listitem').first().getByText('Completado')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Imágenes de los juegos' }).getByRole('listitem').first().getByText('Completado') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Imágenes de los juegos' }).getByRole('listitem').first().getByText('Completado')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Imágenes de los juegos' }).getByRole('listitem').first().getByText('Completado')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Imágenes de los juegos' }).getByRole('listitem').first().getByText('Completado') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Imágenes de los juegos' }).getByRole('listitem').first().getByText('Completado')\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs:18:666",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs",
+                      "column": 666,
+                      "line": 18
+                    },
+                    "snippet": " \u001b[90m 16 |\u001b[39m test(\u001b[32m'control: una foto vertical de 12 MP se asigna'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF1\u001b[39m]))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m\u001b[32m'12mp.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Vista previa del recorte 4:3'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m guardarFoto(f)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'12 MP: Completado · API'\u001b[39m\u001b[33m,\u001b[39mestado())})\n \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-1149 (DEF-259) foto vertical de 108 MP y 8,9 MB, sin tocar el recorte: se asigna y la API sigue en pie'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF1\u001b[39m]))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m\u001b[32m'108mp-vertical2.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Vista previa del recorte 4:3'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m)\u001b[33m.\u001b[39mor(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m60000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39mestado()\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'108 MP:'\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'API:'\u001b[39m\u001b[33m,\u001b[39me)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'def259-108mp'\u001b[39m)})\u001b[33m;\u001b[39mexpect(e)\u001b[33m.\u001b[39mtoContain(\u001b[32m'running'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-1229 foto WebP de 48 MP y 4,5 MB: se asigna'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF1\u001b[39m]))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m\u001b[32m'48mp.webp'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Vista previa del recorte 4:3'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m)\u001b[33m.\u001b[39mor(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m60000\u001b[39m})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'WebP 48 MP:'\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'def279-webp48'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m1000\u001b[39m})})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1232 (DEF-259) un supervisor y un administrador suben a la vez una foto de 47 MP: se asignan y la API sigue en pie'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({browser})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page0(browser\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(\u001b[33mP1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mP2\u001b[39m)\u001b[33m=>\u001b[39m{\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m p \u001b[36mof\u001b[39m[\u001b[33mP1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mP2\u001b[39m])\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick({noWaitAfter\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([\u001b[33mP1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mP2\u001b[39m]\u001b[33m.\u001b[39mmap(p\u001b[33m=>\u001b[39mexpect(p\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m)\u001b[33m.\u001b[39mor(p\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m60000\u001b[39m})))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mP1\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39mestado()\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'47 MP x2:'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([\u001b[33mP1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mP2\u001b[39m]\u001b[33m.\u001b[39mmap(\u001b[36masync\u001b[39m p\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m300\u001b[39m)))\u001b[33m,\u001b[39m\u001b[32m'\\nAPI:'\u001b[39m\u001b[33m,\u001b[39me)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mP1\u001b[39m\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mP1\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'def259-dos-47mp'\u001b[39m)})\u001b[33m;\u001b[39mexpect(e)\u001b[33m.\u001b[39mtoContain(\u001b[32m'running'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m p \u001b[36mof\u001b[39m[\u001b[33mP1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mP2\u001b[39m])\u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})})\n \u001b[90m 20 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m page0(browser\u001b[33m,\u001b[39mfn){\u001b[36mconst\u001b[39m l\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [u\u001b[33m,\u001b[39mk] \u001b[36mof\u001b[39m [[\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'admin.a'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m]]){\u001b[36mconst\u001b[39m page\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m(\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL\u001b[33m:\u001b[39m\u001b[32m'http://localhost:5331'\u001b[39m\u001b[33m,\u001b[39mviewport\u001b[33m:\u001b[39m{width\u001b[33m:\u001b[39m\u001b[35m1366\u001b[39m\u001b[33m,\u001b[39mheight\u001b[33m:\u001b[39m\u001b[35m768\u001b[39m}}))\u001b[33m.\u001b[39mnewPage()\u001b[33m,\u001b[39mc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39mk)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39mu\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF1\u001b[39m]))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39mk\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m\u001b[32m'47mp-vertical.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Vista previa del recorte 4:3'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39ml\u001b[33m.\u001b[39mpush({page\u001b[33m,\u001b[39mf})}\u001b[36mawait\u001b[39m fn(\u001b[33m...\u001b[39ml)}\n \u001b[90m 21 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs",
+                        "column": 666,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Imágenes de los juegos' }).getByRole('listitem').first().getByText('Completado')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Imágenes de los juegos' }).getByRole('listitem').first().getByText('Completado') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Imágenes de los juegos' }).getByRole('listitem').first().getByText('Completado')\u001b[22m\n\n\n  16 | test('control: una foto vertical de 12 MP se asigna',async({page})=>{const c=await entrar(page,'sup'),d=await datos(c,'sup.a',q.juego([F1]));await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,'12mp.jpg');await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible();await guardarFoto(f);console.log('12 MP: Completado · API',estado())})\n  17 | test('CP-1149 (DEF-259) foto vertical de 108 MP y 8,9 MB, sin tocar el recorte: se asigna y la API sigue en pie',async({page})=>{const c=await entrar(page,'sup'),d=await datos(c,'sup.a',q.juego([F1]));await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,'108mp-vertical2.jpg');await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible({timeout:30000});await f.getByRole('button',{name:'Guardar imagen'}).click();await expect(f.getByText('Completado').or(f.getByRole('alert'))).toBeVisible({timeout:60000});await page.waitForTimeout(800);const e=estado();console.log('108 MP:',(await f.innerText()).replace(/\\s+/g,' ').slice(0,400));console.log('API:',e);await f.scrollIntoViewIfNeeded();await page.screenshot({path:ev('def259-108mp')});expect(e).toContain('running');await expect(f.getByText('Completado')).toBeVisible()})\n> 18 | test('CP-1229 foto WebP de 48 MP y 4,5 MB: se asigna',async({page})=>{const c=await entrar(page,'sup'),d=await datos(c,'sup.a',q.juego([F1]));await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,'48mp.webp');await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible({timeout:30000});await f.getByRole('button',{name:'Guardar imagen'}).click();await expect(f.getByText('Completado').or(f.getByRole('alert'))).toBeVisible({timeout:60000});console.log('WebP 48 MP:',(await f.innerText()).replace(/\\s+/g,' ').slice(0,400));await f.scrollIntoViewIfNeeded();await page.screenshot({path:ev('def279-webp48')});await expect(f.getByText('Completado')).toBeVisible({timeout:1000})})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^\n  19 | test('CP-1232 (DEF-259) un supervisor y un administrador suben a la vez una foto de 47 MP: se asignan y la API sigue en pie',async({browser})=>{await page0(browser,async(P1,P2)=>{for(const p of[P1,P2])await p.f.getByRole('button',{name:'Guardar imagen'}).click({noWaitAfter:true});await Promise.all([P1,P2].map(p=>expect(p.f.getByText('Completado').or(p.f.getByRole('alert'))).toBeVisible({timeout:60000})));await P1.page.waitForTimeout(800);const e=estado();console.log('47 MP x2:',await Promise.all([P1,P2].map(async p=>(await p.f.innerText()).replace(/\\s+/g,' ').slice(0,300))),'\\nAPI:',e);await P1.f.scrollIntoViewIfNeeded();await P1.page.screenshot({path:ev('def259-dos-47mp')});expect(e).toContain('running');for(const p of[P1,P2])await expect(p.f.getByText('Completado')).toBeVisible()})})\n  20 | async function page0(browser,fn){const l=[];for(const [u,k] of [['sup.a','sup'],['admin.a','admin']]){const page=await(await browser.newContext({baseURL:'http://localhost:5331',viewport:{width:1366,height:768}})).newPage(),c=await entrar(page,k),d=await datos(c,u,q.juego([F1]));await abrir(page,k,d.id);const f=fila(page);await elegir(f,'47mp-vertical.jpg');await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible({timeout:30000});l.push({page,f})}await fn(...l)}\n  21 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs:18:666"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "WebP 48 MP: Ordena el bloqueo de energía Foto del tablero con el candado puesto. Pendiente 48mp.webp (4.5 MB) Se recortará a proporción 4:3 y se guardará optimizada en WebP en el banco de la empresa. Guardar imagen Elegir otra Cancelar Recorte 4:3 para tarjeta del juego Zoom 1.0× Posición horizontal 50% Posición vertical 50% El procesamiento de la imagen tardó demasiado.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T16:10:07.669Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\pw-def259\\qa_hu31_def259_ui-CP-1229--5d74b-de-48-MP-y-4-5-MB-se-asigna-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\pw-def259\\qa_hu31_def259_ui-CP-1229--5d74b-de-48-MP-y-4-5-MB-se-asigna-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs",
+                    "column": 666,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f08c1b642908092cdcc1-88127ca71313e3e6deb6",
+          "file": "qa_hu31_def259_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-1232 (DEF-259) un supervisor y un administrador suben a la vez una foto de 47 MP: se asignan y la API sigue en pie",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18863,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"running\"\u001b[39m\nReceived string:    \u001b[31m\"exited · salida 137 · sin memoria: true\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"running\"\u001b[39m\nReceived string:    \u001b[31m\"exited · salida 137 · sin memoria: true\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs:19:695\n    at page0 (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs:20:465)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs:19:145",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs",
+                      "column": 695,
+                      "line": 19
+                    },
+                    "snippet": " \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-1149 (DEF-259) foto vertical de 108 MP y 8,9 MB, sin tocar el recorte: se asigna y la API sigue en pie'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF1\u001b[39m]))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m\u001b[32m'108mp-vertical2.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Vista previa del recorte 4:3'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m)\u001b[33m.\u001b[39mor(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m60000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39mestado()\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'108 MP:'\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'API:'\u001b[39m\u001b[33m,\u001b[39me)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'def259-108mp'\u001b[39m)})\u001b[33m;\u001b[39mexpect(e)\u001b[33m.\u001b[39mtoContain(\u001b[32m'running'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-1229 foto WebP de 48 MP y 4,5 MB: se asigna'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m c\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39m\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF1\u001b[39m]))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m\u001b[32m'48mp.webp'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Vista previa del recorte 4:3'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m)\u001b[33m.\u001b[39mor(f\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m60000\u001b[39m})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'WebP 48 MP:'\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'def279-webp48'\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m1000\u001b[39m})})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-1232 (DEF-259) un supervisor y un administrador suben a la vez una foto de 47 MP: se asignan y la API sigue en pie'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({browser})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page0(browser\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(\u001b[33mP1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mP2\u001b[39m)\u001b[33m=>\u001b[39m{\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m p \u001b[36mof\u001b[39m[\u001b[33mP1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mP2\u001b[39m])\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Guardar imagen'\u001b[39m})\u001b[33m.\u001b[39mclick({noWaitAfter\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([\u001b[33mP1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mP2\u001b[39m]\u001b[33m.\u001b[39mmap(p\u001b[33m=>\u001b[39mexpect(p\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m)\u001b[33m.\u001b[39mor(p\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m60000\u001b[39m})))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mP1\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39mestado()\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'47 MP x2:'\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([\u001b[33mP1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mP2\u001b[39m]\u001b[33m.\u001b[39mmap(\u001b[36masync\u001b[39m p\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m300\u001b[39m)))\u001b[33m,\u001b[39m\u001b[32m'\\nAPI:'\u001b[39m\u001b[33m,\u001b[39me)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mP1\u001b[39m\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mP1\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39mev(\u001b[32m'def259-dos-47mp'\u001b[39m)})\u001b[33m;\u001b[39mexpect(e)\u001b[33m.\u001b[39mtoContain(\u001b[32m'running'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m p \u001b[36mof\u001b[39m[\u001b[33mP1\u001b[39m\u001b[33m,\u001b[39m\u001b[33mP2\u001b[39m])\u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mf\u001b[33m.\u001b[39mgetByText(\u001b[32m'Completado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 20 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m page0(browser\u001b[33m,\u001b[39mfn){\u001b[36mconst\u001b[39m l\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [u\u001b[33m,\u001b[39mk] \u001b[36mof\u001b[39m [[\u001b[32m'sup.a'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'sup'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'admin.a'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m]]){\u001b[36mconst\u001b[39m page\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m(\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL\u001b[33m:\u001b[39m\u001b[32m'http://localhost:5331'\u001b[39m\u001b[33m,\u001b[39mviewport\u001b[33m:\u001b[39m{width\u001b[33m:\u001b[39m\u001b[35m1366\u001b[39m\u001b[33m,\u001b[39mheight\u001b[33m:\u001b[39m\u001b[35m768\u001b[39m}}))\u001b[33m.\u001b[39mnewPage()\u001b[33m,\u001b[39mc\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39mk)\u001b[33m,\u001b[39md\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m datos(c\u001b[33m,\u001b[39mu\u001b[33m,\u001b[39mq\u001b[33m.\u001b[39mjuego([\u001b[33mF1\u001b[39m]))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39mk\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m elegir(f\u001b[33m,\u001b[39m\u001b[32m'47mp-vertical.jpg'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Vista previa del recorte 4:3'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39ml\u001b[33m.\u001b[39mpush({page\u001b[33m,\u001b[39mf})}\u001b[36mawait\u001b[39m fn(\u001b[33m...\u001b[39ml)}\n \u001b[90m 21 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs",
+                        "column": 695,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"running\"\u001b[39m\nReceived string:    \u001b[31m\"exited · salida 137 · sin memoria: true\"\u001b[39m\n\n  17 | test('CP-1149 (DEF-259) foto vertical de 108 MP y 8,9 MB, sin tocar el recorte: se asigna y la API sigue en pie',async({page})=>{const c=await entrar(page,'sup'),d=await datos(c,'sup.a',q.juego([F1]));await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,'108mp-vertical2.jpg');await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible({timeout:30000});await f.getByRole('button',{name:'Guardar imagen'}).click();await expect(f.getByText('Completado').or(f.getByRole('alert'))).toBeVisible({timeout:60000});await page.waitForTimeout(800);const e=estado();console.log('108 MP:',(await f.innerText()).replace(/\\s+/g,' ').slice(0,400));console.log('API:',e);await f.scrollIntoViewIfNeeded();await page.screenshot({path:ev('def259-108mp')});expect(e).toContain('running');await expect(f.getByText('Completado')).toBeVisible()})\n  18 | test('CP-1229 foto WebP de 48 MP y 4,5 MB: se asigna',async({page})=>{const c=await entrar(page,'sup'),d=await datos(c,'sup.a',q.juego([F1]));await abrir(page,'sup',d.id);const f=fila(page);await elegir(f,'48mp.webp');await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible({timeout:30000});await f.getByRole('button',{name:'Guardar imagen'}).click();await expect(f.getByText('Completado').or(f.getByRole('alert'))).toBeVisible({timeout:60000});console.log('WebP 48 MP:',(await f.innerText()).replace(/\\s+/g,' ').slice(0,400));await f.scrollIntoViewIfNeeded();await page.screenshot({path:ev('def279-webp48')});await expect(f.getByText('Completado')).toBeVisible({timeout:1000})})\n> 19 | test('CP-1232 (DEF-259) un supervisor y un administrador suben a la vez una foto de 47 MP: se asignan y la API sigue en pie',async({browser})=>{await page0(browser,async(P1,P2)=>{for(const p of[P1,P2])await p.f.getByRole('button',{name:'Guardar imagen'}).click({noWaitAfter:true});await Promise.all([P1,P2].map(p=>expect(p.f.getByText('Completado').or(p.f.getByRole('alert'))).toBeVisible({timeout:60000})));await P1.page.waitForTimeout(800);const e=estado();console.log('47 MP x2:',await Promise.all([P1,P2].map(async p=>(await p.f.innerText()).replace(/\\s+/g,' ').slice(0,300))),'\\nAPI:',e);await P1.f.scrollIntoViewIfNeeded();await P1.page.screenshot({path:ev('def259-dos-47mp')});expect(e).toContain('running');for(const p of[P1,P2])await expect(p.f.getByText('Completado')).toBeVisible()})})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^\n  20 | async function page0(browser,fn){const l=[];for(const [u,k] of [['sup.a','sup'],['admin.a','admin']]){const page=await(await browser.newContext({baseURL:'http://localhost:5331',viewport:{width:1366,height:768}})).newPage(),c=await entrar(page,k),d=await datos(c,u,q.juego([F1]));await abrir(page,k,d.id);const f=fila(page);await elegir(f,'47mp-vertical.jpg');await expect(f.getByLabel('Vista previa del recorte 4:3')).toBeVisible({timeout:30000});l.push({page,f})}await fn(...l)}\n  21 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs:19:695\n    at page0 (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs:20:465)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs:19:145"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "47 MP x2: [\n  \u001b[32m'Ordena el bloqueo de energía Foto del tablero con el candado puesto. Pendiente 47mp-vertical.jpg (6.5 MB) Se recortará a proporción 4:3 y se guardará optimizada en WebP en el banco de la empresa. Guardar imagen Elegir otra Cancelar Recorte 4:3 para tarjeta del juego La imagen original (5950×7900) ti'\u001b[39m,\n  \u001b[32m'Ordena el bloqueo de energía Foto del tablero con el candado puesto. Pendiente 47mp-vertical.jpg (6.5 MB) Se recortará a proporción 4:3 y se guardará optimizada en WebP en el banco de la empresa. Guardar imagen Elegir otra Cancelar Recorte 4:3 para tarjeta del juego La imagen original (5950×7900) ti'\u001b[39m\n] \nAPI: exited · salida 137 · sin memoria: true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T16:10:31.385Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\pw-def259\\qa_hu31_def259_ui-CP-1232--59cf2-ignan-y-la-API-sigue-en-pie-laptop\\test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\pw-def259\\qa_hu31_def259_ui-CP-1232--59cf2-ignan-y-la-API-sigue-en-pie-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\pw-def259\\qa_hu31_def259_ui-CP-1232--59cf2-ignan-y-la-API-sigue-en-pie-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_def259_ui.spec.cjs",
+                    "column": 695,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f08c1b642908092cdcc1-ce573b29c594631e3a61",
+          "file": "qa_hu31_def259_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T16:09:47.578Z",
+    "duration": 64181.007000000005,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

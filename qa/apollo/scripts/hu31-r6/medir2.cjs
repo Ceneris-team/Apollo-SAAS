@@ -1,0 +1,5 @@
+const R='C:/Proyectos/APOLO/Apollo-SAAS/apps/api',req=require('module').createRequire(R+'/package.json'),sharp=req('sharp'),{procesarImagenJuego}=require(R+'/dist/juegos/imagenes-banco.js')
+const L=(...a)=>console.log(((Date.now()-T)/1000).toFixed(1)+'s',...a);const T=Date.now()
+;(async()=>{const w=1600,hh=1200,tipo=process.argv[2];const r=await sharp({create:{width:400,height:300,channels:3,noise:{type:'gaussian',mean:128,sigma:40}}}).png().toBuffer();L('ruido')
+let rgb=sharp(r).resize(w,hh,{fit:'fill'}),b;if(tipo==='webp')b=await rgb.webp({quality:90}).toBuffer();else{const p=await rgb.removeAlpha().raw().toBuffer(),q=Buffer.alloc(w*hh*4);for(let i=0;i<w*hh;i++){q[i*4]=p[i*3];q[i*4+1]=p[i*3+1];q[i*4+2]=p[i*3+2];q[i*4+3]=tipo==='alfa'?(i%w)*255/w|0:255}b=await sharp(q,{raw:{width:w,height:hh,channels:4}}).png().toBuffer()}
+L('foto lista',(b.length/1e6).toFixed(1),'MB');try{const x=await procesarImagenJuego({buffer:b,originalname:'x'});L('procesada',x.bytes,'bytes')}catch(e){L('rechazada',e.message)}})()

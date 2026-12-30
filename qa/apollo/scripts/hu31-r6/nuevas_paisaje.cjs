@@ -1,0 +1,2 @@
+const sharp=require('module').createRequire('C:/Proyectos/APOLO/Apollo-SAAS/apps/api/package.json')('sharp'),fs=require('fs'),d=n=>__dirname+'/img/'+n
+;(async()=>{const s=__dirname+'/../ht21/img/ht21-paisaje.jpg';await sharp(s).resize(7900,5950,{fit:'cover'}).jpeg({quality:80}).withMetadata({orientation:6}).toFile(d('paisaje47.jpg'));await sharp(s).resize(8000,6000,{fit:'cover'}).webp({quality:75,effort:2}).toFile(d('paisaje48.webp'));for(const n of ['paisaje47.jpg','paisaje48.webp'])console.log(n,(fs.statSync(d(n)).size/1048576).toFixed(1)+' MB')})()

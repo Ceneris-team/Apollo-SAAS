@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">2 passed, 4 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R6-b36a01a\\jest-stare-9&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-147 · HU-31 · R6 · límite de 64 MP&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-147 · HU-31 · R6 · límite de 64 MP&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 2,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 2,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 4,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798647936371,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_api9.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 6067,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;foto anterior a HT-21 de 64 MP (63,5), con recorte: se reutiliza&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;foto anterior a HT-21 de 64 MP (63,5), con recorte: se reutiliza&quot;,
+          &quot;startAt&quot;: 1798647938149
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 3764,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: &quot;b846d79b-43bd-47f1-b033-5c8fdafd385a&quot;,
+                &quot;expected&quot;: &quot;e0933a84-0d68-4408-aaa8-c18146044c4a&quot;,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;e0933a84-0d68-4408-aaa8-c18146044c4a\&quot;\nReceived: \&quot;b846d79b-43bd-47f1-b033-5c8fdafd385a\&quot;&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;e0933a84-0d68-4408-aaa8-c18146044c4a\&quot;\nReceived: \&quot;b846d79b-43bd-47f1-b033-5c8fdafd385a\&quot;\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_api9.test.cjs:9:353\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;foto anterior a HT-21 de 65 MP, con recorte: se reutiliza&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;foto anterior a HT-21 de 65 MP, con recorte: se reutiliza&quot;,
+          &quot;startAt&quot;: 1798647944218
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 5419,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: &quot;c4dc2360-ce2c-4a77-a288-93efed1327a2&quot;,
+                &quot;expected&quot;: &quot;ba7fe22f-2c5b-41e9-b975-fab2263a308c&quot;,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;ba7fe22f-2c5b-41e9-b975-fab2263a308c\&quot;\nReceived: \&quot;c4dc2360-ce2c-4a77-a288-93efed1327a2\&quot;&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;ba7fe22f-2c5b-41e9-b975-fab2263a308c\&quot;\nReceived: \&quot;c4dc2360-ce2c-4a77-a288-93efed1327a2\&quot;\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r6\\qa_hu31_api9.test.cjs:9:353\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;foto anterior a HT-21 de 108 MP, con recorte: se reutiliza&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;foto anterior a HT-21 de 108 MP, con recorte: se reutiliza&quot;,
+          &quot;startAt&quot;: 1798647947987
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 4805,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;foto de 108 MP subida dos veces con el código actual, con recorte: queda una sola vez&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;foto de 108 MP subida dos veces con el código actual, con recorte: queda una sola vez&quot;,
+          &quot;startAt&quot;: 1798647953407
+        }
+      ],
+      &quot;numPassingTests&quot;: 2,
+      &quot;numFailingTests&quot;: 2,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● foto anterior a HT-21 de 65 MP, con recorte: se reutiliza\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: \&quot;e0933a84-0d68-4408-aaa8-c18146044c4a\&quot;\n    Received: \&quot;b846d79b-43bd-47f1-b033-5c8fdafd385a\&quot;\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m \u001b[36mconst\u001b[39m vieja\u001b[33m&#x3D;\u001b[39m\u001b[36masync\u001b[39m(f\u001b[33m,\u001b[39mrec)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m anterior({buffer\u001b[33m:\u001b[39mf\u001b[33m,\u001b[39moriginalname\u001b[33m:\u001b[39m\u001b[32m&#39;x.jpg&#39;\u001b[39m}\u001b[33m,\u001b[39mrec)\u001b[33m,\u001b[39mid\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;crypto&#39;\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;insert into imagenes_banco(id,empresa_id,subido_por_id,nombre_original,descripcion,ancho,alto,bytes,sha256,contenido) values($1,$2,$3,&#39;x.jpg&#39;,$4,960,720,$5,$6,$7)&#x60;\u001b[39m\u001b[33m,\u001b[39m[id\u001b[33m,\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mA\u001b[39m\u001b[33m,\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mU\u001b[39m[\u001b[32m&#39;sup.a&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[33mF1\u001b[39m\u001b[33m.\u001b[39mdescripcion\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39mbytes\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39msha256\u001b[33m,\u001b[39m\u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39m\u001b[36mfrom\u001b[39m(v\u001b[33m.\u001b[39mcontenido)])\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m id}\n     \u001b[90m  8 |\u001b[39m \u001b[36mconst\u001b[39m rec\u001b[33m&#x3D;\u001b[39m{x\u001b[33m:\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(\u001b[35m1e5\u001b[39m\u001b[33m*\u001b[39m(\u001b[35m.05\u001b[39m\u001b[33m+\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mrandom()\u001b[33m*\u001b[39m\u001b[35m.2\u001b[39m))\u001b[35m&#x2F;1e6+.05,y:.15,ancho:.6,alto:.6} &#x2F;\u001b[39m\u001b[33m&#x2F;\u001b[39m distinto en cada corrida\u001b[33m:\u001b[39m repetir la prueba no choca con fotos anteriores\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;64 MP (63,5)&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;64mp-vertical.jpg&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;65 MP&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;65mp-vertical.jpg&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;108 MP&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;108mp-vertical2.jpg&#39;\u001b[39m]])(\u001b[32m&#39;foto anterior a HT-21 de %s, con recorte: se reutiliza&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(n\u001b[33m,\u001b[39ma)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;fs&#39;\u001b[39m)\u001b[33m.\u001b[39mreadFileSync(h\u001b[33m.\u001b[39mimg(a))\u001b[33m,\u001b[39mid\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m vieja(b\u001b[33m,\u001b[39mrec)\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39mx\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-1&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mrec)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mtoBe(id)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m test(\u001b[32m&#39;foto de 108 MP subida dos veces con el código actual, con recorte: queda una sola vez&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;fs&#39;\u001b[39m)\u001b[33m.\u001b[39mreadFileSync(h\u001b[33m.\u001b[39mimg(\u001b[32m&#39;108mp-vertical2.jpg&#39;\u001b[39m))\u001b[33m,\u001b[39ma\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39md\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39mr2\u001b[33m&#x3D;\u001b[39m{x\u001b[33m:\u001b[39m\u001b[35m.05\u001b[39m\u001b[33m,\u001b[39my\u001b[33m:\u001b[39m\u001b[35m.2\u001b[39m\u001b[33m,\u001b[39mancho\u001b[33m:\u001b[39m\u001b[35m.7\u001b[39m\u001b[33m,\u001b[39malto\u001b[33m:\u001b[39m\u001b[35m.5\u001b[39m}\u001b[33m,\u001b[39mx\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-1&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mr2)\u001b[33m,\u001b[39my\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-1&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mr2)\u001b[33m;\u001b[39mexpect([x\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39my\u001b[33m.\u001b[39ms])\u001b[33m.\u001b[39mtoEqual([\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m])\u001b[33m;\u001b[39mexpect(y\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mtoBe(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)})\n     \u001b[90m 11 |\u001b[39m\u001b[0m\n\n      at qa_hu31_api9.test.cjs:9:353\n\n  ● foto anterior a HT-21 de 108 MP, con recorte: se reutiliza\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: \&quot;ba7fe22f-2c5b-41e9-b975-fab2263a308c\&quot;\n    Received: \&quot;c4dc2360-ce2c-4a77-a288-93efed1327a2\&quot;\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m \u001b[36mconst\u001b[39m vieja\u001b[33m&#x3D;\u001b[39m\u001b[36masync\u001b[39m(f\u001b[33m,\u001b[39mrec)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m anterior({buffer\u001b[33m:\u001b[39mf\u001b[33m,\u001b[39moriginalname\u001b[33m:\u001b[39m\u001b[32m&#39;x.jpg&#39;\u001b[39m}\u001b[33m,\u001b[39mrec)\u001b[33m,\u001b[39mid\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;crypto&#39;\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;insert into imagenes_banco(id,empresa_id,subido_por_id,nombre_original,descripcion,ancho,alto,bytes,sha256,contenido) values($1,$2,$3,&#39;x.jpg&#39;,$4,960,720,$5,$6,$7)&#x60;\u001b[39m\u001b[33m,\u001b[39m[id\u001b[33m,\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mA\u001b[39m\u001b[33m,\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mU\u001b[39m[\u001b[32m&#39;sup.a&#39;\u001b[39m]\u001b[33m,\u001b[39m\u001b[33mF1\u001b[39m\u001b[33m.\u001b[39mdescripcion\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39mbytes\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39msha256\u001b[33m,\u001b[39m\u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39m\u001b[36mfrom\u001b[39m(v\u001b[33m.\u001b[39mcontenido)])\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m id}\n     \u001b[90m  8 |\u001b[39m \u001b[36mconst\u001b[39m rec\u001b[33m&#x3D;\u001b[39m{x\u001b[33m:\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(\u001b[35m1e5\u001b[39m\u001b[33m*\u001b[39m(\u001b[35m.05\u001b[39m\u001b[33m+\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mrandom()\u001b[33m*\u001b[39m\u001b[35m.2\u001b[39m))\u001b[35m&#x2F;1e6+.05,y:.15,ancho:.6,alto:.6} &#x2F;\u001b[39m\u001b[33m&#x2F;\u001b[39m distinto en cada corrida\u001b[33m:\u001b[39m repetir la prueba no choca con fotos anteriores\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;64 MP (63,5)&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;64mp-vertical.jpg&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;65 MP&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;65mp-vertical.jpg&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;108 MP&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;108mp-vertical2.jpg&#39;\u001b[39m]])(\u001b[32m&#39;foto anterior a HT-21 de %s, con recorte: se reutiliza&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(n\u001b[33m,\u001b[39ma)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;fs&#39;\u001b[39m)\u001b[33m.\u001b[39mreadFileSync(h\u001b[33m.\u001b[39mimg(a))\u001b[33m,\u001b[39mid\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m vieja(b\u001b[33m,\u001b[39mrec)\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39mx\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-1&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mrec)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mtoBe(id)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m test(\u001b[32m&#39;foto de 108 MP subida dos veces con el código actual, con recorte: queda una sola vez&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;fs&#39;\u001b[39m)\u001b[33m.\u001b[39mreadFileSync(h\u001b[33m.\u001b[39mimg(\u001b[32m&#39;108mp-vertical2.jpg&#39;\u001b[39m))\u001b[33m,\u001b[39ma\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39md\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39mr2\u001b[33m&#x3D;\u001b[39m{x\u001b[33m:\u001b[39m\u001b[35m.05\u001b[39m\u001b[33m,\u001b[39my\u001b[33m:\u001b[39m\u001b[35m.2\u001b[39m\u001b[33m,\u001b[39mancho\u001b[33m:\u001b[39m\u001b[35m.7\u001b[39m\u001b[33m,\u001b[39malto\u001b[33m:\u001b[39m\u001b[35m.5\u001b[39m}\u001b[33m,\u001b[39mx\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-1&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mr2)\u001b[33m,\u001b[39my\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mc\u001b[33m,\u001b[39md\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-1&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mr2)\u001b[33m;\u001b[39mexpect([x\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39my\u001b[33m.\u001b[39ms])\u001b[33m.\u001b[39mtoEqual([\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m])\u001b[33m;\u001b[39mexpect(y\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mtoBe(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)})\n     \u001b[90m 11 |\u001b[39m\u001b[0m\n\n      at qa_hu31_api9.test.cjs:9:353\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798647936686,
+        &quot;end&quot;: 1798647958262
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

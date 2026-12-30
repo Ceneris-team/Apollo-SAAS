@@ -1,0 +1,2 @@
+const sharp=require('module').createRequire('C:/Proyectos/APOLO/Apollo-SAAS/apps/api/package.json')('sharp'),d=n=>__dirname+'/img/'+n
+;(async()=>{const b=await sharp(d('108mp-vertical2.jpg'),{limitInputPixels:false}).resize(4000,3000).png().toBuffer();for(const [n,w,h] of [['33mp-vertical.jpg',6640,4980],['40mp-vertical.jpg',7300,5475]])await sharp(b).resize(w,h).jpeg({quality:85}).withMetadata({orientation:6}).toFile(d(n))})()
