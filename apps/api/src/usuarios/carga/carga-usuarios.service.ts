@@ -1,9 +1,11 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, Optional } from '@nestjs/common';
 import * as ExcelJS from 'exceljs';
 import officeCrypto from 'officecrypto-tool';
+import type { UsuarioSesion } from '../../auth/decoradores';
 import { hashPassword } from '../../auth/password';
+import { BitacoraService } from '../../bitacora/bitacora.service';
 import { generarPasswordTemporal } from '../../empresas/empresas.service';
-import { Prisma } from '../../generated/prisma/client';
+import { Prisma, type Rol } from '../../generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { LimitesService } from '../../limites/limites.service';
 import { LimiteAlcanzadoException } from '../../limites/politica';
@@ -117,6 +119,7 @@ export class CargaUsuariosService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly limites: LimitesService,
+    @Optional() private readonly bitacora?: BitacoraService,
   ) {}
 
   /** CA1: plantilla con los catálogos activos de la empresa en listas desplegables. */
@@ -150,7 +153,11 @@ export class CargaUsuariosService {
   }
 
   /** CA2 y CA4: crea solo las filas válidas y devuelve el resumen, el reporte y las contraseñas. */
-  async procesar(empresaId: string, archivo: Express.Multer.File | undefined) {
+  async procesar(
+    empresaId: string,
+    archivo: Express.Multer.File | undefined,
+    actor?: UsuarioSesion,
+  ) {
     if (!archivo?.buffer?.length) throw new BadRequestException(MSJ_SIN_ARCHIVO);
     const filas = await leerFilas(archivo.buffer);
     const { validas, noCreadas } = validarFilas(filas, await this.contexto(empresaId));
@@ -167,14 +174,50 @@ export class CargaUsuariosService {
       debeCambiarPassword: true,
     }));
 
+    const construirEvento = (u: {
+      id: string;
+      nombres: string;
+      apellidos: string;
+      usuario: string;
+      rol: Rol;
+    }) => ({
+      ambito: 'EMPRESA' as const,
+      empresaId,
+      actor: actor!,
+      accion: 'USUARIO_CREADO' as const,
+      recursoTipo: 'USUARIO',
+      recursoId: u.id,
+      recursoEtiqueta: `${u.nombres} ${u.apellidos} (${u.usuario})`,
+      detalle: `Alta por carga masiva desde Excel · Rol: ${u.rol === 'SUPERVISOR' ? 'Supervisor' : 'Trabajador'}`,
+    });
+
     const creadas = new Set<number>();
     try {
       // Todo o nada por tandas en una sola transacción: lo normal es que no haya choques.
-      // El límite se vuelve a comprobar con bloqueo: otra alta pudo ocupar cupo entretanto.
+      // DEF-269 y DEF-270: los eventos de bitácora se registran en la misma transacción.
       if (datos.length)
         await this.limites.conLimite(empresaId, 'USUARIOS', datos.length, async (tx) => {
+          const insertados: {
+            id: string;
+            nombres: string;
+            apellidos: string;
+            usuario: string;
+            rol: Rol;
+          }[] = [];
           for (let i = 0; i < datos.length; i += 1000) {
-            await tx.usuario.createMany({ data: datos.slice(i, i + 1000) });
+            const tanda = datos.slice(i, i + 1000);
+            if (actor && this.bitacora) {
+              const lote = await tx.usuario.createManyAndReturn({
+                data: tanda,
+                select: { id: true, nombres: true, apellidos: true, usuario: true, rol: true },
+              });
+              insertados.push(...lote);
+            } else {
+              await tx.usuario.createMany({ data: tanda });
+            }
+          }
+          if (actor && this.bitacora && insertados.length > 0) {
+            await this.bitacora.registrarVarios(insertados.map(construirEvento), tx);
           }
         });
       validas.forEach((_, i) => creadas.add(i));
@@ -184,9 +227,16 @@ export class CargaUsuariosService {
       // (DEF-31), mientras tanto: se crean una por una para saber cuáles fallan.
       for (const [i, d] of datos.entries()) {
         try {
-          await this.limites.conLimite(empresaId, 'USUARIOS', 1, (tx) =>
-            tx.usuario.create({ data: d, select: { id: true } }),
-          );
+          await this.limites.conLimite(empresaId, 'USUARIOS', 1, async (tx) => {
+            const creado = await tx.usuario.create({
+              data: d,
+              select: { id: true, nombres: true, apellidos: true, usuario: true, rol: true },
+            });
+            if (actor && this.bitacora) {
+              await this.bitacora.registrar(construirEvento(creado), tx);
+            }
+            return creado;
+          });
           creadas.add(i);
         } catch (e) {
           const limite = e instanceof LimiteAlcanzadoException;

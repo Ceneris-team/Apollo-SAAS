@@ -43,6 +43,6 @@ export class CargaUsuariosController {
     @UsuarioActual() sesion: UsuarioSesion,
     @UploadedFile() archivo: Express.Multer.File | undefined,
   ) {
-    return this.carga.procesar(sesion.empresaId!, archivo);
+    return this.carga.procesar(sesion.empresaId!, archivo, sesion);
   }
 }

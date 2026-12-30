@@ -21,6 +21,7 @@ import {
 import { Alerta, Field, Select } from '../../shared/components/ui/Field'
 import { claseCelda, claseControl, claseFila, iniciales } from '../../shared/components/ui/estilos'
 import { NOMBRE_ROL } from '../../shared/lib/sesion'
+import { mensajeDeFallo } from '../../shared/lib/respuestaApi'
 import { consultarBitacoraApi } from './bitacoraApi'
 
 export type RolBitacora = 'SUPERADMIN' | 'ADMINISTRADOR_EMPRESA'
@@ -126,7 +127,7 @@ export function BitacoraPage({ rol }: { rol: RolBitacora }) {
       }
     } catch (error) {
       if (signal?.aborted) return
-      setErrorServidor(error instanceof Error ? error.message : 'No se pudo consultar la bitácora.')
+      setErrorServidor(mensajeDeFallo(error, 'No se pudo consultar la bitácora.'))
     } finally {
       if (!signal?.aborted) setCargando(false)
     }

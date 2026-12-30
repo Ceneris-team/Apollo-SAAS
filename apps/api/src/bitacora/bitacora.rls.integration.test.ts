@@ -2,6 +2,7 @@ import '../bigint-json';
 import type { INestApplication } from '@nestjs/common';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
+import * as ExcelJS from 'exceljs';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import type { App } from 'supertest/types';
@@ -11,8 +12,10 @@ import { EmpresasModule } from '../empresas/empresas.module';
 import { PrismaModule } from '../prisma/prisma.module';
 import { PrismaService } from '../prisma/prisma.service';
 import { TenantRlsInterceptor } from '../prisma/tenant-rls.interceptor';
+import { COLUMNAS } from '../usuarios/carga/columnas';
 import { UsuariosModule } from '../usuarios/usuarios.module';
 import { BitacoraModule } from './bitacora.module';
+import { BitacoraService } from './bitacora.service';
 
 describe('HU-73: bitácora administrativa con aislamiento RLS por empresa y ámbito', () => {
   jest.setTimeout(30_000);
@@ -20,6 +23,7 @@ describe('HU-73: bitácora administrativa con aislamiento RLS por empresa y ámb
   const empresaA = randomUUID();
   const empresaB = randomUUID();
   const superadminId = randomUUID();
+  const superadminUsuario = `super.${superadminId.slice(0, 8)}`;
   const adminA = randomUUID();
   const supervisorA = randomUUID();
   const trabajadorA = randomUUID();
@@ -43,8 +47,8 @@ describe('HU-73: bitácora administrativa con aislamiento RLS por empresa y ámb
   > = {
     'super-token': {
       id: superadminId,
-      username: 'super.hu73',
-      email: 'super.hu73@apollo.test',
+      username: superadminUsuario,
+      email: `${superadminUsuario}@apollo.test`,
       role: 'SUPERADMIN',
       tenantId: null,
     },
@@ -84,6 +88,7 @@ describe('HU-73: bitácora administrativa con aislamiento RLS por empresa y ámb
 
   let app: INestApplication<App> | undefined;
   let db: PrismaService | undefined;
+  let bitacoraService: BitacoraService | undefined;
   const usuariosCreadosEnPrueba: string[] = [];
 
   beforeAll(async () => {
@@ -110,6 +115,7 @@ describe('HU-73: bitácora administrativa con aislamiento RLS por empresa y ámb
     }).compile();
 
     db = modulo.get<PrismaService>(PrismaService);
+    bitacoraService = modulo.get<BitacoraService>(BitacoraService);
     const rucA = `20${Math.floor(100_000_000 + Math.random() * 899_999_999)}`;
     const rucB = `20${Math.floor(100_000_000 + Math.random() * 899_999_999)}`;
 
@@ -138,8 +144,8 @@ describe('HU-73: bitácora administrativa con aislamiento RLS por empresa y ámb
             empresaId: null,
             nombres: 'Elena',
             apellidos: 'Vargas',
-            usuario: `super.${superadminId.slice(0, 8)}`,
-            email: `super.${superadminId.slice(0, 8)}@apollo.test`,
+            usuario: superadminUsuario,
+            email: `${superadminUsuario}@apollo.test`,
             passwordHash: 'x',
             rol: 'SUPERADMIN',
             debeCambiarPassword: false,
@@ -423,5 +429,272 @@ describe('HU-73: bitácora administrativa con aislamiento RLS por empresa y ámb
         db!.eventoBitacora.deleteMany({ where: { empresaId: empresaA } }),
       ),
     ).resolves.toEqual({ count: 0 });
+  });
+
+  it('DEF-268 y DEF-271: acciones del superadmin sobre usuarios quedan registradas con su nombre real y el filtro por actor devuelve todas sus acciones', async () => {
+    const api = request(app!.getHttpServer());
+
+    await api
+      .patch(`/api/empresas/${empresaA}/usuarios/${trabajadorA}/datos`)
+      .set('Cookie', 'apollo_access=super-token')
+      .send({ nombres: 'Rosa María', apellidos: 'Huamán' })
+      .expect(200);
+
+    await api
+      .patch(`/api/empresas/${empresaA}/usuarios/${trabajadorA}/desactivar`)
+      .set('Cookie', 'apollo_access=super-token')
+      .expect(200);
+
+    await api
+      .patch(`/api/empresas/${empresaA}/usuarios/${trabajadorA}/reactivar`)
+      .set('Cookie', 'apollo_access=super-token')
+      .expect(200);
+
+    // El administrador de Empresa A filtra por el usuario del superadmin:
+    // debe obtener tanto acciones de auditoria_empresas (suspender/reactivar)
+    // como de eventos_bitacora (restablecer admin y editar/desactivar/reactivar usuario),
+    // siempre con el mismo nombre real ("Elena Vargas"), nunca con el texto genérico.
+    const porSuperEnAdmin = await api
+      .get(`/api/bitacora?actor=${encodeURIComponent(superadminUsuario)}`)
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+
+    const itemsAdmin = porSuperEnAdmin.body.items as {
+      accion: string;
+      actor: { nombre: string; usuario: string | null };
+    }[];
+    const accionesAdmin = itemsAdmin.map((i) => i.accion);
+    expect(accionesAdmin).toEqual(
+      expect.arrayContaining([
+        'EMPRESA_SUSPENDIDA',
+        'EMPRESA_REACTIVADA',
+        'PASSWORD_ADMIN_RESTABLECIDO',
+        'USUARIO_EDITADO',
+        'USUARIO_DESACTIVADO',
+        'USUARIO_REACTIVADO',
+      ]),
+    );
+    expect(itemsAdmin.every((i) => i.actor.nombre === 'Elena Vargas')).toBe(true);
+    expect(itemsAdmin.every((i) => i.actor.usuario === superadminUsuario)).toBe(true);
+
+    // El superadmin también ve esas 3 acciones de soporte en su bitácora (ámbito PLATAFORMA).
+    const vistaSuper = await api
+      .get(`/api/bitacora?empresaId=${empresaA}`)
+      .set('Cookie', 'apollo_access=super-token')
+      .expect(200);
+    const accionesSuper = (vistaSuper.body.items as { accion: string }[]).map((i) => i.accion);
+    expect(accionesSuper).toEqual(
+      expect.arrayContaining(['USUARIO_EDITADO', 'USUARIO_DESACTIVADO', 'USUARIO_REACTIVADO']),
+    );
+  });
+
+  it('DEF-269: la carga masiva por Excel registra un evento USUARIO_CREADO por cada usuario creado sin contraseñas', async () => {
+    const api = request(app!.getHttpServer());
+    const dni1 = `${Math.floor(40_000_000 + Math.random() * 19_999_999)}`;
+    const dni2 = `${Math.floor(60_000_000 + Math.random() * 19_999_999)}`;
+
+    const libro = new ExcelJS.Workbook();
+    const hoja = libro.addWorksheet('Usuarios');
+    hoja.addRow(COLUMNAS.map((c) => c.titulo));
+    const filasCarga = [
+      {
+        nombres: 'Luciano',
+        apellidos: 'Ramos Vega',
+        tipoDocumento: 'DNI',
+        numeroDocumento: dni1,
+        rol: 'Trabajador',
+        sede: 'Sede Norte HU73',
+        area: 'Operaciones HU73',
+        puesto: 'Operador HU73',
+        usuario: '',
+        email: '',
+      },
+      {
+        nombres: 'Valeria',
+        apellidos: 'Castañeda Solís',
+        tipoDocumento: 'DNI',
+        numeroDocumento: dni2,
+        rol: 'Trabajador',
+        sede: 'Sede Norte HU73',
+        area: 'Operaciones HU73',
+        puesto: 'Operador HU73',
+        usuario: '',
+        email: '',
+      },
+    ];
+    for (const f of filasCarga) {
+      hoja.addRow(COLUMNAS.map((c) => f[c.clave]));
+    }
+    const buffer = Buffer.from(await libro.xlsx.writeBuffer());
+
+    const carga = await api
+      .post('/api/usuarios/carga')
+      .set('Cookie', 'apollo_access=admin-a')
+      .attach('archivo', buffer, {
+        filename: 'usuarios-hu73.xlsx',
+        contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      })
+      .expect(200);
+
+    expect(carga.body.creados).toBe(2);
+
+    const bitacora = await api
+      .get('/api/bitacora?accion=USUARIO_CREADO')
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+
+    const etiquetas = (bitacora.body.items as { recurso: { etiqueta: string } }[]).map(
+      (i) => i.recurso.etiqueta,
+    );
+    expect(etiquetas.some((e) => e.includes('Luciano Ramos Vega'))).toBe(true);
+    expect(etiquetas.some((e) => e.includes('Valeria Castañeda Solís'))).toBe(true);
+
+    const json = JSON.stringify(bitacora.body);
+    expect(json).not.toContain('passwordHash');
+    expect(json).not.toContain('passwordTemporal');
+  });
+
+  it('DEF-272: redacta contraseñas, claves y tokens escritos en el motivo de suspensión', async () => {
+    const api = request(app!.getHttpServer());
+
+    await api
+      .patch(`/api/empresas/${empresaA}/suspender`)
+      .set('Cookie', 'apollo_access=super-token')
+      .send({
+        motivo: 'La contraseña es Secreta99; clave: Clave88; token abcdef1234567890',
+      })
+      .expect(200);
+
+    await api
+      .patch(`/api/empresas/${empresaA}/reactivar`)
+      .set('Cookie', 'apollo_access=super-token')
+      .send({ motivo: 'Reactivación limpia tras prueba DEF-272' })
+      .expect(200);
+
+    for (const cookie of ['apollo_access=super-token', 'apollo_access=admin-a']) {
+      const res = await api
+        .get(`/api/bitacora?accion=EMPRESA_SUSPENDIDA`)
+        .set('Cookie', cookie)
+        .expect(200);
+      const json = JSON.stringify(res.body);
+      expect(json).not.toContain('Secreta99');
+      expect(json).not.toContain('Clave88');
+      expect(json).not.toContain('abcdef1234567890');
+      expect(json).toContain('[DATO REDACTADO]');
+    }
+  });
+
+  it('DEF-270: si falla el registro en bitácora, la acción se revierte en la misma transacción', async () => {
+    const api = request(app!.getHttpServer());
+
+    // 1. Alta de usuario: si falla la bitácora, el usuario NO queda creado en BD.
+    const dniRollback = `${Math.floor(80_000_000 + Math.random() * 19_999_999)}`;
+    const spyCrear = jest
+      .spyOn(bitacoraService!, 'registrarVarios')
+      .mockRejectedValueOnce(new Error('Fallo simulado de bitácora al crear usuario'));
+    try {
+      await api
+        .post('/api/usuarios')
+        .set('Cookie', 'apollo_access=admin-a')
+        .send({
+          nombres: 'Fantasma',
+          apellidos: 'Rollback',
+          usuario: `fantasma.${dniRollback.slice(0, 4)}`,
+          tipoDocumento: 'DNI',
+          numeroDocumento: dniRollback,
+          rol: 'TRABAJADOR',
+          sedeId: sedeA,
+          areaId: areaA,
+          puestoId: puestoA,
+        })
+        .expect(500);
+    } finally {
+      spyCrear.mockRestore();
+    }
+    const existeFantasma = await db!.withTenantContext(empresaA, false, () =>
+      db!.usuario.findFirst({ where: { numeroDocumento: dniRollback } }),
+    );
+    expect(existeFantasma).toBeNull();
+
+    // 2. Desactivar usuario: si falla la bitácora, el usuario sigue activo.
+    const spyDesactivar = jest
+      .spyOn(bitacoraService!, 'registrarVarios')
+      .mockRejectedValueOnce(new Error('Fallo simulado de bitácora al desactivar'));
+    try {
+      await api
+        .patch(`/api/usuarios/${trabajadorA}/desactivar`)
+        .set('Cookie', 'apollo_access=admin-a')
+        .expect(500);
+    } finally {
+      spyDesactivar.mockRestore();
+    }
+    const estadoTrabajador = await db!.withTenantContext(empresaA, false, () =>
+      db!.usuario.findUniqueOrThrow({ where: { id: trabajadorA }, select: { activo: true } }),
+    );
+    expect(estadoTrabajador.activo).toBe(true);
+
+    // 3. Restablecer contraseña de admin: si falla la bitácora, el hash NO cambia.
+    const hashAntes = (
+      await db!.withTenantContext(null, true, () =>
+        db!.usuario.findUniqueOrThrow({ where: { id: adminA }, select: { passwordHash: true } }),
+      )
+    ).passwordHash;
+    const spyResetAdmin = jest
+      .spyOn(bitacoraService!, 'registrarVarios')
+      .mockRejectedValueOnce(new Error('Fallo simulado de bitácora al restablecer admin'));
+    try {
+      await api
+        .post(`/api/empresas/${empresaA}/administrador/restablecer-password`)
+        .set('Cookie', 'apollo_access=super-token')
+        .expect(500);
+    } finally {
+      spyResetAdmin.mockRestore();
+    }
+    const hashDespues = (
+      await db!.withTenantContext(null, true, () =>
+        db!.usuario.findUniqueOrThrow({ where: { id: adminA }, select: { passwordHash: true } }),
+      )
+    ).passwordHash;
+    expect(hashDespues).toBe(hashAntes);
+
+    // 4. Carga masiva por Excel: si falla la bitácora, ningún usuario del archivo queda en BD.
+    const dniCargaRollback = `${Math.floor(70_000_000 + Math.random() * 9_999_999)}`;
+    const libroRb = new ExcelJS.Workbook();
+    const hojaRb = libroRb.addWorksheet('Usuarios');
+    hojaRb.addRow(COLUMNAS.map((c) => c.titulo));
+    const filaRb = {
+      nombres: 'Nadia',
+      apellidos: 'Rollback Excel',
+      tipoDocumento: 'DNI',
+      numeroDocumento: dniCargaRollback,
+      rol: 'Trabajador',
+      sede: 'Sede Norte HU73',
+      area: 'Operaciones HU73',
+      puesto: 'Operador HU73',
+      usuario: '',
+      email: '',
+    };
+    hojaRb.addRow(COLUMNAS.map((c) => filaRb[c.clave]));
+    const bufferRb = Buffer.from(await libroRb.xlsx.writeBuffer());
+
+    const spyCarga = jest
+      .spyOn(bitacoraService!, 'registrarVarios')
+      .mockRejectedValueOnce(new Error('Fallo simulado de bitácora en carga masiva'));
+    try {
+      await api
+        .post('/api/usuarios/carga')
+        .set('Cookie', 'apollo_access=admin-a')
+        .attach('archivo', bufferRb, {
+          filename: 'usuarios-rollback.xlsx',
+          contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        })
+        .expect(500);
+    } finally {
+      spyCarga.mockRestore();
+    }
+    const existeCargaRb = await db!.withTenantContext(empresaA, false, () =>
+      db!.usuario.findFirst({ where: { numeroDocumento: dniCargaRollback } }),
+    );
+    expect(existeCargaRb).toBeNull();
   });
 });

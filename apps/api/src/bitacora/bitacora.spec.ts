@@ -51,7 +51,9 @@ function crearPrismaMock() {
     eventoBitacora: {
       findMany: jest.fn().mockResolvedValue([]),
       create: jest.fn().mockResolvedValue({}),
+      createMany: jest.fn().mockResolvedValue({ count: 0 }),
     },
+    $queryRaw: jest.fn().mockResolvedValue([]),
     usuario: {
       findMany: jest.fn().mockResolvedValue([]),
       findFirst: jest.fn().mockResolvedValue(null),
@@ -258,6 +260,106 @@ describe('HU-73 · BitacoraService y validaciones', () => {
     expect(vacia.items).toEqual([]);
     expect(vacia.total).toBe(0);
     expect(vacia.paginas).toBe(0);
+  });
+
+  it('DEF-272: redacta contraseñas, claves y tokens sin signo o con verbo copulativo sin dañar mensajes del sistema', () => {
+    expect(sanitizarTextoBitacora('La contraseña es Secreta99')).not.toContain('Secreta99');
+    expect(sanitizarTextoBitacora('clave: Secreta99')).not.toContain('Secreta99');
+    expect(sanitizarTextoBitacora('clave Secreta99')).not.toContain('Secreta99');
+    expect(sanitizarTextoBitacora('su clave era MiClave88')).not.toContain('MiClave88');
+    expect(sanitizarTextoBitacora('token abcdef1234567890')).not.toContain('abcdef1234567890');
+    expect(sanitizarTextoBitacora('La contraseña es Secreta99')).toContain('[DATO REDACTADO]');
+
+    // Frases propias del sistema deben permanecer intactas.
+    const msgReset = 'Emisión de nueva contraseña temporal y cierre de sesiones activas';
+    const msgAdmin = 'Alta de administrador inicial de empresa (contraseña temporal emitida)';
+    const msgUser = 'Restablecimiento de contraseña de usuario';
+    expect(sanitizarTextoBitacora(msgReset)).toBe(msgReset);
+    expect(sanitizarTextoBitacora(msgAdmin)).toBe(msgAdmin);
+    expect(sanitizarTextoBitacora(msgUser)).toBe(msgUser);
+  });
+
+  it('DEF-271: resuelve el nombre y usuario real del superadmin cuando RLS oculta realizadoPor y el filtro por actor incluye todas sus acciones', async () => {
+    const prisma = crearPrismaMock();
+    prisma.auditoriaEmpresa.findMany.mockResolvedValue([
+      {
+        id: 'aud-sup-1',
+        accion: 'SUSPENDER',
+        motivo: 'Mantenimiento',
+        realizadoPorId: superadmin.id,
+        realizadoEn: new Date('2026-12-28T18:00:00.000Z'),
+        empresa: { razonSocial: 'Minera Andina S.A.C.' },
+        realizadoPor: null,
+      },
+    ]);
+    prisma.eventoBitacora.findMany.mockResolvedValue([
+      {
+        id: 'evt-sup-1',
+        ambito: 'PLATAFORMA',
+        empresaId: EMPRESA_A,
+        actorId: superadmin.id,
+        actorNombre: 'Elena Vargas',
+        actorUsuario: 'super.apollo',
+        actorRol: 'SUPERADMIN',
+        accion: 'USUARIO_DESACTIVADO',
+        recursoTipo: 'USUARIO',
+        recursoId: 'u-1',
+        recursoEtiqueta: 'Luis Quispe (lquispe)',
+        detalle: 'Cambio de estado a inactivo',
+        ocurridoEn: new Date('2026-12-28T19:00:00.000Z'),
+      },
+    ]);
+    prisma.$queryRaw.mockResolvedValue([
+      {
+        id: superadmin.id,
+        nombres: 'Elena',
+        apellidos: 'Vargas',
+        usuario: 'super.apollo',
+        rol: 'SUPERADMIN',
+      },
+    ]);
+
+    const servicio = new BitacoraService(prisma as unknown as PrismaService);
+    const res = await servicio.consultar(adminEmpresaA, { actor: 'super.apollo' });
+
+    expect(res.total).toBe(2);
+    expect(res.items.every((i) => i.actor.nombre === 'Elena Vargas')).toBe(true);
+    expect(res.items.every((i) => i.actor.usuario === 'super.apollo')).toBe(true);
+  });
+
+  it('DEF-268: el superadmin puede consultar y filtrar acciones de soporte sobre usuarios en ámbito PLATAFORMA', async () => {
+    const prisma = crearPrismaMock();
+    prisma.eventoBitacora.findMany.mockResolvedValue([
+      {
+        id: 'evt-plat-1',
+        ambito: 'PLATAFORMA',
+        empresaId: EMPRESA_A,
+        actorId: superadmin.id,
+        actorNombre: 'Elena Vargas',
+        actorUsuario: 'super.apollo',
+        actorRol: 'SUPERADMIN',
+        accion: 'USUARIO_DESACTIVADO',
+        recursoTipo: 'USUARIO',
+        recursoId: 'u-1',
+        recursoEtiqueta: 'Luis Quispe (lquispe)',
+        detalle: 'Cambio de estado a inactivo',
+        ocurridoEn: new Date('2026-12-28T19:00:00.000Z'),
+      },
+    ]);
+
+    const servicio = new BitacoraService(prisma as unknown as PrismaService);
+    const res = await servicio.consultar(superadmin, { accion: 'USUARIO_DESACTIVADO' });
+
+    expect(res.total).toBe(1);
+    expect(res.items[0].accion).toBe('USUARIO_DESACTIVADO');
+    expect(res.tiposAccionDisponibles.map((a) => a.codigo)).toEqual(
+      expect.arrayContaining(['USUARIO_EDITADO', 'USUARIO_DESACTIVADO', 'USUARIO_REACTIVADO']),
+    );
+    expect(prisma.eventoBitacora.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ ambito: 'PLATAFORMA' }),
+      }),
+    );
   });
 
   it('CA-5: muestra suspensión/reactivación de empresa a superadmin y admin de la empresa, pero acceso a identidad solo al admin de empresa', async () => {
