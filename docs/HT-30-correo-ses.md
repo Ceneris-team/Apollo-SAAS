@@ -12,10 +12,18 @@ Importa `CorreoModule` en el módulo consumidor e inyecta `CorreoService`. Llama
 
 El cliente de SES se crea al primer envío válido. Configura los valores para cada entorno antes de reiniciar la API. El estado del sandbox y los límites de envío se verifican en la región correspondiente. En sandbox, usa el simulador de SES o destinatarios verificados y previamente autorizados por el equipo. [Acceso a producción y límites](https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html) · [Credenciales en Node.js](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-node.html)
 
+### Despliegue con CDK
+
+En las variables del entorno de GitHub Actions que corresponda, configura `SES_FROM_EMAIL` con el remitente aprobado. Define `SES_REGION` si la identidad está en una región distinta a la pila. Si SES verificó un dominio, configura `SES_IDENTITY` con ese dominio. Si SES verificó la dirección, CDK usa la dirección del remitente como identidad por defecto.
+
+Con esos datos, CDK inyecta la configuración en el contenedor de la API y concede `ses:SendEmail` al rol de su tarea ECS, limitado a la identidad en la región de SES y al remitente exacto. Sin `SES_FROM_EMAIL`, el despliegue no agrega variables ni permisos de SES. Si la identidad tiene un conjunto de configuración por defecto, confirma con DevSecOps el permiso sobre ese conjunto antes de la prueba. [Permisos de SendEmail](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html) · [Permisos para conjuntos de configuración de SES](https://docs.aws.amazon.com/ses/latest/dg/getting-started-transactional.html)
+
+En un despliegue con Docker Compose, aplica las variables de la API y el permiso equivalente a la identidad AWS que usa el contenedor. La configuración de CDK se aplica al entorno ECS.
+
 ## Resultado y registro
 
 - `estado: 'aceptado'` confirma que SES aceptó la solicitud. El resultado contiene `intentoId` y, si el proveedor lo devuelve, `mensajeId`. La entrega al buzón se verifica mediante eventos de entrega posteriores. [Referencia de SendEmail](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendEmail.html)
-- `ErrorEnvioCorreo` comunica al llamador si hubo un problema de validación, configuración, rechazo explícito de SES o resultado indeterminado. El registro de la API incluye el resultado y el identificador del intento. Omite direcciones, contenido, credenciales y errores crudos del proveedor.
+- `ErrorEnvioCorreo` comunica al llamador si hubo un problema de validación, configuración, rechazo explícito de SES o resultado indeterminado. Si el SDK no puede obtener credenciales, devuelve `CONFIGURACION_INVALIDA`. El registro de la API incluye el resultado, el identificador del intento y, cuando se reconoce, `motivoAws` con un nombre como `AccessDeniedException`, `TooManyRequestsException` o `CredentialsProviderError`. Omite direcciones, contenido, credenciales y mensajes del proveedor.
 - El SDK está configurado para un intento y la solicitud tiene un plazo de diez segundos. Si el resultado es indeterminado, un nuevo envío podría duplicar un correo que SES ya aceptó. La política de reintentos del proceso consumidor debe considerar ese caso.
 
 ## Prueba en el entorno autorizado

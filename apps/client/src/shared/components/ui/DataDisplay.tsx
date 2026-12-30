@@ -300,7 +300,12 @@ export function DataTable({
 }) {
   return (
     <>
-      <div className="apollo-table-viewport mx-3 mb-3 w-[calc(100%-1.5rem)] overflow-x-auto">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={etiqueta}
+        className="apollo-table-viewport mx-3 mb-3 w-[calc(100%-1.5rem)] overflow-x-auto rounded-ds-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent"
+      >
         <table
           aria-label={etiqueta}
           aria-busy={ocupada || undefined}

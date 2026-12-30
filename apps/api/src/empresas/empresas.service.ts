@@ -4,10 +4,13 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { randomInt } from 'node:crypto';
 import { mkdir, writeFile, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { UsuarioSesion } from '../auth/decoradores';
+import { BitacoraService } from '../bitacora/bitacora.service';
 import { Prisma } from '../generated/prisma/client';
 import type { AccionEmpresa, EstadoEmpresa } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
@@ -49,7 +52,10 @@ export function generarPasswordTemporal(longitud = 12): string {
 export class EmpresasService {
   private readonly log = new Logger(EmpresasService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly bitacora?: BitacoraService,
+  ) {}
 
   async listar() {
     const empresas = await this.prisma.empresa.findMany({
@@ -73,7 +79,7 @@ export class EmpresasService {
     }));
   }
 
-  async crear(dto: CrearEmpresaDto, logo: Express.Multer.File | undefined) {
+  async crear(dto: CrearEmpresaDto, logo: Express.Multer.File | undefined, actor?: UsuarioSesion) {
     const extension = validarLogo(logo);
 
     const existente = await this.prisma.empresa.findFirst({
@@ -105,19 +111,41 @@ export class EmpresasService {
             `${error instanceof Error ? error.message : String(error)}`,
         );
       });
+      if (actor && this.bitacora) {
+        return await this.prisma.$transaction(async (tx) => {
+          const actualizada = await tx.empresa.update({
+            where: { id: empresa.id },
+            data: { logoUrl: `${LOGOS_URL}/${nombreArchivo}` },
+          });
+          await this.bitacora!.registrar(
+            {
+              ambito: 'PLATAFORMA',
+              empresaId: actualizada.id,
+              actor,
+              accion: 'EMPRESA_CREADA',
+              recursoTipo: 'EMPRESA',
+              recursoId: actualizada.id,
+              recursoEtiqueta: actualizada.razonSocial,
+              detalle: `Subdominio: ${actualizada.subdominio} · RUC: ${actualizada.ruc}`,
+            },
+            tx,
+          );
+          return actualizada;
+        });
+      }
       return await this.prisma.empresa.update({
         where: { id: empresa.id },
         data: { logoUrl: `${LOGOS_URL}/${nombreArchivo}` },
       });
     } catch (error) {
-      // Sin logo la empresa queda incompleta: se revierte todo.
+      // Sin logo o sin bitácora la empresa queda incompleta: se revierte todo (DEF-270).
       await unlink(ruta).catch(() => undefined);
       await this.prisma.empresa.delete({ where: { id: empresa.id } });
       throw error;
     }
   }
 
-  async crearAdministrador(empresaId: string, dto: CrearAdministradorDto) {
+  async crearAdministrador(empresaId: string, dto: CrearAdministradorDto, actor?: UsuarioSesion) {
     const empresa = await this.prisma.empresa.findUnique({
       where: { id: empresaId },
       select: { id: true },
@@ -134,29 +162,49 @@ export class EmpresasService {
     }
 
     const passwordTemporal = generarPasswordTemporal();
+    const datosCreacion = {
+      data: {
+        ...dto,
+        tipoDocumento: 'DNI' as const,
+        // Es el primer usuario de la empresa: el candidato preferido siempre está libre.
+        usuario: elegirUsuarioLibre(dto.nombres, dto.apellidos, new Set()),
+        empresaId,
+        rol: 'ADMINISTRADOR_EMPRESA' as const,
+        passwordHash: await hashPassword(passwordTemporal),
+        debeCambiarPassword: true,
+      },
+      select: {
+        id: true,
+        empresaId: true,
+        nombres: true,
+        apellidos: true,
+        usuario: true,
+        email: true,
+        rol: true,
+        debeCambiarPassword: true,
+      },
+    };
     try {
-      const usuario = await this.prisma.usuario.create({
-        data: {
-          ...dto,
-          tipoDocumento: 'DNI',
-          // Es el primer usuario de la empresa: el candidato preferido siempre está libre.
-          usuario: elegirUsuarioLibre(dto.nombres, dto.apellidos, new Set()),
-          empresaId,
-          rol: 'ADMINISTRADOR_EMPRESA',
-          passwordHash: await hashPassword(passwordTemporal),
-          debeCambiarPassword: true,
-        },
-        select: {
-          id: true,
-          empresaId: true,
-          nombres: true,
-          apellidos: true,
-          usuario: true,
-          email: true,
-          rol: true,
-          debeCambiarPassword: true,
-        },
-      });
+      const usuario =
+        actor && this.bitacora
+          ? await this.prisma.$transaction(async (tx) => {
+              const creado = await tx.usuario.create(datosCreacion);
+              await this.bitacora!.registrar(
+                {
+                  ambito: 'PLATAFORMA',
+                  empresaId,
+                  actor,
+                  accion: 'ADMIN_EMPRESA_CREADO',
+                  recursoTipo: 'USUARIO',
+                  recursoId: creado.id,
+                  recursoEtiqueta: `${creado.nombres} ${creado.apellidos} (${creado.usuario})`,
+                  detalle: 'Alta de administrador inicial de empresa (contraseña temporal emitida)',
+                },
+                tx,
+              );
+              return creado;
+            })
+          : await this.prisma.usuario.create(datosCreacion);
       // La contraseña temporal solo se devuelve en esta respuesta; en BD queda el hash.
       return { usuario, passwordTemporal };
     } catch (error) {
@@ -175,7 +223,7 @@ export class EmpresasService {
    * (el administrador no puede hacerlo sobre sí mismo en HU-11). Igual que en
    * HU-11: nueva temporal, obligación de cambiarla y cierre de sus sesiones.
    */
-  async restablecerPasswordAdministrador(empresaId: string) {
+  async restablecerPasswordAdministrador(empresaId: string, actor?: UsuarioSesion) {
     const empresa = await this.prisma.empresa.findUnique({
       where: { id: empresaId },
       select: {
@@ -205,6 +253,21 @@ export class EmpresasService {
       await tx.intentoLogin.deleteMany({
         where: { claveEmpresa: empresa.subdominio, usuario: administrador.usuario },
       });
+      if (actor && this.bitacora) {
+        await this.bitacora.registrar(
+          {
+            ambito: 'PLATAFORMA',
+            empresaId,
+            actor,
+            accion: 'PASSWORD_ADMIN_RESTABLECIDO',
+            recursoTipo: 'USUARIO',
+            recursoId: administrador.id,
+            recursoEtiqueta: `${administrador.nombres} ${administrador.apellidos} (${administrador.usuario})`,
+            detalle: 'Emisión de nueva contraseña temporal y cierre de sesiones activas',
+          },
+          tx,
+        );
+      }
     });
     // Solo se devuelve en esta respuesta; en BD queda el hash.
     return { usuario: administrador, passwordTemporal };
@@ -259,19 +322,47 @@ export class EmpresasService {
    * por defecto de Apollo. DEF-36: se rechazan colores que no contrastan en los
    * fondos donde se usan (blanco, lienzo y el tinte del menú activo).
    */
-  async actualizarTema(empresaId: string, dto: ActualizarTemaDto) {
+  async actualizarTema(empresaId: string, dto: ActualizarTemaDto, actor?: UsuarioSesion) {
     const { colorPrimario, colorAcento } = dto;
     const errorPrimario = colorPrimario ? errorColorTema('colorPrimario', colorPrimario) : null;
     if (errorPrimario) throw new BadRequestException(msjContrastePrimario(errorPrimario));
     const errorAcento = colorAcento ? errorColorTema('colorAcento', colorAcento) : null;
     if (errorAcento) throw new BadRequestException(msjContrasteAcento(errorAcento));
+    const data = {
+      ...(colorPrimario !== undefined && { colorPrimario }),
+      ...(colorAcento !== undefined && { colorAcento }),
+    };
     try {
+      if (actor && this.bitacora) {
+        return await this.prisma.$transaction(async (tx) => {
+          const actualizada = await tx.empresa.update({
+            where: { id: empresaId },
+            data,
+            select: { id: true, razonSocial: true, colorPrimario: true, colorAcento: true },
+          });
+          await this.bitacora!.registrar(
+            {
+              ambito: 'PLATAFORMA',
+              empresaId,
+              actor,
+              accion: 'TEMA_EMPRESA_ACTUALIZADO',
+              recursoTipo: 'TEMA_EMPRESA',
+              recursoId: empresaId,
+              recursoEtiqueta: actualizada.razonSocial,
+              detalle: `Color primario: ${actualizada.colorPrimario ?? 'predeterminado'} · Acento: ${actualizada.colorAcento ?? 'predeterminado'}`,
+            },
+            tx,
+          );
+          return {
+            id: actualizada.id,
+            colorPrimario: actualizada.colorPrimario,
+            colorAcento: actualizada.colorAcento,
+          };
+        });
+      }
       return await this.prisma.empresa.update({
         where: { id: empresaId },
-        data: {
-          ...(colorPrimario !== undefined && { colorPrimario }),
-          ...(colorAcento !== undefined && { colorAcento }),
-        },
+        data,
         select: { id: true, colorPrimario: true, colorAcento: true },
       });
     } catch (e) {

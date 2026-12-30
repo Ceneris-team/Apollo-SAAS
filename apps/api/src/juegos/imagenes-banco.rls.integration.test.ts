@@ -654,7 +654,7 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
         id: imagenNivelA,
         nombreOriginal: 'nivel-burbuja.webp',
         descripcion: 'Nivel de burbuja sobre una viga',
-        etiquetas: ['nivel'],
+        etiquetas: ['nivel', 'láser', 'pantalla'],
         color: [70, 80, 90] as const,
       },
       ...Array.from({ length: 5 }, (_, i) => ({
@@ -723,6 +723,15 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
       .expect(200);
     expect(sugerenciasNivel.body[0].id).toBe(imagenNivelA);
     expect(sugerenciasNivel.body[0].coincidencia).toBe(true);
+
+    for (const consulta of ['nivel láser', 'la pantalla']) {
+      const porFrase = await api
+        .get(`/api/imagenes-banco?q=${encodeURIComponent(consulta)}`)
+        .set('Cookie', 'apollo_access=admin-a')
+        .expect(200);
+      expect(porFrase.body[0].id).toBe(imagenNivelA);
+      expect(porFrase.body[0].coincidencia).toBe(true);
+    }
 
     // 2. Asignar imagen de Empresa A al espacio funciona sin duplicar en el banco.
     const rutaAsignarBanco = `/api/capacitaciones/${cursoId}/imagenes-juegos/${capsulaId}/${espacioId}/banco`;

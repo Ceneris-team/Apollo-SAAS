@@ -3,7 +3,27 @@ export const LIMITE_SUGERENCIAS_BANCO = 6;
 /** DEF-224: tope alto para no perder etiquetas al reutilizar una imagen en varios espacios. */
 const MAX_ETIQUETAS_IMAGEN = 120;
 
+const INSTRUCCIONES_IA = new Set([
+  'usa',
+  'usando',
+  'usar',
+  'utiliza',
+  'utilizando',
+  'utilizar',
+  'muestra',
+  'mostrar',
+  'mostrando',
+  'debe',
+  'deben',
+]);
+
 const PALABRAS_VACIAS = new Set([
+  'la',
+  'el',
+  'lo',
+  'y',
+  'e',
+  'o',
   'con',
   'sin',
   'del',
@@ -64,23 +84,13 @@ const PALABRAS_VACIAS = new Set([
   'durante',
   'mientras',
   // DEF-222: palabras de relleno frecuentes en descripciones generadas por la IA.
-  'usa',
-  'usando',
-  'usar',
-  'utiliza',
-  'utilizando',
-  'utilizar',
+  ...INSTRUCCIONES_IA,
   // `paso`, `juego`, `puesto`, `nivel`, `pantalla`, `módulo` y `cápsula`
   // son objetos/términos buscables por el creador, no palabras vacías.
   'parte',
   'partes',
-  'debe',
-  'deben',
   'verse',
   'ver',
-  'muestra',
-  'mostrar',
-  'mostrando',
   'sirve',
   'colocado',
   'colocada',
@@ -128,7 +138,7 @@ const PALABRAS_VACIAS = new Set([
   'archivo',
 ]);
 
-const PALABRAS_OBJETO_BUSCABLES = new Set([
+const PALABRAS_OBJETO_BUSCABLES = [
   'nivel',
   'pantalla',
   'modulo',
@@ -136,7 +146,7 @@ const PALABRAS_OBJETO_BUSCABLES = new Set([
   'juego',
   'puesto',
   'paso',
-]);
+];
 
 /** DEF-226: prefijos y tokens técnicos frecuentes en nombres de archivo de cámaras y teléfonos. */
 const PALABRAS_RUIDO_ARCHIVO = new Set([
@@ -241,10 +251,11 @@ export function normalizarTextoEtiquetas(texto: string): string[] {
     .toLowerCase()
     .split(/[^a-záéíóúüñ0-9]+/u)
     .filter(Boolean);
+  if (palabrasTexto.length > 1 && DETERMINANTES.has(claveEtiqueta(palabrasTexto[0]))) {
+    return tokenizarConDisplay(palabrasTexto.slice(1).join(' '), false).map(({ clave }) => clave);
+  }
   if (palabrasTexto.length !== 1) {
-    return tokens
-      .map(({ clave }) => clave)
-      .filter((clave) => !PALABRAS_OBJETO_BUSCABLES.has(clave));
+    return tokens.map(({ clave }) => clave).filter((clave) => !esPalabraObjetoBuscable(clave));
   }
   return tokens.map(({ clave }) => clave);
 }
@@ -308,6 +319,24 @@ function sonPluralEquivalente(a: string, b: string): boolean {
   if (`${corto}s` === largo || `${corto}es` === largo) return true;
   if (corto.endsWith('z') && `${corto.slice(0, -1)}ces` === largo) return true;
   return false;
+}
+
+function esPalabraObjetoBuscable(clave: string): boolean {
+  return PALABRAS_OBJETO_BUSCABLES.some(
+    (objeto) => objeto === clave || sonPluralEquivalente(objeto, clave),
+  );
+}
+
+const DETERMINANTES = new Set(['la', 'el', 'lo', 'los', 'las', 'una', 'unos', 'unas', 'del']);
+
+function tokensAlternativosDeObjeto(consulta: string, tokensPrincipales: readonly string[]) {
+  const claves = tokenizarConDisplay(consulta, false, true).map(({ clave }) => clave);
+  if (claves.some((clave) => INSTRUCCIONES_IA.has(clave))) return [];
+
+  // «El paso» es una búsqueda de objeto. Una frase de relleno como «paso con foto» no lo es.
+  const objetos = claves.filter(esPalabraObjetoBuscable);
+  const soloObjetos = claves.every((clave) => objetos.includes(clave) || DETERMINANTES.has(clave));
+  return tokensPrincipales.length > 0 || soloObjetos ? objetos : [];
 }
 
 /** Relaciona masculino/femenino regular en español (ej. eléctrico/eléctrica, químico/química). */
@@ -399,23 +428,18 @@ export function sugerirImagenesConCoincidencia<T extends CandidatoImagenBanco>(
     return { imagen, claves };
   });
 
-  // DEF-222 y OBS-162: IDF da mayor peso a las palabras específicas frente a palabras muy repetidas.
-  const totalImagenes = preparadas.length;
-  const idfPorToken = new Map<string, number>();
-  for (const token of tokensConsulta) {
-    let df = 0;
-    for (const { claves } of preparadas) {
-      if (claves.some((clave) => pesoCoincidenciaToken(clave, token) > 0)) {
-        df += 1;
-      }
+  let evaluadas = evaluarImagenes(preparadas, tokensConsulta);
+  // DEF-260: recupera coincidencias por objetos solo si no hay resultados con las etiquetas específicas.
+  if (!palabraExplicita && !evaluadas.some(({ puntaje }) => puntaje > 0)) {
+    const tokensAlternativos = tokensAlternativosDeObjeto(consulta, tokensConsulta);
+    if (tokensAlternativos.length > 0) {
+      const porObjeto = preparadas.map(({ imagen, claves }) => ({
+        imagen,
+        claves: claves.filter(esPalabraObjetoBuscable),
+      }));
+      evaluadas = evaluarImagenes(porObjeto, tokensAlternativos);
     }
-    idfPorToken.set(token, Math.log((totalImagenes + 1) / (df + 1)) + 1);
   }
-
-  const evaluadas = preparadas.map(({ imagen, claves }) => {
-    const { puntaje, coincidencias } = puntuarCoincidencia(claves, tokensConsulta, idfPorToken);
-    return { imagen, puntaje, coincidencias };
-  });
 
   evaluadas.sort((a, b) => {
     if (Math.abs(b.puntaje - a.puntaje) > 1e-9) return b.puntaje - a.puntaje;
@@ -429,6 +453,29 @@ export function sugerirImagenesConCoincidencia<T extends CandidatoImagenBanco>(
     imagen,
     coincidencia: puntaje > 0,
   }));
+}
+
+function evaluarImagenes<T extends CandidatoImagenBanco>(
+  preparadas: readonly { imagen: T; claves: string[] }[],
+  tokensConsulta: readonly string[],
+) {
+  // DEF-222 y OBS-162: IDF da mayor peso a las palabras específicas frente a palabras muy repetidas.
+  const totalImagenes = preparadas.length;
+  const idfPorToken = new Map<string, number>();
+  for (const token of tokensConsulta) {
+    let df = 0;
+    for (const { claves } of preparadas) {
+      if (claves.some((clave) => pesoCoincidenciaToken(clave, token) > 0)) {
+        df += 1;
+      }
+    }
+    idfPorToken.set(token, Math.log((totalImagenes + 1) / (df + 1)) + 1);
+  }
+
+  return preparadas.map(({ imagen, claves }) => {
+    const { puntaje, coincidencias } = puntuarCoincidencia(claves, tokensConsulta, idfPorToken);
+    return { imagen, puntaje, coincidencias };
+  });
 }
 
 /**

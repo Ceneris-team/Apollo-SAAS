@@ -26,10 +26,32 @@ export interface CorreoAceptado {
 
 const mensajes = {
   SOLICITUD_INVALIDA: 'Indica un destinatario válido, un asunto y contenido de texto o HTML.',
-  CONFIGURACION_INVALIDA: 'Configura la región de SES y un remitente válido para enviar correos.',
+  CONFIGURACION_INVALIDA:
+    'Configura la región de SES, un remitente válido y las credenciales de AWS para enviar correos.',
   SES_RECHAZADO: 'Amazon SES rechazó la solicitud de correo.',
   SES_INDETERMINADO: 'No se pudo confirmar que Amazon SES aceptara la solicitud de correo.',
 } as const;
+
+// Solo se registran nombres conocidos. El mensaje y los detalles del proveedor pueden contener datos privados.
+const motivosSes = new Set([
+  'AccessDenied',
+  'AccessDeniedException',
+  'AccountSuspendedException',
+  'BadRequestException',
+  'ForbiddenException',
+  'InternalServerErrorException',
+  'InvalidSignatureException',
+  'LimitExceededException',
+  'MailFromDomainNotVerifiedException',
+  'MessageRejected',
+  'NotFoundException',
+  'SendingPausedException',
+  'ServiceUnavailableException',
+  'SignatureDoesNotMatch',
+  'ThrottlingException',
+  'TooManyRequestsException',
+  'UnrecognizedClientException',
+]);
 
 export class ErrorEnvioCorreo extends Error {
   constructor(
@@ -85,14 +107,30 @@ export class CorreoService implements OnModuleDestroy {
       this.logger.log({ evento: 'correo.ses', ...resultado });
       return resultado;
     } catch (error) {
-      const status =
-        error instanceof SESv2ServiceException ? error.$metadata.httpStatusCode : undefined;
+      const errorSes = error instanceof SESv2ServiceException ? error : undefined;
+      // La cadena de credenciales del SDK falla antes de poder firmar y enviar la solicitud.
+      const sinCredenciales = error instanceof Error && error.name === 'CredentialsProviderError';
+      const status = errorSes?.$metadata.httpStatusCode;
       const rechazo = status !== undefined && status >= 400 && status < 500 && status !== 408;
+      const codigo = sinCredenciales
+        ? 'CONFIGURACION_INVALIDA'
+        : rechazo
+          ? 'SES_RECHAZADO'
+          : 'SES_INDETERMINADO';
       const fallo =
-        error instanceof ErrorEnvioCorreo
-          ? error
-          : new ErrorEnvioCorreo(rechazo ? 'SES_RECHAZADO' : 'SES_INDETERMINADO', intentoId);
-      this.logger.warn({ evento: 'correo.ses', estado: 'fallo', intentoId, codigo: fallo.codigo });
+        error instanceof ErrorEnvioCorreo ? error : new ErrorEnvioCorreo(codigo, intentoId);
+      const motivoAws = sinCredenciales
+        ? 'CredentialsProviderError'
+        : errorSes && motivosSes.has(errorSes.name)
+          ? errorSes.name
+          : undefined;
+      this.logger.warn({
+        evento: 'correo.ses',
+        estado: 'fallo',
+        intentoId,
+        codigo: fallo.codigo,
+        ...(motivoAws ? { motivoAws } : {}),
+      });
       throw fallo;
     }
   }

@@ -36,6 +36,14 @@ const observability = {
   sentryRelease: textoOpcional(process.env.SENTRY_RELEASE) ?? textoOpcional(process.env.GITHUB_SHA),
   alertEmails,
 }
+const sesRemitente = textoOpcional(process.env.SES_FROM_EMAIL)
+const correoSes = sesRemitente
+  ? {
+      remitente: sesRemitente,
+      region: textoOpcional(process.env.SES_REGION),
+      identidad: textoOpcional(process.env.SES_IDENTITY),
+    }
+  : undefined
 const iaUrl = textoOpcional(process.env.CAPACITACION_IA_URL)
 const iaModelo = textoOpcional(process.env.CAPACITACION_IA_MODELO)
 const iaSecretArn = textoOpcional(process.env.CAPACITACION_IA_API_KEY_SECRET_ARN)
@@ -66,6 +74,7 @@ new ComputeStack(app, `Apollo-${stage}-Compute`, {
   network,
   data,
   observability,
+  correoSes,
   contenidoIa:
     iaUrl && iaModelo ? { url: iaUrl, modelo: iaModelo, apiKeySecretArn: iaSecretArn } : undefined,
   mediaHls,

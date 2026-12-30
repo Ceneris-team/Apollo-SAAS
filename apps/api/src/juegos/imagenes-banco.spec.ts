@@ -35,6 +35,39 @@ async function crearImagen(
 }
 
 describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
+  it('DEF-5022: conserva una sombra suave sin crear bandas o anillos visibles', async () => {
+    const ancho = 960;
+    const alto = 720;
+    const px = Buffer.alloc(ancho * alto * 4);
+    const cx = 480;
+    const cy = 360;
+    for (let y = 0; y < alto; y += 1) {
+      for (let x = 0; x < ancho; x += 1) {
+        const i = (y * ancho + x) * 4;
+        const distancia = Math.sqrt((x - cx) ** 2 + (y - cy) ** 2);
+        const alpha = Math.max(0, Math.min(255, Math.round(235 - distancia * 0.42)));
+        px[i] = 35;
+        px[i + 1] = 35;
+        px[i + 2] = 35;
+        px[i + 3] = alpha;
+      }
+    }
+    const entrada = await sharp(px, { raw: { width: ancho, height: alto, channels: 4 } })
+      .png()
+      .toBuffer();
+    const resultado = await procesarImagenJuego({
+      buffer: entrada,
+      originalname: 'sombra-suave.png',
+    });
+    const canal = await sharp(Buffer.from(resultado.contenido))
+      .ensureAlpha()
+      .extractChannel('alpha')
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const valores = new Set(canal.data);
+    expect(valores.size).toBeGreaterThan(120);
+  });
+
   it('DEF-259: guarda una foto vertical de 108 MP sin recodificar el original completo', async () => {
     const buffer = await sharp({
       create: { width: 12000, height: 9000, channels: 3, background: '#425e71' },
@@ -61,6 +94,158 @@ describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
       intermedio.mockRestore();
     }
   }, 30_000);
+
+  describe('DEF-259 y DEF-279: turnos y plazo de las fotos pesadas', () => {
+    const recorte = { x: 0.1, y: 0.15, ancho: 0.6, alto: 0.6 };
+    const foto = (width: number, height: number, formato: 'jpeg' | 'webp' = 'jpeg') =>
+      sharp({ create: { width, height, channels: 3, background: '#425e71' } })
+        .withMetadata({ orientation: 6 })
+        .toFormat(formato)
+        .toBuffer();
+
+    /** Sube las fotos a la vez y registra cuántas recodificaciones completas coinciden. */
+    async function subirJuntas(buffers: Buffer[]) {
+      const original = fs.mkdtemp.bind(fs);
+      const borrar = fs.rm.bind(fs);
+      let activas = 0;
+      let maximo = 0;
+      const abre = jest.spyOn(fs, 'mkdtemp').mockImplementation(((...args: [string]) => {
+        activas += 1;
+        maximo = Math.max(maximo, activas);
+        return original(...args);
+      }) as never);
+      const cierra = jest.spyOn(fs, 'rm').mockImplementation((async (
+        ...args: Parameters<typeof borrar>
+      ) => {
+        await borrar(...args);
+        activas -= 1;
+      }) as never);
+      try {
+        const orden: number[] = [];
+        const imagenes = await Promise.all(
+          buffers.map(async (buffer, i) => {
+            const imagen = await procesarImagenJuego({ buffer, originalname: `${i}.jpg` }, recorte);
+            orden.push(i);
+            return imagen;
+          }),
+        );
+        return { imagenes, maximo, orden, recodificaciones: abre.mock.calls.length };
+      } finally {
+        abre.mockRestore();
+        cierra.mockRestore();
+      }
+    }
+
+    it.each([
+      {
+        nombre: 'dos de 24 MP',
+        medidas: [
+          [6000, 4000],
+          [6000, 4000],
+        ],
+      },
+      {
+        nombre: 'dos de 47 MP',
+        medidas: [
+          [7900, 5950],
+          [7900, 5950],
+        ],
+      },
+      {
+        nombre: 'tres de 33, 40 y 47 MP',
+        medidas: [
+          [6640, 4980],
+          [7300, 5480],
+          [7900, 5950],
+        ],
+      },
+    ])(
+      'recodifica de una en una $nombre subidas a la vez',
+      async ({ medidas }) => {
+        const buffers = await Promise.all(medidas.map(([w, h]) => foto(w, h)));
+        const { imagenes, maximo, recodificaciones } = await subirJuntas(buffers);
+        expect(imagenes.map(({ ancho, alto }) => [ancho, alto])).toEqual(
+          medidas.map(() => [IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO]),
+        );
+        expect(recodificaciones).toBe(medidas.length);
+        expect(maximo).toBe(1);
+      },
+      60_000,
+    );
+
+    it('una foto normal no espera a la segunda foto pesada de la cola', async () => {
+      const pesada = await foto(7900, 5950);
+      const { orden } = await subirJuntas([pesada, pesada, await foto(1200, 900)]);
+      expect(orden.indexOf(2)).toBeLessThan(orden.indexOf(1));
+    }, 60_000);
+
+    it('reduce al abrir un WebP de 108 MP girado y respeta el recorte', async () => {
+      // Guardada: mitad izquierda azul y derecha roja. Girada con EXIF 6: arriba azul y abajo roja.
+      const roja = await sharp({
+        create: { width: 6000, height: 9000, channels: 3, background: '#d01010' },
+      })
+        .png()
+        .toBuffer();
+      const buffer = await sharp({
+        create: { width: 12000, height: 9000, channels: 3, background: '#1010d0' },
+      })
+        .composite([{ input: roja, left: 6000, top: 0 }])
+        .withMetadata({ orientation: 6 })
+        .webp({ effort: 0 })
+        .toBuffer();
+      const color = async (y: number) => {
+        const { contenido, ancho, alto } = await procesarImagenJuego(
+          { buffer, originalname: 'gigante.webp' },
+          { x: 0.1, y, ancho: 0.6, alto: 0.3 },
+        );
+        expect([ancho, alto]).toEqual([IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO]);
+        const { channels } = await sharp(Buffer.from(contenido)).stats();
+        return channels[0].mean > channels[2].mean ? 'roja' : 'azul';
+      };
+      expect(await color(0.1)).toBe('azul');
+      expect(await color(0.6)).toBe('roja');
+    }, 60_000);
+
+    it('si la huella histórica no termina a tiempo, guarda la foto igual y borra el temporal', async () => {
+      // El ruido hace que recodificar 36 MP en WebP tarde mucho más que el plazo simulado.
+      const ruido = await sharp({
+        create: {
+          width: 1732,
+          height: 1300,
+          channels: 3,
+          background: '#777777',
+          noise: { type: 'gaussian', mean: 128, sigma: 40 },
+        },
+      })
+        .png()
+        .toBuffer();
+      const buffer = await sharp(ruido)
+        .resize(6928, 5200, { kernel: 'nearest' })
+        .webp({ quality: 40, effort: 0 })
+        .toBuffer();
+      expect(buffer.length).toBeLessThan(MAX_IMAGEN_JUEGO_BYTES);
+
+      const plazo = jest
+        .spyOn(sharp.prototype as sharp.Sharp, 'timeout')
+        .mockImplementation(function (this: sharp.Sharp) {
+          (this as unknown as { options: { timeoutSeconds: number } }).options.timeoutSeconds = 1;
+          return this;
+        });
+      const abre = jest.spyOn(fs, 'mkdtemp');
+      try {
+        const imagen = await procesarImagenJuego({ buffer, originalname: 'grande.webp' }, recorte);
+        expect(imagen).toMatchObject({ formato: 'webp', ancho: 960, alto: 720 });
+        // Solo queda la huella que se calcula desde la imagen ya reducida.
+        expect(imagen.sha256Anteriores.length).toBeLessThanOrEqual(1);
+        expect(plazo).toHaveBeenCalledTimes(1);
+        const carpeta = (await abre.mock.results[0].value) as string;
+        await expect(fs.access(carpeta)).rejects.toThrow();
+      } finally {
+        plazo.mockRestore();
+        abre.mockRestore();
+      }
+    }, 60_000);
+  });
 
   it('DEF-255: aplana humo complejo sobre blanco y conserva transparencia simple', async () => {
     const ancho = 960;
@@ -353,13 +538,25 @@ describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
         .resize(960, 720, { fit: 'cover', position: 'centre' })
         .webp({ quality: 82 })
         .toBuffer();
-      const actual = await procesarImagenJuego(
-        { buffer: entrada, originalname: `foto.${formato}` },
-        recorte,
-      );
-      expect(actual.sha256Anteriores).toContain(createHash('sha256').update(webp).digest('hex'));
+      // Comprueba la huella, no la velocidad del equipo: aquí el plazo de DEF-279 no corre.
+      const reloj = jest.spyOn(performance, 'now').mockReturnValue(0);
+      const plazo = jest
+        .spyOn(sharp.prototype as sharp.Sharp, 'timeout')
+        .mockImplementation(function (this: sharp.Sharp) {
+          return this;
+        });
+      try {
+        const actual = await procesarImagenJuego(
+          { buffer: entrada, originalname: `foto.${formato}` },
+          recorte,
+        );
+        expect(actual.sha256Anteriores).toContain(createHash('sha256').update(webp).digest('hex'));
+      } finally {
+        reloj.mockRestore();
+        plazo.mockRestore();
+      }
     },
-    30000,
+    60000,
   );
 
   it('traduce al español los errores 413 y 400 de Multer y conserva los BadRequest propios', () => {

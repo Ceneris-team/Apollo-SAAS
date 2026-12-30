@@ -46,11 +46,12 @@ export class PanelEmpresaController {
 
   @Patch('usuarios/:id/datos')
   editarUsuario(
+    @UsuarioActual() sesion: UsuarioSesion,
     @Param('empresaId', ParseUUIDPipe) empresaId: string,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: EditarUsuarioDto,
   ) {
-    return this.usuarios.editar(empresaId, id, dto);
+    return this.usuarios.editar(empresaId, id, dto, sesion);
   }
 
   @Patch('usuarios/:id/desactivar')
@@ -59,7 +60,7 @@ export class PanelEmpresaController {
     @Param('empresaId', ParseUUIDPipe) empresaId: string,
     @Param('id', ParseUUIDPipe) id: string,
   ) {
-    return this.usuarios.cambiarActivo(empresaId, sesion.id, id, false);
+    return this.usuarios.cambiarActivo(empresaId, sesion.id, id, false, sesion);
   }
 
   @Patch('usuarios/:id/reactivar')
@@ -68,6 +69,6 @@ export class PanelEmpresaController {
     @Param('empresaId', ParseUUIDPipe) empresaId: string,
     @Param('id', ParseUUIDPipe) id: string,
   ) {
-    return this.usuarios.cambiarActivo(empresaId, sesion.id, id, true);
+    return this.usuarios.cambiarActivo(empresaId, sesion.id, id, true, sesion);
   }
 }

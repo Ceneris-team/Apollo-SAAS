@@ -1,4 +1,12 @@
-import { CfnOutput, Duration, RemovalPolicy, Stack, Tags, type StackProps } from 'aws-cdk-lib'
+import {
+  ArnFormat,
+  CfnOutput,
+  Duration,
+  RemovalPolicy,
+  Stack,
+  Tags,
+  type StackProps,
+} from 'aws-cdk-lib'
 import * as cloudfront from 'aws-cdk-lib/aws-cloudfront'
 import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch'
 import * as cloudwatchActions from 'aws-cdk-lib/aws-cloudwatch-actions'
@@ -278,6 +286,7 @@ export interface ComputeStackProps extends ApolloStackProps {
   clientAssetsPath: string
   mediaHls?: MediaHlsSigningProps
   contenidoIa?: { url: string; modelo: string; apiKeySecretArn?: string }
+  correoSes?: { remitente: string; region?: string; identidad?: string }
   /** HT-25: Sentry y destinatarios de las alertas. Todo es opcional. */
   observability?: ObservabilityProps
 }
@@ -459,6 +468,36 @@ export class ComputeStack extends Stack {
       cpu: 512,
       memoryLimitMiB: 1024,
     })
+    const correoSes = props.correoSes
+    const regionSes = correoSes?.region ?? this.region
+    if (correoSes) {
+      const { remitente, identidad = remitente } = correoSes
+      const dominio = remitente.split('@')[1]
+      if (
+        !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(remitente) ||
+        (identidad !== remitente &&
+          (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(identidad) ||
+            (dominio !== identidad && !dominio?.endsWith(`.${identidad}`)))) ||
+        (correoSes.region && !/^[a-z]{2}(?:-[a-z0-9]+)+-\d+$/u.test(correoSes.region))
+      ) {
+        throw new Error('Configura un remitente, una identidad de SES y una región compatibles.')
+      }
+      apiTask.addToTaskRolePolicy(
+        new iam.PolicyStatement({
+          actions: ['ses:SendEmail'],
+          resources: [
+            this.formatArn({
+              service: 'ses',
+              region: regionSes,
+              resource: 'identity',
+              resourceName: identidad,
+              arnFormat: ArnFormat.SLASH_RESOURCE_NAME,
+            }),
+          ],
+          conditions: { StringEquals: { 'ses:FromAddress': remitente } },
+        }),
+      )
+    }
     const apiMigrationContainer = apiTask.addContainer('MigrationContainer', {
       image: ecs.ContainerImage.fromDockerImageAsset(migrationImage),
       workingDirectory: '/repo/apps/api',
@@ -496,6 +535,7 @@ export class ComputeStack extends Stack {
         ...baseEnvironment,
         ...entornoGateway,
         ...entornoIa,
+        ...(correoSes ? { SES_FROM_EMAIL: correoSes.remitente, SES_REGION: regionSes } : {}),
         S3_IDENTIDAD_BUCKET: props.data.identityDocumentsBucket.bucketName,
         PORT: '3000',
         SQS_WORKER_ENABLED: 'false',
