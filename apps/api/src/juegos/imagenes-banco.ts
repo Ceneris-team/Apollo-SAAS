@@ -18,38 +18,53 @@ export const IMAGEN_JUEGO_ALTO_MOVIL = 360;
 const MAX_PIXELES_ENTRADA = 120_000_000;
 /** OBS-158: umbral a partir del cual limpiamos la caché de libvips para no retener RAM alta. */
 const UMBRAL_FOTO_GRANDE_PIXELES = 20_000_000;
+// DEF-259: la recodificación histórica a resolución completa supera el presupuesto de RAM por encima de 64 MP.
+const MAX_PIXELES_RECODIFICACION_HISTORICA = 64_000_000;
+const UMBRAL_PROCESAMIENTO_EXCLUSIVO = 48_000_000;
 
 // OBS-158: acota la caché de libvips para mantener estable el consumo de RAM del proceso API.
 sharp.cache({ memory: 32, files: 0, items: 10 });
 
-// DEF-255: las imágenes no comparten una cola global. Permitimos poco paralelismo
-// para controlar RAM sin bloquear a otra empresa detrás de una foto lenta.
-const MAX_PROCESOS_IMAGEN_CONCURRENTES = 2;
-let procesosImagenActivos = 0;
-const colaImagenLocal: Array<() => void> = [];
+// Dos imágenes normales pueden avanzar juntas. Una imagen pesada reserva toda la capacidad.
+const CAPACIDAD_PROCESAMIENTO_IMAGEN = 2;
+let capacidadOcupada = 0;
+const colaImagenLocal: Array<{ peso: number; comenzar: () => void }> = [];
 const TIEMPO_MAXIMO_PROCESAMIENTO_MS = 10_000;
 
-async function conLimiteImagen<T>(tarea: () => Promise<T>): Promise<T> {
-  if (procesosImagenActivos >= MAX_PROCESOS_IMAGEN_CONCURRENTES) {
-    await new Promise<void>((resolver) => colaImagenLocal.push(resolver));
+function admitirImagenes() {
+  while (colaImagenLocal.length > 0) {
+    const siguiente = colaImagenLocal[0];
+    if (capacidadOcupada + siguiente.peso > CAPACIDAD_PROCESAMIENTO_IMAGEN) return;
+    colaImagenLocal.shift();
+    capacidadOcupada += siguiente.peso;
+    siguiente.comenzar();
   }
-  procesosImagenActivos += 1;
-  try {
-    let temporizador: NodeJS.Timeout | undefined;
-    const limite = new Promise<never>((_, rechazar) => {
-      temporizador = setTimeout(
-        () => rechazar(new BadRequestException('El procesamiento de la imagen tardó demasiado.')),
-        TIEMPO_MAXIMO_PROCESAMIENTO_MS,
-      );
+}
+
+async function conLimiteImagen<T>(pixeles: number, tarea: () => Promise<T>): Promise<T> {
+  const peso = pixeles >= UMBRAL_PROCESAMIENTO_EXCLUSIVO ? CAPACIDAD_PROCESAMIENTO_IMAGEN : 1;
+  await new Promise<void>((comenzar) => {
+    colaImagenLocal.push({ peso, comenzar });
+    admitirImagenes();
+  });
+  // Un timeout HTTP no interrumpe libvips. La reserva dura hasta que libera el procesamiento.
+  const ejecucion = Promise.resolve()
+    .then(tarea)
+    .finally(() => {
+      capacidadOcupada -= peso;
+      admitirImagenes();
     });
-    try {
-      return await Promise.race([tarea(), limite]);
-    } finally {
-      if (temporizador) clearTimeout(temporizador);
-    }
+  let temporizador: NodeJS.Timeout | undefined;
+  const limite = new Promise<never>((_, rechazar) => {
+    temporizador = setTimeout(
+      () => rechazar(new BadRequestException('El procesamiento de la imagen tardó demasiado.')),
+      TIEMPO_MAXIMO_PROCESAMIENTO_MS,
+    );
+  });
+  try {
+    return await Promise.race([ejecucion, limite]);
   } finally {
-    if (procesosImagenActivos > 0) procesosImagenActivos -= 1;
-    colaImagenLocal.shift()?.();
+    if (temporizador) clearTimeout(temporizador);
   }
 }
 
@@ -267,7 +282,7 @@ export async function procesarImagenJuego(
 
   const pixeles = (metadatos.width ?? 0) * (metadatos.height ?? 0);
 
-  return conLimiteImagen(async () => {
+  return conLimiteImagen(pixeles, async () => {
     try {
       const pipeline = sharp(archivo.buffer, {
         limitInputPixels: MAX_PIXELES_ENTRADA,
@@ -322,7 +337,11 @@ export async function procesarImagenJuego(
       }
 
       // El recorte anterior a OBS-158 partía de una imagen reorientada y recodificada.
-      if (region && (metadatos.format === 'jpeg' || metadatos.format === 'webp')) {
+      if (
+        region &&
+        pixeles <= MAX_PIXELES_RECODIFICACION_HISTORICA &&
+        (metadatos.format === 'jpeg' || metadatos.format === 'webp')
+      ) {
         const orientada = await sharp(archivo.buffer, {
           limitInputPixels: MAX_PIXELES_ENTRADA,
           failOn: 'error',

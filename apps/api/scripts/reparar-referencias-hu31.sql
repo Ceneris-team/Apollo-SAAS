@@ -6,6 +6,9 @@
 
 BEGIN;
 
+-- PostgreSQL devuelve un error si alguna política RLS ocultaría filas durante el diagnóstico.
+SET LOCAL row_security = off;
+
 CREATE TEMP TABLE hu31_respaldo (
   empresa_id uuid NOT NULL,
   id uuid PRIMARY KEY,
