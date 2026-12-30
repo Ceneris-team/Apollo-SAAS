@@ -1,0 +1,25 @@
+// QA HU-29: Bedrock (Converse, HTTP/2) y cola SQS simulados. Cada llamada declara tokens distintos, incluida la caché, y queda anotada para comparar.
+const http=require('http'),http2=require('http2'),crypto=require('crypto'),{P}=require('./lib.cjs');let guion=[],llamadas=[],n=0
+const preg=(o={})=>({id:'p1',type:'OPCION_UNICA',questionText:'¿Qué haces antes de empezar? '+n,options:[{id:'a',text:'Bloquear la energía'},{id:'b',text:'Empezar sin revisar'}],correctOptionIds:['a'],explanation:'El material pide bloquear antes.',...o})
+const pasos=['Identifica el riesgo','Bloquea la energía','Verifica la ausencia de tensión']
+function salida(sis,usr){
+ if(sis.includes('diseñador pedagógico')){const m=JSON.parse(usr)[0];return{resumen:'Resumen.',capsulas:[{materialId:m.materialId,titulo:'Bloqueo '+n,resumen:'Cómo bloquear.',video:{inicioSeg:0,finSeg:200},preguntas:[preg({sourceReference:{videoTimestampStart:0,videoTimestampEnd:100}})]}],escenarios:[{situacion:'Hay un enchufe roto.',opciones:[{eleccion:'Reportar',consecuencia:'Se repara.'},{eleccion:'Usarlo',consecuencia:'Hay descarga.'}]}],juegos:[{titulo:'Ordena el bloqueo',descripcion:'Pasos.',espaciosImagen:[],pasos:pasos.map(texto=>({texto,explicacion:'Según el material.'}))}]}}
+ if(sis.includes('editor pedagógico de videos')){const e=JSON.parse(usr),D=e.duracionVideoSeg,k=e.cantidadMinima,c=[];let a=0;for(let i=1;i<=k;i++){const f=i===k?D:Math.round(D*i/k/20)*20,sr={videoTimestampStart:a,videoTimestampEnd:f};c.push({title:'Parte '+i,sourceReference:sr,summaryText:'Resumen de la parte '+i,questions:[preg({id:'p'+i,questionText:`¿Qué control corresponde a la parte ${i}?`,videoSecond:a+20,sourceReference:sr})],scenarios:[]});a=f}return{capsulas:c}}
+ if(usr.includes('preguntaAnterior'))return preg()
+ if(usr.includes('decision_scenario')||sis.includes('decision_scenario'))return{templateId:'decision_scenario',version:'1.1',espaciosImagen:[],config:{pointsPerHit:1,passingScore:1,requireCompletion:true},data:{opciones:[{id:'o1',texto:'Reportar',consecuencia:'Se repara a tiempo.'},{id:'o2',texto:'Usarlo',consecuencia:'Hay descarga.'},{id:'o3',texto:'Taparlo',consecuencia:'El daño sigue oculto.'}],items:[{id:'s1',texto:'El enchufe está roto. ¿Qué haces?',opcionesIds:['o1','o2','o3'],correctaId:'o1',explanation:'Se debe reportar.'},{id:'s2',texto:'El supervisor no responde. ¿Qué haces?',opcionesIds:['o1','o2','o3'],correctaId:'o1',explanation:'Se insiste en el reporte.'}]}}
+ return{ficha:{titulo:'QA HU29 '+usr.slice(0,60),descripcion:'Capacitación de bloqueo.',categoria:'SST',duracionMinutos:15,notaMinima:11,intentos:1},capsulas:[{title:'Bloqueo',sourceReference:{},summaryText:'Bloquea antes de trabajar.',scenarios:[],questions:[preg()]}],juegos:[{titulo:'Ordena el bloqueo de energía',contenido:{templateId:'drag_drop_blocks',version:'1.0',espaciosImagen:[],config:{pointsPerHit:1,passingScore:3,requireCompletion:true},data:{steps:pasos.map((t,i)=>({id:'s'+i,texto:t,explanation:'Según el procedimiento.'}))}}}]}}
+const atender=async(q,r)=>{const b=Buffer.concat(await q.toArray()).toString(),js=(c,o,t)=>{r.writeHead(c,{'content-type':'application/json',...(t&&{'x-amzn-errortype':t})});r.end(JSON.stringify(o))}
+ if(q.url==='/__guion'){guion=JSON.parse(b);llamadas=[];return js(200,{})}
+ if(q.url==='/__llamadas')return js(200,llamadas)
+ if(!/converse$/.test(q.url))return js(404,{})
+ const d=JSON.parse(b),sis=(d.system??[]).map(x=>x.text||'').join(' '),usr=d.messages[0].content[0].text;n++
+ const g=guion.shift()??{};if(g.error){llamadas.push({error:g.error});return js(g.codigo??400,{message:'simulado'},g.error)}
+ const u={e:1000+n*7,s:500+n*11,l:20000+n*13,w:300+n*17};llamadas.push({...u,correccion:/Corrige/.test(JSON.stringify(d.messages))})
+ const texto=g.texto??JSON.stringify(salida(sis,usr))
+ js(200,{output:{message:{role:'assistant',content:[{text:texto}]}},stopReason:'end_turn',usage:{inputTokens:u.e,outputTokens:u.s,cacheReadInputTokens:u.l,cacheWriteInputTokens:u.w,totalTokens:u.e+u.s+u.l+u.w},metrics:{latencyMs:5}})}
+http2.createServer(atender).listen(P.ia,'127.0.0.1');http.createServer(atender).listen(P.ctrl,'127.0.0.1')
+const cola=[],vuelo=new Map(),md5=s=>crypto.createHash('md5').update(s).digest('hex')
+http.createServer(async(q,r)=>{const b=Buffer.concat(await q.toArray()).toString(),op=(q.headers['x-amz-target']||'').split('.')[1],d=b?JSON.parse(b):{},js=o=>{r.writeHead(200,{'content-type':'application/x-amz-json-1.0'});r.end(JSON.stringify(o))}
+ if(op==='SendMessage'){const m={MessageId:crypto.randomUUID(),Body:d.MessageBody,n:0};cola.push(m);return js({MessageId:m.MessageId,MD5OfMessageBody:md5(m.Body)})}
+ if(op==='ReceiveMessage'){for(let i=0;i<10&&!cola.length;i++)await new Promise(s=>setTimeout(s,100));const m=cola.shift();if(!m)return js({});const h=crypto.randomUUID();m.n++;vuelo.set(h,m);return js({Messages:[{MessageId:m.MessageId,ReceiptHandle:h,Body:m.Body,MD5OfBody:md5(m.Body),Attributes:{ApproximateReceiveCount:String(m.n)}}]})}
+ if(op==='DeleteMessage')vuelo.delete(d.ReceiptHandle);js({})}).listen(P.sqs,'127.0.0.1',()=>console.log('IA y cola simuladas',P.ia,P.sqs))

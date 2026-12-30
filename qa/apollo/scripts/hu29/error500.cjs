@@ -1,0 +1,2 @@
+// QA HU-29 · CP-1210: error 500 real. En la copia QA_K=api se renombra un momento la tabla de uso y se consulta la API sin simular nada.
+const q=require('./lib.cjs');(async()=>{const c=q.b.ids.cursosA[0];await q.ses('admin');console.log('antes  ',(await q.consumo('admin',c)).s);await q.sql('alter table usos_ia_modelo rename to usos_ia_modelo_qa');try{const r=await q.consumo('admin',c);console.log('fallo  ',r.s,r.t)}finally{await q.sql('alter table usos_ia_modelo_qa rename to usos_ia_modelo')}console.log('después',(await q.consumo('admin',c)).s);await q.cerrar()})()

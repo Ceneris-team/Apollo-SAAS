@@ -1,0 +1,20 @@
+// QA HU-29 (APO-138) · utilidades. QA_K elige copia de la base, puertos de API, IA y web.
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),R='C:/Proyectos/APOLO/Apollo-SAAS',T=__dirname,EV=R+'/qa/apollo/03_Evidencias/HU29/'+(process.env.QA_RONDA||'R1-148e24f1')
+const req=require('module').createRequire(R+'/apps/api/package.json'),{Pool}=req('pg'),K=process.env.QA_K||'api',N={api:0,lap:1,and:2,iph:3,reg:4}[K]
+const P={api:3290+N,web:5290+N,ia:4660+N*3,ctrl:4661+N*3,sqs:4662+N*3},API=`http://127.0.0.1:${P.api}/api`,b=JSON.parse(fs.readFileSync(`${R}/qa/apollo/_local/base/hu29_${K}.json`))
+const A=b.ids.empresaA,B=b.ids.empresaB,U={admin:'34ad882a-67e1-4e50-9407-000000000006',sup:'7a7a0000-0000-4000-8000-000000000010',adminb:'7a7a0000-0000-4000-8000-000000000011'}
+const QUIEN={admin:['admin.demo','minera-demo'],sup:['supervisor.demo','minera-demo'],trab:['operario.demo','minera-demo'],adminb:['admin.b','qa-empresa-b'],supb:['supervisor.b','qa-empresa-b'],super:['super.qa']}
+// Precios distintos por tipo de token: si se confunden entrada, salida o caché, el costo no cuadra.
+const PRECIO={e:3,s:15,l:0.3,w:3.75}
+const pool=new Pool({connectionString:b.admin,max:3,allowExitOnIdle:true}),sql=async(q,p)=>(await pool.query(q,p)).rows,cerrar=()=>pool.end()
+const ck={},ses=k=>ck[k]??=(async()=>{const[u,s]=QUIEN[k],r=await fetch(API+'/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({usuario:u,password:b.clave,...(s&&{subdominio:s})})});if(!r.ok)throw Error('login '+u+' '+r.status);return r.headers.getSetCookie().map(c=>c.split(';')[0]).join('; ')})()
+async function pide(k,m,u,j){const r=await fetch(API+u,{method:m,headers:{...(k&&{cookie:await ses(k)}),...(j!==undefined&&{'content-type':'application/json'})},body:j===undefined?undefined:JSON.stringify(j)});const t=await r.text();let c;try{c=JSON.parse(t)}catch{c=t}return{s:r.status,j:c,t}}
+const consumo=(k,c)=>pide(k,'GET',`/capacitaciones/${c}/consumo-ia`)
+const id=n=>'29290000-0000-4000-8000-'+String(n).padStart(12,'0')
+const curso=async(c,titulo,autor='admin',emp=A)=>{await sql(`insert into capacitaciones(id,empresa_id,creado_por_id,titulo,descripcion,categoria,duracion_minutos,intentos) values($1,$2,$3,$4,'Curso QA HU-29','SST',30,2) on conflict do nothing`,[c,emp,U[autor],titulo]);return c}
+const uso=(c,o={},emp=A)=>sql(`insert into usos_ia_modelo(id,empresa_id,capacitacion_id,generacion_id,proveedor,modelo,operacion,tokens_entrada,tokens_salida,tokens_cache_lectura,tokens_cache_escritura,costo_usd,creado_en) values(gen_random_uuid(),$1,$2,$3,'bedrock',$4,$5,$6,$7,$8,$9,$10,$11)`,[emp,c,o.gen??null,o.modelo??'qa.modelo-simulado',o.op??'GENERAR_CAPSULAS',o.e??100,o.s??50,o.l??0,o.w??0,o.costo??'0.001050000000',o.f??new Date().toISOString()])
+const video=async(c,autor='admin',emp=A,dur=480)=>{const m=crypto.randomUUID(),segs=[];for(let a=0;a<dur;a+=20)segs.push({inicioSeg:a,finSeg:a+20,texto:`Frase ${a/20+1} sobre bloqueo de energía.`});await sql(`insert into materiales_capacitacion(id,empresa_id,capacitacion_id,creado_por_id,cliente_id,nombre,extension,bytes,hashes,clave_s3,estado,actualizado_en,metadatos,transcripcion,transcripcion_disponible,transcripcion_estado) values($1,$2,$3,$4,gen_random_uuid(),'bloqueo.mp4','mp4',1000,'["x"]',$5,'LISTO',now(),$6,$7,true,'LISTO')`,[m,emp,c,U[autor],'qa-hu29/'+m,JSON.stringify({duracionSegundos:dur}),JSON.stringify(segs)]);return m}
+const guion=(...g)=>fetch(`http://127.0.0.1:${P.ctrl}/__guion`,{method:'POST',body:JSON.stringify(g)}),llamadas=async()=>(await fetch(`http://127.0.0.1:${P.ctrl}/__llamadas`)).json()
+const costo=u=>(u.e*PRECIO.e+u.s*PRECIO.s+u.l*PRECIO.l+u.w*PRECIO.w)/1e6
+const espera=async(f,ms=20000)=>{const t=Date.now();for(;;){const x=await f();if(x)return x;if(Date.now()-t>ms)throw Error('tiempo agotado');await new Promise(r=>setTimeout(r,300))}}
+module.exports={R,T,EV,K,P,API,A,B,U,QUIEN,PRECIO,b,sql,cerrar,ses,pide,consumo,id,curso,uso,video,guion,llamadas,costo,espera,req}
