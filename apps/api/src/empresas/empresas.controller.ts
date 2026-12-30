@@ -3,7 +3,6 @@ import {
   Controller,
   Get,
   HttpCode,
-  Optional,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -15,7 +14,6 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
-import { BitacoraService } from '../bitacora/bitacora.service';
 import { ActualizarTemaDto } from './dto/actualizar-tema.dto';
 import { CambiarEstadoDto } from './dto/cambiar-estado.dto';
 import { CrearAdministradorDto } from './dto/crear-administrador.dto';
@@ -28,10 +26,7 @@ import { LOGO_MAX_BYTES } from './logo.validator';
 @Alcances({ SUPERADMIN: 'PLATAFORMA' })
 @Controller('empresas')
 export class EmpresasController {
-  constructor(
-    private readonly empresas: EmpresasService,
-    @Optional() private readonly bitacora?: BitacoraService,
-  ) {}
+  constructor(private readonly empresas: EmpresasService) {}
 
   @Get()
   listar() {
@@ -48,69 +43,30 @@ export class EmpresasController {
       limits: { fileSize: LOGO_MAX_BYTES * 2, files: 1 },
     }),
   )
-  async crear(
+  crear(
     @Body() dto: CrearEmpresaDto,
     @UploadedFile() logo: Express.Multer.File | undefined,
     @UsuarioActual() actor?: UsuarioSesion,
   ) {
-    const empresa = await this.empresas.crear(dto, logo);
-    if (actor && this.bitacora) {
-      await this.bitacora.registrar({
-        ambito: 'PLATAFORMA',
-        empresaId: empresa.id,
-        actor,
-        accion: 'EMPRESA_CREADA',
-        recursoTipo: 'EMPRESA',
-        recursoId: empresa.id,
-        recursoEtiqueta: empresa.razonSocial,
-        detalle: `Subdominio: ${empresa.subdominio} · RUC: ${empresa.ruc}`,
-      });
-    }
-    return empresa;
+    return this.empresas.crear(dto, logo, actor);
   }
 
   @Post(':id/administrador')
-  async crearAdministrador(
+  crearAdministrador(
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
     @Body() dto: CrearAdministradorDto,
     @UsuarioActual() actor?: UsuarioSesion,
   ) {
-    const resultado = await this.empresas.crearAdministrador(id, dto);
-    if (actor && this.bitacora) {
-      await this.bitacora.registrar({
-        ambito: 'PLATAFORMA',
-        empresaId: id,
-        actor,
-        accion: 'ADMIN_EMPRESA_CREADO',
-        recursoTipo: 'USUARIO',
-        recursoId: resultado.usuario.id,
-        recursoEtiqueta: `${resultado.usuario.nombres} ${resultado.usuario.apellidos} (${resultado.usuario.usuario})`,
-        detalle: 'Alta de administrador inicial de empresa (contraseña temporal emitida)',
-      });
-    }
-    return resultado;
+    return this.empresas.crearAdministrador(id, dto, actor);
   }
 
   @Post(':id/administrador/restablecer-password')
   @HttpCode(200)
-  async restablecerPasswordAdministrador(
+  restablecerPasswordAdministrador(
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
     @UsuarioActual() actor?: UsuarioSesion,
   ) {
-    const resultado = await this.empresas.restablecerPasswordAdministrador(id);
-    if (actor && this.bitacora) {
-      await this.bitacora.registrar({
-        ambito: 'PLATAFORMA',
-        empresaId: id,
-        actor,
-        accion: 'PASSWORD_ADMIN_RESTABLECIDO',
-        recursoTipo: 'USUARIO',
-        recursoId: resultado.usuario.id,
-        recursoEtiqueta: `${resultado.usuario.nombres} ${resultado.usuario.apellidos} (${resultado.usuario.usuario})`,
-        detalle: 'Emisión de nueva contraseña temporal y cierre de sesiones activas',
-      });
-    }
-    return resultado;
+    return this.empresas.restablecerPasswordAdministrador(id, actor);
   }
 
   @Patch(':id/suspender')
@@ -133,26 +89,12 @@ export class EmpresasController {
 
   /** HT-08: colores de marca de la empresa (tema). */
   @Patch(':id/tema')
-  async actualizarTema(
+  actualizarTema(
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
     @Body() dto: ActualizarTemaDto,
     @UsuarioActual() actor?: UsuarioSesion,
   ) {
-    const resultado = await this.empresas.actualizarTema(id, dto);
-    if (actor && this.bitacora) {
-      const razonSocial = await this.bitacora.etiquetaEmpresaPorId(id);
-      await this.bitacora.registrar({
-        ambito: 'PLATAFORMA',
-        empresaId: id,
-        actor,
-        accion: 'TEMA_EMPRESA_ACTUALIZADO',
-        recursoTipo: 'TEMA_EMPRESA',
-        recursoId: id,
-        recursoEtiqueta: razonSocial,
-        detalle: `Color primario: ${resultado.colorPrimario ?? 'predeterminado'} · Acento: ${resultado.colorAcento ?? 'predeterminado'}`,
-      });
-    }
-    return resultado;
+    return this.empresas.actualizarTema(id, dto, actor);
   }
 
   @Get(':id/auditoria')

@@ -4,10 +4,12 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
 import { generarPasswordTemporal } from '../empresas/empresas.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { BitacoraService } from '../bitacora/bitacora.service';
 import {
   BuscarUsuariosDto,
   MSJ_SIN_FILTROS,
@@ -85,6 +87,7 @@ export class UsuariosService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly limites: LimitesService,
+    @Optional() private readonly bitacora?: BitacoraService,
   ) {}
 
   /**
@@ -177,7 +180,7 @@ export class UsuariosService {
     });
   }
 
-  async crear(empresaId: string, dto: CrearUsuarioDto) {
+  async crear(empresaId: string, dto: CrearUsuarioDto, actor?: UsuarioSesion) {
     const error = errorDocumento(dto.tipoDocumento, dto.numeroDocumento);
     if (error) throw new BadRequestException(error);
 
@@ -210,9 +213,9 @@ export class UsuariosService {
     const passwordTemporal = generarPasswordTemporal();
     try {
       const passwordHash = await hashPassword(passwordTemporal);
-      // HU-03: el nuevo usuario activo debe caber en el límite del plan.
-      const creado = await this.limites.conLimite(empresaId, 'USUARIOS', 1, (tx) =>
-        tx.usuario.create({
+      // HU-03 y DEF-270: el alta del usuario y su evento de bitácora van en la misma transacción.
+      const creado = await this.limites.conLimite(empresaId, 'USUARIOS', 1, async (tx) => {
+        const nuevo = await tx.usuario.create({
           data: {
             ...dto,
             email: dto.email ?? null,
@@ -221,8 +224,24 @@ export class UsuariosService {
             debeCambiarPassword: true,
           },
           select: SELECCION_LISTADO,
-        }),
-      );
+        });
+        if (actor && this.bitacora) {
+          await this.bitacora.registrar(
+            {
+              ambito: actor.rol === 'SUPERADMIN' ? 'PLATAFORMA' : 'EMPRESA',
+              empresaId,
+              actor,
+              accion: 'USUARIO_CREADO',
+              recursoTipo: 'USUARIO',
+              recursoId: nuevo.id,
+              recursoEtiqueta: `${nuevo.nombres} ${nuevo.apellidos} (${nuevo.usuario})`,
+              detalle: `Alta de usuario con rol ${nuevo.rol === 'SUPERVISOR' ? 'Supervisor' : 'Trabajador'}`,
+            },
+            tx,
+          );
+        }
+        return nuevo;
+      });
       // Se devuelve una sola vez para entregarla al trabajador; en BD queda el hash.
       return { usuario: creado, passwordTemporal };
     } catch (error) {
@@ -230,7 +249,7 @@ export class UsuariosService {
     }
   }
 
-  async editar(empresaId: string, id: string, dto: EditarUsuarioDto) {
+  async editar(empresaId: string, id: string, dto: EditarUsuarioDto, actor?: UsuarioSesion) {
     const { dni, ce, numeroDocumentoAnterior, nombres, apellidos, email } = dto;
     if (dni !== undefined && ce !== undefined)
       throw new BadRequestException('Selecciona un solo tipo de documento');
@@ -256,8 +275,8 @@ export class UsuariosService {
       return actual;
     }
 
-    try {
-      return await this.prisma.usuario.update({
+    const ejecutarActualizacion = (db: Prisma.TransactionClient | PrismaService) =>
+      db.usuario.update({
         where: {
           ...donde,
           ...(cambioDocumento && {
@@ -274,6 +293,29 @@ export class UsuariosService {
         },
         select: SELECCION_LISTADO,
       });
+
+    try {
+      // DEF-268 y DEF-270: edición y evento de bitácora son atómicos en la misma transacción.
+      if (actor && this.bitacora) {
+        return await this.prisma.$transaction(async (tx) => {
+          const actualizado = await ejecutarActualizacion(tx);
+          await this.bitacora!.registrar(
+            {
+              ambito: actor.rol === 'SUPERADMIN' ? 'PLATAFORMA' : 'EMPRESA',
+              empresaId,
+              actor,
+              accion: 'USUARIO_EDITADO',
+              recursoTipo: 'USUARIO',
+              recursoId: actualizado.id,
+              recursoEtiqueta: `${actualizado.nombres} ${actualizado.apellidos} (${actualizado.usuario})`,
+              detalle: 'Actualización de datos personales de usuario',
+            },
+            tx,
+          );
+          return actualizado;
+        });
+      }
+      return await ejecutarActualizacion(this.prisma);
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
         throw new ConflictException('Los datos cambiaron. Vuelve a abrir la edición.');
@@ -287,7 +329,13 @@ export class UsuariosService {
    * historial se conservan. El login y el guard de sesión ya niegan el acceso a
    * usuarios inactivos (también a sesiones abiertas).
    */
-  async cambiarActivo(empresaId: string, adminId: string, usuarioId: string, activo: boolean) {
+  async cambiarActivo(
+    empresaId: string,
+    adminId: string,
+    usuarioId: string,
+    activo: boolean,
+    actor?: UsuarioSesion,
+  ) {
     const actual = await this.buscarGestionable(empresaId, adminId, usuarioId);
     if (activo && actual.activo) throw new ConflictException(MSJ_YA_ACTIVO);
     const cambiar = (db: Prisma.TransactionClient | PrismaService) =>
@@ -295,18 +343,56 @@ export class UsuariosService {
         where: { id: usuarioId, empresaId, activo: !activo },
         data: { activo },
       });
-    // HU-03: reactivar suma un usuario activo, así que debe caber en el límite.
-    // Si ya estaba activo no se consume cupo: se responde MSJ_YA_ACTIVO.
-    const { count } = activo
-      ? await this.limites.conLimite(empresaId, 'USUARIOS', 1, async (tx) => {
-          const r = await cambiar(tx);
-          if (r.count === 0) throw new ConflictException(MSJ_YA_ACTIVO);
-          return r;
-        })
-      : await cambiar(this.prisma);
-    if (count === 0) {
-      throw new ConflictException(activo ? MSJ_YA_ACTIVO : MSJ_YA_INACTIVO);
+
+    const registrarCambio = async (
+      tx: Prisma.TransactionClient,
+      usuario: { id: string; nombres: string; apellidos: string; usuario: string },
+    ) => {
+      if (!actor || !this.bitacora) return;
+      await this.bitacora.registrar(
+        {
+          ambito: actor.rol === 'SUPERADMIN' ? 'PLATAFORMA' : 'EMPRESA',
+          empresaId,
+          actor,
+          accion: activo ? 'USUARIO_REACTIVADO' : 'USUARIO_DESACTIVADO',
+          recursoTipo: 'USUARIO',
+          recursoId: usuario.id,
+          recursoEtiqueta: `${usuario.nombres} ${usuario.apellidos} (${usuario.usuario})`,
+          detalle: activo ? 'Cuenta reactivada' : 'Cuenta desactivada y acceso bloqueado',
+        },
+        tx,
+      );
+    };
+
+    // HU-03, DEF-268 y DEF-270: cambio de estado y evento en la misma transacción.
+    if (activo) {
+      return this.limites.conLimite(empresaId, 'USUARIOS', 1, async (tx) => {
+        const r = await cambiar(tx);
+        if (r.count === 0) throw new ConflictException(MSJ_YA_ACTIVO);
+        const actualizado = await tx.usuario.findUniqueOrThrow({
+          where: { id: usuarioId },
+          select: SELECCION_LISTADO,
+        });
+        await registrarCambio(tx, actualizado);
+        return actualizado;
+      });
     }
+
+    if (actor && this.bitacora) {
+      return this.prisma.$transaction(async (tx) => {
+        const r = await cambiar(tx);
+        if (r.count === 0) throw new ConflictException(MSJ_YA_INACTIVO);
+        const actualizado = await tx.usuario.findUniqueOrThrow({
+          where: { id: usuarioId },
+          select: SELECCION_LISTADO,
+        });
+        await registrarCambio(tx, actualizado);
+        return actualizado;
+      });
+    }
+
+    const { count } = await cambiar(this.prisma);
+    if (count === 0) throw new ConflictException(MSJ_YA_INACTIVO);
     return this.prisma.usuario.findUniqueOrThrow({
       where: { id: usuarioId },
       select: SELECCION_LISTADO,
@@ -314,19 +400,59 @@ export class UsuariosService {
   }
 
   /** HU-11: nueva contraseña temporal que el usuario deberá cambiar en su próximo ingreso. */
-  async restablecerPassword(empresaId: string, adminId: string, usuarioId: string) {
+  async restablecerPassword(
+    empresaId: string,
+    adminId: string,
+    usuarioId: string,
+    actor?: UsuarioSesion,
+  ) {
     await this.buscarGestionable(empresaId, adminId, usuarioId);
     const passwordTemporal = generarPasswordTemporal();
+    const passwordHash = await hashPassword(passwordTemporal);
+    const datosActualizacion = {
+      passwordHash,
+      debeCambiarPassword: true,
+      // Cierra todas las sesiones abiertas con la contraseña anterior.
+      sesionesDesde: new Date(),
+    };
+
+    // DEF-270: cambio de contraseña y registro de bitácora son atómicos en la misma transacción.
+    if (actor && this.bitacora) {
+      await this.prisma.$transaction(async (tx) => {
+        const { count } = await tx.usuario.updateMany({
+          where: { id: usuarioId, empresaId, activo: true },
+          data: datosActualizacion,
+        });
+        if (count === 0) throw new ConflictException(MSJ_REACTIVAR_PRIMERO);
+        const objetivo = await tx.usuario.findFirst({
+          where: { id: usuarioId, empresaId },
+          select: { nombres: true, apellidos: true, usuario: true },
+        });
+        const etiqueta = objetivo
+          ? `${objetivo.nombres} ${objetivo.apellidos} (${objetivo.usuario})`
+          : 'Usuario de la empresa';
+        await this.bitacora!.registrar(
+          {
+            ambito: actor.rol === 'SUPERADMIN' ? 'PLATAFORMA' : 'EMPRESA',
+            empresaId,
+            actor,
+            accion: 'PASSWORD_USUARIO_RESTABLECIDO',
+            recursoTipo: 'USUARIO',
+            recursoId: usuarioId,
+            recursoEtiqueta: etiqueta,
+            detalle: 'Emisión de nueva contraseña temporal y cierre de sesiones activas',
+          },
+          tx,
+        );
+      });
+      return { passwordTemporal };
+    }
+
     // Solo usuarios activos: a uno desactivado no se le entrega una clave nueva
     // (la pantalla también deshabilita el botón).
     const { count } = await this.prisma.usuario.updateMany({
       where: { id: usuarioId, empresaId, activo: true },
-      data: {
-        passwordHash: await hashPassword(passwordTemporal),
-        debeCambiarPassword: true,
-        // Cierra todas las sesiones abiertas con la contraseña anterior.
-        sesionesDesde: new Date(),
-      },
+      data: datosActualizacion,
     });
     if (count === 0) throw new ConflictException(MSJ_REACTIVAR_PRIMERO);
     // Se devuelve una sola vez; en BD solo queda el hash.

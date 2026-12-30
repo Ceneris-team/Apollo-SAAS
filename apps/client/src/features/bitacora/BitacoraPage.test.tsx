@@ -186,4 +186,31 @@ describe('HU-73 · BitacoraPage y navegación por rol', () => {
     expect(await screen.findByText('Aún no hay eventos registrados en la bitácora')).toBeTruthy()
     expect(screen.getByLabelText('Empresa')).toBeTruthy()
   })
+
+  it('DEF-273 y OBS-190: traduce fallos de red en inglés al español, permite reintentar y hace enfocable la tabla desplazable', async () => {
+    const user = userEvent.setup()
+    vi.mocked(consultarBitacoraApi)
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockRejectedValueOnce(new TypeError('Load failed'))
+      .mockResolvedValueOnce(RESPUESTA_CON_EVENTOS)
+
+    renderizarBitacora('ADMINISTRADOR_EMPRESA')
+
+    const alerta1 = await screen.findByRole('alert')
+    expect(alerta1.textContent).toContain('No se pudo conectar con el servidor')
+    expect(alerta1.textContent).not.toMatch(/failed to fetch|load failed/i)
+
+    await user.click(screen.getByRole('button', { name: 'Reintentar' }))
+    const alerta2 = await screen.findByRole('alert')
+    expect(alerta2.textContent).toContain('No se pudo conectar con el servidor')
+    expect(alerta2.textContent).not.toMatch(/failed to fetch|load failed/i)
+
+    await user.click(screen.getByRole('button', { name: 'Reintentar' }))
+    await screen.findByText('Carla Mendoza')
+
+    const regionTabla = screen.getByRole('region', {
+      name: 'Eventos de la bitácora administrativa',
+    })
+    expect(regionTabla.getAttribute('tabindex')).toBe('0')
+  })
 })
