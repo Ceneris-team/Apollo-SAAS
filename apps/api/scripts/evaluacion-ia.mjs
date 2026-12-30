@@ -85,7 +85,7 @@ export function preguntaAceptada(generada, esperada, material) {
   if (!textoEsperado) return false
   if (!textoIncluyeEquivalencia(textoGenerado, textoEsperado)) return false
   if (!opcionAceptable(generada, esperada)) return false
-  return textoIncluyeEquivalencia(normalizarPregunta(material), normalizarPregunta(esperada.fuente))
+  return textoIncluyeFuente(material, esperada.fuente)
 }
 
 function textoIncluyeEquivalencia(generado, esperado) {
@@ -175,7 +175,12 @@ export async function evaluarReferencias(referencias, generar, meta = {}) {
           aceptadas += 1
         }
       }
-      const evaluadas = generadas.length
+      // Cada pregunta esperada cuenta como evaluación aunque el modelo la omita.
+      // Las preguntas extras también cuentan para que el informe no premie salida de más.
+      const faltantes = Math.max(0, referencia.preguntasEsperadas.length - generadas.length)
+      const evaluadas =
+        referencia.preguntasEsperadas.length +
+        Math.max(0, generadas.length - referencia.preguntasEsperadas.length)
       const malformadas = generadas.filter((p) => !cumpleInstruccionesGeneradas(p)).length
       const extra = Math.max(0, generadas.length - referencia.preguntasEsperadas.length)
       resultados.push({
@@ -185,6 +190,7 @@ export async function evaluarReferencias(referencias, generar, meta = {}) {
         aceptadas,
         rechazadas: Math.max(0, evaluadas - aceptadas),
         malformadas,
+        faltantes,
         extra,
         error: null,
       })
@@ -192,10 +198,11 @@ export async function evaluarReferencias(referencias, generar, meta = {}) {
       resultados.push({
         id: referencia.id,
         titulo: referencia.titulo,
-        evaluadas: 0,
+        evaluadas: referencia.preguntasEsperadas.length,
         aceptadas: 0,
-        rechazadas: 0,
+        rechazadas: referencia.preguntasEsperadas.length,
         malformadas: 0,
+        faltantes: referencia.preguntasEsperadas.length,
         extra: 0,
         error: error instanceof Error ? error.message : String(error),
       })
@@ -281,6 +288,7 @@ async function escribirInforme(informe, ruta) {
     `- Preguntas aceptadas: ${informe.aceptadas}`,
     `- Preguntas rechazadas: ${informe.rechazadas}`,
     `- Preguntas malformadas: ${informe.resultados.reduce((n, r) => n + (r.malformadas ?? 0), 0)}`,
+    `- Preguntas faltantes: ${informe.resultados.reduce((n, r) => n + (r.faltantes ?? 0), 0)}`,
     `- Preguntas extra: ${informe.resultados.reduce((n, r) => n + (r.extra ?? 0), 0)}`,
     `- Porcentaje: ${informe.porcentaje}%`,
     `- Umbral: ${informe.umbral}%`,

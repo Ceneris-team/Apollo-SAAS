@@ -219,6 +219,31 @@ test('DEF-5024 y DEF-5026: las instrucciones y las preguntas extra/malformadas c
   assert.equal(informe.permitePublicar, false)
 })
 
+test('DEF-5026: preguntas omitidas y capacitaciones con error cuentan como rechazadas', async () => {
+  const referencia = {
+    id: 'curso',
+    titulo: 'Curso',
+    material: 'Material fuente.',
+    preguntasEsperadas: [
+      { questionText: 'Pregunta válida', correcta: 'Respuesta', fuente: 'fuente' },
+      { questionText: 'Otra pregunta', correcta: 'Otra respuesta', fuente: 'fuente' },
+    ],
+  }
+  const incompleto = await evaluarReferencias([referencia], async () =>
+    JSON.stringify({ preguntas: [] }),
+  )
+  assert.equal(incompleto.evaluadas, 2)
+  assert.equal(incompleto.rechazadas, 2)
+  assert.equal(incompleto.resultados[0].faltantes, 2)
+
+  const conError = await evaluarReferencias([referencia], async () => {
+    throw new Error('falló el modelo')
+  })
+  assert.equal(conError.evaluadas, 2)
+  assert.equal(conError.rechazadas, 2)
+  assert.equal(conError.resultados[0].error, 'falló el modelo')
+})
+
 test('DEF-5027: el modo real rechaza las 10 referencias ficticias', () => {
   const falsas = Array.from({ length: 10 }, (_, i) => ({ id: `ht16-${i + 1}`, real: false }))
   assert.throws(() => verificarConjuntoReal(falsas), /reales|ficticias/)
