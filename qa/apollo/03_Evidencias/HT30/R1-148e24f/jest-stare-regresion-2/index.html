@@ -1,0 +1,2947 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">14 passed, 14 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">133 passed, 133 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT30\\R1-148e24f\\jest-stare-regresion-2&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-646 · HT-30 · regresion-2&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-646 · HT-30 · regresion-2&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 14,
+  &quot;numPassedTests&quot;: 133,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 14,
+  &quot;numTotalTests&quot;: 133,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798641237550,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\certificados\\configuracion.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 imágenes del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 118,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 imágenes del certificado (APO-262) normaliza la firma: quita el margen vacío y da el mismo hash a la misma imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;normaliza la firma: quita el margen vacío y da el mismo hash a la misma imagen&quot;,
+          &quot;startAt&quot;: 1798641240702
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 imágenes del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 458,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 imágenes del certificado (APO-262) limita la medida de una firma grande&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limita la medida de una firma grande&quot;,
+          &quot;startAt&quot;: 1798641240821
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 imágenes del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 85,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 imágenes del certificado (APO-262) rechaza lo que no es PNG ni JPG, y archivos de más de 1 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza lo que no es PNG ni JPG, y archivos de más de 1 MB&quot;,
+          &quot;startAt&quot;: 1798641241279
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 imágenes del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 imágenes del certificado (APO-262) solo lee logos dentro de la carpeta de logos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;solo lee logos dentro de la carpeta de logos&quot;,
+          &quot;startAt&quot;: 1798641241364
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 imágenes del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 12,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 imágenes del certificado (APO-262) DEF-94: sin logo devuelve null, pero si la empresa tiene uno y no se puede cargar falla&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-94: sin logo devuelve null, pero si la empresa tiene uno y no se puede cargar falla&quot;,
+          &quot;startAt&quot;: 1798641241368
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 imágenes del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 imágenes del certificado (APO-262) arma la URL de verificación con la base configurada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;arma la URL de verificación con la base configurada&quot;,
+          &quot;startAt&quot;: 1798641241380
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-56 firmantes predeterminados del catálogo&quot;
+          ],
+          &quot;duration&quot;: 91,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-56 firmantes predeterminados del catálogo reemplaza la lista y numera el orden según la posición&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reemplaza la lista y numera el orden según la posición&quot;,
+          &quot;startAt&quot;: 1798641241400
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-56 firmantes predeterminados del catálogo&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-56 firmantes predeterminados del catálogo permite dejar la lista vacía&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;permite dejar la lista vacía&quot;,
+          &quot;startAt&quot;: 1798641241492
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-56 firmantes predeterminados del catálogo&quot;
+          ],
+          &quot;duration&quot;: 15,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-56 firmantes predeterminados del catálogo rechaza una tercera firma, duplicados, campos extra y firmantes incompletos o ajenos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza una tercera firma, duplicados, campos extra y firmantes incompletos o ajenos&quot;,
+          &quot;startAt&quot;: 1798641241495
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-56 firmantes predeterminados del catálogo&quot;
+          ],
+          &quot;duration&quot;: 8,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-56 firmantes predeterminados del catálogo DEF-96: todos los rechazos salen en español, sin textos de Zod&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 18,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-96: todos los rechazos salen en español, sin textos de Zod&quot;,
+          &quot;startAt&quot;: 1798641241511
+        }
+      ],
+      &quot;numPassingTests&quot;: 10,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641238238,
+        &quot;end&quot;: 1798641241525
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\certificados\\plantilla.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 plantilla del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 397,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 plantilla del certificado (APO-262) genera un PDF A4 horizontal de una página con los metadatos del certificado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;genera un PDF A4 horizontal de una página con los metadatos del certificado&quot;,
+          &quot;startAt&quot;: 1798641241857
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 plantilla del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 277,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 plantilla del certificado (APO-262) acepta logo, tres firmas (con y sin imagen) y vista previa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta logo, tres firmas (con y sin imagen) y vista previa&quot;,
+          &quot;startAt&quot;: 1798641242254
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 plantilla del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 121,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 plantilla del certificado (APO-262) no falla con textos largos, sin documento, colores no válidos ni caracteres fuera de WinAnsi&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no falla con textos largos, sin documento, colores no válidos ni caracteres fuera de WinAnsi&quot;,
+          &quot;startAt&quot;: 1798641242532
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 plantilla del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 plantilla del certificado (APO-262) formatea nota, fecha en hora de Lima y documento (D3)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;formatea nota, fecha en hora de Lima y documento (D3)&quot;,
+          &quot;startAt&quot;: 1798641242653
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 plantilla del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 plantilla del certificado (APO-262) conserva el español y reemplaza lo que la fuente no puede dibujar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;conserva el español y reemplaza lo que la fuente no puede dibujar&quot;,
+          &quot;startAt&quot;: 1798641242655
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 plantilla del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 plantilla del certificado (APO-262) corta el título en dos líneas como máximo y marca lo que no cabe&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;corta el título en dos líneas como máximo y marca lo que no cabe&quot;,
+          &quot;startAt&quot;: 1798641242656
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 plantilla del certificado (APO-262)&quot;
+          ],
+          &quot;duration&quot;: 48,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 plantilla del certificado (APO-262) DEF-95: un nombre muy largo se reparte completo, sin recortar ni salirse&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-95: un nombre muy largo se reparte completo, sin recortar ni salirse&quot;,
+          &quot;startAt&quot;: 1798641242659
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-215: el pie de la firma no invade el pie de página&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-215: el pie de la firma no invade el pie de página reparte un nombre de 48 y un cargo de 75 caracteres sin tocar el filete&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 20,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reparte un nombre de 48 y un cargo de 75 caracteres sin tocar el filete&quot;,
+          &quot;startAt&quot;: 1798641242708
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-215: el pie de la firma no invade el pie de página&quot;
+          ],
+          &quot;duration&quot;: 16,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-215: el pie de la firma no invade el pie de página reparte un nombre de 100 y un cargo de 100 caracteres sin tocar el filete&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 22,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reparte un nombre de 100 y un cargo de 100 caracteres sin tocar el filete&quot;,
+          &quot;startAt&quot;: 1798641242713
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-215: el pie de la firma no invade el pie de página&quot;
+          ],
+          &quot;duration&quot;: 13,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-215: el pie de la firma no invade el pie de página reparte un nombre de 110 y un cargo de 110 caracteres sin tocar el filete&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 23,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reparte un nombre de 110 y un cargo de 110 caracteres sin tocar el filete&quot;,
+          &quot;startAt&quot;: 1798641242729
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-215: el pie de la firma no invade el pie de página&quot;
+          ],
+          &quot;duration&quot;: 31,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-215: el pie de la firma no invade el pie de página reparte un nombre de 150 y un cargo de 150 caracteres sin tocar el filete&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 24,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reparte un nombre de 150 y un cargo de 150 caracteres sin tocar el filete&quot;,
+          &quot;startAt&quot;: 1798641242742
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-215: el pie de la firma no invade el pie de página&quot;
+          ],
+          &quot;duration&quot;: 8,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-215: el pie de la firma no invade el pie de página respeta el alto aunque la columna sea absurdamente estrecha, recortando con «…»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;respeta el alto aunque la columna sea absurdamente estrecha, recortando con «…»&quot;,
+          &quot;startAt&quot;: 1798641242774
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-215: el pie de la firma no invade el pie de página&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-215: el pie de la firma no invade el pie de página sin cargo solo dibuja el nombre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin cargo solo dibuja el nombre&quot;,
+          &quot;startAt&quot;: 1798641242782
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-215: el pie de la firma no invade el pie de página&quot;
+          ],
+          &quot;duration&quot;: 127,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-215: el pie de la firma no invade el pie de página el PDF emitido no escribe nada bajo el filete salvo el código y la URL&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el PDF emitido no escribe nada bajo el filete salvo el código y la URL&quot;,
+          &quot;startAt&quot;: 1798641242783
+        }
+      ],
+      &quot;numPassingTests&quot;: 14,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641241550,
+        &quot;end&quot;: 1798641242912
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\materiales\\transcripcion.worker.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-13: transcripción con Amazon Transcribe&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-13: transcripción con Amazon Transcribe agrupa palabras en frases conservando sus marcas de tiempo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;agrupa palabras en frases conservando sus marcas de tiempo&quot;,
+          &quot;startAt&quot;: 1798641243956
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-13: transcripción con Amazon Transcribe&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-13: transcripción con Amazon Transcribe guarda automáticamente una transcripción completada en el material&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;guarda automáticamente una transcripción completada en el material&quot;,
+          &quot;startAt&quot;: 1798641243959
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-13: transcripción con Amazon Transcribe&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-13: transcripción con Amazon Transcribe rechaza resultados grandes antes de leer el cuerpo de S3&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza resultados grandes antes de leer el cuerpo de S3&quot;,
+          &quot;startAt&quot;: 1798641243964
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-13: transcripción con Amazon Transcribe&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-13: transcripción con Amazon Transcribe marca error después de tres fallas de Transcribe&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;marca error después de tres fallas de Transcribe&quot;,
+          &quot;startAt&quot;: 1798641243966
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-13: transcripción con Amazon Transcribe&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-13: transcripción con Amazon Transcribe envía a Transcribe el WAV generado por MediaConvert para un MOV&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;envía a Transcribe el WAV generado por MediaConvert para un MOV&quot;,
+          &quot;startAt&quot;: 1798641243969
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-13: transcripción con Amazon Transcribe&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-13: transcripción con Amazon Transcribe DEF-104: inicia el trabajo cuando MP4 no tiene un trabajo previo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-104: inicia el trabajo cuando MP4 no tiene un trabajo previo&quot;,
+          &quot;startAt&quot;: 1798641243971
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-13: transcripción con Amazon Transcribe&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-13: transcripción con Amazon Transcribe DEF-105: tres fallos aislados de consulta no marcan el trabajo como error&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-105: tres fallos aislados de consulta no marcan el trabajo como error&quot;,
+          &quot;startAt&quot;: 1798641243972
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-13: transcripción con Amazon Transcribe&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-13: transcripción con Amazon Transcribe DEF-193: un trabajo AWS todavía en progreso no pasa a error a los 30 minutos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-193: un trabajo AWS todavía en progreso no pasa a error a los 30 minutos&quot;,
+          &quot;startAt&quot;: 1798641243974
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-13: transcripción con Amazon Transcribe&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-13: transcripción con Amazon Transcribe DEF-107: traduce los motivos técnicos para mostrar una acción sencilla&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-107: traduce los motivos técnicos para mostrar una acción sencilla&quot;,
+          &quot;startAt&quot;: 1798641243975
+        }
+      ],
+      &quot;numPassingTests&quot;: 9,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641242922,
+        &quot;end&quot;: 1798641243978
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\materiales\\materiales.service.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación limita al supervisor a su empresa y sus cursos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limita al supervisor a su empresa y sus cursos&quot;,
+          &quot;startAt&quot;: 1798641244483
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 13,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación rechaza al trabajador antes de consultar la base&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza al trabajador antes de consultar la base&quot;,
+          &quot;startAt&quot;: 1798641244485
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación rechaza un curso inaccesible sin contactar S3&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza un curso inaccesible sin contactar S3&quot;,
+          &quot;startAt&quot;: 1798641244498
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación bloquea modificaciones de cursos en revisión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;bloquea modificaciones de cursos en revisión&quot;,
+          &quot;startAt&quot;: 1798641244500
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación devuelve partes persistidas para reanudar sin reiniciar S3&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;devuelve partes persistidas para reanudar sin reiniciar S3&quot;,
+          &quot;startAt&quot;: 1798641244502
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación reutiliza la misma carga ante reintentos de inicio&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reutiliza la misma carga ante reintentos de inicio&quot;,
+          &quot;startAt&quot;: 1798641244503
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación HU-24: guarda segmentos temporizados de un video listo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-24: guarda segmentos temporizados de un video listo&quot;,
+          &quot;startAt&quot;: 1798641244505
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación HU-24: rechaza segmentos fuera de orden antes de guardarlos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-24: rechaza segmentos fuera de orden antes de guardarlos&quot;,
+          &quot;startAt&quot;: 1798641244506
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación HT-13: permite reintentar una transcripción marcada en error&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HT-13: permite reintentar una transcripción marcada en error&quot;,
+          &quot;startAt&quot;: 1798641244507
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación HT-12: permite reintentar solo una conversión de video marcada en error&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HT-12: permite reintentar solo una conversión de video marcada en error&quot;,
+          &quot;startAt&quot;: 1798641244509
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación DEF-103: no reconvierte un video que ya está listo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-103: no reconvierte un video que ya está listo&quot;,
+          &quot;startAt&quot;: 1798641244510
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación HU-03: un archivo nuevo que no cabe en el almacenamiento no se registra&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-03: un archivo nuevo que no cabe en el almacenamiento no se registra&quot;,
+          &quot;startAt&quot;: 1798641244512
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación no permite cambiar el archivo de una carga existente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no permite cambiar el archivo de una carga existente&quot;,
+          &quot;startAt&quot;: 1798641244516
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación no encola una carga incompleta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no encola una carga incompleta&quot;,
+          &quot;startAt&quot;: 1798641244518
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación encola solamente después de validar las partes reales&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;encola solamente después de validar las partes reales&quot;,
+          &quot;startAt&quot;: 1798641244522
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación no aborta S3 cuando completar gana la carrera a cancelar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no aborta S3 cuando completar gana la carrera a cancelar&quot;,
+          &quot;startAt&quot;: 1798641244523
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: autorización y reanudación&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: autorización y reanudación rechaza la firma de una parte fuera del archivo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza la firma de una parte fuera del archivo&quot;,
+          &quot;startAt&quot;: 1798641244525
+        }
+      ],
+      &quot;numPassingTests&quot;: 17,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641243989,
+        &quot;end&quot;: 1798641244529
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\materiales\\politica.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad admite ppt&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admite ppt&quot;,
+          &quot;startAt&quot;: 1798641244861
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad admite pptx&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admite pptx&quot;,
+          &quot;startAt&quot;: 1798641244864
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad admite pdf&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admite pdf&quot;,
+          &quot;startAt&quot;: 1798641244866
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad admite mp4&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admite mp4&quot;,
+          &quot;startAt&quot;: 1798641244870
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad admite mov&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admite mov&quot;,
+          &quot;startAt&quot;: 1798641244870
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad admite exactamente 1 GB sin reservar un archivo gigante&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admite exactamente 1 GB sin reservar un archivo gigante&quot;,
+          &quot;startAt&quot;: 1798641244871
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 10,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad rechaza un byte por encima del máximo e informa el límite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza un byte por encima del máximo e informa el límite&quot;,
+          &quot;startAt&quot;: 1798641244873
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad DEF-09: el máximo es 5 GB y un archivo de 2 GB entra&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-09: el máximo es 5 GB y un archivo de 2 GB entra&quot;,
+          &quot;startAt&quot;: 1798641244883
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad DEF-09: el plazo de descarga crece con el tamaño&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-09: el plazo de descarga crece con el tamaño&quot;,
+          &quot;startAt&quot;: 1798641244890
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad respeta un límite menor por empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;respeta un límite menor por empresa&quot;,
+          &quot;startAt&quot;: 1798641244892
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad rechaza tamaño inválido 0&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza tamaño inválido 0&quot;,
+          &quot;startAt&quot;: 1798641244895
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad rechaza tamaño inválido -1&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza tamaño inválido -1&quot;,
+          &quot;startAt&quot;: 1798641244899
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad rechaza tamaño inválido 1.5&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza tamaño inválido 1.5&quot;,
+          &quot;startAt&quot;: 1798641244904
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad rechaza tamaño inválido NaN&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza tamaño inválido NaN&quot;,
+          &quot;startAt&quot;: 1798641244907
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad rechaza una extensión camuflada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza una extensión camuflada&quot;,
+          &quot;startAt&quot;: 1798641244911
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad exige un hash por cada parte&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;exige un hash por cada parte&quot;,
+          &quot;startAt&quot;: 1798641244913
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad acepta todas las partes confirmadas y la última parcial&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta todas las partes confirmadas y la última parcial&quot;,
+          &quot;startAt&quot;: 1798641244915
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad no finaliza una carga interrumpida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no finaliza una carga interrumpida&quot;,
+          &quot;startAt&quot;: 1798641244917
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad rechaza alteración de numero&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza alteración de numero&quot;,
+          &quot;startAt&quot;: 1798641244920
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad rechaza alteración de bytes&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza alteración de bytes&quot;,
+          &quot;startAt&quot;: 1798641244923
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad rechaza alteración de etag&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza alteración de etag&quot;,
+          &quot;startAt&quot;: 1798641244926
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU18: límites e integridad&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU18: límites e integridad rechaza alteración de checksum&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza alteración de checksum&quot;,
+          &quot;startAt&quot;: 1798641244930
+        }
+      ],
+      &quot;numPassingTests&quot;: 22,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641244554,
+        &quot;end&quot;: 1798641244935
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\capsulas\\video.service.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: video de una cápsula&quot;
+          ],
+          &quot;duration&quot;: 10,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: video de una cápsula firma el acceso CloudFront y devuelve la playlist, miniatura y fragmento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;firma el acceso CloudFront y devuelve la playlist, miniatura y fragmento&quot;,
+          &quot;startAt&quot;: 1798641245643
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: video de una cápsula&quot;
+          ],
+          &quot;duration&quot;: 6,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: video de una cápsula rechaza cápsulas que no son de video o de otra capacitación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza cápsulas que no son de video o de otra capacitación&quot;,
+          &quot;startAt&quot;: 1798641245654
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: video de una cápsula&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: video de una cápsula devuelve estados pendientes y errores sin emitir cookies&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;devuelve estados pendientes y errores sin emitir cookies&quot;,
+          &quot;startAt&quot;: 1798641245660
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: video de una cápsula&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: video de una cápsula mantiene accesibles los videos anteriores a HT-12 con su URL S3 firmada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mantiene accesibles los videos anteriores a HT-12 con su URL S3 firmada&quot;,
+          &quot;startAt&quot;: 1798641245661
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: video de una cápsula&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: video de una cápsula DEF-242: obtiene el video fuente por material aunque la pregunta no tenga cápsula&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-242: obtiene el video fuente por material aunque la pregunta no tenga cápsula&quot;,
+          &quot;startAt&quot;: 1798641245662
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: video de una cápsula&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: video de una cápsula no deja una nueva reproducción en espera si falta configurar CloudFront&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no deja una nueva reproducción en espera si falta configurar CloudFront&quot;,
+          &quot;startAt&quot;: 1798641245666
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: video de una cápsula&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: video de una cápsula no firma si la capacitación no es accesible&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no firma si la capacitación no es accesible&quot;,
+          &quot;startAt&quot;: 1798641245667
+        }
+      ],
+      &quot;numPassingTests&quot;: 7,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641244947,
+        &quot;end&quot;: 1798641245669
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\materiales\\video-hls.worker.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-12: rendiciones HLS&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-12: rendiciones HLS DEF-192: no marca error mientras el trabajo terminó aunque pasaran 30 minutos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-192: no marca error mientras el trabajo terminó aunque pasaran 30 minutos&quot;,
+          &quot;startAt&quot;: 1798641246018
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-12: rendiciones HLS&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-12: rendiciones HLS DEF-192: sí marca error si el trabajo sigue en progreso después de 30 minutos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-192: sí marca error si el trabajo sigue en progreso después de 30 minutos&quot;,
+          &quot;startAt&quot;: 1798641246020
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-12: rendiciones HLS&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-12: rendiciones HLS genera tres perfiles adaptativos y limita el tamaño al video original&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;genera tres perfiles adaptativos y limita el tamaño al video original&quot;,
+          &quot;startAt&quot;: 1798641246020
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-12: rendiciones HLS&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-12: rendiciones HLS conserva la resolución y relación de aspecto de una fuente 1080p&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;conserva la resolución y relación de aspecto de una fuente 1080p&quot;,
+          &quot;startAt&quot;: 1798641246023
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-12: rendiciones HLS&quot;
+          ],
+          &quot;duration&quot;: 8,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-12: rendiciones HLS rechaza metadatos de dimensiones inválidas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza metadatos de dimensiones inválidas&quot;,
+          &quot;startAt&quot;: 1798641246023
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-12: rendiciones HLS&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-12: rendiciones HLS prepara un WAV mono de 16 kHz para transcribir videos MOV&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;prepara un WAV mono de 16 kHz para transcribir videos MOV&quot;,
+          &quot;startAt&quot;: 1798641246032
+        }
+      ],
+      &quot;numPassingTests&quot;: 6,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641245695,
+        &quot;end&quot;: 1798641246033
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\materiales\\s3.almacen.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Configuración de materiales&quot;
+          ],
+          &quot;duration&quot;: 50,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Configuración de materiales firma el checksum en la cabecera que envía el navegador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;firma el checksum en la cabecera que envía el navegador&quot;,
+          &quot;startAt&quot;: 1798641246277
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Configuración de materiales&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Configuración de materiales identifica la falta de configuración para evitar reintentos de conexión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;identifica la falta de configuración para evitar reintentos de conexión&quot;,
+          &quot;startAt&quot;: 1798641246328
+        }
+      ],
+      &quot;numPassingTests&quot;: 2,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641246039,
+        &quot;end&quot;: 1798641246330
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\materiales\\render.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render guarda el render junto al material, en una carpeta por versión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;guarda el render junto al material, en una carpeta por versión&quot;,
+          &quot;startAt&quot;: 1798641246721
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 9,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render no escribe fuera del prefijo de empresas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no escribe fuera del prefijo de empresas&quot;,
+          &quot;startAt&quot;: 1798641246723
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render acepta un manifiesto bien formado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta un manifiesto bien formado&quot;,
+          &quot;startAt&quot;: 1798641246733
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render DEF-42: acepta la marca por página de la versión de 5120 px&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-42: acepta la marca por página de la versión de 5120 px&quot;,
+          &quot;startAt&quot;: 1798641246734
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render DEF-42: densaEnHoja distingue las páginas con y sin la versión de 5120 px&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-42: densaEnHoja distingue las páginas con y sin la versión de 5120 px&quot;,
+          &quot;startAt&quot;: 1798641246734
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render DEF-42: acepta un documento largo sin la versión de 5120 px y conserva sus anchos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-42: acepta un documento largo sin la versión de 5120 px y conserva sus anchos&quot;,
+          &quot;startAt&quot;: 1798641246735
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render rechaza un manifiesto inválido 0&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza un manifiesto inválido 0&quot;,
+          &quot;startAt&quot;: 1798641246737
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render rechaza un manifiesto inválido 1&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza un manifiesto inválido 1&quot;,
+          &quot;startAt&quot;: 1798641246739
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render rechaza un manifiesto inválido 2&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza un manifiesto inválido 2&quot;,
+          &quot;startAt&quot;: 1798641246741
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render rechaza un manifiesto inválido 3&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza un manifiesto inválido 3&quot;,
+          &quot;startAt&quot;: 1798641246742
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render rechaza un manifiesto inválido 4&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza un manifiesto inválido 4&quot;,
+          &quot;startAt&quot;: 1798641246743
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render mantiene la misma firma durante la hora y garantiza al menos una hora de validez&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mantiene la misma firma durante la hora y garantiza al menos una hora de validez&quot;,
+          &quot;startAt&quot;: 1798641246745
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reglas del render&quot;
+          ],
+          &quot;duration&quot;: 56,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reglas del render limita las subidas simultáneas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limita las subidas simultáneas&quot;,
+          &quot;startAt&quot;: 1798641246746
+        }
+      ],
+      &quot;numPassingTests&quot;: 13,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641246339,
+        &quot;end&quot;: 1798641246804
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\materiales\\reintentar-render.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reintento de diapositivas desde materiales&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reintento de diapositivas desde materiales vuelve a poner en cola un render en error y reinicia los intentos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;vuelve a poner en cola un render en error y reinicia los intentos&quot;,
+          &quot;startAt&quot;: 1798641247420
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reintento de diapositivas desde materiales&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reintento de diapositivas desde materiales se permite aunque la capacitación ya no sea editable (no cambia el contenido)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;se permite aunque la capacitación ya no sea editable (no cambia el contenido)&quot;,
+          &quot;startAt&quot;: 1798641247424
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reintento de diapositivas desde materiales&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reintento de diapositivas desde materiales rechaza el reintento si las diapositivas ya están en la mejor calidad&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el reintento si las diapositivas ya están en la mejor calidad&quot;,
+          &quot;startAt&quot;: 1798641247425
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reintento de diapositivas desde materiales&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reintento de diapositivas desde materiales DEF-184: vuelve a generar un render listo anterior a la versión de 5120 px&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-184: vuelve a generar un render listo anterior a la versión de 5120 px&quot;,
+          &quot;startAt&quot;: 1798641247427
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reintento de diapositivas desde materiales&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reintento de diapositivas desde materiales DEF-184: la lista de materiales marca el render que se puede volver a generar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-184: la lista de materiales marca el render que se puede volver a generar&quot;,
+          &quot;startAt&quot;: 1798641247428
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reintento de diapositivas desde materiales&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reintento de diapositivas desde materiales DEF-184: el listado de materiales trae el dato que habilita volver a generar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-184: el listado de materiales trae el dato que habilita volver a generar&quot;,
+          &quot;startAt&quot;: 1798641247429
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reintento de diapositivas desde materiales&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reintento de diapositivas desde materiales no permite reintentar materiales de capacitaciones ajenas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no permite reintentar materiales de capacitaciones ajenas&quot;,
+          &quot;startAt&quot;: 1798641247430
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: reintento de diapositivas desde materiales&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: reintento de diapositivas desde materiales la lista de materiales informa el estado de las diapositivas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la lista de materiales informa el estado de las diapositivas&quot;,
+          &quot;startAt&quot;: 1798641247431
+        }
+      ],
+      &quot;numPassingTests&quot;: 8,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641246813,
+        &quot;end&quot;: 1798641247433
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\certificados\\generador.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 17,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) deja el PDF pendiente sin consumir intentos si el único origen es localhost&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;deja el PDF pendiente sin consumir intentos si el único origen es localhost&quot;,
+          &quot;startAt&quot;: 1798641242023
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) revisa la cola con margen de sobra para la meta de 1 minuto (CA1)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;revisa la cola con margen de sobra para la meta de 1 minuto (CA1)&quot;,
+          &quot;startAt&quot;: 1798641242041
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 398,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) toma el pendiente, guarda el PDF sin sobrescribir y lo marca GENERADO con su hash&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;toma el pendiente, guarda el PDF sin sobrescribir y lo marca GENERADO con su hash&quot;,
+          &quot;startAt&quot;: 1798641242044
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 147,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) si falla deja el certificado pendiente con espera creciente y el motivo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si falla deja el certificado pendiente con espera creciente y el motivo&quot;,
+          &quot;startAt&quot;: 1798641242443
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 3011,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) el PDF emitido contiene el QR y dos firmas con textos de 20 caracteres&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el PDF emitido contiene el QR y dos firmas con textos de 20 caracteres&quot;,
+          &quot;startAt&quot;: 1798641242591
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 2001,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) el PDF emitido contiene el QR y dos firmas con textos de 150 caracteres&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el PDF emitido contiene el QR y dos firmas con textos de 150 caracteres&quot;,
+          &quot;startAt&quot;: 1798641245602
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 152,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) tras el último intento queda en ERROR con una espera para reintentarlo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;tras el último intento queda en ERROR con una espera para reintentarlo&quot;,
+          &quot;startAt&quot;: 1798641247603
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 127,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) DEF-92: toma los ERROR vencidos y reintenta con un ciclo nuevo de intentos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-92: toma los ERROR vencidos y reintenta con un ciclo nuevo de intentos&quot;,
+          &quot;startAt&quot;: 1798641247755
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 6,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) DEF-94: si el logo de la empresa no se puede cargar, no genera el PDF sin logo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-94: si el logo de la empresa no se puede cargar, no genera el PDF sin logo&quot;,
+          &quot;startAt&quot;: 1798641247882
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) si el proceso murió a mitad varias veces, lo deja en ERROR sin generarlo otra vez&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si el proceso murió a mitad varias veces, lo deja en ERROR sin generarlo otra vez&quot;,
+          &quot;startAt&quot;: 1798641247888
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 generación del PDF al aprobar (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 generación del PDF al aprobar (APO-261) si otro proceso lo tomó primero, no lo genera&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si otro proceso lo tomó primero, no lo genera&quot;,
+          &quot;startAt&quot;: 1798641247891
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 descarga del PDF (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 descarga del PDF (APO-261) entrega el PDF al titular si coincide con el hash registrado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;entrega el PDF al titular si coincide con el hash registrado&quot;,
+          &quot;startAt&quot;: 1798641247894
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 descarga del PDF (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 descarga del PDF (APO-261) no entrega un PDF alterado (CA2)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no entrega un PDF alterado (CA2)&quot;,
+          &quot;startAt&quot;: 1798641247896
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 descarga del PDF (APO-261)&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 descarga del PDF (APO-261) mientras se genera responde el estado, y 404 si no es suyo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mientras se genera responde el estado, y 404 si no es suyo&quot;,
+          &quot;startAt&quot;: 1798641247900
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 aviso de certificado sin documento (D3)&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 aviso de certificado sin documento (D3) avisa a los administradores activos de la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;avisa a los administradores activos de la empresa&quot;,
+          &quot;startAt&quot;: 1798641247904
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 aviso de certificado sin documento (D3)&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 aviso de certificado sin documento (D3) con documento no avisa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con documento no avisa&quot;,
+          &quot;startAt&quot;: 1798641247907
+        }
+      ],
+      &quot;numPassingTests&quot;: 16,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641238216,
+        &quot;end&quot;: 1798641247911
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\materiales\\render.worker.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: worker de diapositivas&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: worker de diapositivas publica las imágenes y el manifiesto; en PPT completa el número de diapositivas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;publica las imágenes y el manifiesto; en PPT completa el número de diapositivas&quot;,
+          &quot;startAt&quot;: 1798641247925
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: worker de diapositivas&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: worker de diapositivas marca ERROR con el motivo legible del proceso sin subir nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;marca ERROR con el motivo legible del proceso sin subir nada&quot;,
+          &quot;startAt&quot;: 1798641247950
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: worker de diapositivas&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: worker de diapositivas no publica datos de AWS en el motivo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no publica datos de AWS en el motivo&quot;,
+          &quot;startAt&quot;: 1798641247954
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: worker de diapositivas&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: worker de diapositivas deja de reintentar un archivo que tumba el proceso una y otra vez&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;deja de reintentar un archivo que tumba el proceso una y otra vez&quot;,
+          &quot;startAt&quot;: 1798641247959
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: worker de diapositivas&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: worker de diapositivas no trabaja si otro proceso tomó el material&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no trabaja si otro proceso tomó el material&quot;,
+          &quot;startAt&quot;: 1798641247960
+        }
+      ],
+      &quot;numPassingTests&quot;: 5,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641247446,
+        &quot;end&quot;: 1798641247961
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\empresas\\logos.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 &#x2F; DEF-94: logos de empresa&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 &#x2F; DEF-94: logos de empresa guarda el logo bajo empresas&#x2F;, el prefijo donde el usuario IAM puede escribir&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;guarda el logo bajo empresas&#x2F;, el prefijo donde el usuario IAM puede escribir&quot;,
+          &quot;startAt&quot;: 1798641248015
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 &#x2F; DEF-94: logos de empresa&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 &#x2F; DEF-94: logos de empresa usa el mismo bucket que los certificados (S3_MATERIALES_BUCKET)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;usa el mismo bucket que los certificados (S3_MATERIALES_BUCKET)&quot;,
+          &quot;startAt&quot;: 1798641248017
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 &#x2F; DEF-94: logos de empresa&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 &#x2F; DEF-94: logos de empresa solo acepta nombres de archivo seguros&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;solo acepta nombres de archivo seguros&quot;,
+          &quot;startAt&quot;: 1798641248018
+        }
+      ],
+      &quot;numPassingTests&quot;: 3,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641247925,
+        &quot;end&quot;: 1798641248020
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\materiales\\render.integracion.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU20: worker + proceso de render real&quot;
+          ],
+          &quot;duration&quot;: 8580,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU20: worker + proceso de render real convierte el PDF, publica 4 anchos por página y deja el manifiesto listo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 12,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;convierte el PDF, publica 4 anchos por página y deja el manifiesto listo&quot;,
+          &quot;startAt&quot;: 1798641240396
+        }
+      ],
+      &quot;numPassingTests&quot;: 1,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798641238232,
+        &quot;end&quot;: 1798641248980
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

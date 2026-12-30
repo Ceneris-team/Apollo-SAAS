@@ -1,0 +1,16 @@
+
+CP-1216 otro módulo envía el correo
+  PASA  texto y HTML: aceptado con el identificador de SES · {"estado":"aceptado","intentoId":"7e9a9dd2-6e75-4fa2-bb65-06318e7acb4e","mensajeId":"ses-qa-1:destino"}
+  PASA  texto y HTML: una sola solicitud POST a SES · /v2/email/outbound-emails
+  PASA  texto y HTML: remitente, destinatario, asunto y cuerpo exactos
+  PASA  texto y HTML: intento registrado
+  PASA  solo texto: aceptado con el identificador de SES · {"estado":"aceptado","intentoId":"a1e25099-60ee-4fda-b37e-7e53f11ba916","mensajeId":"ses-qa-2:destino"}
+  PASA  solo texto: una sola solicitud POST a SES · /v2/email/outbound-emails
+  PASA  solo texto: remitente, destinatario, asunto y cuerpo exactos
+  PASA  solo texto: intento registrado
+  PASA  solo HTML: aceptado con el identificador de SES · {"estado":"aceptado","intentoId":"918b7542-0378-4881-bf22-74c72599c9cc","mensajeId":"ses-qa-3:destino"}
+  PASA  solo HTML: una sola solicitud POST a SES · /v2/email/outbound-emails
+  PASA  solo HTML: remitente, destinatario, asunto y cuerpo exactos
+  PASA  solo HTML: intento registrado
+
+12 de 12 comprobaciones pasan

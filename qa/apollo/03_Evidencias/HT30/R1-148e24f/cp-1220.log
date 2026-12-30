@@ -1,0 +1,27 @@
+
+CP-1220 SES rechaza la solicitud
+  PASA  rechazado: error al llamador, no «aceptado» · SES_RECHAZADO: Amazon SES rechazó la solicitud de correo.
+  PASA  rechazado: un intento y fallo registrado
+  PASA  rechazado: sin el detalle privado de AWS
+  DATO  registro: {"level":"warn","time":"2026-12-30T14:32:58.375Z","servicio":"api","entorno":"local","context":"CorreoService","evento":"correo.ses","estado":"fallo","intentoId":"ff504333-bcff-4b70-94cb-906b7f36cc6f","codigo":"SES_RECHAZADO"}
+  PASA  remitente: error al llamador, no «aceptado» · SES_RECHAZADO: Amazon SES rechazó la solicitud de correo.
+  PASA  remitente: un intento y fallo registrado
+  PASA  remitente: sin el detalle privado de AWS
+  PASA  permiso: error al llamador, no «aceptado» · SES_RECHAZADO: Amazon SES rechazó la solicitud de correo.
+  PASA  permiso: un intento y fallo registrado
+  PASA  permiso: sin el detalle privado de AWS
+  DATO  registro: {"level":"warn","time":"2026-12-30T14:33:02.882Z","servicio":"api","entorno":"local","context":"CorreoService","evento":"correo.ses","estado":"fallo","intentoId":"76bc8a10-684a-42a4-b953-07128ec206e6","codigo":"SES_RECHAZADO"}
+  PASA  firma: error al llamador, no «aceptado» · SES_RECHAZADO: Amazon SES rechazó la solicitud de correo.
+  PASA  firma: un intento y fallo registrado
+  PASA  firma: sin el detalle privado de AWS
+  PASA  limite: error al llamador, no «aceptado» · SES_RECHAZADO: Amazon SES rechazó la solicitud de correo.
+  PASA  limite: un intento y fallo registrado
+  PASA  limite: sin el detalle privado de AWS
+  PASA  cuota: error al llamador, no «aceptado» · SES_RECHAZADO: Amazon SES rechazó la solicitud de correo.
+  PASA  cuota: un intento y fallo registrado
+  PASA  cuota: sin el detalle privado de AWS
+  PASA  suspendida: error al llamador, no «aceptado» · SES_RECHAZADO: Amazon SES rechazó la solicitud de correo.
+  PASA  suspendida: un intento y fallo registrado
+  PASA  suspendida: sin el detalle privado de AWS
+
+21 de 21 comprobaciones pasan

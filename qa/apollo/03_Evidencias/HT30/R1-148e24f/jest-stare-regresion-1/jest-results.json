@@ -1,0 +1,772 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 6,
+  "numPassedTests": 32,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 6,
+  "numTotalTests": 32,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798641237550,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\jobs\\jobs.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "JobsService"
+          ],
+          "duration": 49,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsService DEF-95: informa en español cuando falta SQS_QUEUE_URL",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-95: informa en español cuando falta SQS_QUEUE_URL",
+          "startAt": 1798641239739
+        },
+        {
+          "ancestorTitles": [
+            "JobsService"
+          ],
+          "duration": 14,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsService stores the job and publishes a message matching the shared schema",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 8,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "stores the job and publishes a message matching the shared schema",
+          "startAt": 1798641239789
+        },
+        {
+          "ancestorTitles": [
+            "JobsService"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsService rejects invalid job types before writing to the database",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects invalid job types before writing to the database",
+          "startAt": 1798641239803
+        },
+        {
+          "ancestorTitles": [
+            "JobsService"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsService records an enqueue failure and reports an unavailable queue",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "records an enqueue failure and reports an unavailable queue",
+          "startAt": 1798641239808
+        },
+        {
+          "ancestorTitles": [
+            "JobsService"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsService DEF-95: traduce el fallo de envío devuelto por el servicio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-95: traduce el fallo de envío devuelto por el servicio",
+          "startAt": 1798641239813
+        },
+        {
+          "ancestorTitles": [
+            "JobsService"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsService OBS-70: records a reason even when the SDK error has no message",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "OBS-70: records a reason even when the SDK error has no message",
+          "startAt": 1798641239816
+        },
+        {
+          "ancestorTitles": [
+            "JobsService"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsService lists terminal jobs for support without exposing their payloads",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lists terminal jobs for support without exposing their payloads",
+          "startAt": 1798641239820
+        }
+      ],
+      "numPassingTests": 7,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798641238237,
+        "end": 1798641239827
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\jobs\\jobs.worker.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 35,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker updates completed status and deletes the message after processing",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "updates completed status and deletes the message after processing",
+          "startAt": 1798641240146
+        },
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker does not acknowledge a delivery if a newer attempt still owns the job",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "does not acknowledge a delivery if a newer attempt still owns the job",
+          "startAt": 1798641240182
+        },
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker marks the final attempt for the dead-letter queue without deleting it",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "marks the final attempt for the dead-letter queue without deleting it",
+          "startAt": 1798641240185
+        },
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker leaves earlier failures retryable and does not delete the message",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "leaves earlier failures retryable and does not delete the message",
+          "startAt": 1798641240195
+        },
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker DEF-58: only reclaims a PROCESANDO job whose lease expired",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-58: only reclaims a PROCESANDO job whose lease expired",
+          "startAt": 1798641240198
+        },
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker DEF-58: a duplicate delivery of a live job neither runs nor deletes the message",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-58: a duplicate delivery of a live job neither runs nor deletes the message",
+          "startAt": 1798641240203
+        },
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker DEF-57: a job left PROCESANDO in the dead-letter queue becomes COLA_ERRORES",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-57: a job left PROCESANDO in the dead-letter queue becomes COLA_ERRORES",
+          "startAt": 1798641240207
+        },
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 7,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker DEF-57: an invalid dead-letter message is recorded once for support",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-57: an invalid dead-letter message is recorded once for support",
+          "startAt": 1798641240211
+        },
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker DEF-57: an unknown job in the dead-letter queue is recorded too",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-57: an unknown job in the dead-letter queue is recorded too",
+          "startAt": 1798641240219
+        },
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker DEF-57: a completed duplicate is removed from the dead-letter queue",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-57: a completed duplicate is removed from the dead-letter queue",
+          "startAt": 1798641240222
+        },
+        {
+          "ancestorTitles": [
+            "JobsWorker"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "JobsWorker DEF-57: closes jobs whose worker died on the final attempt",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-57: closes jobs whose worker died on the final attempt",
+          "startAt": 1798641240233
+        }
+      ],
+      "numPassingTests": 11,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798641238230,
+        "end": 1798641240238
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\uploads\\uploads.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "UploadsService"
+          ],
+          "duration": 11,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "UploadsService solo permite consultar una carga perteneciente a la sesión",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "solo permite consultar una carga perteneciente a la sesión",
+          "startAt": 1798641240473
+        },
+        {
+          "ancestorTitles": [
+            "UploadsService"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "UploadsService firma cada parte con una URL de corta duración",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "firma cada parte con una URL de corta duración",
+          "startAt": 1798641240485
+        },
+        {
+          "ancestorTitles": [
+            "UploadsService"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "UploadsService no completa mientras falten partes",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "no completa mientras falten partes",
+          "startAt": 1798641240490
+        },
+        {
+          "ancestorTitles": [
+            "UploadsService"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "UploadsService finaliza usando las partes verificadas directamente desde S3",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "finaliza usando las partes verificadas directamente desde S3",
+          "startAt": 1798641240494
+        }
+      ],
+      "numPassingTests": 4,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798641239844,
+        "end": 1798641240499
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\ai-gateway\\bedrock-converse.provider.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "BedrockConverseProvider"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "BedrockConverseProvider uses Converse, adds a cache point to the stable prompt and returns usage metadata",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "uses Converse, adds a cache point to the stable prompt and returns usage metadata",
+          "startAt": 1798641241078
+        }
+      ],
+      "numPassingTests": 1,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798641240513,
+        "end": 1798641241085
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\ai-gateway\\ai-gateway.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "AiGatewayService"
+          ],
+          "duration": 33,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "AiGatewayService records tenant, training, token usage and the estimated cost per response",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "records tenant, training, token usage and the estimated cost per response",
+          "startAt": 1798641241247
+        },
+        {
+          "ancestorTitles": [
+            "AiGatewayService"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "AiGatewayService calculates cache read and write rates separately even when usage overlaps",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "calculates cache read and write rates separately even when usage overlaps",
+          "startAt": 1798641241281
+        },
+        {
+          "ancestorTitles": [
+            "AiGatewayService"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "AiGatewayService uses the dedicated Sonnet model and token prices for decision scenarios",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "uses the dedicated Sonnet model and token prices for decision scenarios",
+          "startAt": 1798641241284
+        }
+      ],
+      "numPassingTests": 3,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798641240255,
+        "end": 1798641241289
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\observabilidad\\observabilidad.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HT-25 observabilidad"
+          ],
+          "duration": 207,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-25 observabilidad escribe cada petición como JSON con su id, empresa y usuario, sin cabeceras ni query",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "escribe cada petición como JSON con su id, empresa y usuario, sin cabeceras ni query",
+          "startAt": 1798641241405
+        },
+        {
+          "ancestorTitles": [
+            "HT-25 observabilidad"
+          ],
+          "duration": 25,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-25 observabilidad respeta un X-Request-Id entrante válido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "respeta un X-Request-Id entrante válido",
+          "startAt": 1798641241614
+        },
+        {
+          "ancestorTitles": [
+            "HT-25 observabilidad"
+          ],
+          "duration": 234,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-25 observabilidad registra el error del backend en Sentry con su contexto y sin datos sensibles",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 9,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "registra el error del backend en Sentry con su contexto y sin datos sensibles",
+          "startAt": 1798641241640
+        },
+        {
+          "ancestorTitles": [
+            "HT-25 observabilidad"
+          ],
+          "duration": 17,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-25 observabilidad no envía a Sentry los errores esperados (4xx)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "no envía a Sentry los errores esperados (4xx)",
+          "startAt": 1798641241874
+        },
+        {
+          "ancestorTitles": [
+            "HT-25 observabilidad"
+          ],
+          "duration": 11,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-25 observabilidad no registra el health check del balanceador",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "no registra el health check del balanceador",
+          "startAt": 1798641241892
+        },
+        {
+          "ancestorTitles": [
+            "esFalloInesperado"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "esFalloInesperado distingue un archivo rechazado por validación de un fallo real",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "distingue un archivo rechazado por validación de un fallo real",
+          "startAt": 1798641241905
+        }
+      ],
+      "numPassingTests": 6,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798641238210,
+        "end": 1798641241909
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

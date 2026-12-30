@@ -1,0 +1,14 @@
+
+CP-1223 región y remitente del entorno
+  PASA  usa SES_REGION · us-west-2
+  PASA  SES_REGION "": usa AWS_REGION · us-east-1
+  PASA  SES_REGION "  ": usa AWS_REGION · us-east-1
+  PASA  el remitente cambia con el entorno
+  PASA  sin regiones: CONFIGURACION_INVALIDA sin llamar a SES · CONFIGURACION_INVALIDA: Configura la región de SES y un remitente válido para enviar correos.
+  PASA  región inválida: CONFIGURACION_INVALIDA sin llamar a SES · CONFIGURACION_INVALIDA: Configura la región de SES y un remitente válido para enviar correos.
+  PASA  región con ruta: CONFIGURACION_INVALIDA sin llamar a SES · CONFIGURACION_INVALIDA: Configura la región de SES y un remitente válido para enviar correos.
+  PASA  sin remitente: CONFIGURACION_INVALIDA sin llamar a SES · CONFIGURACION_INVALIDA: Configura la región de SES y un remitente válido para enviar correos.
+  PASA  remitente vacío: CONFIGURACION_INVALIDA sin llamar a SES · CONFIGURACION_INVALIDA: Configura la región de SES y un remitente válido para enviar correos.
+  PASA  remitente inválido: CONFIGURACION_INVALIDA sin llamar a SES · CONFIGURACION_INVALIDA: Configura la región de SES y un remitente válido para enviar correos.
+
+10 de 10 comprobaciones pasan

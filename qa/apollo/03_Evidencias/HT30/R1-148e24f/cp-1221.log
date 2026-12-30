@@ -1,0 +1,19 @@
+
+CP-1221 SES no disponible
+  PASA  e500: SES_INDETERMINADO y registrado · SES_INDETERMINADO: No se pudo confirmar que Amazon SES aceptara la solicitud de correo. · 119 ms
+  PASA  e500: sin reintento automático · 1
+  PASA  e503: SES_INDETERMINADO y registrado · SES_INDETERMINADO: No se pudo confirmar que Amazon SES aceptara la solicitud de correo. · 94 ms
+  PASA  e503: sin reintento automático · 1
+  PASA  corta: SES_INDETERMINADO y registrado · SES_INDETERMINADO: No se pudo confirmar que Amazon SES aceptara la solicitud de correo. · 62 ms
+  PASA  corta: sin reintento automático · 1
+  PASA  basura: SES_INDETERMINADO y registrado · SES_INDETERMINADO: No se pudo confirmar que Amazon SES aceptara la solicitud de correo. · 61 ms
+  PASA  basura: sin reintento automático · 1
+  PASA  cuelga: SES_INDETERMINADO y registrado · SES_INDETERMINADO: No se pudo confirmar que Amazon SES aceptara la solicitud de correo. · 10026 ms
+  PASA  cuelga: sin reintento automático · 1
+  PASA  cuelga: corta alrededor de los 10 s · 10026 ms
+  PASA  medio: SES_INDETERMINADO y registrado · SES_INDETERMINADO: No se pudo confirmar que Amazon SES aceptara la solicitud de correo. · 10010 ms
+  PASA  medio: sin reintento automático · 1
+  PASA  medio: corta alrededor de los 10 s · 10010 ms
+  PASA  sin conexión: error al llamador · SES_INDETERMINADO: No se pudo confirmar que Amazon SES aceptara la solicitud de correo. · 41 ms
+
+15 de 15 comprobaciones pasan

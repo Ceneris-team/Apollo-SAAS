@@ -1,0 +1,18 @@
+$ pnpm turbo run build --filter=api...
+
+   • turbo 2.11.13
+   • Packages in scope: @apollo/schemas, @apollo/shared, api
+   • Running build in 3 packages
+   • Remote caching disabled
+
+@apollo/schemas:build: cache hit, replaying logs 5934b0910a2eb4e7
+@apollo/schemas:build: $ tsc -p tsconfig.json
+@apollo/shared:build: cache hit, replaying logs 0a3772b9bb1e528a
+@apollo/shared:build: $ tsc -p tsconfig.json
+api:build: cache hit, replaying logs 9bbe4ca794d9e241
+api:build: $ nest build
+
+ Tasks:    3 successful, 3 total
+Cached:    3 cached, 3 total
+  Time:    521ms >>> FULL TURBO
+

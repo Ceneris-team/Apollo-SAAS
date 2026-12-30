@@ -1,0 +1,29 @@
+PASA  SES ok: salida 0, solicitudes 1, mismo intentoId en resultado y registro
+[Nest] 18048  - 30/12/2026, 9:33:30 a. m.     LOG [NestFactory] Starting Nest application...
+[Nest] 18048  - 30/12/2026, 9:33:30 a. m.     LOG [InstanceLoader] CorreoModule dependencies initialized +18ms
+[Nest] 18048  - 30/12/2026, 9:33:30 a. m.     LOG [CorreoService] Object(4) {
+  evento: 'correo.ses',
+  estado: 'aceptado',
+  intentoId: '0ee79b9f-2822-4bcc-81a6-e820c91b7719',
+  mensajeId: 'ses-qa-1:success'
+}
+{
+  estado: 'aceptado',
+  intentoId: '0ee79b9f-2822-4bcc-81a6-e820c91b7719',
+  mensajeId: 'ses-qa-1:success'
+}
+
+PASA  SES rechazado: salida 1, solicitudes 1, mismo intentoId en resultado y registro
+[Nest] 13468  - 30/12/2026, 9:33:33 a. m.     LOG [NestFactory] Starting Nest application...
+[Nest] 13468  - 30/12/2026, 9:33:33 a. m.     LOG [InstanceLoader] CorreoModule dependencies initialized +25ms
+[Nest] 13468  - 30/12/2026, 9:33:33 a. m.    WARN [CorreoService] Object(4) {
+  evento: 'correo.ses',
+  estado: 'fallo',
+  intentoId: 'c26e51b2-7edf-47ce-9942-888b18ebd9d7',
+  codigo: 'SES_RECHAZADO'
+}
+{
+  codigo: 'SES_RECHAZADO',
+  intentoId: 'c26e51b2-7edf-47ce-9942-888b18ebd9d7'
+}
+

@@ -1,0 +1,11 @@
+
+CP-1222 registro de cada intento
+  PASA  tres intentos, tres registros con identificador distinto
+  PASA  el identificador del registro es el que recibe el llamador
+  PASA  nivel: info si se acepta, warn si falla · info,warn,info
+  PASA  nunca dice «enviado» ni «entregado»
+  PASA  sin destinatario, asunto ni contenido
+  DATO  registro: {"level":"info","time":"2026-12-30T14:32:58.490Z","servicio":"api","entorno":"local","context":"CorreoService","evento":"correo.ses","estado":"aceptado","intentoId":"d4193acc-53fd-4411-b73a-e8f3249c9d48","mensajeId":"ses-qa-1:destino"}
+  DATO  registro: {"level":"warn","time":"2026-12-30T14:32:58.492Z","servicio":"api","entorno":"local","context":"CorreoService","evento":"correo.ses","estado":"fallo","intentoId":"53bdabe4-ae4a-4b3d-9776-c1100f73fa20","codigo":"SOLICITUD_INVALIDA"}
+
+5 de 5 comprobaciones pasan

@@ -1,0 +1,8 @@
+
+CP-1227 envíos simultáneos
+  PASA  40 a la vez: 40 solicitudes y 40 aceptados
+  PASA  cada respuesta corresponde a su destinatario
+  PASA  asunto y destinatario sin mezclarse
+  PASA  40 registros distintos
+
+4 de 4 comprobaciones pasan

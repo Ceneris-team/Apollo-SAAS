@@ -1,0 +1,9 @@
+
+CP-1224 credenciales y secretos
+  PASA  sin credenciales: error al llamador, registrado y sin llamar a SES · SES_INDETERMINADO: No se pudo confirmar que Amazon SES aceptara la solicitud de correo. · 81 ms
+  DATO  registro sin credenciales: {"level":"warn","time":"2026-12-30T14:32:58.594Z","servicio":"api","entorno":"local","context":"CorreoService","evento":"correo.ses","estado":"fallo","intentoId":"95de6dff-e10a-4f59-827c-1636e4858c2e","codigo":"SES_INDETERMINADO"}
+  PASA  ok: ni la clave ni el identificador de acceso en registros o errores
+  PASA  rechazado: ni la clave ni el identificador de acceso en registros o errores
+  PASA  e500: ni la clave ni el identificador de acceso en registros o errores
+
+4 de 4 comprobaciones pasan

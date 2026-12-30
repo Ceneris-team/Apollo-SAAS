@@ -1,0 +1,14 @@
+PASA  original · 0 de 12 pruebas en rojo
+PASA  fallo puesto: no llama a SES y dice aceptado · 4 de 12 pruebas en rojo
+PASA  fallo puesto: oculta el fallo y dice aceptado · 10 de 12 pruebas en rojo
+PASA  fallo puesto: no devuelve el identificador · 1 de 12 pruebas en rojo
+PASA  fallo puesto: reintenta 3 veces · 1 de 12 pruebas en rojo
+PASA  fallo puesto: no registra el fallo · 2 de 12 pruebas en rojo
+PASA  fallo puesto: registra el error crudo de AWS · 2 de 12 pruebas en rojo
+PASA  fallo puesto: no valida el destinatario · 2 de 12 pruebas en rojo
+PASA  fallo puesto: remitente fijo en el código · 2 de 12 pruebas en rojo
+PASA  fallo puesto: región fija en el código · 2 de 12 pruebas en rojo
+PASA  fallo puesto: rechazo tratado como indeterminado · 1 de 12 pruebas en rojo
+PASA  fallo puesto: sin límite de tiempo · 1 de 12 pruebas en rojo
+
+12 de 12

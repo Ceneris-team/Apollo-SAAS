@@ -1,0 +1,9 @@
+
+CP-1218 datos ausentes o inválidos
+  PASA  32 solicitudes inválidas rechazadas con SOLICITUD_INVALIDA
+  PASA  cero llamadas a SES · 0
+  PASA  cada rechazo queda registrado con su intento · 32
+  DATO  mensaje: Indica un destinatario válido, un asunto y contenido de texto o HTML.
+  DATO  un cuerpo vacío junto a otro válido: SOLICITUD_INVALIDA: Indica un destinatario válido, un asunto y contenido de texto o HTML. | SOLICITUD_INVALIDA: Indica un destinatario válido, un asunto y contenido de texto o HTML. · llamadas 0
+
+3 de 3 comprobaciones pasan

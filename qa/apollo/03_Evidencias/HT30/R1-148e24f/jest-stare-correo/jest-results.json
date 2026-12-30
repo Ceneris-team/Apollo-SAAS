@@ -1,0 +1,277 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 12,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 12,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798641210823,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\correo\\correo.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 145,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService expone el servicio para módulos consumidores y delega un mensaje en UTF-8",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "expone el servicio para módulos consumidores y delega un mensaje en UTF-8",
+          "startAt": 1798641215608
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 9,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService usa AWS_REGION como respaldo y admite contenido de texto",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "usa AWS_REGION como respaldo y admite contenido de texto",
+          "startAt": 1798641215761
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 15,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService rechaza datos inválidos sin consultar SES ({ destinatario: '' })",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza datos inválidos sin consultar SES ({ destinatario: '' })",
+          "startAt": 1798641215771
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService rechaza datos inválidos sin consultar SES ({ destinatario: 'correo-invalido' })",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza datos inválidos sin consultar SES ({ destinatario: 'correo-invalido' })",
+          "startAt": 1798641215786
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService rechaza datos inválidos sin consultar SES ({ asunto: ' ' })",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza datos inválidos sin consultar SES ({ asunto: ' ' })",
+          "startAt": 1798641215790
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService rechaza datos inválidos sin consultar SES ({ asunto: 'Asunto\\nInválido' })",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza datos inválidos sin consultar SES ({ asunto: 'Asunto\\nInválido' })",
+          "startAt": 1798641215793
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService rechaza datos inválidos sin consultar SES ({ texto: undefined, html: undefined })",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza datos inválidos sin consultar SES ({ texto: undefined, html: undefined })",
+          "startAt": 1798641215797
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService rechaza datos inválidos sin consultar SES ({ texto: ' ', html: undefined })",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza datos inválidos sin consultar SES ({ texto: ' ', html: undefined })",
+          "startAt": 1798641215800
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService rechaza la configuración ausente de SES_FROM_EMAIL",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza la configuración ausente de SES_FROM_EMAIL",
+          "startAt": 1798641215802
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService rechaza la configuración ausente de SES_REGION",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza la configuración ausente de SES_REGION",
+          "startAt": 1798641215806
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService comunica el fallo MessageRejected: detalle privado de AWS\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\correo\\correo.service.spec.ts:131:7\n    at _dispatchDescribe (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:626:26)\n    at describe (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:594:44)\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\correo\\correo.service.spec.ts:14:1)\n    at ModuleExecutor.exec (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:3055:26)\n    at CjsLoader.loadModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:440:36)\n    at CjsLoader.requireModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:335:12)\n    at Runtime.requireModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:4981:27)\n    at jestAdapter (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\runner.js:96:13)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTestInternal (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\index.js:247:16)\n    at runTest (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\index.js:315:7) {\n  '$fault': 'client',\n  '$response': undefined,\n  '$retryable': undefined,\n  '$metadata': [Object]\n} con un registro sin datos del correo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "comunica el fallo MessageRejected: detalle privado de AWS\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\correo\\correo.service.spec.ts:131:7\n    at _dispatchDescribe (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:626:26)\n    at describe (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:594:44)\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\correo\\correo.service.spec.ts:14:1)\n    at ModuleExecutor.exec (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:3055:26)\n    at CjsLoader.loadModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:440:36)\n    at CjsLoader.requireModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:335:12)\n    at Runtime.requireModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:4981:27)\n    at jestAdapter (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\runner.js:96:13)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTestInternal (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\index.js:247:16)\n    at runTest (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\index.js:315:7) {\n  '$fault': 'client',\n  '$response': undefined,\n  '$retryable': undefined,\n  '$metadata': [Object]\n} con un registro sin datos del correo",
+          "startAt": 1798641215810
+        },
+        {
+          "ancestorTitles": [
+            "HT-30 · CorreoService"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HT-30 · CorreoService comunica el fallo Error: detalle privado de AWS\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\correo\\correo.service.spec.ts:137:6\n    at _dispatchDescribe (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:626:26)\n    at describe (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:594:44)\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\correo\\correo.service.spec.ts:14:1)\n    at ModuleExecutor.exec (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:3055:26)\n    at CjsLoader.loadModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:440:36)\n    at CjsLoader.requireModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:335:12)\n    at Runtime.requireModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:4981:27)\n    at jestAdapter (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\runner.js:96:13)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTestInternal (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\index.js:247:16)\n    at runTest (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\index.js:315:7) con un registro sin datos del correo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "comunica el fallo Error: detalle privado de AWS\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\correo\\correo.service.spec.ts:137:6\n    at _dispatchDescribe (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:626:26)\n    at describe (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:594:44)\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\correo\\correo.service.spec.ts:14:1)\n    at ModuleExecutor.exec (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:3055:26)\n    at CjsLoader.loadModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:440:36)\n    at CjsLoader.requireModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:335:12)\n    at Runtime.requireModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:4981:27)\n    at jestAdapter (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\runner.js:96:13)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTestInternal (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\index.js:247:16)\n    at runTest (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\index.js:315:7) con un registro sin datos del correo",
+          "startAt": 1798641215816
+        }
+      ],
+      "numPassingTests": 12,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798641211543,
+        "end": 1798641215826
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

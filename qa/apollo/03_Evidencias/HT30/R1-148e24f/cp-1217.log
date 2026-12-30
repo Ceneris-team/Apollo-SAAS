@@ -1,0 +1,8 @@
+
+CP-1217 textos especiales y respuesta sin identificador
+  PASA  tildes, emojis y saltos de línea llegan iguales en UTF-8
+  PASA  asunto de 998 y contenido de 300 000 caracteres sin recortes
+  PASA  quita espacios alrededor del destinatario
+  PASA  SES acepta sin identificador: aceptado y sin inventarlo · {"estado":"aceptado","intentoId":"79d0f97f-6d80-4eb5-949e-16ade5d92fde"}
+
+4 de 4 comprobaciones pasan

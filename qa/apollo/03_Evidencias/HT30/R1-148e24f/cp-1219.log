@@ -1,0 +1,15 @@
+
+CP-1219 varios destinatarios e inyección de cabeceras
+  PASA  rechaza "a@b.com,c@d.com"
+  PASA  rechaza "a@b.com;c@d.com"
+  PASA  rechaza "a@b.com c@d.com"
+  PASA  rechaza "a@b.com\r\nBcc: x@y.com"
+  PASA  rechaza "a@b.com\nx@y.com"
+  PASA  rechaza ["a@b.com","c@d.com"]
+  PASA  rechaza "Hola\r\nBcc: x@y.com"
+  PASA  rechaza "Hola\nX"
+  PASA  rechaza "Hola\rX"
+  PASA  rechaza "Hola\u0000X"
+  PASA  cero llamadas a SES
+
+11 de 11 comprobaciones pasan
