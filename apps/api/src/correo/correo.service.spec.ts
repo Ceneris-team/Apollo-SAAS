@@ -1,6 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { MessageRejected, SESv2Client } from '@aws-sdk/client-sesv2';
+import { MessageRejected, SESv2Client, SESv2ServiceException } from '@aws-sdk/client-sesv2';
 import { CorreoModule } from './correo.module';
 import { CorreoService } from './correo.service';
 
@@ -133,23 +133,54 @@ describe('HT-30 · CorreoService', () => {
         $metadata: { httpStatusCode: 400 },
       }),
       'SES_RECHAZADO',
+      'MessageRejected',
     ],
-    [new Error('detalle privado de AWS'), 'SES_INDETERMINADO'],
-  ])('comunica el fallo %s con un registro sin datos del correo', async (error, codigo) => {
-    const enviar = jest.spyOn(SESv2Client.prototype, 'send').mockImplementation(async () => {
-      throw error;
-    });
-    await expect(servicio.enviar(entrada)).rejects.toMatchObject({
-      codigo,
-      intentoId: expect.any(String),
-    });
-    expect(enviar).toHaveBeenCalledTimes(1);
-    expect(Logger.prototype.log).not.toHaveBeenCalled();
-    expect(Logger.prototype.warn).toHaveBeenCalledWith({
-      evento: 'correo.ses',
-      estado: 'fallo',
-      intentoId: expect.any(String),
-      codigo,
-    });
-  });
+    ...[
+      ['AccessDeniedException', 403],
+      ['MailFromDomainNotVerifiedException', 400],
+      ['TooManyRequestsException', 429],
+      ['LimitExceededException', 400],
+      ['SendingPausedException', 400],
+      ['InternalServerErrorException', 500],
+      ['correo-privado@example.com', 400],
+    ].map(
+      ([name, httpStatusCode]) =>
+        [
+          new SESv2ServiceException({
+            name: String(name),
+            message: 'detalle privado de AWS',
+            $fault: httpStatusCode === 500 ? 'server' : 'client',
+            $metadata: { httpStatusCode: Number(httpStatusCode) },
+          }),
+          httpStatusCode === 500 ? 'SES_INDETERMINADO' : 'SES_RECHAZADO',
+          name === 'correo-privado@example.com' ? undefined : name,
+        ] as const,
+    ),
+    [
+      Object.assign(new Error('perfil y ruta privados'), { name: 'CredentialsProviderError' }),
+      'CONFIGURACION_INVALIDA',
+      'CredentialsProviderError',
+    ],
+    [new Error('detalle privado de AWS'), 'SES_INDETERMINADO', undefined],
+  ] as const)(
+    'comunica el fallo %s con un registro sin datos del correo',
+    async (error, codigo, motivoAws) => {
+      const enviar = jest.spyOn(SESv2Client.prototype, 'send').mockImplementation(async () => {
+        throw error;
+      });
+      await expect(servicio.enviar(entrada)).rejects.toMatchObject({
+        codigo,
+        intentoId: expect.any(String),
+      });
+      expect(enviar).toHaveBeenCalledTimes(1);
+      expect(Logger.prototype.log).not.toHaveBeenCalled();
+      expect(Logger.prototype.warn).toHaveBeenCalledWith({
+        evento: 'correo.ses',
+        estado: 'fallo',
+        intentoId: expect.any(String),
+        codigo,
+        ...(motivoAws ? { motivoAws } : {}),
+      });
+    },
+  );
 });

@@ -24,6 +24,7 @@ function createStacks(
   observability?: ObservabilityProps,
   mediaHls?: MediaHlsSigningProps,
   contenidoIa?: ComputeStackProps['contenidoIa'],
+  correoSes?: ComputeStackProps['correoSes'],
 ) {
   const prefix = `Test${stage}`
   const network = new NetworkStack(app, `${prefix}Network`, { env, stage })
@@ -39,10 +40,107 @@ function createStacks(
     observability,
     mediaHls,
     contenidoIa,
+    correoSes,
   })
 
   return { network, data, compute }
 }
+
+test('OBS-193: configura el remitente y limita el envío SES al rol de la tarea API', () => {
+  const remitente = 'notificaciones@example.com'
+  const { compute } = createStacks('qa', new cdk.App(), undefined, undefined, undefined, {
+    remitente,
+    region: 'us-west-2',
+    identidad: 'example.com',
+  })
+  const template = Template.fromStack(compute)
+  const tareas = Object.values(template.findResources('AWS::ECS::TaskDefinition'))
+  const esApi = ({ Name }: { Name: string }) => Name === 'ApiContainer'
+  const tareaApi = tareas.find(({ Properties }) => Properties.ContainerDefinitions.some(esApi))
+  assert.ok(tareaApi)
+  const variables = tareas.flatMap(({ Properties }) =>
+    Properties.ContainerDefinitions.flatMap(
+      ({ Name, Environment }: { Name: string; Environment?: { Name: string; Value: string }[] }) =>
+        (Environment ?? [])
+          .filter((variable) => variable.Name.startsWith('SES_'))
+          .map((variable) => ({
+            contenedor: Name,
+            ...variable,
+          })),
+    ),
+  )
+  assert.deepEqual(variables, [
+    { contenedor: 'ApiContainer', Name: 'SES_FROM_EMAIL', Value: remitente },
+    { contenedor: 'ApiContainer', Name: 'SES_REGION', Value: 'us-west-2' },
+  ])
+  const rolApi = tareaApi.Properties.TaskRoleArn['Fn::GetAtt'][0]
+  const politicasSes = Object.values(template.findResources('AWS::IAM::Policy')).flatMap(
+    ({ Properties }) =>
+      Properties.PolicyDocument.Statement.filter(({ Action }: { Action: string | string[] }) =>
+        [Action].flat().includes('ses:SendEmail'),
+      ).map((instruccion: unknown) => ({ roles: Properties.Roles, instruccion })),
+  )
+  assert.deepEqual(politicasSes, [
+    {
+      roles: [{ Ref: rolApi }],
+      instruccion: {
+        Action: 'ses:SendEmail',
+        Condition: { StringEquals: { 'ses:FromAddress': remitente } },
+        Effect: 'Allow',
+        Resource: {
+          'Fn::Join': [
+            '',
+            ['arn:', { Ref: 'AWS::Partition' }, ':ses:us-west-2:111111111111:identity/example.com'],
+          ],
+        },
+      },
+    },
+  ])
+})
+
+test('OBS-193: un entorno sin remitente no recibe variables ni permisos de SES', () => {
+  const { compute } = createStacks()
+  const plantilla = JSON.stringify(Template.fromStack(compute).toJSON())
+  assert.doesNotMatch(plantilla, /SES_FROM_EMAIL|SES_REGION|ses:SendEmail/)
+})
+
+test('OBS-193: usa la región de la pila y la identidad del remitente por defecto', () => {
+  const remitente = 'notificaciones@example.com'
+  const { compute } = createStacks('qa', new cdk.App(), undefined, undefined, undefined, {
+    remitente,
+  })
+  const template = Template.fromStack(compute)
+  template.hasResourceProperties('AWS::IAM::Policy', {
+    PolicyDocument: {
+      Statement: Match.arrayWith([
+        Match.objectLike({
+          Action: 'ses:SendEmail',
+          Resource: {
+            'Fn::Join': [
+              '',
+              [
+                'arn:',
+                { Ref: 'AWS::Partition' },
+                `:ses:us-east-1:111111111111:identity/${remitente}`,
+              ],
+            ],
+          },
+        }),
+      ]),
+    },
+  })
+})
+
+test('OBS-193: rechaza una identidad SES con comodines', () => {
+  assert.throws(
+    () =>
+      createStacks('qa', new cdk.App(), undefined, undefined, undefined, {
+        remitente: 'notificaciones@example.com',
+        identidad: '*.example.com',
+      }),
+    /identidad de SES/,
+  )
+})
 
 test('configura el proveedor de IA y su secreto en la API y en el worker', () => {
   const proveedor = {
