@@ -29,7 +29,7 @@ sharp.cache({ memory: 32, files: 0, items: 10 });
 const CAPACIDAD_PROCESAMIENTO_IMAGEN = 2;
 let capacidadOcupada = 0;
 const colaImagenLocal: Array<{ peso: number; comenzar: () => void }> = [];
-const TIEMPO_MAXIMO_PROCESAMIENTO_MS = 10_000;
+const TIEMPO_MAXIMO_PROCESAMIENTO_MS = 30_000;
 
 function admitirImagenes() {
   while (colaImagenLocal.length > 0) {
@@ -119,7 +119,7 @@ async function crearVarianteWebp(
   for (const calidad of [82, 74, 66, 58, 50, 42, 34]) {
     const { data, info } = await sharp(origen)
       .resize(ancho, alto, { fit: 'cover', position: 'centre' })
-      .webp({ quality: calidad, alphaQuality: 30, effort: 4, smartSubsample: true })
+      .webp({ quality: calidad, alphaQuality: 100, effort: 4, smartSubsample: true })
       .toBuffer({ resolveWithObject: true });
     if (data.length < MAX_IMAGEN_JUEGO_VARIANTE_BYTES) {
       return {

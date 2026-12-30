@@ -8,6 +8,36 @@ import {
 } from './etiquetas-banco';
 
 describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas', () => {
+  it('DEF-5023: frases con determinantes y objetos mantienen todos los términos buscables', () => {
+    expect(normalizarTextoEtiquetas('nivel láser')).toEqual(['laser']);
+    expect(normalizarTextoEtiquetas('la pantalla')).toEqual(['pantalla']);
+
+    const banco: CandidatoImagenBanco[] = [
+      {
+        id: 'laser',
+        nombreOriginal: 'nivel-laser.webp',
+        descripcion: 'Nivel láser sobre una mesa',
+        etiquetas: ['nivel', 'láser', 'mesa'],
+        creadoEn: new Date(0),
+      },
+      {
+        id: 'pantalla',
+        nombreOriginal: 'pantalla.webp',
+        descripcion: 'Pantalla de control',
+        etiquetas: ['pantalla', 'control'],
+        creadoEn: new Date(0),
+      },
+    ];
+    expect(sugerirImagenesConCoincidencia(banco, 'nivel láser')[0]).toMatchObject({
+      imagen: { id: 'laser' },
+      coincidencia: true,
+    });
+    expect(sugerirImagenesConCoincidencia(banco, 'la pantalla')[0]).toMatchObject({
+      imagen: { id: 'pantalla' },
+      coincidencia: true,
+    });
+  });
+
   it.each(['nivel', 'pantalla', 'modulo', 'capsula', 'juego', 'puesto', 'paso'])(
     'DEF-251: una etiqueta antigua «%s» sigue siendo buscable',
     (etiqueta) => {
