@@ -25,7 +25,7 @@ pnpm --filter api build
 pnpm --filter client build
 ```
 
-Configurar AWS_REGION y S3_MATERIALES_BUCKET en apps/api/.env. Usar credenciales del rol IAM del servidor o un perfil local autorizado; no compartir ni versionar secretos. Instalar ffprobe y poner su ruta en FFPROBE_PATH o incluirlo en PATH. El despliegue debe incluir apps/api/scripts/inspeccionar-material.cjs junto al directorio dist, además de las dependencias de producción. Reservar disco temporal para un archivo de hasta 1 GB por worker y memoria suficiente para los analizadores (límite del proceso Node: 3 GB).
+Configurar AWS_REGION y S3_MATERIALES_BUCKET en apps/api/.env. Usar credenciales del rol IAM del servidor o un perfil local autorizado; no compartir ni versionar secretos. Instalar ffprobe y poner su ruta en FFPROBE_PATH o incluirlo en PATH. La imagen de Docker de la API ya lo incluye (paquete ffmpeg). El despliegue debe incluir apps/api/scripts/inspeccionar-material.cjs junto al directorio dist, además de las dependencias de producción. Reservar disco temporal para un archivo de hasta 1 GB por worker y memoria suficiente para los analizadores (límite del proceso Node: 3 GB).
 
 ## S3
 
