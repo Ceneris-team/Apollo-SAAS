@@ -48,12 +48,15 @@ FROM base AS runtime
 ENV NODE_ENV=production
 ENV SOFFICE_PATH=/usr/bin/soffice
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+# ffmpeg incluye ffprobe: sin el, todo MP4 o MOV termina en Error al verificarse (DEF-256).
 RUN apt-get -o Acquire::Retries=3 update \
     && apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+      ffmpeg \
       libreoffice-impress \
       fonts-liberation \
       fonts-crosextra-carlito \
       fonts-crosextra-caladea \
+    && ffprobe -version > /dev/null \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=production-dependencies /repo/node_modules /repo/node_modules
 COPY --from=production-dependencies /repo/apps/api/node_modules /repo/apps/api/node_modules
