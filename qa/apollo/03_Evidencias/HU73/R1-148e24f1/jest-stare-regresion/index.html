@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">6 passed, 6 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">133 passed, 133 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU73\\R1-148e24f1\\jest-stare-regresion&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-639 · HU-73 · Regresión HU-01, 02, 08, 10, 11 y HT-07&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-639 · HU-73 · Regresión HU-01, 02, 08, 10, 11 y HT-07&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numTotalTests&quot;: 133,
+  &quot;numPassedTests&quot;: 133,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 6,
+  &quot;numPassedTestSuites&quot;: 6,
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test-qa73\\qa-hu01-empresas.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-001 CA1 · alta válida con PNG queda Activa&quot;
+          ],
+          &quot;duration&quot;: 248,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-001 CA1 · alta válida con PNG queda Activa 201, estado ACTIVA, logoUrl con el id y datos persistidos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;201, estado ACTIVA, logoUrl con el id y datos persistidos&quot;,
+          &quot;startAt&quot;: 1798639255862
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-002 CA1 · alta válida con SVG limpio&quot;
+          ],
+          &quot;duration&quot;: 122,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-002 CA1 · alta válida con SVG limpio 201 y logo guardado como .svg&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;201 y logo guardado como .svg&quot;,
+          &quot;startAt&quot;: 1798639256112
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-003 CA1 · la empresa aparece en el listado&quot;
+          ],
+          &quot;duration&quot;: 173,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-003 CA1 · la empresa aparece en el listado GET &#x2F;api&#x2F;empresas la devuelve Activa y sin administrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;GET &#x2F;api&#x2F;empresas la devuelve Activa y sin administrador&quot;,
+          &quot;startAt&quot;: 1798639256234
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-004 CA2 · RUC repetido no se registra&quot;
+          ],
+          &quot;duration&quot;: 235,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-004 CA2 · RUC repetido no se registra 409 «El RUC ya está registrado» y no crea fila&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;409 «El RUC ya está registrado» y no crea fila&quot;,
+          &quot;startAt&quot;: 1798639256407
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-004 CA2 · RUC repetido no se registra&quot;
+          ],
+          &quot;duration&quot;: 178,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-004 CA2 · RUC repetido no se registra RUC y subdominio repetidos → prevalece el mensaje del RUC&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;RUC y subdominio repetidos → prevalece el mensaje del RUC&quot;,
+          &quot;startAt&quot;: 1798639256643
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-006 CA2 · dos altas simultáneas con el mismo RUC&quot;
+          ],
+          &quot;duration&quot;: 211,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-006 CA2 · dos altas simultáneas con el mismo RUC intento 1: una 201 y una 409 con el mensaje del RUC&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;intento 1: una 201 y una 409 con el mensaje del RUC&quot;,
+          &quot;startAt&quot;: 1798639256822
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-006 CA2 · dos altas simultáneas con el mismo RUC&quot;
+          ],
+          &quot;duration&quot;: 161,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-006 CA2 · dos altas simultáneas con el mismo RUC intento 2: una 201 y una 409 con el mensaje del RUC&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;intento 2: una 201 y una 409 con el mensaje del RUC&quot;,
+          &quot;startAt&quot;: 1798639257034
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-006 CA2 · dos altas simultáneas con el mismo RUC&quot;
+          ],
+          &quot;duration&quot;: 139,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-006 CA2 · dos altas simultáneas con el mismo RUC intento 3: una 201 y una 409 con el mensaje del RUC&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;intento 3: una 201 y una 409 con el mensaje del RUC&quot;,
+          &quot;startAt&quot;: 1798639257196
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-006 CA2 · dos altas simultáneas con el mismo RUC&quot;
+          ],
+          &quot;duration&quot;: 124,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-006 CA2 · dos altas simultáneas con el mismo RUC mismo subdominio a la vez → «El subdominio ya está registrado»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mismo subdominio a la vez → «El subdominio ya está registrado»&quot;,
+          &quot;startAt&quot;: 1798639257335
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-007 APO-4 · formato del RUC&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-007 APO-4 · formato del RUC RUC «2012345678» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;RUC «2012345678» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;startAt&quot;: 1798639257459
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-007 APO-4 · formato del RUC&quot;
+          ],
+          &quot;duration&quot;: 45,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-007 APO-4 · formato del RUC RUC «201234567890» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;RUC «201234567890» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;startAt&quot;: 1798639257496
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-007 APO-4 · formato del RUC&quot;
+          ],
+          &quot;duration&quot;: 54,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-007 APO-4 · formato del RUC RUC «2012345678a» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;RUC «2012345678a» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;startAt&quot;: 1798639257542
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-007 APO-4 · formato del RUC&quot;
+          ],
+          &quot;duration&quot;: 49,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-007 APO-4 · formato del RUC RUC «» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;RUC «» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;startAt&quot;: 1798639257596
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-007 APO-4 · formato del RUC&quot;
+          ],
+          &quot;duration&quot;: 59,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-007 APO-4 · formato del RUC RUC «20 12345678» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;RUC «20 12345678» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;startAt&quot;: 1798639257646
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-007 APO-4 · formato del RUC&quot;
+          ],
+          &quot;duration&quot;: 45,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-007 APO-4 · formato del RUC RUC «２０１２３４５６７８９» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;RUC «２０１２３４５６７８９» → 400 «El RUC debe tener 11 dígitos»&quot;,
+          &quot;startAt&quot;: 1798639257705
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-007 APO-4 · formato del RUC&quot;
+          ],
+          &quot;duration&quot;: 41,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-007 APO-4 · formato del RUC razón social vacía o de solo espacios → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;razón social vacía o de solo espacios → 400&quot;,
+          &quot;startAt&quot;: 1798639257751
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-007 APO-4 · formato del RUC&quot;
+          ],
+          &quot;duration&quot;: 133,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-007 APO-4 · formato del RUC razón social de 201 caracteres → 400; de 200 → 201&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;razón social de 201 caracteres → 400; de 200 → 201&quot;,
+          &quot;startAt&quot;: 1798639257792
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-008 D1 · formato del subdominio&quot;
+          ],
+          &quot;duration&quot;: 41,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-008 D1 · formato del subdominio subdominio «QA-HU01-MAYUS» → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio «QA-HU01-MAYUS» → 400&quot;,
+          &quot;startAt&quot;: 1798639257926
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-008 D1 · formato del subdominio&quot;
+          ],
+          &quot;duration&quot;: 37,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-008 D1 · formato del subdominio subdominio «qa_hu01» → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio «qa_hu01» → 400&quot;,
+          &quot;startAt&quot;: 1798639257968
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-008 D1 · formato del subdominio&quot;
+          ],
+          &quot;duration&quot;: 35,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-008 D1 · formato del subdominio subdominio «qa hu01» → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio «qa hu01» → 400&quot;,
+          &quot;startAt&quot;: 1798639258005
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-008 D1 · formato del subdominio&quot;
+          ],
+          &quot;duration&quot;: 38,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-008 D1 · formato del subdominio subdominio «-qa-hu01» → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio «-qa-hu01» → 400&quot;,
+          &quot;startAt&quot;: 1798639258040
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-008 D1 · formato del subdominio&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-008 D1 · formato del subdominio subdominio «qa-hu01-» → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio «qa-hu01-» → 400&quot;,
+          &quot;startAt&quot;: 1798639258078
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-008 D1 · formato del subdominio&quot;
+          ],
+          &quot;duration&quot;: 39,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-008 D1 · formato del subdominio subdominio «qa.hu01» → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio «qa.hu01» → 400&quot;,
+          &quot;startAt&quot;: 1798639258115
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-008 D1 · formato del subdominio&quot;
+          ],
+          &quot;duration&quot;: 39,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-008 D1 · formato del subdominio subdominio «ñandú» → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio «ñandú» → 400&quot;,
+          &quot;startAt&quot;: 1798639258154
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-008 D1 · formato del subdominio&quot;
+          ],
+          &quot;duration&quot;: 38,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-008 D1 · formato del subdominio subdominio «» → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio «» → 400&quot;,
+          &quot;startAt&quot;: 1798639258193
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-008 D1 · formato del subdominio&quot;
+          ],
+          &quot;duration&quot;: 154,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-008 D1 · formato del subdominio 63 caracteres → 201; 64 → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;63 caracteres → 201; 64 → 400&quot;,
+          &quot;startAt&quot;: 1798639258231
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-009 D1 · subdominio único&quot;
+          ],
+          &quot;duration&quot;: 152,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-009 D1 · subdominio único 409 «El subdominio ya está registrado»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;409 «El subdominio ya está registrado»&quot;,
+          &quot;startAt&quot;: 1798639258386
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-010 D3 · tamaño del logo&quot;
+          ],
+          &quot;duration&quot;: 136,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-010 D3 · tamaño del logo 2 MB exactos → 201&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2 MB exactos → 201&quot;,
+          &quot;startAt&quot;: 1798639258538
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-010 D3 · tamaño del logo&quot;
+          ],
+          &quot;duration&quot;: 48,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-010 D3 · tamaño del logo 2 MB + 1 byte → 400 «El logo no puede superar los 2 MB»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2 MB + 1 byte → 400 «El logo no puede superar los 2 MB»&quot;,
+          &quot;startAt&quot;: 1798639258675
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-010 D3 · tamaño del logo&quot;
+          ],
+          &quot;duration&quot;: 85,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-010 D3 · tamaño del logo más de 4 MB → rechazado por multer (413) sin crear la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;más de 4 MB → rechazado por multer (413) sin crear la empresa&quot;,
+          &quot;startAt&quot;: 1798639258724
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-011 D3 · tipo y contenido del logo&quot;
+          ],
+          &quot;duration&quot;: 37,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-011 D3 · tipo y contenido del logo sin logo → 400 «El logo es obligatorio»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin logo → 400 «El logo es obligatorio»&quot;,
+          &quot;startAt&quot;: 1798639258809
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-011 D3 · tipo y contenido del logo&quot;
+          ],
+          &quot;duration&quot;: 40,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-011 D3 · tipo y contenido del logo JPG renombrado a .png → 400 «El logo debe ser una imagen PNG o SVG»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;JPG renombrado a .png → 400 «El logo debe ser una imagen PNG o SVG»&quot;,
+          &quot;startAt&quot;: 1798639258846
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-011 D3 · tipo y contenido del logo&quot;
+          ],
+          &quot;duration&quot;: 37,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-011 D3 · tipo y contenido del logo SVG con &lt;script&gt; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SVG con &lt;script&gt; → 400&quot;,
+          &quot;startAt&quot;: 1798639258886
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-011 D3 · tipo y contenido del logo&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-011 D3 · tipo y contenido del logo SVG con onload&#x3D; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SVG con onload&#x3D; → 400&quot;,
+          &quot;startAt&quot;: 1798639258923
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-011 D3 · tipo y contenido del logo&quot;
+          ],
+          &quot;duration&quot;: 33,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-011 D3 · tipo y contenido del logo SVG con javascript: → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SVG con javascript: → 400&quot;,
+          &quot;startAt&quot;: 1798639258960
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-011 D3 · tipo y contenido del logo&quot;
+          ],
+          &quot;duration&quot;: 45,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-011 D3 · tipo y contenido del logo SVG con &lt;foreignObject&gt; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SVG con &lt;foreignObject&gt; → 400&quot;,
+          &quot;startAt&quot;: 1798639258993
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-011 D3 · tipo y contenido del logo&quot;
+          ],
+          &quot;duration&quot;: 40,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-011 D3 · tipo y contenido del logo OBS-02 · javascript: con entidades (&amp;#106;) ahora se rechaza&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;OBS-02 · javascript: con entidades (&amp;#106;) ahora se rechaza&quot;,
+          &quot;startAt&quot;: 1798639259039
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-011 D3 · tipo y contenido del logo&quot;
+          ],
+          &quot;duration&quot;: 41,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-011 D3 · tipo y contenido del logo campo no permitido (estado&#x3D;SUSPENDIDA) en el alta → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;campo no permitido (estado&#x3D;SUSPENDIDA) en el alta → 400&quot;,
+          &quot;startAt&quot;: 1798639259079
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-012 D3 · el logo se sirve con cabeceras de seguridad&quot;
+          ],
+          &quot;duration&quot;: 117,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-012 D3 · el logo se sirve con cabeceras de seguridad GET logoUrl → 200 image&#x2F;png, CSP y nosniff; sin path traversal&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;GET logoUrl → 200 image&#x2F;png, CSP y nosniff; sin path traversal&quot;,
+          &quot;startAt&quot;: 1798639259120
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-012 D3 · el logo se sirve con cabeceras de seguridad&quot;
+          ],
+          &quot;duration&quot;: 96,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-012 D3 · el logo se sirve con cabeceras de seguridad SVG servido con CSP que bloquea scripts&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SVG servido con CSP que bloquea scripts&quot;,
+          &quot;startAt&quot;: 1798639259237
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-013 CA3 · se crea el primer administrador con contraseña temporal&quot;
+          ],
+          &quot;duration&quot;: 314,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-013 CA3 · se crea el primer administrador con contraseña temporal 201: rol ADMINISTRADOR_EMPRESA, ligado a la empresa, debe cambiarla y solo el hash en BD&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;201: rol ADMINISTRADOR_EMPRESA, ligado a la empresa, debe cambiarla y solo el hash en BD&quot;,
+          &quot;startAt&quot;: 1798639259333
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-013 CA3 · se crea el primer administrador con contraseña temporal&quot;
+          ],
+          &quot;duration&quot;: 701,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-013 CA3 · se crea el primer administrador con contraseña temporal las contraseñas temporales no se repiten&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;las contraseñas temporales no se repiten&quot;,
+          &quot;startAt&quot;: 1798639259647
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-014 CA3 · reglas del alta del administrador&quot;
+          ],
+          &quot;duration&quot;: 336,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-014 CA3 · reglas del alta del administrador segundo administrador → 409 «La empresa ya tiene un administrador»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;segundo administrador → 409 «La empresa ya tiene un administrador»&quot;,
+          &quot;startAt&quot;: 1798639260348
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-014 CA3 · reglas del alta del administrador&quot;
+          ],
+          &quot;duration&quot;: 254,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-014 CA3 · reglas del alta del administrador empresa inexistente → 404; id no UUID → 400; correo inválido → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;empresa inexistente → 404; id no UUID → 400; correo inválido → 400&quot;,
+          &quot;startAt&quot;: 1798639260684
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-015 CA3&#x2F;D2 · el administrador queda solo en la empresa de la ruta&quot;
+          ],
+          &quot;duration&quot;: 249,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-015 CA3&#x2F;D2 · el administrador queda solo en la empresa de la ruta empresaId en el body → 400 y no se crea usuario&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;empresaId en el body → 400 y no se crea usuario&quot;,
+          &quot;startAt&quot;: 1798639260938
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-015 CA3&#x2F;D2 · el administrador queda solo en la empresa de la ruta&quot;
+          ],
+          &quot;duration&quot;: 232,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-015 CA3&#x2F;D2 · el administrador queda solo en la empresa de la ruta rol en el body → 400 y no se crea usuario&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rol en el body → 400 y no se crea usuario&quot;,
+          &quot;startAt&quot;: 1798639261187
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-016 D2 · aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 877,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-016 D2 · aislamiento entre empresas el admin de A inicia sesión en A y no ve empresas ni usuarios de B&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el admin de A inicia sesión en A y no ve empresas ni usuarios de B&quot;,
+          &quot;startAt&quot;: 1798639261419
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-018 · solo el SUPERADMIN usa los endpoints de HU-01&quot;
+          ],
+          &quot;duration&quot;: 16,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-018 · solo el SUPERADMIN usa los endpoints de HU-01 sin sesión → 401 en listar, crear y crear administrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión → 401 en listar, crear y crear administrador&quot;,
+          &quot;startAt&quot;: 1798639262296
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-2 HU-01 · Crear empresa (API)&quot;,
+            &quot;CP-018 · solo el SUPERADMIN usa los endpoints de HU-01&quot;
+          ],
+          &quot;duration&quot;: 401,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-2 HU-01 · Crear empresa (API) CP-018 · solo el SUPERADMIN usa los endpoints de HU-01 con sesión de ADMINISTRADOR_EMPRESA → 403 al crear empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con sesión de ADMINISTRADOR_EMPRESA → 403 al crear empresa&quot;,
+          &quot;startAt&quot;: 1798639262312
+        }
+      ],
+      &quot;numPassingTests&quot;: 49,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798639245823,
+        &quot;end&quot;: 1798639263055
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test-qa73\\qa-hu02-empresas.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-021 CA1 · suspender una empresa activa&quot;
+          ],
+          &quot;duration&quot;: 1055,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-021 CA1 · suspender una empresa activa 200, estado SUSPENDIDA en respuesta, BD y listado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;200, estado SUSPENDIDA en respuesta, BD y listado&quot;,
+          &quot;startAt&quot;: 1798639255788
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-022 CA1 · los usuarios de la empresa suspendida no pueden iniciar sesión&quot;
+          ],
+          &quot;duration&quot;: 1117,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-022 CA1 · los usuarios de la empresa suspendida no pueden iniciar sesión admin y trabajador reciben 403 con el mensaje claro; sin cookie de sesión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admin y trabajador reciben 403 con el mensaje claro; sin cookie de sesión&quot;,
+          &quot;startAt&quot;: 1798639256845
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-023 CA1 · una sesión abierta pierde el acceso al suspender&quot;
+          ],
+          &quot;duration&quot;: 740,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-023 CA1 · una sesión abierta pierde el acceso al suspender la siguiente petición del admin responde 403 con el mensaje de suspensión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la siguiente petición del admin responde 403 con el mensaje de suspensión&quot;,
+          &quot;startAt&quot;: 1798639257962
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-024 CA1 · suspender una empresa ya suspendida&quot;
+          ],
+          &quot;duration&quot;: 663,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-024 CA1 · suspender una empresa ya suspendida 409 «La empresa ya está suspendida» y no agrega auditoría&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;409 «La empresa ya está suspendida» y no agrega auditoría&quot;,
+          &quot;startAt&quot;: 1798639258703
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-025 CA2 · reactivar devuelve el acceso&quot;
+          ],
+          &quot;duration&quot;: 1164,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-025 CA2 · reactivar devuelve el acceso 200, estado ACTIVA y admin y trabajador vuelven a iniciar sesión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;200, estado ACTIVA y admin y trabajador vuelven a iniciar sesión&quot;,
+          &quot;startAt&quot;: 1798639259366
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-026 CA2 · la información queda intacta tras suspender y reactivar&quot;
+          ],
+          &quot;duration&quot;: 946,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-026 CA2 · la información queda intacta tras suspender y reactivar empresa, usuarios (clave, rol, catálogos), sedes, áreas, puestos y logo idénticos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;empresa, usuarios (clave, rol, catálogos), sedes, áreas, puestos y logo idénticos&quot;,
+          &quot;startAt&quot;: 1798639260531
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-027 CA2 · reactivar una empresa activa&quot;
+          ],
+          &quot;duration&quot;: 641,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-027 CA2 · reactivar una empresa activa 409 «La empresa ya está activa» y sin auditoría&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;409 «La empresa ya está activa» y sin auditoría&quot;,
+          &quot;startAt&quot;: 1798639261478
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-028 D1 · suspender no elimina datos&quot;
+          ],
+          &quot;duration&quot;: 628,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-028 D1 · suspender no elimina datos mismos conteos y filas mientras la empresa está suspendida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mismos conteos y filas mientras la empresa está suspendida&quot;,
+          &quot;startAt&quot;: 1798639262119
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-029 D2 · auditoría con fecha y usuario&quot;
+          ],
+          &quot;duration&quot;: 992,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-029 D2 · auditoría con fecha y usuario una fila por acción con fecha, superadmin, estados y motivo; GET &#x2F;auditoria ordenado desc&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 11,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;una fila por acción con fecha, superadmin, estados y motivo; GET &#x2F;auditoria ordenado desc&quot;,
+          &quot;startAt&quot;: 1798639262748
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-030 D2 · límites del motivo&quot;
+          ],
+          &quot;duration&quot;: 759,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-030 D2 · límites del motivo 500 caracteres OK, 501 → 400, solo espacios → null, campo extra → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;500 caracteres OK, 501 → 400, solo espacios → null, campo extra → 400&quot;,
+          &quot;startAt&quot;: 1798639263741
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-031 · id inexistente o inválido&quot;
+          ],
+          &quot;duration&quot;: 158,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-031 · id inexistente o inválido UUID inexistente → 404; id no UUID → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;UUID inexistente → 404; id no UUID → 400&quot;,
+          &quot;startAt&quot;: 1798639264500
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-032 · solo el superadmin puede suspender o reactivar&quot;
+          ],
+          &quot;duration&quot;: 1365,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-032 · solo el superadmin puede suspender o reactivar sin sesión 401; admin de la empresa 403 (también sobre la propia); el estado no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión 401; admin de la empresa 403 (también sobre la propia); el estado no cambia&quot;,
+          &quot;startAt&quot;: 1798639264658
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-033 D2 · suspensiones simultáneas&quot;
+          ],
+          &quot;duration&quot;: 617,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-033 D2 · suspensiones simultáneas 5 PATCH en paralelo → un 200, el resto 409 y una sola fila de auditoría&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;5 PATCH en paralelo → un 200, el resto 409 y una sola fila de auditoría&quot;,
+          &quot;startAt&quot;: 1798639266023
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API)&quot;,
+            &quot;CP-034 · aislamiento: suspender A no afecta a B&quot;
+          ],
+          &quot;duration&quot;: 1121,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-7 HU-02 · Suspender o reactivar empresa (API) CP-034 · aislamiento: suspender A no afecta a B B sigue con acceso y su sesión abierta funciona&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;B sigue con acceso y su sesión abierta funciona&quot;,
+          &quot;startAt&quot;: 1798639266640
+        }
+      ],
+      &quot;numPassingTests&quot;: 14,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798639245829,
+        &quot;end&quot;: 1798639267966
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test-qa73\\qa-hu08-usuarios.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-039 CA1 · alta con DNI válido&quot;
+          ],
+          &quot;duration&quot;: 286,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-039 CA1 · alta con DNI válido 201, contraseña temporal, debe cambiarla, solo hash en BD y empresa de la sesión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 13,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;201, contraseña temporal, debe cambiarla, solo hash en BD y empresa de la sesión&quot;,
+          &quot;startAt&quot;: 1798639098969
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-040 CA1&#x2F;D1 · alta con carné de extranjería y sin correo&quot;
+          ],
+          &quot;duration&quot;: 453,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-040 CA1&#x2F;D1 · alta con carné de extranjería y sin correo 201 con CE de 9 y de 12 caracteres; correo null&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;201 con CE de 9 y de 12 caracteres; correo null&quot;,
+          &quot;startAt&quot;: 1798639099257
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-041 CA1 · el recién creado se muestra en el listado&quot;
+          ],
+          &quot;duration&quot;: 421,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-041 CA1 · el recién creado se muestra en el listado GET &#x2F;usuarios lo devuelve sin hash ni contraseña&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;GET &#x2F;usuarios lo devuelve sin hash ni contraseña&quot;,
+          &quot;startAt&quot;: 1798639099711
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-042 CA1&#x2F;D2 · la contraseña temporal da acceso y no se vuelve a entregar&quot;
+          ],
+          &quot;duration&quot;: 501,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-042 CA1&#x2F;D2 · la contraseña temporal da acceso y no se vuelve a entregar login 200 con usuario + subdominio; la clave no aparece en otras respuestas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;login 200 con usuario + subdominio; la clave no aparece en otras respuestas&quot;,
+          &quot;startAt&quot;: 1798639100133
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-043 CA1 · obligatorios&quot;
+          ],
+          &quot;duration&quot;: 46,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-043 CA1 · obligatorios nombres vacío → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;nombres vacío → 400&quot;,
+          &quot;startAt&quot;: 1798639100635
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-043 CA1 · obligatorios&quot;
+          ],
+          &quot;duration&quot;: 39,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-043 CA1 · obligatorios nombres solo espacios → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;nombres solo espacios → 400&quot;,
+          &quot;startAt&quot;: 1798639100681
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-043 CA1 · obligatorios&quot;
+          ],
+          &quot;duration&quot;: 42,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-043 CA1 · obligatorios apellidos vacío → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;apellidos vacío → 400&quot;,
+          &quot;startAt&quot;: 1798639100720
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-043 CA1 · obligatorios&quot;
+          ],
+          &quot;duration&quot;: 35,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-043 CA1 · obligatorios documento vacío → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;documento vacío → 400&quot;,
+          &quot;startAt&quot;: 1798639100762
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-043 CA1 · obligatorios&quot;
+          ],
+          &quot;duration&quot;: 37,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-043 CA1 · obligatorios tipo inválido → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;tipo inválido → 400&quot;,
+          &quot;startAt&quot;: 1798639100797
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-043 CA1 · obligatorios&quot;
+          ],
+          &quot;duration&quot;: 34,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-043 CA1 · obligatorios sin sede → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sede → 400&quot;,
+          &quot;startAt&quot;: 1798639100834
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-043 CA1 · obligatorios&quot;
+          ],
+          &quot;duration&quot;: 35,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-043 CA1 · obligatorios sin área → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin área → 400&quot;,
+          &quot;startAt&quot;: 1798639100868
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-043 CA1 · obligatorios&quot;
+          ],
+          &quot;duration&quot;: 69,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-043 CA1 · obligatorios sin puesto → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin puesto → 400&quot;,
+          &quot;startAt&quot;: 1798639100903
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-043 CA1 · obligatorios&quot;
+          ],
+          &quot;duration&quot;: 71,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-043 CA1 · obligatorios sin rol → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin rol → 400&quot;,
+          &quot;startAt&quot;: 1798639100972
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-043 CA1 · obligatorios&quot;
+          ],
+          &quot;duration&quot;: 40,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-043 CA1 · obligatorios correo inválido → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;correo inválido → 400&quot;,
+          &quot;startAt&quot;: 1798639101044
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-044 D1 · DNI de 8 dígitos&quot;
+          ],
+          &quot;duration&quot;: 38,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-044 D1 · DNI de 8 dígitos DNI \&quot;1234567\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DNI \&quot;1234567\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639101085
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-044 D1 · DNI de 8 dígitos&quot;
+          ],
+          &quot;duration&quot;: 34,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-044 D1 · DNI de 8 dígitos DNI \&quot;123456789\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DNI \&quot;123456789\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639101124
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-044 D1 · DNI de 8 dígitos&quot;
+          ],
+          &quot;duration&quot;: 32,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-044 D1 · DNI de 8 dígitos DNI \&quot;1234567A\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DNI \&quot;1234567A\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639101158
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-044 D1 · DNI de 8 dígitos&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-044 D1 · DNI de 8 dígitos DNI \&quot;1234 567\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DNI \&quot;1234 567\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639101190
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-044 D1 · DNI de 8 dígitos&quot;
+          ],
+          &quot;duration&quot;: 31,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-044 D1 · DNI de 8 dígitos DNI \&quot;12.34567\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DNI \&quot;12.34567\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639101226
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-044 D1 · DNI de 8 dígitos&quot;
+          ],
+          &quot;duration&quot;: 161,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-044 D1 · DNI de 8 dígitos 8 dígitos con ceros iniciales y espacios alrededor → 201 sin espacios&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;8 dígitos con ceros iniciales y espacios alrededor → 201 sin espacios&quot;,
+          &quot;startAt&quot;: 1798639101257
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-045 D1 · carné de extranjería alternativo&quot;
+          ],
+          &quot;duration&quot;: 34,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-045 D1 · carné de extranjería alternativo CE \&quot;C1234567\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CE \&quot;C1234567\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639101418
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-045 D1 · carné de extranjería alternativo&quot;
+          ],
+          &quot;duration&quot;: 30,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-045 D1 · carné de extranjería alternativo CE \&quot;C123456789012\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CE \&quot;C123456789012\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639101452
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-045 D1 · carné de extranjería alternativo&quot;
+          ],
+          &quot;duration&quot;: 30,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-045 D1 · carné de extranjería alternativo CE \&quot;C1234-5678\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CE \&quot;C1234-5678\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639101483
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-045 D1 · carné de extranjería alternativo&quot;
+          ],
+          &quot;duration&quot;: 34,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-045 D1 · carné de extranjería alternativo CE \&quot;C1234 5678\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CE \&quot;C1234 5678\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639101514
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-045 D1 · carné de extranjería alternativo&quot;
+          ],
+          &quot;duration&quot;: 145,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-045 D1 · carné de extranjería alternativo minúsculas se guardan en mayúsculas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;minúsculas se guardan en mayúsculas&quot;,
+          &quot;startAt&quot;: 1798639101548
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-046 CA2 · DNI duplicado en la misma empresa&quot;
+          ],
+          &quot;duration&quot;: 377,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-046 CA2 · DNI duplicado en la misma empresa 409 con el aviso y sin crear fila; también para CE (incluso en minúsculas)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;409 con el aviso y sin crear fila; también para CE (incluso en minúsculas)&quot;,
+          &quot;startAt&quot;: 1798639101694
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-047 CA2 · el mismo DNI en otra empresa sí se permite&quot;
+          ],
+          &quot;duration&quot;: 297,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-047 CA2 · el mismo DNI en otra empresa sí se permite 201 en B con un DNI que ya existe en A&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;201 en B con un DNI que ya existe en A&quot;,
+          &quot;startAt&quot;: 1798639102072
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-048 CA2 · altas simultáneas con el mismo DNI&quot;
+          ],
+          &quot;duration&quot;: 391,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-048 CA2 · altas simultáneas con el mismo DNI 5 POST en paralelo → 1 creado y 4 × 409 con el aviso del DNI&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;5 POST en paralelo → 1 creado y 4 × 409 con el aviso del DNI&quot;,
+          &quot;startAt&quot;: 1798639102369
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-048 CA2 · altas simultáneas con el mismo DNI&quot;
+          ],
+          &quot;duration&quot;: 328,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-048 CA2 · altas simultáneas con el mismo DNI 5 POST en paralelo con el mismo usuario → 1 creado y 4 × 409 con el aviso del usuario&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;5 POST en paralelo con el mismo usuario → 1 creado y 4 × 409 con el aviso del usuario&quot;,
+          &quot;startAt&quot;: 1798639102760
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-049 CA2 · usuario o correo duplicados en la empresa&quot;
+          ],
+          &quot;duration&quot;: 821,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-049 CA2 · usuario o correo duplicados en la empresa 409 por usuario (sin importar mayúsculas) y por correo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;409 por usuario (sin importar mayúsculas) y por correo&quot;,
+          &quot;startAt&quot;: 1798639103089
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-050 CA3 · sugerencia de usuario único&quot;
+          ],
+          &quot;duration&quot;: 1701,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-050 CA3 · sugerencia de usuario único jperez → jperezr → juan.perez → jperez2 según lo ocupado en la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;jperez → jperezr → juan.perez → jperez2 según lo ocupado en la empresa&quot;,
+          &quot;startAt&quot;: 1798639103911
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-050 CA3 · sugerencia de usuario único&quot;
+          ],
+          &quot;duration&quot;: 73,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-050 CA3 · sugerencia de usuario único sin tildes ni ñ y en minúsculas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin tildes ni ñ y en minúsculas&quot;,
+          &quot;startAt&quot;: 1798639105612
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-050 CA3 · sugerencia de usuario único&quot;
+          ],
+          &quot;duration&quot;: 1383,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-050 CA3 · sugerencia de usuario único solo cuenta los usuarios de la propia empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;solo cuenta los usuarios de la propia empresa&quot;,
+          &quot;startAt&quot;: 1798639105685
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-050 CA3 · sugerencia de usuario único&quot;
+          ],
+          &quot;duration&quot;: 211,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-050 CA3 · sugerencia de usuario único la sugerencia siempre cumple el formato de usuario&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la sugerencia siempre cumple el formato de usuario&quot;,
+          &quot;startAt&quot;: 1798639107069
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-051 CA3 · la sugerencia es editable&quot;
+          ],
+          &quot;duration&quot;: 397,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-051 CA3 · la sugerencia es editable se crea con un usuario distinto al sugerido y se valida su formato&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;se crea con un usuario distinto al sugerido y se valida su formato&quot;,
+          &quot;startAt&quot;: 1798639107280
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-052 Seguridad · solo el Administrador de empresa&quot;
+          ],
+          &quot;duration&quot;: 600,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-052 Seguridad · solo el Administrador de empresa sin sesión 401; Superadmin, Supervisor y Trabajador 403 en crear y sugerir&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión 401; Superadmin, Supervisor y Trabajador 403 en crear y sugerir&quot;,
+          &quot;startAt&quot;: 1798639107677
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-053 Seguridad · sin escalar rol ni colar campos&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-053 Seguridad · sin escalar rol ni colar campos rol \&quot;ADMINISTRADOR_EMPRESA\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rol \&quot;ADMINISTRADOR_EMPRESA\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639108277
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-053 Seguridad · sin escalar rol ni colar campos&quot;
+          ],
+          &quot;duration&quot;: 21,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-053 Seguridad · sin escalar rol ni colar campos rol \&quot;SUPERADMIN\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rol \&quot;SUPERADMIN\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639108302
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-053 Seguridad · sin escalar rol ni colar campos&quot;
+          ],
+          &quot;duration&quot;: 48,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-053 Seguridad · sin escalar rol ni colar campos rol \&quot;trabajador\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rol \&quot;trabajador\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639108323
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-053 Seguridad · sin escalar rol ni colar campos&quot;
+          ],
+          &quot;duration&quot;: 42,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-053 Seguridad · sin escalar rol ni colar campos rol \&quot;\&quot; → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rol \&quot;\&quot; → 400&quot;,
+          &quot;startAt&quot;: 1798639108371
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-053 Seguridad · sin escalar rol ni colar campos&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-053 Seguridad · sin escalar rol ni colar campos campo extra empresaId → 400 y no se crea&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;campo extra empresaId → 400 y no se crea&quot;,
+          &quot;startAt&quot;: 1798639108413
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-053 Seguridad · sin escalar rol ni colar campos&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-053 Seguridad · sin escalar rol ni colar campos campo extra activo → 400 y no se crea&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;campo extra activo → 400 y no se crea&quot;,
+          &quot;startAt&quot;: 1798639108437
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-053 Seguridad · sin escalar rol ni colar campos&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-053 Seguridad · sin escalar rol ni colar campos campo extra debeCambiarPassword → 400 y no se crea&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;campo extra debeCambiarPassword → 400 y no se crea&quot;,
+          &quot;startAt&quot;: 1798639108464
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-053 Seguridad · sin escalar rol ni colar campos&quot;
+          ],
+          &quot;duration&quot;: 30,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-053 Seguridad · sin escalar rol ni colar campos campo extra passwordHash → 400 y no se crea&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;campo extra passwordHash → 400 y no se crea&quot;,
+          &quot;startAt&quot;: 1798639108491
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-053 Seguridad · sin escalar rol ni colar campos&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-053 Seguridad · sin escalar rol ni colar campos campo extra password → 400 y no se crea&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;campo extra password → 400 y no se crea&quot;,
+          &quot;startAt&quot;: 1798639108521
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-054 Aislamiento · catálogos de otra empresa&quot;
+          ],
+          &quot;duration&quot;: 34,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-054 Aislamiento · catálogos de otra empresa sedeId de B usado por el admin de A → 400 sin crear&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sedeId de B usado por el admin de A → 400 sin crear&quot;,
+          &quot;startAt&quot;: 1798639108548
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-054 Aislamiento · catálogos de otra empresa&quot;
+          ],
+          &quot;duration&quot;: 32,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-054 Aislamiento · catálogos de otra empresa areaId de B usado por el admin de A → 400 sin crear&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;areaId de B usado por el admin de A → 400 sin crear&quot;,
+          &quot;startAt&quot;: 1798639108582
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-38 HU-08 · Crear un usuario (API)&quot;,
+            &quot;CP-054 Aislamiento · catálogos de otra empresa&quot;
+          ],
+          &quot;duration&quot;: 31,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-38 HU-08 · Crear un usuario (API) CP-054 Aislamiento · catálogos de otra empresa puestoId de B usado por el admin de A → 400 sin crear&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;puestoId de B usado por el admin de A → 400 sin crear&quot;,
+          &quot;startAt&quot;: 1798639108614
+        }
+      ],
+      &quot;numPassingTests&quot;: 48,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798639088406,
+        &quot;end&quot;: 1798639108972
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test-qa73\\qa-ht07-autorizacion.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-347 · Autorización HTTP en NestJS&quot;
+          ],
+          &quot;duration&quot;: 34,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-347 · Autorización HTTP en NestJS CP-138 · responde 403 a una sesión de trabajador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-138 · responde 403 a una sesión de trabajador&quot;,
+          &quot;startAt&quot;: 1798639111840
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-347 · Autorización HTTP en NestJS&quot;
+          ],
+          &quot;duration&quot;: 10,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-347 · Autorización HTTP en NestJS CP-139 · responde 403 a un supervisor sin asignación de tenantId&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-139 · responde 403 a un supervisor sin asignación de tenantId&quot;,
+          &quot;startAt&quot;: 1798639111874
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-347 · Autorización HTTP en NestJS&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-347 · Autorización HTTP en NestJS CP-139 · responde 403 a un supervisor sin asignación de sedeId&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-139 · responde 403 a un supervisor sin asignación de sedeId&quot;,
+          &quot;startAt&quot;: 1798639111884
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-347 · Autorización HTTP en NestJS&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-347 · Autorización HTTP en NestJS CP-139 · responde 403 a un supervisor sin asignación de areaId&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-139 · responde 403 a un supervisor sin asignación de areaId&quot;,
+          &quot;startAt&quot;: 1798639111891
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-347 · Autorización HTTP en NestJS&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-347 · Autorización HTTP en NestJS CP-140 · aplica empresa, sede y área en listado y conteo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-140 · aplica empresa, sede y área en listado y conteo&quot;,
+          &quot;startAt&quot;: 1798639111898
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-347 · Autorización HTTP en NestJS&quot;
+          ],
+          &quot;duration&quot;: 12,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-347 · Autorización HTTP en NestJS CP-141 · permite consultar al administrador de empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-141 · permite consultar al administrador de empresa&quot;,
+          &quot;startAt&quot;: 1798639111921
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-347 · Autorización HTTP en NestJS&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-347 · Autorización HTTP en NestJS CP-142 · registra el inventario de endpoints del grafo real de NestJS&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-142 · registra el inventario de endpoints del grafo real de NestJS&quot;,
+          &quot;startAt&quot;: 1798639111933
+        }
+      ],
+      &quot;numPassingTests&quot;: 7,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798639108983,
+        &quot;end&quot;: 1798639112016
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test-qa73\\qa-hu10-usuarios.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-49 · HU-10 · PostgreSQL&quot;,
+            &quot;CP-063 · CA-01 · Filtros independientes&quot;
+          ],
+          &quot;duration&quot;: 705,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-49 · HU-10 · PostgreSQL CP-063 · CA-01 · Filtros independientes busca por nombre, DNI, sede, puesto y cada estado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 19,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;busca por nombre, DNI, sede, puesto y cada estado&quot;,
+          &quot;startAt&quot;: 1798638984451
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-49 · HU-10 · PostgreSQL&quot;,
+            &quot;CP-064 · CA-01 · Intersección y cero coincidencias&quot;
+          ],
+          &quot;duration&quot;: 130,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-49 · HU-10 · PostgreSQL CP-064 · CA-01 · Intersección y cero coincidencias incluye solo el usuario que cumple los cinco filtros&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;incluye solo el usuario que cumple los cinco filtros&quot;,
+          &quot;startAt&quot;: 1798638985158
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-49 · HU-10 · PostgreSQL&quot;,
+            &quot;CP-065 · CA-01 · Paginación&quot;
+          ],
+          &quot;duration&quot;: 601,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-49 · HU-10 · PostgreSQL CP-065 · CA-01 · Paginación ordena homónimos, mantiene filtros y cubre 19, 20, 21 y página posterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 21,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ordena homónimos, mantiene filtros y cubre 19, 20, 21 y página posterior&quot;,
+          &quot;startAt&quot;: 1798638985288
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-49 · HU-10 · PostgreSQL&quot;,
+            &quot;CP-066 · Filtro obligatorio · Validación del DTO&quot;
+          ],
+          &quot;duration&quot;: 308,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-49 · HU-10 · PostgreSQL CP-066 · Filtro obligatorio · Validación del DTO rechaza búsquedas sin filtro y formatos inválidos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza búsquedas sin filtro y formatos inválidos&quot;,
+          &quot;startAt&quot;: 1798638985889
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-49 · HU-10 · PostgreSQL&quot;,
+            &quot;CP-067 · Filtro obligatorio · Normalización&quot;
+          ],
+          &quot;duration&quot;: 133,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-49 · HU-10 · PostgreSQL CP-067 · Filtro obligatorio · Normalización rechaza un nombre que queda vacío al normalizar, en cuatro intentos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza un nombre que queda vacío al normalizar, en cuatro intentos&quot;,
+          &quot;startAt&quot;: 1798638986198
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-49 · HU-10 · PostgreSQL&quot;,
+            &quot;CP-068 · Autorización y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 460,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-49 · HU-10 · PostgreSQL CP-068 · Autorización y aislamiento exige sesión, restringe el rol y separa filas y conteos por empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;exige sesión, restringe el rol y separa filas y conteos por empresa&quot;,
+          &quot;startAt&quot;: 1798638986331
+        }
+      ],
+      &quot;numPassingTests&quot;: 6,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798638950473,
+        &quot;end&quot;: 1798638986923
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test-qa73\\qa-hu11-usuarios.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-54 · HU-11 · PostgreSQL&quot;
+          ],
+          &quot;duration&quot;: 350,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-54 · HU-11 · PostgreSQL CP-077 · rechaza el inicio de sesión y la sesión previa de un usuario desactivado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-077 · rechaza el inicio de sesión y la sesión previa de un usuario desactivado&quot;,
+          &quot;startAt&quot;: 1798639002974
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-54 · HU-11 · PostgreSQL&quot;
+          ],
+          &quot;duration&quot;: 352,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-54 · HU-11 · PostgreSQL CP-078 · conserva la cuenta, sus relaciones y un registro histórico después de desactivarla&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-078 · conserva la cuenta, sus relaciones y un registro histórico después de desactivarla&quot;,
+          &quot;startAt&quot;: 1798639003326
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-54 · HU-11 · PostgreSQL&quot;
+          ],
+          &quot;duration&quot;: 497,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-54 · HU-11 · PostgreSQL CP-079 · genera una temporal, invalida el acceso anterior y conserva solo su hash&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-079 · genera una temporal, invalida el acceso anterior y conserva solo su hash&quot;,
+          &quot;startAt&quot;: 1798639003678
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-54 · HU-11 · PostgreSQL&quot;
+          ],
+          &quot;duration&quot;: 153,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-54 · HU-11 · PostgreSQL CP-083 · solo una desactivación simultánea modifica el estado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-083 · solo una desactivación simultánea modifica el estado&quot;,
+          &quot;startAt&quot;: 1798639004175
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-54 · HU-11 · PostgreSQL&quot;
+          ],
+          &quot;duration&quot;: 21,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-54 · HU-11 · PostgreSQL CP-084 · exige sesión para las tres acciones&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-084 · exige sesión para las tres acciones&quot;,
+          &quot;startAt&quot;: 1798639004329
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-54 · HU-11 · PostgreSQL&quot;
+          ],
+          &quot;duration&quot;: 532,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-54 · HU-11 · PostgreSQL CP-085 · limita las tres acciones al administrador de empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-085 · limita las tres acciones al administrador de empresa&quot;,
+          &quot;startAt&quot;: 1798639004351
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-54 · HU-11 · PostgreSQL&quot;
+          ],
+          &quot;duration&quot;: 113,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-54 · HU-11 · PostgreSQL CP-086 · mantiene intacta una cuenta ajena a la empresa del administrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-086 · mantiene intacta una cuenta ajena a la empresa del administrador&quot;,
+          &quot;startAt&quot;: 1798639004883
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-54 · HU-11 · PostgreSQL&quot;
+          ],
+          &quot;duration&quot;: 377,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-54 · HU-11 · PostgreSQL CP-087 · valida ID, autorreferencia y transiciones incompatibles&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-087 · valida ID, autorreferencia y transiciones incompatibles&quot;,
+          &quot;startAt&quot;: 1798639004996
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;QA APO-54 · HU-11 · PostgreSQL&quot;
+          ],
+          &quot;duration&quot;: 602,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;QA APO-54 · HU-11 · PostgreSQL CP-088 · crea, desactiva y reactiva una cuenta y recupera su acceso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-088 · crea, desactiva y reactiva una cuenta y recupera su acceso&quot;,
+          &quot;startAt&quot;: 1798639005373
+        }
+      ],
+      &quot;numPassingTests&quot;: 9,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798638990093,
+        &quot;end&quot;: 1798639006073
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798638949685,
+  &quot;success&quot;: true,
+  &quot;wasInterrupted&quot;: false,
+  &quot;openHandles&quot;: []
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

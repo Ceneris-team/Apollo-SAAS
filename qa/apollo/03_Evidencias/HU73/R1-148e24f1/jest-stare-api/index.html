@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">64 passed, 73 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU73\\R1-148e24f1\\jest-stare-api&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-639 · HU-73 · API de la bitácora&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-639 · HU-73 · API de la bitácora&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 9,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 64,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 73,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798638672821,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 897,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso USUARIO_CREADO por admin.demo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;USUARIO_CREADO por admin.demo&quot;,
+          &quot;startAt&quot;: 1798638673481
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 202,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso USUARIO_EDITADO por admin.demo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;USUARIO_EDITADO por admin.demo&quot;,
+          &quot;startAt&quot;: 1798638674380
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 343,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso USUARIO_DESACTIVADO por jose.munoz&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;USUARIO_DESACTIVADO por jose.munoz&quot;,
+          &quot;startAt&quot;: 1798638674583
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 198,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso USUARIO_REACTIVADO por jose.munoz&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;USUARIO_REACTIVADO por jose.munoz&quot;,
+          &quot;startAt&quot;: 1798638674926
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 267,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso PASSWORD_USUARIO_RESTABLECIDO por admin.demo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PASSWORD_USUARIO_RESTABLECIDO por admin.demo&quot;,
+          &quot;startAt&quot;: 1798638675125
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 340,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso PUESTO_USUARIO_CAMBIADO por admin.demo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PUESTO_USUARIO_CAMBIADO por admin.demo&quot;,
+          &quot;startAt&quot;: 1798638675393
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 142,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso Orden: del más reciente al más antiguo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Orden: del más reciente al más antiguo&quot;,
+          &quot;startAt&quot;: 1798638675734
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma&quot;
+          ],
+          &quot;duration&quot;: 620,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma EMPRESA_CREADA&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;EMPRESA_CREADA&quot;,
+          &quot;startAt&quot;: 1798638675877
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma&quot;
+          ],
+          &quot;duration&quot;: 204,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma ADMIN_EMPRESA_CREADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ADMIN_EMPRESA_CREADO&quot;,
+          &quot;startAt&quot;: 1798638676498
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma&quot;
+          ],
+          &quot;duration&quot;: 220,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma PASSWORD_ADMIN_RESTABLECIDO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PASSWORD_ADMIN_RESTABLECIDO&quot;,
+          &quot;startAt&quot;: 1798638676703
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma&quot;
+          ],
+          &quot;duration&quot;: 117,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma TEMA_EMPRESA_ACTUALIZADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;TEMA_EMPRESA_ACTUALIZADO&quot;,
+          &quot;startAt&quot;: 1798638676923
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma&quot;
+          ],
+          &quot;duration&quot;: 380,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma PLAN_LIMITES_ACTUALIZADOS&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PLAN_LIMITES_ACTUALIZADOS&quot;,
+          &quot;startAt&quot;: 1798638677040
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora&quot;
+          ],
+          &quot;duration&quot;: 289,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\api.test.cjs:30:783\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora datos → USUARIO_EDITADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;datos → USUARIO_EDITADO&quot;,
+          &quot;startAt&quot;: 1798638677421
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora&quot;
+          ],
+          &quot;duration&quot;: 256,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\api.test.cjs:30:783\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora desactivar → USUARIO_DESACTIVADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;desactivar → USUARIO_DESACTIVADO&quot;,
+          &quot;startAt&quot;: 1798638677712
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora&quot;
+          ],
+          &quot;duration&quot;: 266,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\api.test.cjs:30:783\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora reactivar → USUARIO_REACTIVADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;reactivar → USUARIO_REACTIVADO&quot;,
+          &quot;startAt&quot;: 1798638677968
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1185 · CA-1 · La carga de usuarios por Excel deja rastro en la bitácora&quot;
+          ],
+          &quot;duration&quot;: 4731,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 8\nReceived:   8&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 8\nReceived:   8\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\api.test.cjs:33:983)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1185 · CA-1 · La carga de usuarios por Excel deja rastro en la bitácora 2 altas por Excel&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;2 altas por Excel&quot;,
+          &quot;startAt&quot;: 1798638678235
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1196 · CA-5 · Suspender y reactivar una empresa se muestra a los dos roles y coincide con la auditoría&quot;
+          ],
+          &quot;duration&quot;: 312,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1196 · CA-5 · Suspender y reactivar una empresa se muestra a los dos roles y coincide con la auditoría Suspensión y reactivación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Suspensión y reactivación&quot;,
+          &quot;startAt&quot;: 1798638682967
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor&quot;
+          ],
+          &quot;duration&quot;: 296,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor admin.demo · anverso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admin.demo · anverso&quot;,
+          &quot;startAt&quot;: 1798638683279
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor&quot;
+          ],
+          &quot;duration&quot;: 182,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor admin.demo · reverso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admin.demo · reverso&quot;,
+          &quot;startAt&quot;: 1798638683575
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor&quot;
+          ],
+          &quot;duration&quot;: 218,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor admin.demo · selfie&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admin.demo · selfie&quot;,
+          &quot;startAt&quot;: 1798638683758
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor&quot;
+          ],
+          &quot;duration&quot;: 321,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor supervisor.demo · anverso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;supervisor.demo · anverso&quot;,
+          &quot;startAt&quot;: 1798638683976
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor&quot;
+          ],
+          &quot;duration&quot;: 289,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor Aprobar y rechazar una identidad&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Aprobar y rechazar una identidad&quot;,
+          &quot;startAt&quot;: 1798638684297
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 89,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos 2025-12-31 a 2025-12-31 → 2 por fuente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2025-12-31 a 2025-12-31 → 2 por fuente&quot;,
+          &quot;startAt&quot;: 1798638684649
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 96,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos 2025-12-30 a 2025-12-30 → 1 por fuente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2025-12-30 a 2025-12-30 → 1 por fuente&quot;,
+          &quot;startAt&quot;: 1798638684738
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 87,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos 2026-01-01 a 2026-01-01 → 1 por fuente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2026-01-01 a 2026-01-01 → 1 por fuente&quot;,
+          &quot;startAt&quot;: 1798638684834
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 95,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos 2025-12-30 a 2026-01-01 → 4 por fuente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2025-12-30 a 2026-01-01 → 4 por fuente&quot;,
+          &quot;startAt&quot;: 1798638684921
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 82,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Solo «desde» y solo «hasta»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Solo «desde» y solo «hasta»&quot;,
+          &quot;startAt&quot;: 1798638685016
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza desde&#x3D;2026-02-30 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza desde&#x3D;2026-02-30 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685098
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 26,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza desde&#x3D;2026-13-01 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza desde&#x3D;2026-13-01 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685126
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza desde&#x3D;31&#x2F;12&#x2F;2026 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza desde&#x3D;31&#x2F;12&#x2F;2026 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685152
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza desde&#x3D;2026-06-10&amp;hasta&#x3D;2026-06-09 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza desde&#x3D;2026-06-10&amp;hasta&#x3D;2026-06-09 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685177
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza hasta&#x3D;ayer con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza hasta&#x3D;ayer con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685202
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza desde&#x3D;2026-01-01&amp;desde&#x3D;2026-01-02 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza desde&#x3D;2026-01-01&amp;desde&#x3D;2026-01-02 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685231
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza pagina&#x3D;0 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza pagina&#x3D;0 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685256
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza pagina&#x3D;-1 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza pagina&#x3D;-1 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685280
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza pagina&#x3D;1.5 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza pagina&#x3D;1.5 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685302
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza tamano&#x3D;101 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza tamano&#x3D;101 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685327
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza accion&#x3D;BORRAR_TODO con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza accion&#x3D;BORRAR_TODO con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685355
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza otro&#x3D;1 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza otro&#x3D;1 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685380
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza actor&#x3D;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza actor&#x3D;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685403
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza empresaId&#x3D;1 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza empresaId&#x3D;1 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798638685425
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 113,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «jose» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«jose» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798638685452
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 101,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «JOSÉ» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«JOSÉ» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798638685566
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 91,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «munoz» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«munoz» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798638685667
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 103,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «Muñoz José» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«Muñoz José» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798638685758
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 145,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «jose.munoz» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«jose.munoz» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798638685862
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 203,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «  ángel   ñahui » encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«  ángel   ñahui » encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798638686007
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 418,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor Sin coincidencias y comodines: 0 eventos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Sin coincidencias y comodines: 0 eventos&quot;,
+          &quot;startAt&quot;: 1798638686211
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 109,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 2,
+                &quot;expected&quot;: 1,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 1\nReceived: 2&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 1\nReceived: 2\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\api.test.cjs:52:445)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor El administrador ve a la misma persona con un solo nombre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;El administrador ve a la misma persona con un solo nombre&quot;,
+          &quot;startAt&quot;: 1798638686629
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 293,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 1,
+                &quot;expected&quot;: 4,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 4\nReceived: 1&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 4\nReceived: 1\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\api.test.cjs:53:354)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor Filtrar por el nombre del superadministrador trae todas sus acciones&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;Filtrar por el nombre del superadministrador trae todas sus acciones&quot;,
+          &quot;startAt&quot;: 1798638686738
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado&quot;
+          ],
+          &quot;duration&quot;: 1149,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado Cada tipo devuelve solo ese tipo y la suma coincide con el total&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 27,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Cada tipo devuelve solo ese tipo y la suma coincide con el total&quot;,
+          &quot;startAt&quot;: 1798638687031
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado&quot;
+          ],
+          &quot;duration&quot;: 79,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado Combinado: periodo + actor + tipo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Combinado: periodo + actor + tipo&quot;,
+          &quot;startAt&quot;: 1798638688181
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado&quot;
+          ],
+          &quot;duration&quot;: 633,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado Paginación sin repetir ni perder eventos; página inexistente vacía con su total&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Paginación sin repetir ni perder eventos; página inexistente vacía con su total&quot;,
+          &quot;startAt&quot;: 1798638688261
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1191 · CA-3 · Solo entra quien está autorizado&quot;
+          ],
+          &quot;duration&quot;: 190,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1191 · CA-3 · Solo entra quien está autorizado Sin sesión 401; token inventado 401; supervisor y trabajador 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Sin sesión 401; token inventado 401; supervisor y trabajador 403&quot;,
+          &quot;startAt&quot;: 1798638688894
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1191 · CA-3 · Solo entra quien está autorizado&quot;
+          ],
+          &quot;duration&quot;: 29,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1191 · CA-3 · Solo entra quien está autorizado Nadie puede escribir, cambiar ni borrar por la API&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Nadie puede escribir, cambiar ni borrar por la API&quot;,
+          &quot;startAt&quot;: 1798638689084
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B&quot;
+          ],
+          &quot;duration&quot;: 306,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B Cada administrador ve solo lo suyo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 13,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Cada administrador ve solo lo suyo&quot;,
+          &quot;startAt&quot;: 1798638689772
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B&quot;
+          ],
+          &quot;duration&quot;: 72,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B Pedir la otra empresa por empresaId: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Pedir la otra empresa por empresaId: 403&quot;,
+          &quot;startAt&quot;: 1798638690078
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B&quot;
+          ],
+          &quot;duration&quot;: 112,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B Buscar por el actor de la otra empresa: 0&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Buscar por el actor de la otra empresa: 0&quot;,
+          &quot;startAt&quot;: 1798638690150
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B&quot;
+          ],
+          &quot;duration&quot;: 182,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B En la base, con el rol de la API y el contexto de A: 0 filas de B y no puede insertar en B&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;En la base, con el rol de la API y el contexto de A: 0 filas de B y no puede insertar en B&quot;,
+          &quot;startAt&quot;: 1798638690262
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1193 · CA-3 · El superadministrador no recibe eventos internos de las empresas&quot;
+          ],
+          &quot;duration&quot;: 196,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1193 · CA-3 · El superadministrador no recibe eventos internos de las empresas Ni en la lista ni pidiéndolos por tipo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Ni en la lista ni pidiéndolos por tipo&quot;,
+          &quot;startAt&quot;: 1798638690444
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1193 · CA-3 · El superadministrador no recibe eventos internos de las empresas&quot;
+          ],
+          &quot;duration&quot;: 144,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1193 · CA-3 · El superadministrador no recibe eventos internos de las empresas El filtro por empresa trae solo esa empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;El filtro por empresa trae solo esa empresa&quot;,
+          &quot;startAt&quot;: 1798638690640
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 158,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Las claves temporales emitidas no están en la respuesta ni en la base&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 11,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Las claves temporales emitidas no están en la respuesta ni en la base&quot;,
+          &quot;startAt&quot;: 1798638690784
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 279,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Los números de documento de las personas no aparecen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Los números de documento de las personas no aparecen&quot;,
+          &quot;startAt&quot;: 1798638690942
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 131,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «password: Abc12345!»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «password: Abc12345!»&quot;,
+          &quot;startAt&quot;: 1798638691221
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 117,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «contraseña&#x3D;Secreta99»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «contraseña&#x3D;Secreta99»&quot;,
+          &quot;startAt&quot;: 1798638691352
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 129,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected substring: not \&quot;Secreta99\&quot;\nReceived string:        \&quot;Estado cambiado de Activa a Suspendida · Motivo: La contraseña es Secreta99\&quot;&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected substring: not \&quot;Secreta99\&quot;\nReceived string:        \&quot;Estado cambiado de Activa a Suspendida · Motivo: La contraseña es Secreta99\&quot;\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\api.test.cjs:78:609\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «La contraseña es Secreta99»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «La contraseña es Secreta99»&quot;,
+          &quot;startAt&quot;: 1798638691469
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 133,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected substring: not \&quot;Secreta99\&quot;\nReceived string:        \&quot;Estado cambiado de Activa a Suspendida · Motivo: clave: Secreta99\&quot;&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected substring: not \&quot;Secreta99\&quot;\nReceived string:        \&quot;Estado cambiado de Activa a Suspendida · Motivo: clave: Secreta99\&quot;\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\api.test.cjs:78:609\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «clave: Secreta99»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «clave: Secreta99»&quot;,
+          &quot;startAt&quot;: 1798638691599
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 106,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected substring: not \&quot;abcdef1234567890\&quot;\nReceived string:        \&quot;Estado cambiado de Activa a Suspendida · Motivo: token abcdef1234567890\&quot;&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected substring: not \&quot;abcdef1234567890\&quot;\nReceived string:        \&quot;Estado cambiado de Activa a Suspendida · Motivo: token abcdef1234567890\&quot;\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\api.test.cjs:78:609\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «token abcdef1234567890»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «token abcdef1234567890»&quot;,
+          &quot;startAt&quot;: 1798638691733
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 124,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «Bearer abcdef1234567890»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «Bearer abcdef1234567890»&quot;,
+          &quot;startAt&quot;: 1798638691839
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1195 a · CA-4 · Sin resultados responde 200 con lista vacía&quot;
+          ],
+          &quot;duration&quot;: 101,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1195 a · CA-4 · Sin resultados responde 200 con lista vacía Periodo sin eventos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Periodo sin eventos&quot;,
+          &quot;startAt&quot;: 1798638691963
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar update como dueño de la base&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;update como dueño de la base&quot;,
+          &quot;startAt&quot;: 1798638692064
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar delete como dueño de la base&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;delete como dueño de la base&quot;,
+          &quot;startAt&quot;: 1798638692069
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar&quot;
+          ],
+          &quot;duration&quot;: 96,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar Con el rol de la API: ninguna fila cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Con el rol de la API: ninguna fila cambia&quot;,
+          &quot;startAt&quot;: 1798638692071
+        }
+      ],
+      &quot;numPassingTests&quot;: 64,
+      &quot;numFailingTests&quot;: 9,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora › datos → USUARIO_EDITADO\n\n    expect(received).toBeGreaterThan(expected)\n\n    Expected: &gt; 0\n    Received:   0\n\n    \u001b[0m \u001b[90m 28 |\u001b[39m })\n     \u001b[90m 29 |\u001b[39m describe(\u001b[32m&#39;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 30 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;datos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;USUARIO_EDITADO&#39;\u001b[39m\u001b[33m,\u001b[39m{nombres\u001b[33m:\u001b[39m\u001b[32m&#39;Rosa Panel&#39;\u001b[39m}]\u001b[33m,\u001b[39m[\u001b[32m&#39;desactivar&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;USUARIO_DESACTIVADO&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;reactivar&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;USUARIO_REACTIVADO&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]])(\u001b[32m&#39;%s → %s&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(ruta\u001b[33m,\u001b[39maccion\u001b[33m,\u001b[39mcuerpo)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m uno(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39maccion))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39mr\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${A}&#x2F;usuarios&#x2F;${nuevo.id}&#x2F;${ruta}&#x60;\u001b[39m\u001b[33m,\u001b[39mcuerpo\u001b[33m?\u001b[39m\u001b[33m?\u001b[39mundefined)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m adm\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m uno(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39maccion))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39msup\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m{empresaId\u001b[33m:\u001b[39m\u001b[33mA\u001b[39m}))\u001b[33m.\u001b[39mfilter(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mrecurso\u001b[33m.\u001b[39metiqueta\u001b[33m.\u001b[39mincludes(nuevo\u001b[33m.\u001b[39mu))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m[f]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\&quot;select count(*)::int n from eventos_bitacora where recurso_id&#x3D;$1 and actor_usuario&#x3D;$2\&quot;\u001b[39m\u001b[33m,\u001b[39m[nuevo\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m\u001b[33mS\u001b[39m])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#x60;${ruta}: HTTP ${r.status} · eventos ${accion} que ve el administrador ${antes} → ${adm} · los ve el superadministrador: ${sup} · filas en la base con actor ${S}: ${f.n}&#x60;\u001b[39m)\u001b[33m;\u001b[39mexpect(f\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 31 |\u001b[39m })\n     \u001b[90m 32 |\u001b[39m describe(\u001b[32m&#39;CP-1185 · CA-1 · La carga de usuarios por Excel deja rastro en la bitácora&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 33 |\u001b[39m  test(\u001b[32m&#39;2 altas por Excel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m \u001b[33mE\u001b[39m\u001b[33m&#x3D;\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mreq(\u001b[32m&#39;exceljs&#39;\u001b[39m)\u001b[33m,\u001b[39mw\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mE\u001b[39m\u001b[33m.\u001b[39m\u001b[33mWorkbook\u001b[39m()\u001b[33m,\u001b[39mh\u001b[33m&#x3D;\u001b[39mw\u001b[33m.\u001b[39maddWorksheet(\u001b[32m&#39;Usuarios&#39;\u001b[39m)\u001b[33m,\u001b[39m[n]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select s.nombre s,a.nombre a,p.nombre p from sedes s,areas a,puestos p where s.id&#x3D;$1 and a.id&#x3D;$2 and p.id&#x3D;$3&#39;\u001b[39m\u001b[33m,\u001b[39m[cat\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39mcat\u001b[33m.\u001b[39ma\u001b[33m,\u001b[39mcat\u001b[33m.\u001b[39mp])\u001b[33m,\u001b[39mus\u001b[33m&#x3D;\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mdni()\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mdni()]\u001b[33m;\u001b[39mh\u001b[33m.\u001b[39maddRow([\u001b[32m&#39;Nombres&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Apellidos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Tipo de documento&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Número de documento&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Rol&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Sede&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Área&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Usuario&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Correo electrónico&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m d \u001b[36mof\u001b[39m us)h\u001b[33m.\u001b[39maddRow([\u001b[32m&#39;Excel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Prueba QA&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;DNI&#39;\u001b[39m\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39ma\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;xls.&#39;\u001b[39m\u001b[33m+\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mFormData\u001b[39m()\u001b[33m;\u001b[39mf\u001b[33m.\u001b[39mappend(\u001b[32m&#39;archivo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mBlob\u001b[39m([\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mxlsx\u001b[33m.\u001b[39mwriteBuffer()])\u001b[33m,\u001b[39m\u001b[32m&#39;carga.xlsx&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal\u001b[33m,\u001b[39mr\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;usuarios&#x2F;carga&#39;\u001b[39m\u001b[33m,\u001b[39mf)\u001b[33m,\u001b[39m[c]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\&quot;select count(*)::int n from usuarios where usuario&#x3D;any($1)\&quot;\u001b[39m\u001b[33m,\u001b[39m[us\u001b[33m.\u001b[39mmap(d\u001b[33m&#x3D;&gt;\u001b[39m\u001b[32m&#39;xls.&#39;\u001b[39m\u001b[33m+\u001b[39md)])\u001b[33m,\u001b[39mdesp\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#x60;Carga: HTTP ${r.status} · usuarios creados ${c.n} · eventos en la bitácora ${antes} → ${desp}&#x60;\u001b[39m)\u001b[33m;\u001b[39mexpect([r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mn])\u001b[33m.\u001b[39mtoEqual([\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m])\u001b[33m;\u001b[39mexpect(desp)\u001b[33m.\u001b[39mtoBeGreaterThan(antes)})\u001b[0m\n\n      at api.test.cjs:30:783\n\n  ● CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora › desactivar → USUARIO_DESACTIVADO\n\n    expect(received).toBeGreaterThan(expected)\n\n    Expected: &gt; 0\n    Received:   0\n\n    \u001b[0m \u001b[90m 28 |\u001b[39m })\n     \u001b[90m 29 |\u001b[39m describe(\u001b[32m&#39;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 30 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;datos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;USUARIO_EDITADO&#39;\u001b[39m\u001b[33m,\u001b[39m{nombres\u001b[33m:\u001b[39m\u001b[32m&#39;Rosa Panel&#39;\u001b[39m}]\u001b[33m,\u001b[39m[\u001b[32m&#39;desactivar&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;USUARIO_DESACTIVADO&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;reactivar&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;USUARIO_REACTIVADO&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]])(\u001b[32m&#39;%s → %s&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(ruta\u001b[33m,\u001b[39maccion\u001b[33m,\u001b[39mcuerpo)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m uno(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39maccion))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39mr\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${A}&#x2F;usuarios&#x2F;${nuevo.id}&#x2F;${ruta}&#x60;\u001b[39m\u001b[33m,\u001b[39mcuerpo\u001b[33m?\u001b[39m\u001b[33m?\u001b[39mundefined)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m adm\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m uno(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39maccion))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39msup\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m{empresaId\u001b[33m:\u001b[39m\u001b[33mA\u001b[39m}))\u001b[33m.\u001b[39mfilter(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mrecurso\u001b[33m.\u001b[39metiqueta\u001b[33m.\u001b[39mincludes(nuevo\u001b[33m.\u001b[39mu))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m[f]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\&quot;select count(*)::int n from eventos_bitacora where recurso_id&#x3D;$1 and actor_usuario&#x3D;$2\&quot;\u001b[39m\u001b[33m,\u001b[39m[nuevo\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m\u001b[33mS\u001b[39m])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#x60;${ruta}: HTTP ${r.status} · eventos ${accion} que ve el administrador ${antes} → ${adm} · los ve el superadministrador: ${sup} · filas en la base con actor ${S}: ${f.n}&#x60;\u001b[39m)\u001b[33m;\u001b[39mexpect(f\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 31 |\u001b[39m })\n     \u001b[90m 32 |\u001b[39m describe(\u001b[32m&#39;CP-1185 · CA-1 · La carga de usuarios por Excel deja rastro en la bitácora&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 33 |\u001b[39m  test(\u001b[32m&#39;2 altas por Excel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m \u001b[33mE\u001b[39m\u001b[33m&#x3D;\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mreq(\u001b[32m&#39;exceljs&#39;\u001b[39m)\u001b[33m,\u001b[39mw\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mE\u001b[39m\u001b[33m.\u001b[39m\u001b[33mWorkbook\u001b[39m()\u001b[33m,\u001b[39mh\u001b[33m&#x3D;\u001b[39mw\u001b[33m.\u001b[39maddWorksheet(\u001b[32m&#39;Usuarios&#39;\u001b[39m)\u001b[33m,\u001b[39m[n]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select s.nombre s,a.nombre a,p.nombre p from sedes s,areas a,puestos p where s.id&#x3D;$1 and a.id&#x3D;$2 and p.id&#x3D;$3&#39;\u001b[39m\u001b[33m,\u001b[39m[cat\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39mcat\u001b[33m.\u001b[39ma\u001b[33m,\u001b[39mcat\u001b[33m.\u001b[39mp])\u001b[33m,\u001b[39mus\u001b[33m&#x3D;\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mdni()\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mdni()]\u001b[33m;\u001b[39mh\u001b[33m.\u001b[39maddRow([\u001b[32m&#39;Nombres&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Apellidos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Tipo de documento&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Número de documento&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Rol&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Sede&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Área&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Usuario&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Correo electrónico&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m d \u001b[36mof\u001b[39m us)h\u001b[33m.\u001b[39maddRow([\u001b[32m&#39;Excel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Prueba QA&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;DNI&#39;\u001b[39m\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39ma\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;xls.&#39;\u001b[39m\u001b[33m+\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mFormData\u001b[39m()\u001b[33m;\u001b[39mf\u001b[33m.\u001b[39mappend(\u001b[32m&#39;archivo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mBlob\u001b[39m([\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mxlsx\u001b[33m.\u001b[39mwriteBuffer()])\u001b[33m,\u001b[39m\u001b[32m&#39;carga.xlsx&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal\u001b[33m,\u001b[39mr\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;usuarios&#x2F;carga&#39;\u001b[39m\u001b[33m,\u001b[39mf)\u001b[33m,\u001b[39m[c]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\&quot;select count(*)::int n from usuarios where usuario&#x3D;any($1)\&quot;\u001b[39m\u001b[33m,\u001b[39m[us\u001b[33m.\u001b[39mmap(d\u001b[33m&#x3D;&gt;\u001b[39m\u001b[32m&#39;xls.&#39;\u001b[39m\u001b[33m+\u001b[39md)])\u001b[33m,\u001b[39mdesp\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#x60;Carga: HTTP ${r.status} · usuarios creados ${c.n} · eventos en la bitácora ${antes} → ${desp}&#x60;\u001b[39m)\u001b[33m;\u001b[39mexpect([r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mn])\u001b[33m.\u001b[39mtoEqual([\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m])\u001b[33m;\u001b[39mexpect(desp)\u001b[33m.\u001b[39mtoBeGreaterThan(antes)})\u001b[0m\n\n      at api.test.cjs:30:783\n\n  ● CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora › reactivar → USUARIO_REACTIVADO\n\n    expect(received).toBeGreaterThan(expected)\n\n    Expected: &gt; 0\n    Received:   0\n\n    \u001b[0m \u001b[90m 28 |\u001b[39m })\n     \u001b[90m 29 |\u001b[39m describe(\u001b[32m&#39;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 30 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;datos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;USUARIO_EDITADO&#39;\u001b[39m\u001b[33m,\u001b[39m{nombres\u001b[33m:\u001b[39m\u001b[32m&#39;Rosa Panel&#39;\u001b[39m}]\u001b[33m,\u001b[39m[\u001b[32m&#39;desactivar&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;USUARIO_DESACTIVADO&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;reactivar&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;USUARIO_REACTIVADO&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]])(\u001b[32m&#39;%s → %s&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(ruta\u001b[33m,\u001b[39maccion\u001b[33m,\u001b[39mcuerpo)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m uno(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39maccion))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39mr\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${A}&#x2F;usuarios&#x2F;${nuevo.id}&#x2F;${ruta}&#x60;\u001b[39m\u001b[33m,\u001b[39mcuerpo\u001b[33m?\u001b[39m\u001b[33m?\u001b[39mundefined)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m adm\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m uno(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39maccion))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39msup\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m{empresaId\u001b[33m:\u001b[39m\u001b[33mA\u001b[39m}))\u001b[33m.\u001b[39mfilter(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mrecurso\u001b[33m.\u001b[39metiqueta\u001b[33m.\u001b[39mincludes(nuevo\u001b[33m.\u001b[39mu))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m[f]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\&quot;select count(*)::int n from eventos_bitacora where recurso_id&#x3D;$1 and actor_usuario&#x3D;$2\&quot;\u001b[39m\u001b[33m,\u001b[39m[nuevo\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m\u001b[33mS\u001b[39m])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#x60;${ruta}: HTTP ${r.status} · eventos ${accion} que ve el administrador ${antes} → ${adm} · los ve el superadministrador: ${sup} · filas en la base con actor ${S}: ${f.n}&#x60;\u001b[39m)\u001b[33m;\u001b[39mexpect(f\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 31 |\u001b[39m })\n     \u001b[90m 32 |\u001b[39m describe(\u001b[32m&#39;CP-1185 · CA-1 · La carga de usuarios por Excel deja rastro en la bitácora&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 33 |\u001b[39m  test(\u001b[32m&#39;2 altas por Excel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m \u001b[33mE\u001b[39m\u001b[33m&#x3D;\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mreq(\u001b[32m&#39;exceljs&#39;\u001b[39m)\u001b[33m,\u001b[39mw\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mE\u001b[39m\u001b[33m.\u001b[39m\u001b[33mWorkbook\u001b[39m()\u001b[33m,\u001b[39mh\u001b[33m&#x3D;\u001b[39mw\u001b[33m.\u001b[39maddWorksheet(\u001b[32m&#39;Usuarios&#39;\u001b[39m)\u001b[33m,\u001b[39m[n]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select s.nombre s,a.nombre a,p.nombre p from sedes s,areas a,puestos p where s.id&#x3D;$1 and a.id&#x3D;$2 and p.id&#x3D;$3&#39;\u001b[39m\u001b[33m,\u001b[39m[cat\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39mcat\u001b[33m.\u001b[39ma\u001b[33m,\u001b[39mcat\u001b[33m.\u001b[39mp])\u001b[33m,\u001b[39mus\u001b[33m&#x3D;\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mdni()\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mdni()]\u001b[33m;\u001b[39mh\u001b[33m.\u001b[39maddRow([\u001b[32m&#39;Nombres&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Apellidos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Tipo de documento&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Número de documento&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Rol&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Sede&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Área&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Usuario&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Correo electrónico&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m d \u001b[36mof\u001b[39m us)h\u001b[33m.\u001b[39maddRow([\u001b[32m&#39;Excel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Prueba QA&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;DNI&#39;\u001b[39m\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39ma\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;xls.&#39;\u001b[39m\u001b[33m+\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mFormData\u001b[39m()\u001b[33m;\u001b[39mf\u001b[33m.\u001b[39mappend(\u001b[32m&#39;archivo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mBlob\u001b[39m([\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mxlsx\u001b[33m.\u001b[39mwriteBuffer()])\u001b[33m,\u001b[39m\u001b[32m&#39;carga.xlsx&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal\u001b[33m,\u001b[39mr\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;usuarios&#x2F;carga&#39;\u001b[39m\u001b[33m,\u001b[39mf)\u001b[33m,\u001b[39m[c]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\&quot;select count(*)::int n from usuarios where usuario&#x3D;any($1)\&quot;\u001b[39m\u001b[33m,\u001b[39m[us\u001b[33m.\u001b[39mmap(d\u001b[33m&#x3D;&gt;\u001b[39m\u001b[32m&#39;xls.&#39;\u001b[39m\u001b[33m+\u001b[39md)])\u001b[33m,\u001b[39mdesp\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#x60;Carga: HTTP ${r.status} · usuarios creados ${c.n} · eventos en la bitácora ${antes} → ${desp}&#x60;\u001b[39m)\u001b[33m;\u001b[39mexpect([r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mn])\u001b[33m.\u001b[39mtoEqual([\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m])\u001b[33m;\u001b[39mexpect(desp)\u001b[33m.\u001b[39mtoBeGreaterThan(antes)})\u001b[0m\n\n      at api.test.cjs:30:783\n\n  ● CP-1185 · CA-1 · La carga de usuarios por Excel deja rastro en la bitácora › 2 altas por Excel\n\n    expect(received).toBeGreaterThan(expected)\n\n    Expected: &gt; 8\n    Received:   8\n\n    \u001b[0m \u001b[90m 31 |\u001b[39m })\n     \u001b[90m 32 |\u001b[39m describe(\u001b[32m&#39;CP-1185 · CA-1 · La carga de usuarios por Excel deja rastro en la bitácora&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m  test(\u001b[32m&#39;2 altas por Excel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m \u001b[33mE\u001b[39m\u001b[33m&#x3D;\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mreq(\u001b[32m&#39;exceljs&#39;\u001b[39m)\u001b[33m,\u001b[39mw\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mE\u001b[39m\u001b[33m.\u001b[39m\u001b[33mWorkbook\u001b[39m()\u001b[33m,\u001b[39mh\u001b[33m&#x3D;\u001b[39mw\u001b[33m.\u001b[39maddWorksheet(\u001b[32m&#39;Usuarios&#39;\u001b[39m)\u001b[33m,\u001b[39m[n]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select s.nombre s,a.nombre a,p.nombre p from sedes s,areas a,puestos p where s.id&#x3D;$1 and a.id&#x3D;$2 and p.id&#x3D;$3&#39;\u001b[39m\u001b[33m,\u001b[39m[cat\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39mcat\u001b[33m.\u001b[39ma\u001b[33m,\u001b[39mcat\u001b[33m.\u001b[39mp])\u001b[33m,\u001b[39mus\u001b[33m&#x3D;\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mdni()\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mdni()]\u001b[33m;\u001b[39mh\u001b[33m.\u001b[39maddRow([\u001b[32m&#39;Nombres&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Apellidos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Tipo de documento&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Número de documento&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Rol&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Sede&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Área&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Puesto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Usuario&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Correo electrónico&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m d \u001b[36mof\u001b[39m us)h\u001b[33m.\u001b[39maddRow([\u001b[32m&#39;Excel&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Prueba QA&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;DNI&#39;\u001b[39m\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;Trabajador&#39;\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39ms\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39ma\u001b[33m,\u001b[39mn\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;xls.&#39;\u001b[39m\u001b[33m+\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mFormData\u001b[39m()\u001b[33m;\u001b[39mf\u001b[33m.\u001b[39mappend(\u001b[32m&#39;archivo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mBlob\u001b[39m([\u001b[36mawait\u001b[39m w\u001b[33m.\u001b[39mxlsx\u001b[33m.\u001b[39mwriteBuffer()])\u001b[33m,\u001b[39m\u001b[32m&#39;carga.xlsx&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal\u001b[33m,\u001b[39mr\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;usuarios&#x2F;carga&#39;\u001b[39m\u001b[33m,\u001b[39mf)\u001b[33m,\u001b[39m[c]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\&quot;select count(*)::int n from usuarios where usuario&#x3D;any($1)\&quot;\u001b[39m\u001b[33m,\u001b[39m[us\u001b[33m.\u001b[39mmap(d\u001b[33m&#x3D;&gt;\u001b[39m\u001b[32m&#39;xls.&#39;\u001b[39m\u001b[33m+\u001b[39md)])\u001b[33m,\u001b[39mdesp\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#x60;Carga: HTTP ${r.status} · usuarios creados ${c.n} · eventos en la bitácora ${antes} → ${desp}&#x60;\u001b[39m)\u001b[33m;\u001b[39mexpect([r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mn])\u001b[33m.\u001b[39mtoEqual([\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m])\u001b[33m;\u001b[39mexpect(desp)\u001b[33m.\u001b[39mtoBeGreaterThan(antes)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 34 |\u001b[39m })\n     \u001b[90m 35 |\u001b[39m describe(\u001b[32m&#39;CP-1196 · CA-5 · Suspender y reactivar una empresa se muestra a los dos roles y coincide con la auditoría&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 36 |\u001b[39m  test(\u001b[32m&#39;Suspensión y reactivación&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${A}&#x2F;suspender&#x60;\u001b[39m\u001b[33m,\u001b[39m{motivo\u001b[33m:\u001b[39m\u001b[32m&#39;Falta de pago QA&#39;\u001b[39m}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${A}&#x2F;reactivar&#x60;\u001b[39m\u001b[33m,\u001b[39m{motivo\u001b[33m:\u001b[39m\u001b[32m&#39;Pago regularizado QA&#39;\u001b[39m}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m aud\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${A}&#x2F;auditoria&#x60;\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m u \u001b[36mof\u001b[39m[\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[33mAD\u001b[39m]){\u001b[36mconst\u001b[39m v\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(u\u001b[33m,\u001b[39m{\u001b[33m...\u001b[39m(u\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[33mS\u001b[39m\u001b[33m&amp;&amp;\u001b[39m{empresaId\u001b[33m:\u001b[39m\u001b[33mA\u001b[39m})}))\u001b[33m.\u001b[39mfilter(e\u001b[33m&#x3D;&gt;\u001b[39m\u001b[35m&#x2F;^EMPRESA_(SUSP|REACT)&#x2F;\u001b[39m\u001b[33m.\u001b[39mtest(e\u001b[33m.\u001b[39maccion))\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mmap(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mocurridoEn))\u001b[33m.\u001b[39mtoEqual(aud\u001b[33m.\u001b[39mmap(a\u001b[33m&#x3D;&gt;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mDate\u001b[39m(a\u001b[33m.\u001b[39mrealizadoEn)\u001b[33m.\u001b[39mtoISOString()))\u001b[33m;\u001b[39mexpect(v[\u001b[35m1\u001b[39m]\u001b[33m.\u001b[39mdetalle)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Activa a Suspendida · Motivo: Falta de pago QA&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(v[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdetalle)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Suspendida a Activa · Motivo: Pago regularizado QA&#39;\u001b[39m)}})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (api.test.cjs:33:983)\n\n  ● CP-1188 · CA-2 · Filtro por actor › El administrador ve a la misma persona con un solo nombre\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 1\n    Received: 2\n\n    \u001b[0m \u001b[90m 50 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;jose&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;JOSÉ&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;munoz&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Muñoz José&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;jose.munoz&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;  ángel   ñahui &#39;\u001b[39m]])(\u001b[32m&#39;«%s» encuentra a José Ángel Muñoz Ñahui&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m actor\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor})\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mevery(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39musuario\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[33mJ\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m 51 |\u001b[39m  test(\u001b[32m&#39;Sin coincidencias y comodines: 0 eventos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m actor \u001b[36mof\u001b[39m[\u001b[32m&#39;zzzz&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;%&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;_&#39;\u001b[39m])expect((\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor}))\u001b[33m.\u001b[39mfilter(e\u001b[33m&#x3D;&gt;\u001b[39mactor\u001b[33m!&#x3D;&#x3D;\u001b[39m\u001b[32m&#39;_&#39;\u001b[39m\u001b[33m||\u001b[39m\u001b[33m!\u001b[39m\u001b[35m&#x2F;_&#x2F;\u001b[39m\u001b[33m.\u001b[39mtest(e\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mnombre\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39musuario))\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 52 |\u001b[39m  test(\u001b[32m&#39;El administrador ve a la misma persona con un solo nombre&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mfilter(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mrol\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[32m&#39;SUPERADMIN&#39;\u001b[39m)\u001b[33m,\u001b[39mn\u001b[33m&#x3D;\u001b[39m[\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(v\u001b[33m.\u001b[39mmap(e\u001b[33m&#x3D;&gt;\u001b[39m\u001b[32m&#x60;${e.actor.id.slice(-4)} · ${e.actor.nombre} · ${e.actor.usuario}&#x60;\u001b[39m))]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Superadministrador visto por el administrador:\\n&#39;\u001b[39m\u001b[33m+\u001b[39mn\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;\\nPor acción:\\n&#39;\u001b[39m\u001b[33m+\u001b[39mv\u001b[33m.\u001b[39mmap(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39maccion\u001b[33m+\u001b[39m\u001b[32m&#39; → &#39;\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mnombre)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(v\u001b[33m.\u001b[39mmap(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mid))\u001b[33m.\u001b[39msize)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39mexpect(n\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 53 |\u001b[39m  test(\u001b[32m&#39;Filtrar por el nombre del superadministrador trae todas sus acciones&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m t\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mfilter(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mrol\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[32m&#39;SUPERADMIN&#39;\u001b[39m)\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39mr\u001b[33m&#x3D;\u001b[39m{}\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m actor \u001b[36mof\u001b[39m[\u001b[32m&#39;super.qa&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Superadministrador&#39;\u001b[39m])r[actor]\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor}))\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Acciones del superadministrador:&#39;\u001b[39m\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m&#39;· encontradas por filtro:&#39;\u001b[39m\u001b[33m,\u001b[39mr)\u001b[33m;\u001b[39mexpect(r[\u001b[32m&#39;super.qa&#39;\u001b[39m])\u001b[33m.\u001b[39mtoBe(t)})\n     \u001b[90m 54 |\u001b[39m })\n     \u001b[90m 55 |\u001b[39m describe(\u001b[32m&#39;CP-1189 · CA-2 · Tipo de acción, solo y combinado&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at Object.&lt;anonymous&gt; (api.test.cjs:52:445)\n\n  ● CP-1188 · CA-2 · Filtro por actor › Filtrar por el nombre del superadministrador trae todas sus acciones\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 4\n    Received: 1\n\n    \u001b[0m \u001b[90m 51 |\u001b[39m  test(\u001b[32m&#39;Sin coincidencias y comodines: 0 eventos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m actor \u001b[36mof\u001b[39m[\u001b[32m&#39;zzzz&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;%&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;_&#39;\u001b[39m])expect((\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor}))\u001b[33m.\u001b[39mfilter(e\u001b[33m&#x3D;&gt;\u001b[39mactor\u001b[33m!&#x3D;&#x3D;\u001b[39m\u001b[32m&#39;_&#39;\u001b[39m\u001b[33m||\u001b[39m\u001b[33m!\u001b[39m\u001b[35m&#x2F;_&#x2F;\u001b[39m\u001b[33m.\u001b[39mtest(e\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mnombre\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39musuario))\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)})\n     \u001b[90m 52 |\u001b[39m  test(\u001b[32m&#39;El administrador ve a la misma persona con un solo nombre&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m v\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mfilter(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mrol\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[32m&#39;SUPERADMIN&#39;\u001b[39m)\u001b[33m,\u001b[39mn\u001b[33m&#x3D;\u001b[39m[\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(v\u001b[33m.\u001b[39mmap(e\u001b[33m&#x3D;&gt;\u001b[39m\u001b[32m&#x60;${e.actor.id.slice(-4)} · ${e.actor.nombre} · ${e.actor.usuario}&#x60;\u001b[39m))]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Superadministrador visto por el administrador:\\n&#39;\u001b[39m\u001b[33m+\u001b[39mn\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;\\nPor acción:\\n&#39;\u001b[39m\u001b[33m+\u001b[39mv\u001b[33m.\u001b[39mmap(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39maccion\u001b[33m+\u001b[39m\u001b[32m&#39; → &#39;\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mnombre)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect(\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(v\u001b[33m.\u001b[39mmap(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mid))\u001b[33m.\u001b[39msize)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39mexpect(n\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 53 |\u001b[39m  test(\u001b[32m&#39;Filtrar por el nombre del superadministrador trae todas sus acciones&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m t\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mfilter(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mrol\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[32m&#39;SUPERADMIN&#39;\u001b[39m)\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39mr\u001b[33m&#x3D;\u001b[39m{}\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m actor \u001b[36mof\u001b[39m[\u001b[32m&#39;super.qa&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Superadministrador&#39;\u001b[39m])r[actor]\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor}))\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Acciones del superadministrador:&#39;\u001b[39m\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m&#39;· encontradas por filtro:&#39;\u001b[39m\u001b[33m,\u001b[39mr)\u001b[33m;\u001b[39mexpect(r[\u001b[32m&#39;super.qa&#39;\u001b[39m])\u001b[33m.\u001b[39mtoBe(t)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 54 |\u001b[39m })\n     \u001b[90m 55 |\u001b[39m describe(\u001b[32m&#39;CP-1189 · CA-2 · Tipo de acción, solo y combinado&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 56 |\u001b[39m  test(\u001b[32m&#39;Cada tipo devuelve solo ese tipo y la suma coincide con el total&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m[u\u001b[33m,\u001b[39mn]\u001b[36mof\u001b[39m[[\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m\u001b[35m16\u001b[39m]\u001b[33m,\u001b[39m[\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[35m7\u001b[39m]]){\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m bit(u))\u001b[33m.\u001b[39mcuerpo\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mtiposAccionDisponibles\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(n)\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m suma\u001b[33m&#x3D;\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m o \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mtiposAccionDisponibles){\u001b[36mconst\u001b[39m q\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m bit(u\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39mo\u001b[33m.\u001b[39mcodigo}))\u001b[33m.\u001b[39mcuerpo\u001b[33m;\u001b[39mexpect(q\u001b[33m.\u001b[39mitems\u001b[33m.\u001b[39mevery(e\u001b[33m&#x3D;&gt;\u001b[39me\u001b[33m.\u001b[39maccion\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39mo\u001b[33m.\u001b[39mcodigo\u001b[33m&amp;&amp;\u001b[39me\u001b[33m.\u001b[39maccionEtiqueta\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39mo\u001b[33m.\u001b[39metiqueta))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39msuma\u001b[33m+&#x3D;\u001b[39mq\u001b[33m.\u001b[39mtotal}expect(suma)\u001b[33m.\u001b[39mtoBe(r\u001b[33m.\u001b[39mtotal)}})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (api.test.cjs:53:354)\n\n  ● CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios › Motivo de suspensión con «La contraseña es Secreta99»\n\n    expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\n    Expected substring: not \&quot;Secreta99\&quot;\n    Received string:        \&quot;Estado cambiado de Activa a Suspendida · Motivo: La contraseña es Secreta99\&quot;\n\n    \u001b[0m \u001b[90m 76 |\u001b[39m  test(\u001b[32m&#39;Las claves temporales emitidas no están en la respuesta ni en la base&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{expect(\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mclaves\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mclaves\u001b[33m.\u001b[39mevery(\u001b[33mBoolean\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m j\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify([(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mS\u001b[39m))\u001b[33m.\u001b[39mcuerpo])\u001b[33m,\u001b[39md\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select * from eventos_bitacora&#39;\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m c \u001b[36mof\u001b[39m \u001b[33mM\u001b[39m\u001b[33m.\u001b[39mclaves){expect(j)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(c)\u001b[33m;\u001b[39mexpect(d)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(c)}expect(j)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m&#x2F;passwordHash|\\$argon2|\\$2[aby]\\$|eyJ&#x2F;\u001b[39m)})\n     \u001b[90m 77 |\u001b[39m  test(\u001b[32m&#39;Los números de documento de las personas no aparecen&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m j\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify([(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mS\u001b[39m))\u001b[33m.\u001b[39mcuerpo])\u001b[33m,\u001b[39mv\u001b[33m&#x3D;\u001b[39m\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mdocs\u001b[33m.\u001b[39mfilter(d\u001b[33m&#x3D;&gt;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(\u001b[32m&#x60;(?&lt;!rosa\\\\.|xls\\\\.)${d}&#x60;\u001b[39m)\u001b[33m.\u001b[39mtest(j))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Documentos visibles:&#39;\u001b[39m\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;de&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mdocs\u001b[33m.\u001b[39mlength)\u001b[33m;\u001b[39mexpect(v)\u001b[33m.\u001b[39mtoEqual([])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 78 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;password: Abc12345!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Abc12345!&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;contraseña&#x3D;Secreta99&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Secreta99&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;La contraseña es Secreta99&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Secreta99&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;clave: Secreta99&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Secreta99&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;token abcdef1234567890&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;abcdef1234567890&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Bearer abcdef1234567890&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;abcdef1234567890&#39;\u001b[39m]])(\u001b[32m&#39;Motivo de suspensión con «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(motivo\u001b[33m,\u001b[39msecreto)\u001b[33m&#x3D;&gt;\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${emp.id}&#x2F;suspender&#x60;\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m{empresaId\u001b[33m:\u001b[39memp\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39maccion\u001b[33m:\u001b[39m\u001b[32m&#39;EMPRESA_SUSPENDIDA&#39;\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${emp.id}&#x2F;reactivar&#x60;\u001b[39m\u001b[33m,\u001b[39m{})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Motivo «&#39;\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m&#39;» → «&#39;\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m+\u001b[39m\u001b[32m&#39;»&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(e\u001b[33m.\u001b[39mdetalle)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(secreto)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 79 |\u001b[39m })\n     \u001b[90m 80 |\u001b[39m describe(\u001b[32m&#39;CP-1195 a · CA-4 · Sin resultados responde 200 con lista vacía&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 81 |\u001b[39m  test(\u001b[32m&#39;Periodo sin eventos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{desde\u001b[33m:\u001b[39m\u001b[32m&#39;2020-01-01&#39;\u001b[39m\u001b[33m,\u001b[39mhasta\u001b[33m:\u001b[39m\u001b[32m&#39;2020-01-02&#39;\u001b[39m})\u001b[33m;\u001b[39mexpect([r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal])\u001b[33m.\u001b[39mtoEqual([\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m[]\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m])})\u001b[0m\n\n      at api.test.cjs:78:609\n\n  ● CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios › Motivo de suspensión con «clave: Secreta99»\n\n    expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\n    Expected substring: not \&quot;Secreta99\&quot;\n    Received string:        \&quot;Estado cambiado de Activa a Suspendida · Motivo: clave: Secreta99\&quot;\n\n    \u001b[0m \u001b[90m 76 |\u001b[39m  test(\u001b[32m&#39;Las claves temporales emitidas no están en la respuesta ni en la base&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{expect(\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mclaves\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mclaves\u001b[33m.\u001b[39mevery(\u001b[33mBoolean\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m j\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify([(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mS\u001b[39m))\u001b[33m.\u001b[39mcuerpo])\u001b[33m,\u001b[39md\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select * from eventos_bitacora&#39;\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m c \u001b[36mof\u001b[39m \u001b[33mM\u001b[39m\u001b[33m.\u001b[39mclaves){expect(j)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(c)\u001b[33m;\u001b[39mexpect(d)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(c)}expect(j)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m&#x2F;passwordHash|\\$argon2|\\$2[aby]\\$|eyJ&#x2F;\u001b[39m)})\n     \u001b[90m 77 |\u001b[39m  test(\u001b[32m&#39;Los números de documento de las personas no aparecen&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m j\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify([(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mS\u001b[39m))\u001b[33m.\u001b[39mcuerpo])\u001b[33m,\u001b[39mv\u001b[33m&#x3D;\u001b[39m\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mdocs\u001b[33m.\u001b[39mfilter(d\u001b[33m&#x3D;&gt;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(\u001b[32m&#x60;(?&lt;!rosa\\\\.|xls\\\\.)${d}&#x60;\u001b[39m)\u001b[33m.\u001b[39mtest(j))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Documentos visibles:&#39;\u001b[39m\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;de&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mdocs\u001b[33m.\u001b[39mlength)\u001b[33m;\u001b[39mexpect(v)\u001b[33m.\u001b[39mtoEqual([])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 78 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;password: Abc12345!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Abc12345!&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;contraseña&#x3D;Secreta99&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Secreta99&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;La contraseña es Secreta99&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Secreta99&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;clave: Secreta99&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Secreta99&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;token abcdef1234567890&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;abcdef1234567890&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Bearer abcdef1234567890&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;abcdef1234567890&#39;\u001b[39m]])(\u001b[32m&#39;Motivo de suspensión con «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(motivo\u001b[33m,\u001b[39msecreto)\u001b[33m&#x3D;&gt;\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${emp.id}&#x2F;suspender&#x60;\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m{empresaId\u001b[33m:\u001b[39memp\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39maccion\u001b[33m:\u001b[39m\u001b[32m&#39;EMPRESA_SUSPENDIDA&#39;\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${emp.id}&#x2F;reactivar&#x60;\u001b[39m\u001b[33m,\u001b[39m{})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Motivo «&#39;\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m&#39;» → «&#39;\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m+\u001b[39m\u001b[32m&#39;»&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(e\u001b[33m.\u001b[39mdetalle)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(secreto)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 79 |\u001b[39m })\n     \u001b[90m 80 |\u001b[39m describe(\u001b[32m&#39;CP-1195 a · CA-4 · Sin resultados responde 200 con lista vacía&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 81 |\u001b[39m  test(\u001b[32m&#39;Periodo sin eventos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{desde\u001b[33m:\u001b[39m\u001b[32m&#39;2020-01-01&#39;\u001b[39m\u001b[33m,\u001b[39mhasta\u001b[33m:\u001b[39m\u001b[32m&#39;2020-01-02&#39;\u001b[39m})\u001b[33m;\u001b[39mexpect([r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal])\u001b[33m.\u001b[39mtoEqual([\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m[]\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m])})\u001b[0m\n\n      at api.test.cjs:78:609\n\n  ● CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios › Motivo de suspensión con «token abcdef1234567890»\n\n    expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\n    Expected substring: not \&quot;abcdef1234567890\&quot;\n    Received string:        \&quot;Estado cambiado de Activa a Suspendida · Motivo: token abcdef1234567890\&quot;\n\n    \u001b[0m \u001b[90m 76 |\u001b[39m  test(\u001b[32m&#39;Las claves temporales emitidas no están en la respuesta ni en la base&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{expect(\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mclaves\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mclaves\u001b[33m.\u001b[39mevery(\u001b[33mBoolean\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m j\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify([(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mS\u001b[39m))\u001b[33m.\u001b[39mcuerpo])\u001b[33m,\u001b[39md\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select * from eventos_bitacora&#39;\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m c \u001b[36mof\u001b[39m \u001b[33mM\u001b[39m\u001b[33m.\u001b[39mclaves){expect(j)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(c)\u001b[33m;\u001b[39mexpect(d)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(c)}expect(j)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m&#x2F;passwordHash|\\$argon2|\\$2[aby]\\$|eyJ&#x2F;\u001b[39m)})\n     \u001b[90m 77 |\u001b[39m  test(\u001b[32m&#39;Los números de documento de las personas no aparecen&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m j\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify([(\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m bit(\u001b[33mS\u001b[39m))\u001b[33m.\u001b[39mcuerpo])\u001b[33m,\u001b[39mv\u001b[33m&#x3D;\u001b[39m\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mdocs\u001b[33m.\u001b[39mfilter(d\u001b[33m&#x3D;&gt;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(\u001b[32m&#x60;(?&lt;!rosa\\\\.|xls\\\\.)${d}&#x60;\u001b[39m)\u001b[33m.\u001b[39mtest(j))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Documentos visibles:&#39;\u001b[39m\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;de&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[33mM\u001b[39m\u001b[33m.\u001b[39mdocs\u001b[33m.\u001b[39mlength)\u001b[33m;\u001b[39mexpect(v)\u001b[33m.\u001b[39mtoEqual([])})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 78 |\u001b[39m  test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;password: Abc12345!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Abc12345!&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;contraseña&#x3D;Secreta99&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Secreta99&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;La contraseña es Secreta99&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Secreta99&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;clave: Secreta99&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Secreta99&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;token abcdef1234567890&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;abcdef1234567890&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Bearer abcdef1234567890&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;abcdef1234567890&#39;\u001b[39m]])(\u001b[32m&#39;Motivo de suspensión con «%s»&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(motivo\u001b[33m,\u001b[39msecreto)\u001b[33m&#x3D;&gt;\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${emp.id}&#x2F;suspender&#x60;\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m{empresaId\u001b[33m:\u001b[39memp\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39maccion\u001b[33m:\u001b[39m\u001b[32m&#39;EMPRESA_SUSPENDIDA&#39;\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;empresas&#x2F;${emp.id}&#x2F;reactivar&#x60;\u001b[39m\u001b[33m,\u001b[39m{})\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Motivo «&#39;\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m&#39;» → «&#39;\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m+\u001b[39m\u001b[32m&#39;»&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(e\u001b[33m.\u001b[39mdetalle)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(secreto)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 79 |\u001b[39m })\n     \u001b[90m 80 |\u001b[39m describe(\u001b[32m&#39;CP-1195 a · CA-4 · Sin resultados responde 200 con lista vacía&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 81 |\u001b[39m  test(\u001b[32m&#39;Periodo sin eventos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m bit(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{desde\u001b[33m:\u001b[39m\u001b[32m&#39;2020-01-01&#39;\u001b[39m\u001b[33m,\u001b[39mhasta\u001b[33m:\u001b[39m\u001b[32m&#39;2020-01-02&#39;\u001b[39m})\u001b[33m;\u001b[39mexpect([r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mtotal])\u001b[33m.\u001b[39mtoEqual([\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m[]\u001b[33m,\u001b[39m\u001b[35m0\u001b[39m])})\u001b[0m\n\n      at api.test.cjs:78:609\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798638672933,
+        &quot;end&quot;: 1798638692334
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

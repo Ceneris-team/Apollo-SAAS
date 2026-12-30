@@ -1,0 +1,169 @@
+{
+  "numFailedTestSuites": 1,
+  "numFailedTests": 3,
+  "numPassedTestSuites": 0,
+  "numPassedTests": 1,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 4,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798638572937,
+  "success": false,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\fallo.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro"
+          ],
+          "duration": 763,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro Control: suspender empresa se deshace completo si falla su auditoría",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Control: suspender empresa se deshace completo si falla su auditoría",
+          "startAt": 1798638573774
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro"
+          ],
+          "duration": 773,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": 1,
+                "expected": 0,
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 1",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 1\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\fallo.test.cjs:9:537)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro Crear usuario",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Crear usuario",
+          "startAt": 1798638574539
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro"
+          ],
+          "duration": 267,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": "[HASH OCULTO]",
+                "expected": "[HASH OCULTO]",
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: \"[HASH OCULTO]\"\nReceived: \"[HASH OCULTO]\"",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"[HASH OCULTO]\"\nReceived: \"[HASH OCULTO]\"\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\fallo.test.cjs:10:537)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro Restablecer contraseña",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Restablecer contraseña",
+          "startAt": 1798638575314
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro"
+          ],
+          "duration": 141,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": false,
+                "expected": true,
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu73\\fallo.test.cjs:11:412)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro Desactivar usuario",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Desactivar usuario",
+          "startAt": 1798638575582
+        }
+      ],
+      "numPassingTests": 1,
+      "numFailingTests": 3,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "  ● CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro › Crear usuario\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 0\n    Received: 1\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m describe(\u001b[32m'CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m  8 |\u001b[39m  test(\u001b[32m'Control: suspender empresa se deshace completo si falla su auditoría'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m poner(\u001b[32m'auditoria_empresas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'super.qa'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${A}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo\u001b[33m:\u001b[39m\u001b[32m'x'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'auditoria_empresas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[e]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select estado from empresas where id=$1'\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mA\u001b[39m])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'Suspender → HTTP'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m'· estado'\u001b[39m\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mestado)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39mexpect(e\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m'ACTIVA'\u001b[39m)})\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m  test(\u001b[32m'Crear usuario'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m poner(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39malta()\u001b[33m,\u001b[39mr\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/usuarios'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[u]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select count(*)::int n from usuarios where usuario=$1'\u001b[39m\u001b[33m,\u001b[39m[d\u001b[33m.\u001b[39musuario])\u001b[33m,\u001b[39mr2\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/usuarios'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`Crear usuario → HTTP ${r.status} «${r.cuerpo.message}» · contraseña temporal entregada: ${!!r.cuerpo.passwordTemporal} · usuario creado en la base: ${u.n} · reintento → HTTP ${r2.status} «${r2.cuerpo.message}»`\u001b[39m)\u001b[33m;\u001b[39mexpect(u\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m  test(\u001b[32m'Restablecer contraseña'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m[a]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\"select id,password_hash h from usuarios where usuario='tecnico.demo'\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/usuarios/${a.id}/restablecer-password`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[b]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select password_hash h from usuarios where id=$1'\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`Restablecer contraseña → HTTP ${r.status} · contraseña temporal entregada: ${!!r.cuerpo.passwordTemporal} · la contraseña anterior cambió: ${a.h!==b.h}`\u001b[39m)\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mh)\u001b[33m.\u001b[39mtoBe(a\u001b[33m.\u001b[39mh)})\n     \u001b[90m 11 |\u001b[39m  test(\u001b[32m'Desactivar usuario'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m[a]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\"select id from usuarios where usuario='tecnico.demo'\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/usuarios/${a.id}/desactivar`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[b]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select activo from usuarios where id=$1'\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`Desactivar → HTTP ${r.status} · usuario activo: ${b.activo}`\u001b[39m)\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mactivo)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m 12 |\u001b[39m })\u001b[0m\n\n      at Object.<anonymous> (fallo.test.cjs:9:537)\n\n  ● CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro › Restablecer contraseña\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: \"[HASH OCULTO]\"\n    Received: \"[HASH OCULTO]\"\n\n    \u001b[0m \u001b[90m  8 |\u001b[39m  test(\u001b[32m'Control: suspender empresa se deshace completo si falla su auditoría'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m poner(\u001b[32m'auditoria_empresas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'super.qa'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${A}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo\u001b[33m:\u001b[39m\u001b[32m'x'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'auditoria_empresas'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[e]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select estado from empresas where id=$1'\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mA\u001b[39m])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'Suspender → HTTP'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m'· estado'\u001b[39m\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mestado)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39mexpect(e\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m'ACTIVA'\u001b[39m)})\n     \u001b[90m  9 |\u001b[39m  test(\u001b[32m'Crear usuario'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m poner(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39malta()\u001b[33m,\u001b[39mr\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/usuarios'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[u]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select count(*)::int n from usuarios where usuario=$1'\u001b[39m\u001b[33m,\u001b[39m[d\u001b[33m.\u001b[39musuario])\u001b[33m,\u001b[39mr2\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/usuarios'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`Crear usuario → HTTP ${r.status} «${r.cuerpo.message}» · contraseña temporal entregada: ${!!r.cuerpo.passwordTemporal} · usuario creado en la base: ${u.n} · reintento → HTTP ${r2.status} «${r2.cuerpo.message}»`\u001b[39m)\u001b[33m;\u001b[39mexpect(u\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)})\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 10 |\u001b[39m  test(\u001b[32m'Restablecer contraseña'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m[a]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\"select id,password_hash h from usuarios where usuario='tecnico.demo'\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/usuarios/${a.id}/restablecer-password`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[b]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select password_hash h from usuarios where id=$1'\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`Restablecer contraseña → HTTP ${r.status} · contraseña temporal entregada: ${!!r.cuerpo.passwordTemporal} · la contraseña anterior cambió: ${a.h!==b.h}`\u001b[39m)\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mh)\u001b[33m.\u001b[39mtoBe(a\u001b[33m.\u001b[39mh)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 11 |\u001b[39m  test(\u001b[32m'Desactivar usuario'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m[a]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\"select id from usuarios where usuario='tecnico.demo'\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/usuarios/${a.id}/desactivar`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[b]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select activo from usuarios where id=$1'\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`Desactivar → HTTP ${r.status} · usuario activo: ${b.activo}`\u001b[39m)\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mactivo)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m 12 |\u001b[39m })\n     \u001b[90m 13 |\u001b[39m\u001b[0m\n\n      at Object.<anonymous> (fallo.test.cjs:10:537)\n\n  ● CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro › Desactivar usuario\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m  9 |\u001b[39m  test(\u001b[32m'Crear usuario'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m poner(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m d\u001b[33m=\u001b[39malta()\u001b[33m,\u001b[39mr\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/usuarios'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[u]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select count(*)::int n from usuarios where usuario=$1'\u001b[39m\u001b[33m,\u001b[39m[d\u001b[33m.\u001b[39musuario])\u001b[33m,\u001b[39mr2\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/usuarios'\u001b[39m\u001b[33m,\u001b[39md)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`Crear usuario → HTTP ${r.status} «${r.cuerpo.message}» · contraseña temporal entregada: ${!!r.cuerpo.passwordTemporal} · usuario creado en la base: ${u.n} · reintento → HTTP ${r2.status} «${r2.cuerpo.message}»`\u001b[39m)\u001b[33m;\u001b[39mexpect(u\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)})\n     \u001b[90m 10 |\u001b[39m  test(\u001b[32m'Restablecer contraseña'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m[a]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\"select id,password_hash h from usuarios where usuario='tecnico.demo'\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/usuarios/${a.id}/restablecer-password`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[b]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select password_hash h from usuarios where id=$1'\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`Restablecer contraseña → HTTP ${r.status} · contraseña temporal entregada: ${!!r.cuerpo.passwordTemporal} · la contraseña anterior cambió: ${a.h!==b.h}`\u001b[39m)\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mh)\u001b[33m.\u001b[39mtoBe(a\u001b[33m.\u001b[39mh)})\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 11 |\u001b[39m  test(\u001b[32m'Desactivar usuario'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m[a]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\"select id from usuarios where usuario='tecnico.demo'\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m poner(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m'admin.demo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/usuarios/${a.id}/desactivar`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m quitar(\u001b[32m'eventos_bitacora'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m[b]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m'select activo from usuarios where id=$1'\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`Desactivar → HTTP ${r.status} · usuario activo: ${b.activo}`\u001b[39m)\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mactivo)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 12 |\u001b[39m })\n     \u001b[90m 13 |\u001b[39m\u001b[0m\n\n      at Object.<anonymous> (fallo.test.cjs:11:412)\n",
+      "perfStats": {
+        "start": 1798638573095,
+        "end": 1798638575762
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}
