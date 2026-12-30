@@ -109,6 +109,13 @@ describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas'
     ['pasos', 'Señal de paso'],
     ['el paso', 'Señal de paso'],
     ['el paso', 'Señales de pasos'],
+    ['foto de un puesto', 'Puesto de control'],
+    ['imagen de un paso', 'Señal de paso'],
+    ['objeto', 'Caída de objetos'],
+    ['objetos', 'Objeto en la ruta'],
+    ['foto de un nivel', 'Nivel de burbuja'],
+    ['foto de la cápsula', 'Cápsula de protección'],
+    ['foto de una pantalla', 'Pantalla de la máquina'],
   ])('DEF-260: «%s» encuentra «%s» entre las seis sugerencias', (consulta, descripcion) => {
     const historica = {
       id: 'historica',
@@ -130,6 +137,47 @@ describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas'
     expect(sugerencias).toHaveLength(6);
     expect(sugerencias[0]).toEqual({ imagen: historica, coincidencia: true });
     expect(sugerencias.slice(1).every(({ coincidencia }) => !coincidencia)).toBe(true);
+  });
+
+  it.each([
+    ['Nivel de aceite', 'aceite'],
+    ['Puesto de control', 'control'],
+    ['Módulo de baterías', 'baterías'],
+    ['Válvula de aceite', 'aceite'],
+  ])('DEF-282: prioriza «%s» sobre siete imágenes más nuevas', (consulta, etiqueta) => {
+    const original: CandidatoImagenBanco = {
+      id: 'exacta',
+      nombreOriginal: 'IMG_123456.webp',
+      descripcion: consulta,
+      etiquetas: [etiqueta],
+      creadoEn: new Date(0),
+    };
+    const banco = [
+      original,
+      ...Array.from({ length: 7 }, (_, indice) => ({
+        ...original,
+        id: `otra-${indice}`,
+        descripcion: indice === 0 ? `${consulta} en taller` : `Equipo industrial de ${etiqueta}`,
+        creadoEn: new Date(indice + 1),
+      })),
+    ];
+    const sugeridas = sugerirImagenesConCoincidencia(banco, consulta.toUpperCase());
+    expect(sugeridas).toHaveLength(6);
+    expect(sugeridas[0]).toEqual({ imagen: original, coincidencia: true });
+    expect(sugeridas.every(({ coincidencia }) => coincidencia)).toBe(true);
+  });
+
+  it('DEF-282: las etiquetas de objeto distinguen la imagen aun cuando la consulta no es literal', () => {
+    const imagenes = [
+      { id: 'nivel', descripcion: 'Nivel del aceite hidráulico' },
+      { id: 'bomba', descripcion: 'Bomba de aceite hidráulico' },
+    ].map((imagen, indice) => ({
+      ...imagen,
+      nombreOriginal: 'IMG_123456.webp',
+      etiquetas: ['aceite'],
+      creadoEn: new Date(indice),
+    }));
+    expect(sugerirImagenesPorEtiquetas(imagenes, 'niveles de aceite')[0].id).toBe('nivel');
   });
 
   it('DEF-260 y DEF-222: conserva el ranking principal y excluye el relleno de la IA', () => {

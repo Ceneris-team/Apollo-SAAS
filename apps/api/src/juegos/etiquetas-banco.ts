@@ -105,8 +105,6 @@ const PALABRAS_VACIAS = new Set([
   'detalle',
   'elemento',
   'elementos',
-  'objeto',
-  'objetos',
   'dentro',
   'junto',
   'cerca',
@@ -146,6 +144,7 @@ const PALABRAS_OBJETO_BUSCABLES = [
   'juego',
   'puesto',
   'paso',
+  'objeto',
 ];
 
 /** DEF-226: prefijos y tokens técnicos frecuentes en nombres de archivo de cámaras y teléfonos. */
@@ -330,13 +329,23 @@ function esPalabraObjetoBuscable(clave: string): boolean {
 const DETERMINANTES = new Set(['la', 'el', 'lo', 'los', 'las', 'una', 'unos', 'unas', 'del']);
 
 function tokensAlternativosDeObjeto(consulta: string, tokensPrincipales: readonly string[]) {
-  const claves = tokenizarConDisplay(consulta, false, true).map(({ clave }) => clave);
+  // Un prefijo descriptivo no cambia el objeto pedido («foto de un puesto»).
+  const frase = consulta.trim().replace(/^(?:fotos?|im[aá]gen(?:es)?)\s+(?:de|del)\s+/iu, '');
+  const claves = tokenizarConDisplay(frase, false, true).map(({ clave }) => clave);
   if (claves.some((clave) => INSTRUCCIONES_IA.has(clave))) return [];
 
   // «El paso» es una búsqueda de objeto. Una frase de relleno como «paso con foto» no lo es.
   const objetos = claves.filter(esPalabraObjetoBuscable);
   const soloObjetos = claves.every((clave) => objetos.includes(clave) || DETERMINANTES.has(clave));
-  return tokensPrincipales.length > 0 || soloObjetos ? objetos : [];
+  return tokensPrincipales.length > 0 || soloObjetos
+    ? objetos.filter((clave) => !tokensPrincipales.includes(clave))
+    : [];
+}
+
+function claveNombreImagen(texto: string) {
+  return claveEtiqueta(texto)
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 }
 
 /** Relaciona masculino/femenino regular en español (ej. eléctrico/eléctrica, químico/química). */
@@ -428,20 +437,29 @@ export function sugerirImagenesConCoincidencia<T extends CandidatoImagenBanco>(
     return { imagen, claves };
   });
 
-  let evaluadas = evaluarImagenes(preparadas, tokensConsulta);
-  // DEF-260: recupera coincidencias por objetos solo si no hay resultados con las etiquetas específicas.
-  if (!palabraExplicita && !evaluadas.some(({ puntaje }) => puntaje > 0)) {
-    const tokensAlternativos = tokensAlternativosDeObjeto(consulta, tokensConsulta);
-    if (tokensAlternativos.length > 0) {
-      const porObjeto = preparadas.map(({ imagen, claves }) => ({
-        imagen,
-        claves: claves.filter(esPalabraObjetoBuscable),
-      }));
-      evaluadas = evaluarImagenes(porObjeto, tokensAlternativos);
-    }
+  const tokensObjeto = palabraExplicita ? [] : tokensAlternativosDeObjeto(consulta, tokensConsulta);
+  let evaluadas = evaluarImagenes(preparadas, tokensConsulta, tokensObjeto);
+  // DEF-260: los objetos también sirven como búsqueda alternativa si no hay coincidencias específicas.
+  if (tokensObjeto.length > 0 && !evaluadas.some(({ puntaje }) => puntaje > 0)) {
+    const porObjeto = preparadas.map(({ imagen, claves }) => ({
+      imagen,
+      claves: claves.filter(esPalabraObjetoBuscable),
+    }));
+    evaluadas = evaluarImagenes(porObjeto, tokensObjeto);
   }
 
-  evaluadas.sort((a, b) => {
+  const nombreConsulta = claveNombreImagen(consulta);
+  const ordenadas = evaluadas.map((evaluada) => {
+    const { imagen, puntaje } = evaluada;
+    const nombreSinExtension = imagen.nombreOriginal.replace(/\.[^./\\]+$/, '');
+    const nombreExacto =
+      puntaje > 0 &&
+      (claveNombreImagen(imagen.descripcion ?? '') === nombreConsulta ||
+        claveNombreImagen(nombreSinExtension) === nombreConsulta);
+    return { ...evaluada, nombreExacto };
+  });
+  ordenadas.sort((a, b) => {
+    if (a.nombreExacto !== b.nombreExacto) return a.nombreExacto ? -1 : 1;
     if (Math.abs(b.puntaje - a.puntaje) > 1e-9) return b.puntaje - a.puntaje;
     if (b.coincidencias !== a.coincidencias) return b.coincidencias - a.coincidencias;
     const diffFecha = b.imagen.creadoEn.getTime() - a.imagen.creadoEn.getTime();
@@ -449,7 +467,7 @@ export function sugerirImagenesConCoincidencia<T extends CandidatoImagenBanco>(
     return a.imagen.id.localeCompare(b.imagen.id);
   });
 
-  return evaluadas.slice(0, Math.max(1, limite)).map(({ imagen, puntaje }) => ({
+  return ordenadas.slice(0, Math.max(1, limite)).map(({ imagen, puntaje }) => ({
     imagen,
     coincidencia: puntaje > 0,
   }));
@@ -458,11 +476,12 @@ export function sugerirImagenesConCoincidencia<T extends CandidatoImagenBanco>(
 function evaluarImagenes<T extends CandidatoImagenBanco>(
   preparadas: readonly { imagen: T; claves: string[] }[],
   tokensConsulta: readonly string[],
+  tokensObjeto: readonly string[] = [],
 ) {
   // DEF-222 y OBS-162: IDF da mayor peso a las palabras específicas frente a palabras muy repetidas.
   const totalImagenes = preparadas.length;
   const idfPorToken = new Map<string, number>();
-  for (const token of tokensConsulta) {
+  for (const token of [...tokensConsulta, ...tokensObjeto]) {
     let df = 0;
     for (const { claves } of preparadas) {
       if (claves.some((clave) => pesoCoincidenciaToken(clave, token) > 0)) {
@@ -473,8 +492,20 @@ function evaluarImagenes<T extends CandidatoImagenBanco>(
   }
 
   return preparadas.map(({ imagen, claves }) => {
-    const { puntaje, coincidencias } = puntuarCoincidencia(claves, tokensConsulta, idfPorToken);
-    return { imagen, puntaje, coincidencias };
+    const principal = puntuarCoincidencia(claves, tokensConsulta, idfPorToken);
+    if (principal.puntaje === 0 || tokensObjeto.length === 0) return { imagen, ...principal };
+
+    // DEF-282: un objeto refuerza la relevancia de una imagen que ya coincide por otra etiqueta.
+    const refuerzo = puntuarCoincidencia(
+      claves.filter(esPalabraObjetoBuscable),
+      tokensObjeto,
+      idfPorToken,
+    );
+    return {
+      imagen,
+      puntaje: principal.puntaje + refuerzo.puntaje,
+      coincidencias: principal.coincidencias + refuerzo.coincidencias,
+    };
   });
 }
 
