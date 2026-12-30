@@ -9,27 +9,39 @@ import {
 
 describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas', () => {
   it('DEF-5023: frases con determinantes y objetos mantienen todos los términos buscables', () => {
-    expect(normalizarTextoEtiquetas('nivel láser')).toEqual(['laser']);
-    expect(normalizarTextoEtiquetas('la pantalla')).toEqual(['pantalla']);
+    expect(normalizarTextoEtiquetas('foto de la pantalla')).toEqual(['pantalla']);
+    expect(normalizarTextoEtiquetas('Foto de un nivel')).toEqual(['nivel']);
 
     const banco: CandidatoImagenBanco[] = [
       {
-        id: 'laser',
-        nombreOriginal: 'nivel-laser.webp',
+        id: 'nivel',
+        nombreOriginal: 'nivel-burbuja.webp',
         descripcion: 'Nivel láser sobre una mesa',
         etiquetas: ['nivel', 'láser', 'mesa'],
         creadoEn: new Date(0),
       },
       {
         id: 'pantalla',
-        nombreOriginal: 'pantalla.webp',
-        descripcion: 'Pantalla de control',
+        nombreOriginal: 'pantalla-control.webp',
+        descripcion: 'Pantalla de control industrial',
         etiquetas: ['pantalla', 'control'],
         creadoEn: new Date(0),
       },
     ];
+    expect(sugerirImagenesConCoincidencia(banco, 'Foto de la pantalla')[0]).toMatchObject({
+      imagen: { id: 'pantalla' },
+      coincidencia: true,
+    });
+    expect(sugerirImagenesConCoincidencia(banco, 'foto de un nivel')[0]).toMatchObject({
+      imagen: { id: 'nivel' },
+      coincidencia: true,
+    });
+
+    expect(normalizarTextoEtiquetas('nivel láser')).toEqual(['laser']);
+    expect(normalizarTextoEtiquetas('la pantalla')).toEqual(['pantalla']);
+
     expect(sugerirImagenesConCoincidencia(banco, 'nivel láser')[0]).toMatchObject({
-      imagen: { id: 'laser' },
+      imagen: { id: 'nivel' },
       coincidencia: true,
     });
     expect(sugerirImagenesConCoincidencia(banco, 'la pantalla')[0]).toMatchObject({

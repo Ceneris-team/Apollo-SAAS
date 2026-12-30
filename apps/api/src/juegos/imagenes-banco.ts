@@ -146,18 +146,27 @@ async function crearVarianteWebp(
   ancho: number,
   alto: number,
 ): Promise<{ contenido: Uint8Array<ArrayBuffer>; ancho: number; alto: number; bytes: number }> {
-  for (const calidad of [82, 74, 66, 58, 50, 42, 34]) {
-    const { data, info } = await sharp(origen)
-      .resize(ancho, alto, { fit: 'cover', position: 'centre' })
-      .webp({ quality: calidad, alphaQuality: 100, effort: 4, smartSubsample: true })
-      .toBuffer({ resolveWithObject: true });
-    if (data.length < MAX_IMAGEN_JUEGO_VARIANTE_BYTES) {
-      return {
-        contenido: Uint8Array.from(data),
-        ancho: info.width,
-        alto: info.height,
-        bytes: data.length,
-      };
+  // DEF-5022/DEF-255: conserva las sombras y la transparencia gradualmente.
+  // Baja alphaQuality antes de aplicar fondo blanco.
+  for (const alphaQuality of [100, 60, 30]) {
+    for (const calidad of [82, 74, 66, 58, 50, 42, 34]) {
+      const { data, info } = await sharp(origen)
+        .resize(ancho, alto, { fit: 'cover', position: 'centre' })
+        .webp({
+          quality: calidad,
+          alphaQuality,
+          effort: 4,
+          smartSubsample: true,
+        })
+        .toBuffer({ resolveWithObject: true });
+      if (data.length < MAX_IMAGEN_JUEGO_VARIANTE_BYTES) {
+        return {
+          contenido: Uint8Array.from(data),
+          ancho: info.width,
+          alto: info.height,
+          bytes: data.length,
+        };
+      }
     }
   }
 

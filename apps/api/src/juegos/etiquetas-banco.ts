@@ -30,6 +30,7 @@ const PALABRAS_VACIAS = new Set([
   'las',
   'los',
   'una',
+  'un',
   'uno',
   'unos',
   'unas',
@@ -179,6 +180,15 @@ const CODIGO_CAMARA_REGEX =
 
 const SIGLAS_TECNICAS_CON_DIGITOS = new Set(['co2', 'h2s', 'no2', 'so2']);
 
+function quitarPrefijoFoto(texto: string): string {
+  return texto
+    .normalize('NFC')
+    .trim()
+    .replace(/^(?:(?:una|la|el|mi)\s+)?(?:foto|imagen)\s+(?:de|del)\s+/iu, '')
+    .replace(/^(?:(?:una|la|el|mi)\s+)?(?:foto|imagen)\s+/iu, '')
+    .trim();
+}
+
 /** Devuelve la forma comparable en minúsculas y sin tildes. */
 export function claveEtiqueta(palabra: string): string {
   return palabra
@@ -244,17 +254,25 @@ function tokenizarConDisplay(
  * y devuelve todos los tokens únicos utilizables para comparar búsquedas.
  */
 export function normalizarTextoEtiquetas(texto: string): string[] {
-  const tokens = tokenizarConDisplay(texto, false);
-  const palabrasTexto = texto
+  const textoSinPrefijo = quitarPrefijoFoto(texto);
+  const tokens = tokenizarConDisplay(textoSinPrefijo, false);
+  const palabrasTexto = textoSinPrefijo
     .normalize('NFC')
     .toLowerCase()
     .split(/[^a-záéíóúüñ0-9]+/u)
     .filter(Boolean);
+  if (/^(?:.*\b)?(?:con|sin)\s+(?:una\s+)?(?:foto|imagen)\b/i.test(textoSinPrefijo)) {
+    return [];
+  }
   if (palabrasTexto.length > 1 && DETERMINANTES.has(claveEtiqueta(palabrasTexto[0]))) {
     return tokenizarConDisplay(palabrasTexto.slice(1).join(' '), false).map(({ clave }) => clave);
   }
   if (palabrasTexto.length !== 1) {
-    return tokens.map(({ clave }) => clave).filter((clave) => !esPalabraObjetoBuscable(clave));
+    const claves = tokens.map(({ clave }) => clave);
+    const tieneTerminoEspecifico = claves.some((clave) => !esPalabraObjetoBuscable(clave));
+    return tieneTerminoEspecifico
+      ? claves.filter((clave) => !esPalabraObjetoBuscable(clave))
+      : claves;
   }
   return tokens.map(({ clave }) => clave);
 }
