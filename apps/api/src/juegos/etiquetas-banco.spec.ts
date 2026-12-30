@@ -72,6 +72,68 @@ describe('HU-32 · extracción y búsqueda de imágenes del banco por etiquetas'
     }
   });
 
+  it.each([
+    ['puesto de vigilancia', 'Puesto de control'],
+    ['puestos', 'Puesto de control'],
+    ['los puestos de vigilancia', 'Puesto de control'],
+    ['pasos', 'Señal de paso'],
+    ['el paso', 'Señal de paso'],
+    ['el paso', 'Señales de pasos'],
+  ])('DEF-260: «%s» encuentra «%s» entre las seis sugerencias', (consulta, descripcion) => {
+    const historica = {
+      id: 'historica',
+      nombreOriginal: 'IMG_123456.webp',
+      descripcion,
+      etiquetas: ['seguridad'],
+      creadoEn: new Date(0),
+    };
+    const banco = [
+      historica,
+      ...Array.from({ length: 7 }, (_, indice) => ({
+        ...historica,
+        id: `otra-${indice}`,
+        descripcion: 'Montacargas en almacén',
+        creadoEn: new Date(indice + 1),
+      })),
+    ];
+    const sugerencias = sugerirImagenesConCoincidencia(banco, consulta);
+    expect(sugerencias).toHaveLength(6);
+    expect(sugerencias[0]).toEqual({ imagen: historica, coincidencia: true });
+    expect(sugerencias.slice(1).every(({ coincidencia }) => !coincidencia)).toBe(true);
+  });
+
+  it('DEF-260 y DEF-222: conserva el ranking principal y excluye el relleno de la IA', () => {
+    const imagenes = [
+      'Puesto de control',
+      'Señal de paso',
+      'Extintor portátil',
+      'Usa el equipo',
+    ].map((descripcion, indice) => ({
+      id: String(indice),
+      nombreOriginal: 'IMG_123456.webp',
+      descripcion,
+      etiquetas: [],
+      creadoEn: new Date(indice),
+    }));
+
+    const relevante = sugerirImagenesConCoincidencia(imagenes, 'Puesto de extintor');
+    expect(
+      relevante.filter(({ coincidencia }) => coincidencia).map(({ imagen }) => imagen.id),
+    ).toEqual(['2']);
+
+    for (const descripcion of [
+      'Usa el extintor y registra el paso en el procedimiento de evacuación',
+      'Usa el extintor y registra los pasos en el procedimiento de evacuación',
+      'Usa la máscara y registra el paso en el procedimiento de evacuación',
+    ]) {
+      const resultado = sugerirImagenesConCoincidencia(imagenes, descripcion);
+      const ids = resultado
+        .filter(({ coincidencia }) => coincidencia)
+        .map(({ imagen }) => imagen.id);
+      expect(ids).toEqual(descripcion.includes('extintor') ? ['2'] : []);
+    }
+  });
+
   it('normaliza textos en español quitando tildes, stopwords, números y duplicados', () => {
     expect(
       normalizarTextoEtiquetas('Foto de señalización eléctrica para tablero 123 con candado rojo'),
