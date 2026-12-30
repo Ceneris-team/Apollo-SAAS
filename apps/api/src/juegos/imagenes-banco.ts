@@ -21,37 +21,65 @@ const UMBRAL_FOTO_GRANDE_PIXELES = 20_000_000;
 // DEF-259: la recodificación histórica a resolución completa supera el presupuesto de RAM por encima de 64 MP.
 const MAX_PIXELES_RECODIFICACION_HISTORICA = 64_000_000;
 const UMBRAL_PROCESAMIENTO_EXCLUSIVO = 48_000_000;
+// DEF-259: un WebP se descomprime entero en RAM. Por encima de 64 MP se reduce al abrirlo.
+const PIXELES_WEBP_REDUCIDO = 24_000_000;
 
 // OBS-158: acota la caché de libvips para mantener estable el consumo de RAM del proceso API.
 sharp.cache({ memory: 32, files: 0, items: 10 });
 
-// Dos imágenes normales pueden avanzar juntas. Una imagen pesada reserva toda la capacidad.
-const CAPACIDAD_PROCESAMIENTO_IMAGEN = 2;
-let capacidadOcupada = 0;
-const colaImagenLocal: Array<{ peso: number; comenzar: () => void }> = [];
+// DEF-259: dos fotos pesadas nunca se procesan a la vez, porque juntas agotan la RAM del contenedor.
+// - normal (< 20 MP): hasta dos a la vez.
+// - pesada (de 20 a 48 MP): una a la vez; puede acompañarla una normal.
+// - exclusiva (>= 48 MP): sola.
+type CargaImagen = 'normal' | 'pesada' | 'exclusiva';
+const MAX_PROCESOS_IMAGEN = 2;
+const cargasActivas: CargaImagen[] = [];
+const colaImagenLocal: Array<{ carga: CargaImagen; comenzar: () => void }> = [];
 const TIEMPO_MAXIMO_PROCESAMIENTO_MS = 10_000;
+// DEF-279: buscar copias anteriores a HT-21 es opcional. No puede agotar el tiempo de guardar la foto.
+const TIEMPO_MAXIMO_HUELLA_HISTORICA_MS = 5_000;
+const TIEMPO_OBJETIVO_TOTAL_MS = 8_000;
+
+function cargaImagen(pixeles: number): CargaImagen {
+  if (pixeles >= UMBRAL_PROCESAMIENTO_EXCLUSIVO) return 'exclusiva';
+  return pixeles >= UMBRAL_FOTO_GRANDE_PIXELES ? 'pesada' : 'normal';
+}
+
+function puedeComenzar(carga: CargaImagen): boolean {
+  if (cargasActivas.length === 0) return true;
+  if (carga === 'exclusiva' || cargasActivas.includes('exclusiva')) return false;
+  if (cargasActivas.length >= MAX_PROCESOS_IMAGEN) return false;
+  return carga === 'normal' || !cargasActivas.includes('pesada');
+}
 
 function admitirImagenes() {
-  while (colaImagenLocal.length > 0) {
-    const siguiente = colaImagenLocal[0];
-    if (capacidadOcupada + siguiente.peso > CAPACIDAD_PROCESAMIENTO_IMAGEN) return;
-    colaImagenLocal.shift();
-    capacidadOcupada += siguiente.peso;
-    siguiente.comenzar();
+  for (let i = 0; i < colaImagenLocal.length;) {
+    const siguiente = colaImagenLocal[i];
+    if (puedeComenzar(siguiente.carga)) {
+      colaImagenLocal.splice(i, 1);
+      cargasActivas.push(siguiente.carga);
+      siguiente.comenzar();
+    } else if (siguiente.carga === 'pesada') {
+      // Una normal puede adelantar a la pesada que espera a otra pesada.
+      i += 1;
+    } else {
+      // Nadie adelanta a una exclusiva: si no, podría no comenzar nunca.
+      return;
+    }
   }
 }
 
 async function conLimiteImagen<T>(pixeles: number, tarea: () => Promise<T>): Promise<T> {
-  const peso = pixeles >= UMBRAL_PROCESAMIENTO_EXCLUSIVO ? CAPACIDAD_PROCESAMIENTO_IMAGEN : 1;
+  const carga = cargaImagen(pixeles);
   await new Promise<void>((comenzar) => {
-    colaImagenLocal.push({ peso, comenzar });
+    colaImagenLocal.push({ carga, comenzar });
     admitirImagenes();
   });
   // Un timeout HTTP no interrumpe libvips. La reserva dura hasta que libera el procesamiento.
   const ejecucion = Promise.resolve()
     .then(tarea)
     .finally(() => {
-      capacidadOcupada -= peso;
+      cargasActivas.splice(cargasActivas.indexOf(carga), 1);
       admitirImagenes();
     });
   let temporizador: NodeJS.Timeout | undefined;
@@ -156,6 +184,79 @@ async function crearVarianteWebp(
   throw new BadRequestException(
     'No se pudo optimizar la imagen por debajo de 200 KB. Prueba con otra imagen.',
   );
+}
+
+/**
+ * DEF-243: reproduce el recorte anterior a OBS-158, que partía de la foto reorientada y recodificada
+ * a resolución completa. Es lo más lento del proceso, así que tiene un plazo que cancela libvips de
+ * verdad. Si no alcanza, devuelve `null`: la foto se guarda sin buscar esa copia histórica (DEF-279).
+ */
+async function recodificarRecorteHistorico(
+  buffer: Buffer,
+  formato: 'jpeg' | 'webp',
+  region: sharp.Region,
+  plazoMs: number,
+): Promise<Buffer | null> {
+  const fin = performance.now() + plazoMs;
+  // `timeout` de sharp solo admite segundos enteros; 0 significaría sin límite.
+  const segundosRestantes = () => Math.floor((fin - performance.now()) / 1000);
+  let segundos = segundosRestantes();
+  if (segundos < 1) return null;
+
+  // Escribe el intermedio de alta resolución en disco para no retenerlo en RAM.
+  const carpeta = await mkdtemp(join(tmpdir(), 'apollo-imagen-'));
+  try {
+    const archivoOrientado = join(carpeta, `orientada.${formato}`);
+    const orientada = sharp(buffer, {
+      limitInputPixels: MAX_PIXELES_ENTRADA,
+      failOn: 'error',
+      sequentialRead: true,
+    })
+      .rotate()
+      .timeout({ seconds: segundos });
+    // DEF-259: optimizar la codificación retiene la foto completa en RAM y no cambia ningún píxel.
+    if (formato === 'jpeg') orientada.jpeg({ optimiseCoding: false });
+    await orientada.toFile(archivoOrientado);
+
+    segundos = segundosRestantes();
+    if (segundos < 1) return null;
+    return await sharp(archivoOrientado, {
+      limitInputPixels: MAX_PIXELES_ENTRADA,
+      sequentialRead: true,
+    })
+      .extract(region)
+      .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, { fit: 'cover', position: 'centre' })
+      .webp({ quality: CALIDAD_WEBP })
+      .timeout({ seconds: segundos })
+      .toBuffer();
+  } catch (error) {
+    if (error instanceof Error && /timeout/i.test(error.message)) return null;
+    throw error;
+  } finally {
+    await rm(carpeta, { recursive: true, force: true });
+  }
+}
+
+/**
+ * DEF-259: abre un WebP gigante ya reducido, sin materializarlo a resolución completa. Conserva la
+ * orientación EXIF y deja detalle de sobra para la tarjeta de 960×720, también con zoom.
+ */
+async function reducirWebpGigante(
+  buffer: Buffer,
+  metadatos: sharp.Metadata,
+): Promise<{ buffer: Buffer; metadatos: sharp.Metadata }> {
+  const pixeles = (metadatos.width ?? 0) * (metadatos.height ?? 0);
+  const ancho = Math.round((metadatos.width ?? 0) * Math.sqrt(PIXELES_WEBP_REDUCIDO / pixeles));
+  const reducida = await sharp(buffer, {
+    limitInputPixels: MAX_PIXELES_ENTRADA,
+    failOn: 'error',
+    sequentialRead: true,
+  })
+    .resize({ width: ancho })
+    .withMetadata({ orientation: metadatos.orientation ?? 1 })
+    .png({ compressionLevel: 1 })
+    .toBuffer();
+  return { buffer: reducida, metadatos: await sharp(reducida).metadata() };
 }
 
 const FORMATOS_PERMITIDOS = new Set(['jpeg', 'png', 'webp']);
@@ -283,8 +384,13 @@ export async function procesarImagenJuego(
   const pixeles = (metadatos.width ?? 0) * (metadatos.height ?? 0);
 
   return conLimiteImagen(pixeles, async () => {
+    const inicio = performance.now();
     try {
-      const pipeline = sharp(archivo.buffer, {
+      const entrada =
+        metadatos.format === 'webp' && pixeles > MAX_PIXELES_RECODIFICACION_HISTORICA
+          ? await reducirWebpGigante(archivo.buffer, metadatos)
+          : { buffer: archivo.buffer, metadatos };
+      const pipeline = sharp(entrada.buffer, {
         limitInputPixels: MAX_PIXELES_ENTRADA,
         failOn: 'error',
         sequentialRead: true,
@@ -292,7 +398,7 @@ export async function procesarImagenJuego(
 
       let region: sharp.Region | undefined;
       if (recorte) {
-        const dims = dimensionesTrasRotacion(metadatos);
+        const dims = dimensionesTrasRotacion(entrada.metadatos);
         if (!dims) throw new BadRequestException(MSJ_IMAGEN_INVALIDA);
         const left = Math.max(0, Math.min(dims.width - 1, Math.round(recorte.x * dims.width)));
         const top = Math.max(0, Math.min(dims.height - 1, Math.round(recorte.y * dims.height)));
@@ -342,33 +448,20 @@ export async function procesarImagenJuego(
         pixeles <= MAX_PIXELES_RECODIFICACION_HISTORICA &&
         (metadatos.format === 'jpeg' || metadatos.format === 'webp')
       ) {
-        const orientada = await sharp(archivo.buffer, {
-          limitInputPixels: MAX_PIXELES_ENTRADA,
-          failOn: 'error',
-          sequentialRead: true,
-        }).rotate();
-        // Escribe el intermedio de alta resolución en disco dentro de la cola existente.
-        const carpeta = await mkdtemp(join(tmpdir(), 'apollo-imagen-'));
-        let legacyRecorte: Buffer;
-        try {
-          const archivoOrientado = join(carpeta, `orientada.${metadatos.format}`);
-          await orientada.toFile(archivoOrientado);
-          legacyRecorte = await sharp(archivoOrientado, {
-            limitInputPixels: MAX_PIXELES_ENTRADA,
-          })
-            .extract(region)
-            .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, {
-              fit: 'cover',
-              position: 'centre',
-            })
-            .webp({ quality: CALIDAD_WEBP })
-            .toBuffer();
-        } finally {
-          await rm(carpeta, { recursive: true, force: true });
-        }
-        const sha256LegacyRecorte = createHash('sha256').update(legacyRecorte).digest('hex');
-        if (sha256LegacyRecorte !== sha256 && !sha256Anteriores.includes(sha256LegacyRecorte)) {
-          sha256Anteriores.push(sha256LegacyRecorte);
+        const legacyRecorte = await recodificarRecorteHistorico(
+          archivo.buffer,
+          metadatos.format,
+          region,
+          Math.min(
+            TIEMPO_MAXIMO_HUELLA_HISTORICA_MS,
+            TIEMPO_OBJETIVO_TOTAL_MS - (performance.now() - inicio),
+          ),
+        );
+        if (legacyRecorte) {
+          const sha256LegacyRecorte = createHash('sha256').update(legacyRecorte).digest('hex');
+          if (sha256LegacyRecorte !== sha256 && !sha256Anteriores.includes(sha256LegacyRecorte)) {
+            sha256Anteriores.push(sha256LegacyRecorte);
+          }
         }
       }
 
