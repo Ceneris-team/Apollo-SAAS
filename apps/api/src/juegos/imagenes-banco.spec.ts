@@ -1,5 +1,6 @@
 import { BadRequestException, PayloadTooLargeException } from '@nestjs/common';
 import { createHash } from 'node:crypto';
+import fs from 'node:fs/promises';
 import sharp from 'sharp';
 import {
   IMAGEN_JUEGO_ALTO,
@@ -34,6 +35,33 @@ async function crearImagen(
 }
 
 describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
+  it('DEF-259: guarda una foto vertical de 108 MP sin recodificar el original completo', async () => {
+    const buffer = await sharp({
+      create: { width: 12000, height: 9000, channels: 3, background: '#425e71' },
+    })
+      .withMetadata({ orientation: 6 })
+      .jpeg()
+      .toBuffer();
+    const intermedio = jest.spyOn(fs, 'mkdtemp');
+    try {
+      // El formulario puede enviar las coordenadas iniciales aunque el usuario no las cambie.
+      const imagen = await procesarImagenJuego(
+        { buffer, originalname: 'foto-108mp.jpg' },
+        { x: 0, y: 0.21875, ancho: 1, alto: 0.5625 },
+      );
+      expect(imagen).toMatchObject({
+        formato: 'webp',
+        ancho: 960,
+        alto: 720,
+        anchoMovil: 480,
+        altoMovil: 360,
+      });
+      expect(intermedio).not.toHaveBeenCalled();
+    } finally {
+      intermedio.mockRestore();
+    }
+  }, 30_000);
+
   it('DEF-255: aplana humo complejo sobre blanco y conserva transparencia simple', async () => {
     const ancho = 960;
     const alto = 720;
