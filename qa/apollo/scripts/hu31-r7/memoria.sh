@@ -1,0 +1,5 @@
+cd "$(dirname "$0")"; E=../../03_Evidencias/HU31/R7-4a63b58; node -e "for(const p of Object.values(require('./pids.json')))try{process.kill(p)}catch{}"; docker rm -f $(docker ps -aq --filter name=qa-hu31-1024) >/dev/null 2>&1
+{ echo "== dev 4a63b58 · imagen Docker de la API · 1024 MB y 2 CPU · CP-1232: dos o tres fotos a la vez"; node linux_r6.cjs 3141 jpg24x2 jpg33x2 jpg40x2 jpg47x2 paisaje47x2 jpg47x3; node linux_mixto.cjs 3141 47mp-vertical.jpg+12mp.jpg 40mp-vertical.jpg+47mp-vertical.jpg; } 2>&1 | tee $E/def259-simultaneas.log
+{ echo "== dev 4a63b58 · 1024 MB y 2 CPU · CP-1149"; node linux_r6.cjs 3141 vertical48x3 jpg64 vertical108 vertical108 vertical108-manual progresiva108x3 vertical108x3 jpg119; echo "== CP-1229 y CP-1233: WebP"; node linux_r6.cjs 3141 webp12 webp24 webp36 webp36 webp48 webp48 webp48 paisajewebp48 webp48x3 webp100 webp100; echo "== PNG con transparencia"; node linux_r6.cjs 3141 humo textura; } 2>&1 | tee $E/memoria.log
+{ echo "== dev 4a63b58 · 1024 MB y 0,5 CPU, como en infra/cdk/src/stacks.ts"; QA_CPU=0.5 node linux_r6.cjs 3141 jpg47x2 vertical108 webp36 webp48 webp48 webp100 humo; } 2>&1 | tee $E/tiempos-05cpu.log
+echo FIN

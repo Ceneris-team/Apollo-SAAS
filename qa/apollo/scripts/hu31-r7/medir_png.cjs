@@ -1,0 +1,4 @@
+const h=require('./hu31.cjs'),{sharp}=h;(async()=>{const t=(n,t0)=>console.log(n,Date.now()-t0,'ms');let t0=Date.now()
+const w=1600,hh=1200,rgb=Buffer.alloc(w*hh*4);for(let i=0;i<rgb.length;i++)rgb[i]=(Math.random()*40+((i/4%w)/8)+(i%4)*30)&255;const b=await sharp(rgb,{raw:{width:w,height:hh,channels:4}}).png().toBuffer();t('crear PNG RGBA '+(b.length/1e6).toFixed(1)+' MB',t0)
+const wb=await sharp(rgb,{raw:{width:w,height:hh,channels:4}}).removeAlpha().webp({quality:90}).toBuffer(),k=await h.sesion('sup.a','qa-hu31-a')
+for(const [n,x] of [['PNG con transparencia',b],['WebP',wb],['PNG con transparencia (2)',b]]){const c=await h.curso(),p=await h.capsula(c,'M',1);await h.guardar(k,c,p,h.juego([h.F1]));t0=Date.now();const r=await h.subir(k,c,p,'foto-1',x);t('subir '+n+' → '+r.s,t0)}await h.cerrar()})()

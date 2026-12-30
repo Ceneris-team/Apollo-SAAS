@@ -1,0 +1,12 @@
+// QA HU-31 (APO-147) · ronda 7 · CP-1234: WebP grandes con mucho detalle (DEF-279) y banco
+const h=require('./hu31.cjs'),{sql,curso,capsula,juego,guardar,ids,subir,bajar,F1,sharp}=h,{execFileSync}=require('child_process'),R='C:/Proyectos/APOLO/Apollo-SAAS',req=require('module').createRequire(R+'/apps/api/package.json')
+let sup,admB,trab,anterior
+beforeAll(async()=>{sup=await h.sesion('sup.a','qa-hu31-a');admB=await h.sesion('admin.b','qa-hu31-b');trab=await h.sesion('trab.a','qa-hu31-a');const ts=execFileSync('git',['-C',R,'show','b5fa7fe:apps/api/src/juegos/imagenes-banco.ts'],{encoding:'utf8'});const js=req('typescript').transpileModule(ts,{compilerOptions:{module:1,target:9,esModuleInterop:true}}).outputText;const m={exports:{}};new Function('exports','require','module',js)(m.exports,req,m);anterior=m.exports.procesarImagenJuego})
+afterAll(h.cerrar)
+const nuevo=async(k=sup,autor='sup.a',emp=ids.A)=>{const c=await curso(autor,emp),p=await capsula(c,'Bloqueo',1,autor,emp);expect((await guardar(k,c,p,juego([F1]))).s).toBe(200);return{c,p}}
+const vieja=async(f,rec)=>{const v=await anterior({buffer:f,originalname:'x.jpg'},rec),id=require('crypto').randomUUID();await sql(`insert into imagenes_banco(id,empresa_id,subido_por_id,nombre_original,descripcion,ancho,alto,bytes,sha256,contenido) values($1,$2,$3,'x.jpg',$4,960,720,$5,$6,$7)`,[id,ids.A,ids.U['sup.a'],F1.descripcion,v.bytes,v.sha256,Buffer.from(v.contenido)]);return id}
+const rec={x:Math.round(1e5*(.05+Math.random()*.2))/1e6+.05,y:.15,ancho:.6,alto:.6} // distinto en cada corrida: repetir la prueba no choca con fotos anteriores
+
+const jpg=n=>require('fs').readFileSync(h.img(n))
+test.each([['24 MP','24mp.webp'],['36 MP','36mp.webp'],['48 MP','48mp.webp'],['48 MP con poco detalle','paisaje48.webp']])('WebP anterior a HT-21 de %s, con recorte: se asigna y dice si se reutiliza',async(n,a)=>{const b=jpg(a),id=await vieja(b,rec),{c,p}=await nuevo(),t=Date.now(),x=await subir(sup,c,p,'foto-1',b,rec);console.log('CP-1234',n,x.s,x.j.imagen?.id===id?'SE REUTILIZA':'OTRA COPIA',((Date.now()-t)/1000).toFixed(1)+' s');expect(x.s).toBe(201)})
+test.each([['48 MP','48mp.webp'],['100 MP','100mp.webp']])('WebP de %s subido dos veces con el código actual: queda una sola vez',async(n,a)=>{const b=jpg(a),r2={x:.05,y:.2,ancho:.7,alto:.5},ids2=[];for(let i=0;i<2;i++){const d=await nuevo(),x=await subir(sup,d.c,d.p,'foto-1',b,r2);expect(x.s).toBe(201);ids2.push(x.j.imagen.id)}expect(ids2[1]).toBe(ids2[0])})

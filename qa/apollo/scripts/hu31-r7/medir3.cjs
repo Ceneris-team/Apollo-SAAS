@@ -1,0 +1,5 @@
+const h=require('./hu31.cjs'),{sharp}=h,T=Date.now(),L=(...a)=>console.log(((Date.now()-T)/1000).toFixed(1)+'s',...a)
+;(async()=>{const w=1600,hh=1200,k=await h.sesion('sup.a','qa-hu31-a');L('sesión')
+const r=await sharp({create:{width:400,height:300,channels:3,noise:{type:'gaussian',mean:128,sigma:40}}}).png().toBuffer(),p=await sharp(r).resize(w,hh,{fit:'fill'}).removeAlpha().raw().toBuffer(),q=Buffer.alloc(w*hh*4);for(let i=0;i<w*hh;i++){q[i*4]=p[i*3];q[i*4+1]=p[i*3+1];q[i*4+2]=p[i*3+2];q[i*4+3]=(i%w)*255/w|0}
+const alfa=await sharp(q,{raw:{width:w,height:hh,channels:4}}).png().toBuffer(),webp=await sharp(r).resize(w,hh,{fit:'fill'}).webp({quality:90}).toBuffer();L('fotos listas')
+for(const [n,x] of [['WebP',webp],['PNG alfa',alfa],['WebP',webp]]){const c=await h.curso(),y=await h.capsula(c,'M',1);await h.guardar(k,c,y,h.juego([h.F1]));L('juego listo');const s=await h.subir(k,c,y,'foto-1',x);L('subir',n,s.s,s.j.message??'')}await h.cerrar()})().catch(e=>{console.error(e.message);process.exit(1)})

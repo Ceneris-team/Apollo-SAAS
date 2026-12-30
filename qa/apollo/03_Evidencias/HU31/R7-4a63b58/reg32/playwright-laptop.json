@@ -1,0 +1,953 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "laptop",
+      "--workers",
+      "2"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r7-reg32\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r7-reg32",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r7-reg32/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r7-reg32",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r7-reg32/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r7-reg32",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r7-reg32/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r7-reg32",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r7-reg32/pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu31-r7-reg32",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r7-reg32\\pw-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r7-reg32",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r7-reg32",
+        "testIgnore": [],
+        "testMatch": "*_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5334",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU31/R7-4a63b58/reg32/playwright-laptop",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU31/R7-4a63b58/reg32/playwright-laptop.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "hu32_ui.spec.cjs",
+      "file": "hu32_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1019 y CP-1024 admin: abre el banco, ve 6 sugeridas, elige y queda al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11722,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "admin [\n  \u001b[32m'Extintor de polvo químico seco colgado en la pared'\u001b[39m,\n  \u001b[32m'Gabinete contra incendio con extintor y manguera'\u001b[39m,\n  \u001b[32m'Manómetro del extintor en zona verde'\u001b[39m,\n  \u001b[32m'Extintor de CO2 junto al tablero eléctrico'\u001b[39m,\n  \u001b[32m'Revisión mensual de la tarjeta del extintor'\u001b[39m,\n  \u001b[32m'Señal de ubicación del extintor'\u001b[39m\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:07.480Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-6f0f26921dfe207a41e2",
+          "file": "hu32_ui.spec.cjs",
+          "line": 13,
+          "column": 32
+        },
+        {
+          "title": "CP-1019 y CP-1024 sup: abre el banco, ve 6 sugeridas, elige y queda al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10988,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "sup [\n  \u001b[32m'Extintor de polvo químico seco colgado en la pared'\u001b[39m,\n  \u001b[32m'Gabinete contra incendio con extintor y manguera'\u001b[39m,\n  \u001b[32m'Manómetro del extintor en zona verde'\u001b[39m,\n  \u001b[32m'Extintor de CO2 junto al tablero eléctrico'\u001b[39m,\n  \u001b[32m'Revisión mensual de la tarjeta del extintor'\u001b[39m,\n  \u001b[32m'Señal de ubicación del extintor'\u001b[39m\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:07.483Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-cf20ad4302597fdcbbeb",
+          "file": "hu32_ui.spec.cjs",
+          "line": 13,
+          "column": 32
+        },
+        {
+          "title": "CP-1023 buscar con resultados y volver a las sugeridas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7557,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:19.075Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-eede22695e899e4f0c7a",
+          "file": "hu32_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-1020 DEF-222 descripción como la de la IA: el tablero debe estar entre las sugeridas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6093,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[\n  \u001b[32m'Tablero principal de la subestación'\u001b[39m,\n  \u001b[32m'Foto de una manguera enrollada; se usa en el paso de cierre.'\u001b[39m,\n  \u001b[32m'Foto de un montacargas; se usa en el paso de traslado.'\u001b[39m,\n  \u001b[32m'Foto de lentes claros; se usa en el paso de limpieza.'\u001b[39m,\n  \u001b[32m'Foto de botas con punta de acero; se usa en el paso de ingreso.'\u001b[39m,\n  \u001b[32m'Foto de un arnés colgado; se usa en el paso de altura.'\u001b[39m\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:19.842Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-457404c8a95c9d8d9d0c",
+          "file": "hu32_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-1023 DEF-223 buscar algo que no hay en el banco: debe avisar que no hay parecidas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9530,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "fotos mostradas [\n  \u001b[32m'Lentes de protección claros'\u001b[39m,\n  \u001b[32m'Gabinete contra incendio con extintor y manguera'\u001b[39m,\n  \u001b[32m'Montacargas en almacén'\u001b[39m,\n  \u001b[32m'Manómetro del extintor en zona verde'\u001b[39m,\n  \u001b[32m'Arnés de cuerpo completo en andamio'\u001b[39m,\n  \u001b[32m'Extintor de CO2 junto al tablero eléctrico'\u001b[39m\n] | texto: Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “volcán”. Otras fotos del banco Lentes de protección claros lentes protección claros Usar esta imagen Gabinete\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:25.942Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-2ea2e7e897cf5d5935c2",
+          "file": "hu32_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-1022 banco vacío: lo explica y dice qué hacer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2348,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:26.640Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-847bf2b9a98ec47e585a",
+          "file": "hu32_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-1025 la foto elegida se ve en el juego: drag_drop_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7530,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:28.996Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-2cdf542eaa50c195e333",
+          "file": "hu32_ui.spec.cjs",
+          "line": 18,
+          "column": 40
+        },
+        {
+          "title": "CP-1025 la foto elegida se ve en el juego: classify_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7400,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:35.480Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-80027d85ba87d223b29a",
+          "file": "hu32_ui.spec.cjs",
+          "line": 18,
+          "column": 40
+        },
+        {
+          "title": "CP-1025 la foto elegida se ve en el juego: match_pairs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7750,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:36.534Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-43a820269bcbe68ae06a",
+          "file": "hu32_ui.spec.cjs",
+          "line": 18,
+          "column": 40
+        },
+        {
+          "title": "CP-1025 la foto elegida se ve en el juego: true_false",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7577,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:42.889Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-f14d4ff63f77ea75fc9f",
+          "file": "hu32_ui.spec.cjs",
+          "line": 18,
+          "column": 40
+        },
+        {
+          "title": "CP-1025 la foto elegida se ve en el juego: decision_scenario",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7597,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:44.291Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-3bc898038cb27730fce0",
+          "file": "hu32_ui.spec.cjs",
+          "line": 18,
+          "column": 40
+        },
+        {
+          "title": "CP-1026 doble clic, espera, error al asignar y error al cargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6765,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "mientras asigna, «Subir imagen» activo: \u001b[33mfalse\u001b[39m · «Solo texto» activo: \u001b[33mfalse\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:50.477Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-9f662cda84d2a7b3e486",
+          "file": "hu32_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-1026 DEF-225 mientras se asigna una foto, «Solo texto» no debe dejar la pantalla distinta a lo guardado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7737,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "{\"activo\":false,\"pantallaConFoto\":true,\"guardadoConFoto\":true}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:51.897Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-970d4e7cf950e2397265",
+          "file": "hu32_ui.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "CP-1026 desde «Solo texto» se puede elegir del banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3671,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:57.251Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-c491d9ee14d319da6088",
+          "file": "hu32_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-1027 supervisor con curso publicado o en revisión: mensaje claro",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4539,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "PUBLISHED Juego de seguridad\n\nExtintor colgado en la pared del taller\n\nPendiente\nSin imagen\n\nNo puedes modificar las imágenes de una capacitación publicada. Pide al administrador que la devuelva a revisión.\n\nSubir imagen\nElegir del banco\nSolo texto\n"
+                    },
+                    {
+                      "text": "IN_REVIEW Juego de seguridad\n\nExtintor colgado en la pared del taller\n\nPendiente\nSin imagen\n\nDevuelve la capacitación a borrador para modificar las imágenes de los juegos.\n\nSubir imagen\nElegir del banco\nSolo texto\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:33:59.646Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-1fa29e48a79f46ba8abd",
+          "file": "hu32_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-1030 DEF-226 las etiquetas visibles son palabras bien escritas, sin códigos del archivo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5533,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[\n  [ \u001b[32m'IMG20261223_101530.jpg'\u001b[39m, \u001b[32m'tablero'\u001b[39m ],\n  [ \u001b[32m'DSC_0012.jpg'\u001b[39m, \u001b[32m'tablero'\u001b[39m ],\n  [ \u001b[32m'Screenshot_20261223-101530.png'\u001b[39m, \u001b[32m'tablero'\u001b[39m ],\n  [ \u001b[32m'WhatsApp Image 2026-12-23 at 10.15.30 AM.jpeg'\u001b[39m, \u001b[32m'tablero'\u001b[39m ],\n  [ \u001b[32m'PXL_20261223_151530123.MP.jpg'\u001b[39m, \u001b[32m'tablero'\u001b[39m ]\n]\n"
+                    },
+                    {
+                      "text": "[ \u001b[32m'tablero'\u001b[39m, \u001b[32m'tablero'\u001b[39m, \u001b[32m'tablero'\u001b[39m, \u001b[32m'tablero'\u001b[39m, \u001b[32m'tablero'\u001b[39m ]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:34:00.931Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-20f9c1c048f2caca4681",
+          "file": "hu32_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-1031 teclado, foco y contraste",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13089,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "{\"abrir\":24,\"buscar\":3,\"usar\":2,\"foco\":[\"solid\",\"2px\",\"none\"],\"escCierra\":false,\"contraste\":[[\"Elegir del banco de tu\",\"14px\",17.48],[\"Se sugieren hasta 6 im\",\"12px\",5.89],[\"Cerrar\",\"12px\",5.89],[\"Buscar\",\"14px\",17.48],[\"Extintor de polvo quím\",\"12px\",17.48],[\"extintor\",\"10px\",5.89],[\"polvo\",\"10px\",5.89],[\"químico\",\"10px\",5.89]]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:34:04.194Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-ab058454c550ddc0f914",
+          "file": "hu32_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "r2_ui.spec.cjs",
+      "file": "r2_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1101 buscar «nivel» cuando hay una foto «Nivel de burbuja sobre una viga»",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12097,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa Se sugieren hasta 6 imágenes más parecidas según sus etiquetas. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas Nivel de burbuja sobre una viga nivel burbuja viga Usar esta imagen Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:34:06.537Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-302545ea3876acc14deb",
+          "file": "r2_ui.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "CP-1103 las etiquetas se ven con tildes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6903,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[ \u001b[32m'extintor'\u001b[39m, \u001b[32m'polvo'\u001b[39m, \u001b[32m'químico'\u001b[39m, \u001b[32m'protección'\u001b[39m, \u001b[32m'señal'\u001b[39m, \u001b[32m'baño'\u001b[39m ]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:34:17.314Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-9db05ad540fb2847a2d2",
+          "file": "r2_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-1104 lista mixta, aviso sin parecidas al abrir y al buscar, y volver a las sugeridas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11434,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:34:18.656Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-1fe699b0e452248ad79f",
+          "file": "r2_ui.spec.cjs",
+          "line": 14,
+          "column": 31
+        },
+        {
+          "title": "CP-1105 mientras asigna, todos los botones del espacio esperan; si falla, vuelven y la foto anterior sigue",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12753,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "mientras asigna: [ \u001b[33mfalse\u001b[39m, \u001b[33mfalse\u001b[39m, \u001b[33mfalse\u001b[39m, \u001b[33mfalse\u001b[39m ]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T18:34:24.227Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-e22f9e1d3c41d5ff3a90",
+          "file": "r2_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T18:33:06.319Z",
+    "duration": 91751.616,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

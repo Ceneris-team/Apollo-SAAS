@@ -1,0 +1,1 @@
+const {spawn}=require('child_process'),fs=require('fs'),f=fs.openSync('api.log','w'),p=spawn(process.execPath,['api.cjs'],{cwd:__dirname,detached:true,windowsHide:true,stdio:['ignore',f,f]});p.unref();const j=require('./pids.json');j.api=p.pid;fs.writeFileSync('pids.json',JSON.stringify(j))

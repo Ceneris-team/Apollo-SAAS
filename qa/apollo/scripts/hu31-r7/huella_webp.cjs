@@ -1,0 +1,5 @@
+// CP-1234: ¿la foto WebP procesada con el código anterior a HT-21 se reconoce con cada versión? Una versión por proceso
+const R='C:/Proyectos/APOLO/Apollo-SAAS',{execFileSync}=require('child_process'),req=require('module').createRequire(R+'/apps/api/package.json')
+const mod=s=>{const ts=execFileSync('git',['-C',R,'show',s+':apps/api/src/juegos/imagenes-banco.ts'],{encoding:'utf8'}),js=req('typescript').transpileModule(ts,{compilerOptions:{module:1,target:9,esModuleInterop:true}}).outputText,m={exports:{}};new Function('exports','require','module',js)(m.exports,req,m);return m.exports.procesarImagenJuego}
+const rec={x:.05,y:.15,ancho:.6,alto:.6},v=process.argv[2]
+;(async()=>{for(const n of process.argv.slice(3)){const f={buffer:require('fs').readFileSync(__dirname+'/img/'+n),originalname:n},a=await mod('b5fa7fe')(f,rec);let t=Date.now(),r;try{const x=await mod(v)(f,rec);r=[x.sha256,...x.sha256Anteriores].includes(a.sha256)?'SE REUTILIZA':'OTRA COPIA'}catch(e){r='RECHAZADA: '+e.message}console.log(v,n,r,((Date.now()-t)/1000).toFixed(1)+' s')}})()

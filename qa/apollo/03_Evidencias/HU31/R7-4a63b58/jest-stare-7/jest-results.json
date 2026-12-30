@@ -1,0 +1,485 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 24,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 24,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798655186100,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r7\\qa_hu31_api7.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, sin recorte manual"
+          ],
+          "duration": 1174,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, sin recorte manual JPG 1600×1200: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 1600×1200: se reutiliza y queda una sola vez",
+          "startAt": 1798655188745
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, sin recorte manual"
+          ],
+          "duration": 668,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, sin recorte manual JPG vertical 1200×1600: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG vertical 1200×1600: se reutiliza y queda una sola vez",
+          "startAt": 1798655189919
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, sin recorte manual"
+          ],
+          "duration": 749,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, sin recorte manual JPG girada (EXIF 6): se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG girada (EXIF 6): se reutiliza y queda una sola vez",
+          "startAt": 1798655190587
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, sin recorte manual"
+          ],
+          "duration": 971,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, sin recorte manual PNG: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PNG: se reutiliza y queda una sola vez",
+          "startAt": 1798655191336
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, sin recorte manual"
+          ],
+          "duration": 1556,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, sin recorte manual PNG con transparencia: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PNG con transparencia: se reutiliza y queda una sola vez",
+          "startAt": 1798655192308
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, sin recorte manual"
+          ],
+          "duration": 944,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, sin recorte manual WebP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "WebP: se reutiliza y queda una sola vez",
+          "startAt": 1798655193864
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, sin recorte manual"
+          ],
+          "duration": 1069,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, sin recorte manual JPG 12 MP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 12 MP: se reutiliza y queda una sola vez",
+          "startAt": 1798655194809
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, sin recorte manual"
+          ],
+          "duration": 1284,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, sin recorte manual JPG 19 MP (justo bajo el corte de 20 MP): se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 19 MP (justo bajo el corte de 20 MP): se reutiliza y queda una sola vez",
+          "startAt": 1798655195878
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, sin recorte manual"
+          ],
+          "duration": 1717,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, sin recorte manual JPG 24 MP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 24 MP: se reutiliza y queda una sola vez",
+          "startAt": 1798655197162
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, sin recorte manual"
+          ],
+          "duration": 3026,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, sin recorte manual JPG 48 MP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 48 MP: se reutiliza y queda una sola vez",
+          "startAt": 1798655198879
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 916,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG 1600×1200: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 1600×1200: se reutiliza y queda una sola vez",
+          "startAt": 1798655201906
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 859,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG vertical 1200×1600: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG vertical 1200×1600: se reutiliza y queda una sola vez",
+          "startAt": 1798655202822
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 968,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG girada (EXIF 6): se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG girada (EXIF 6): se reutiliza y queda una sola vez",
+          "startAt": 1798655203681
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 886,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual PNG: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PNG: se reutiliza y queda una sola vez",
+          "startAt": 1798655204649
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 1660,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual PNG con transparencia: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PNG con transparencia: se reutiliza y queda una sola vez",
+          "startAt": 1798655205535
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 2132,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual WebP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "WebP: se reutiliza y queda una sola vez",
+          "startAt": 1798655207195
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 1419,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG 12 MP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 12 MP: se reutiliza y queda una sola vez",
+          "startAt": 1798655209327
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 1619,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG 19 MP (justo bajo el corte de 20 MP): se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 19 MP (justo bajo el corte de 20 MP): se reutiliza y queda una sola vez",
+          "startAt": 1798655210746
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 1567,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG 24 MP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 24 MP: se reutiliza y queda una sola vez",
+          "startAt": 1798655212365
+        },
+        {
+          "ancestorTitles": [
+            "foto anterior a HT-21, con recorte manual"
+          ],
+          "duration": 3058,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "foto anterior a HT-21, con recorte manual JPG 48 MP: se reutiliza y queda una sola vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JPG 48 MP: se reutiliza y queda una sola vez",
+          "startAt": 1798655213932
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 642,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "aislamiento: la foto anterior de la empresa A no se reutiliza ni se ve en la B",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "aislamiento: la foto anterior de la empresa A no se reutiliza ni se ve en la B",
+          "startAt": 1798655216991
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 863,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "la foto anterior reutilizada gana su versión de celular y se ve igual en PC",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "la foto anterior reutilizada gana su versión de celular y se ve igual en PC",
+          "startAt": 1798655217633
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 8659,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "la foto anterior subida a la vez en cuatro cursos queda una sola vez (5 intentos)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 26,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "la foto anterior subida a la vez en cuatro cursos queda una sola vez (5 intentos)",
+          "startAt": 1798655218496
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 5637,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "control 48 MP con recorte: con dev actual, subida dos veces queda una sola vez; el código anterior da siempre la misma huella",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "control 48 MP con recorte: con dev actual, subida dos veces queda una sola vez; el código anterior da siempre la misma huella",
+          "startAt": 1798655227155
+        }
+      ],
+      "numPassingTests": 24,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798655186386,
+        "end": 1798655232804
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

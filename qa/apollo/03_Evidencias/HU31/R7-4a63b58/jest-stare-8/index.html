@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">11 passed, 12 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU31\\R7-4a63b58\\jest-stare-8&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-147 · HU-31 · R7 · 8&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-147 · HU-31 · R7 · 8&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 1,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 11,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 12,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798655233755,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r7\\qa_hu31_api8.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 1902,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;JPG 20 MP justos (5000×4000), con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;JPG 20 MP justos (5000×4000), con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;startAt&quot;: 1798655235240
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 1828,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;JPG 20 MP justos, recorte al borde, con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;JPG 20 MP justos, recorte al borde, con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;startAt&quot;: 1798655237144
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 8656,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;WebP 20 MP, con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;WebP 20 MP, con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;startAt&quot;: 1798655238973
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 9313,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;WebP 24 MP, con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;WebP 24 MP, con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;startAt&quot;: 1798655247629
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 2605,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;JPG 24 MP girada (EXIF 6), con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;JPG 24 MP girada (EXIF 6), con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;startAt&quot;: 1798655256943
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 2426,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;JPG 24 MP girada (EXIF 3), con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;JPG 24 MP girada (EXIF 3), con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;startAt&quot;: 1798655259549
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 1999,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;JPG 24 MP en espejo (EXIF 5), con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;JPG 24 MP en espejo (EXIF 5), con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;startAt&quot;: 1798655261975
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 4725,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: &quot;48b9bf62-86fe-4771-8834-11ff90776641&quot;,
+                &quot;expected&quot;: &quot;6b94dc27-5ae2-40fb-b6e2-7f768b5b45fb&quot;,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;6b94dc27-5ae2-40fb-b6e2-7f768b5b45fb\&quot;\nReceived: \&quot;48b9bf62-86fe-4771-8834-11ff90776641\&quot;&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;6b94dc27-5ae2-40fb-b6e2-7f768b5b45fb\&quot;\nReceived: \&quot;48b9bf62-86fe-4771-8834-11ff90776641\&quot;\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu31-r7\\qa_hu31_api8.test.cjs:15:284\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;JPG 108 MP (12000×9000), con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;JPG 108 MP (12000×9000), con recorte manual: se reutiliza la foto anterior&quot;,
+          &quot;startAt&quot;: 1798655263974
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 1883,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;control: la misma foto de 24 MP con otro recorte es otra imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;control: la misma foto de 24 MP con otro recorte es otra imagen&quot;,
+          &quot;startAt&quot;: 1798655268704
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 1776,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;aislamiento: foto de 24 MP con recorte de la empresa A no se reutiliza en la B&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;aislamiento: foto de 24 MP con recorte de la empresa A no se reutiliza en la B&quot;,
+          &quot;startAt&quot;: 1798655270587
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 746,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;foto de 24 MP cortada a la mitad, con recorte: 400 y sin archivos temporales&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;foto de 24 MP cortada a la mitad, con recorte: 400 y sin archivos temporales&quot;,
+          &quot;startAt&quot;: 1798655272363
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;no quedan archivos temporales al terminar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no quedan archivos temporales al terminar&quot;,
+          &quot;startAt&quot;: 1798655273109
+        }
+      ],
+      &quot;numPassingTests&quot;: 11,
+      &quot;numFailingTests&quot;: 1,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● JPG 108 MP (12000×9000), con recorte manual: se reutiliza la foto anterior\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: \&quot;6b94dc27-5ae2-40fb-b6e2-7f768b5b45fb\&quot;\n    Received: \&quot;48b9bf62-86fe-4771-8834-11ff90776641\&quot;\n\n    \u001b[0m \u001b[90m 13 |\u001b[39m \u001b[36mconst\u001b[39m borde\u001b[33m&#x3D;\u001b[39m{x\u001b[33m:\u001b[39m\u001b[35m.4\u001b[39m\u001b[33m,\u001b[39my\u001b[33m:\u001b[39m\u001b[35m.37\u001b[39m\u001b[33m,\u001b[39mancho\u001b[33m:\u001b[39m\u001b[35m.6\u001b[39m\u001b[33m,\u001b[39malto\u001b[33m:\u001b[39m\u001b[35m.63\u001b[39m}\u001b[33m,\u001b[39mfino\u001b[33m&#x3D;\u001b[39m{x\u001b[33m:\u001b[39m\u001b[35m.233\u001b[39m\u001b[33m,\u001b[39my\u001b[33m:\u001b[39m\u001b[35m.171\u001b[39m\u001b[33m,\u001b[39mancho\u001b[33m:\u001b[39m\u001b[35m.333\u001b[39m\u001b[33m,\u001b[39malto\u001b[33m:\u001b[39m\u001b[35m.417\u001b[39m}\n     \u001b[90m 14 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mCASOS\u001b[39m\u001b[33m&#x3D;\u001b[39m[[\u001b[32m&#39;JPG 20 MP justos (5000×4000)&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mj(\u001b[35m5000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m60\u001b[39m)\u001b[33m,\u001b[39mrec]\u001b[33m,\u001b[39m[\u001b[32m&#39;JPG 20 MP justos, recorte al borde&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mj(\u001b[35m5000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m60\u001b[39m)\u001b[33m,\u001b[39mborde]\u001b[33m,\u001b[39m[\u001b[32m&#39;WebP 20 MP&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m5000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m))\u001b[33m.\u001b[39mwebp({quality\u001b[33m:\u001b[39m\u001b[35m50\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()\u001b[33m,\u001b[39mfino]\u001b[33m,\u001b[39m[\u001b[32m&#39;WebP 24 MP&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m(\u001b[36mawait\u001b[39m base(\u001b[35m6000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m))\u001b[33m.\u001b[39mwebp({quality\u001b[33m:\u001b[39m\u001b[35m50\u001b[39m})\u001b[33m.\u001b[39mtoBuffer()\u001b[33m,\u001b[39mrec]\u001b[33m,\u001b[39m[\u001b[32m&#39;JPG 24 MP girada (EXIF 6)&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mj(\u001b[35m6000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m)\u001b[33m,\u001b[39mfino]\u001b[33m,\u001b[39m[\u001b[32m&#39;JPG 24 MP girada (EXIF 3)&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mj(\u001b[35m6000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m)\u001b[33m,\u001b[39mborde]\u001b[33m,\u001b[39m[\u001b[32m&#39;JPG 24 MP en espejo (EXIF 5)&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mj(\u001b[35m6000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m\u001b[35m5\u001b[39m)\u001b[33m,\u001b[39mfino]\u001b[33m,\u001b[39m[\u001b[32m&#39;JPG 108 MP (12000×9000)&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mj(\u001b[35m12000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m9000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m30\u001b[39m)\u001b[33m,\u001b[39mrec]]\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 15 |\u001b[39m test\u001b[33m.\u001b[39meach(\u001b[33mCASOS\u001b[39m)(\u001b[32m&#39;%s, con recorte manual: se reutiliza la foto anterior&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(n\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39mr)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m f()\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m10\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m id\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m vieja(b\u001b[33m,\u001b[39mr)\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39mx\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-1&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mr)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mtoBe(id)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 16 |\u001b[39m test(\u001b[32m&#39;control: la misma foto de 24 MP con otro recorte es otra imagen&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m j(\u001b[35m6000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m60\u001b[39m)\u001b[33m,\u001b[39mid\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m vieja(b\u001b[33m,\u001b[39mrec)\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39mx\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-1&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mfino)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(id)})\n     \u001b[90m 17 |\u001b[39m test(\u001b[32m&#39;aislamiento: foto de 24 MP con recorte de la empresa A no se reutiliza en la B&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m j(\u001b[35m6000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m60\u001b[39m)\u001b[33m,\u001b[39mid\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m vieja(b\u001b[33m,\u001b[39mrec)\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(admB\u001b[33m,\u001b[39m\u001b[32m&#39;admin.b&#39;\u001b[39m\u001b[33m,\u001b[39mids\u001b[33m.\u001b[39m\u001b[33mB\u001b[39m)\u001b[33m,\u001b[39mx\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m subir(admB\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-1&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mrec)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39mj\u001b[33m.\u001b[39mimagen\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(id)})\n     \u001b[90m 18 |\u001b[39m test(\u001b[32m&#39;foto de 24 MP cortada a la mitad, con recorte: 400 y sin archivos temporales&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m b\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m j(\u001b[35m6000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m60\u001b[39m)\u001b[33m,\u001b[39m{c\u001b[33m,\u001b[39mp}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo()\u001b[33m,\u001b[39mx\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m subir(sup\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mp\u001b[33m,\u001b[39m\u001b[32m&#39;foto-1&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39msubarray(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mlength\u001b[33m&gt;&gt;\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39mrec)\u001b[33m;\u001b[39mexpect(x\u001b[33m.\u001b[39ms)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39mexpect(temp())\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)})\u001b[0m\n\n      at qa_hu31_api8.test.cjs:15:284\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798655233987,
+        &quot;end&quot;: 1798655273138
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
