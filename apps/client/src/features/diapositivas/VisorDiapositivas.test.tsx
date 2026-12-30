@@ -238,3 +238,33 @@ test('DEF-183: en un enlace directo, el primer dibujo ya trae las diapositivas y
   visor()
   await waitFor(() => expect(capsulasApi).toHaveBeenCalledTimes(1))
 })
+
+test('las flechas laterales no inician el arrastre: capturar el puntero les quitaba el clic', async () => {
+  // jsdom no trae setPointerCapture ni reproduce su efecto en el clic: se comprueba que no se pida.
+  const captura = vi.fn()
+  const previa = Object.getOwnPropertyDescriptor(Element.prototype, 'setPointerCapture')
+  Object.defineProperty(Element.prototype, 'setPointerCapture', {
+    configurable: true,
+    value: captura,
+  })
+  try {
+    visor()
+    // La primera es la lateral, sobre la diapositiva; la segunda, la de la barra inferior.
+    const [lateral] = await screen.findAllByRole('button', { name: 'Diapositiva siguiente' })
+    const escenario = lateral.parentElement!
+
+    fireEvent.pointerDown(lateral, { button: 0, pointerId: 1, pointerType: 'mouse' })
+    expect(captura).not.toHaveBeenCalled()
+    fireEvent.click(lateral)
+    fireEvent.doubleClick(lateral)
+    expect(screen.getByText('2/2')).toBeTruthy()
+    expect(screen.getByText('100%')).toBeTruthy()
+
+    // Fuera de los botones, el arrastre sigue capturando el puntero.
+    fireEvent.pointerDown(escenario, { button: 0, pointerId: 1, pointerType: 'mouse' })
+    expect(captura).toHaveBeenCalledOnce()
+  } finally {
+    if (previa) Object.defineProperty(Element.prototype, 'setPointerCapture', previa)
+    else Reflect.deleteProperty(Element.prototype, 'setPointerCapture')
+  }
+})
