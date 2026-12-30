@@ -358,6 +358,61 @@ describe('HU44: servicio Mis capacitaciones', () => {
     expect(emitida.certificadoRetenido).toBeUndefined();
   });
 
+  it.each([
+    ['PENDIENTE', null, 'PENDIENTE'],
+    ['ERROR', null, 'ERROR'],
+    ['GENERADO', 'certificados/abc.pdf', 'GENERADO'],
+    ['GENERADO', null, 'PENDIENTE'],
+  ])(
+    'devuelve el estado del PDF %s y clave %s para el mismo código',
+    async (estadoPdf, pdfClave, esperado) => {
+      db.avanceCapacitacion.findMany.mockResolvedValue([
+        {
+          capacitacionId: 'aprobada',
+          capsulasCompletadas: 4,
+          mejorNota: 16,
+          intentosUsados: 1,
+          aprobadoEn: ahora,
+          certificadoCodigo: 'actual',
+          certificado: { aprobadoEn: ahora, nota: 16, estadoPdf, pdfClave },
+          capacitacion: cap('aprobada'),
+        },
+      ]);
+      const r = await servicio.listar(sesion, ahora);
+      expect(r.capacitaciones.find((c) => c.id === 'aprobada')).toMatchObject({
+        certificadoCodigo: 'actual',
+        certificadoEstadoPdf: esperado,
+      });
+    },
+  );
+
+  it('HU-77: conserva el estado PDF del certificado vencido al recertificar', async () => {
+    db.usuario.findFirst.mockResolvedValue({
+      nombres: 'Juan',
+      creadoEn: ahora,
+      puestoId: 'operario',
+      puesto: { nombre: 'Operario' },
+      recertificaciones: [
+        {
+          capacitacionId: 'aprobada',
+          aprobadoEn: dia('2025-12-01'),
+          nota: 18,
+          vencioEn: dia('2026-12-01'),
+          creadoEn: dia('2026-12-01'),
+          certificadoCodigo: 'vencido',
+          certificado: { estadoPdf: 'GENERADO', pdfClave: 'certificados/vencido.pdf' },
+        },
+      ],
+    });
+    db.avanceCapacitacion.findMany.mockResolvedValue([]);
+    const r = await servicio.listar(sesion, ahora);
+    expect(r.capacitaciones.find((c) => c.id === 'aprobada')).toMatchObject({
+      certificadoCodigo: 'vencido',
+      certificadoEstadoPdf: 'GENERADO',
+      recertificacion: { vencioEn: '2026-12-01' },
+    });
+  });
+
   it('sin puesto no consulta asignaciones y lo indica', async () => {
     db.usuario.findFirst.mockResolvedValue({
       nombres: 'Ana',

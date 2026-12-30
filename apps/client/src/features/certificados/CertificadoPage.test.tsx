@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { apiFetch, obtenerUsuarioSesion, seInicioRedireccionSesion } from '../../shared/lib/sesion'
 import CertificadoPage from './CertificadoPage'
 import { imprimirPdf } from './imprimirPdf'
+import { useCelebrarCertificado } from './useCelebrarCertificado'
 
 vi.mock('../../shared/lib/sesion', () => ({
   apiFetch: vi.fn(),
@@ -163,6 +164,7 @@ test('DEF-93: muestra el PDF real del servidor y lo usa al imprimir', async () =
     { timeout: 5000 },
   )
   expect(lienzo.hasAttribute('hidden')).toBe(false)
+  expect(useCelebrarCertificado).toHaveBeenCalledWith('abc')
   // La tarjeta HTML ya no se dibuja: lo que se ve es el archivo descargable.
   expect(screen.queryByRole('heading', { name: 'Certificado de aprobación' })).toBeNull()
   expect(apiFetch).toHaveBeenCalledWith(
@@ -175,6 +177,10 @@ test('DEF-93: muestra el PDF real del servidor y lo usa al imprimir', async () =
   expect(imprimir.hasAttribute('disabled')).toBe(false)
   fireEvent.click(imprimir)
   expect(imprimirPdf).toHaveBeenCalledWith('blob:certificado-real')
+  const descargar = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+  fireEvent.click(screen.getByRole('button', { name: 'Descargar certificado' }))
+  await waitFor(() => expect(descargar).toHaveBeenCalledOnce())
+  expect(apiFetch).toHaveBeenCalledTimes(2)
 })
 
 test('DEF-93: muestra el mensaje en español si el PDF todavía no está generado', async () => {
@@ -185,10 +191,36 @@ test('DEF-93: muestra el mensaje en español si el PDF todavía no está generad
 
   render(<CertificadoPage codigo="abc" documento />)
 
-  expect(
-    await screen.findByText('No se pudo generar el PDF del certificado. El equipo ya fue avisado.'),
-  ).toBeTruthy()
+  expect(await screen.findByText('No se pudo generar el certificado')).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Imprimir' }).hasAttribute('disabled')).toBe(true)
+  expect(screen.queryByRole('button', { name: 'Descargar certificado' })).toBeNull()
+  expect(useCelebrarCertificado).not.toHaveBeenCalledWith('abc')
+  expect(screen.getByRole('button', { name: 'Reintentar' })).toBeTruthy()
+})
+
+test('permite recuperar el documento después de un 202 ERROR sin refetch de metadatos', async () => {
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue(trabajador)
+  vi.mocked(apiFetch)
+    .mockResolvedValueOnce(respuestaJson(datosCertificado))
+    .mockResolvedValueOnce(respuestaJson({ estado: 'ERROR' }, 202))
+    .mockResolvedValueOnce(
+      new Response(new Blob(['%PDF-1.7'], { type: 'application/pdf' }), { status: 200 }),
+    )
+  globalThis.URL.createObjectURL = vi.fn(() => 'blob:recuperado')
+  globalThis.URL.revokeObjectURL = vi.fn()
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+    {} as CanvasRenderingContext2D,
+  )
+  render(<CertificadoPage codigo="abc" documento />)
+  expect(await screen.findByRole('alert')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
+  expect(await screen.findByRole('button', { name: 'Descargar certificado' })).toBeTruthy()
+  expect(screen.queryByRole('alert')).toBeNull()
+  expect(vi.mocked(apiFetch).mock.calls.map(([url]) => url)).toEqual([
+    '/api/certificados/abc/documento',
+    '/api/certificados/abc/pdf',
+    '/api/certificados/abc/pdf',
+  ])
 })
 
 test('muestra un único mensaje si el certificado no existe', async () => {

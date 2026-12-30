@@ -12,6 +12,7 @@ import { Alerta, Field, Select } from '../../shared/components/ui/Field'
 import { apiFetch } from '../../shared/lib/sesion'
 import { esAccesoDenegado, leerRespuesta } from '../../shared/lib/respuestaApi'
 import { listarCatalogo } from '../admin/usuarios/usuariosApi'
+import { ResumenSemanalPanel } from './ResumenSemanalPanel'
 
 type Pagina<T> = { items: T[]; pagina: number; siguiente: boolean }
 /** HU-12: sede y área que limitan los reportes del supervisor (null para el administrador). */
@@ -431,6 +432,7 @@ function Avances({ rol }: { rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA' }) {
           PDF con un QR de verificación.
         </p>
       )}
+      <ResumenSemanalPanel rol={rol} />
     </AdminLayout>
   )
 }

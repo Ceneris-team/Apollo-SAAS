@@ -9,6 +9,8 @@ export type EstadoMiCapacitacion = 'PENDIENTE' | 'EN_CURSO' | 'SIN_INTENTOS' | '
 /** VENCIDA: pasó la fecha límite · HOY: vence hoy · PRONTO: vence en 7 días o menos. */
 export type UrgenciaMiCapacitacion = 'VENCIDA' | 'HOY' | 'PRONTO'
 
+export type EstadoCertificadoPdf = 'PENDIENTE' | 'GENERADO' | 'ERROR'
+
 export interface MiCapacitacionDto {
   id: string
   titulo: string
@@ -35,6 +37,8 @@ export interface MiCapacitacionDto {
   urgencia: UrgenciaMiCapacitacion | null
   aprobadoEn: string | null
   certificadoCodigo?: string
+  /** Estado del PDF asociado exactamente al código de certificado devuelto. */
+  certificadoEstadoPdf?: EstadoCertificadoPdf
   /** HU-62: aprobada sin identidad verificada; el certificado queda retenido hasta aprobarla. */
   certificadoRetenido?: boolean
   constancia?: { nota: number; aprobadoEn: string }

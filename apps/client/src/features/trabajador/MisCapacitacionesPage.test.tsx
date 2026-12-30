@@ -7,6 +7,17 @@ import { MisCapacitacionesPage } from './MisCapacitacionesPage'
 import { cargarMisCapacitaciones } from './misCapacitaciones'
 import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import { descargarDesdeLista } from '../certificados/descargarDesdeLista'
+import {
+  obtenerPdfCertificado,
+  guardarPdfCertificado,
+  CertificadoEnPreparacion,
+} from '../certificados/descargarCertificado'
+
+vi.mock('../certificados/descargarCertificado', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../certificados/descargarCertificado')>()),
+  obtenerPdfCertificado: vi.fn(),
+  guardarPdfCertificado: vi.fn(),
+}))
 
 vi.mock('../certificados/descargarDesdeLista', () => ({ descargarDesdeLista: vi.fn() }))
 
@@ -82,6 +93,7 @@ const datos: MisCapacitacionesDto = {
       urgencia: null,
       aprobadoEn: '2026-12-14T15:00:00.000Z',
       certificadoCodigo: '3fe3b588-9ca6-4b09-a379-876fc103eab8',
+      certificadoEstadoPdf: 'GENERADO',
       historial: false,
       obligatoria: true,
       soloConsulta: false,
@@ -177,14 +189,34 @@ test('DEF-134: la constancia conserva la nota y la fecha si el curso se reactiva
   expect(fila.getAllByText(/15.*dic/)).toHaveLength(2)
 })
 
-test('descarga el certificado emitido directamente desde el progreso', async () => {
+test('descarga el certificado emitido directamente desde el progreso y reutiliza el archivo', async () => {
+  const archivo = new Blob(['%PDF-1.7'], { type: 'application/pdf' })
+  vi.mocked(obtenerPdfCertificado).mockResolvedValueOnce(archivo)
+  render(<MisCapacitacionesPage vista="progreso" />)
+  const boton = await screen.findByRole('button', { name: 'Descargar certificado' })
+  fireEvent.click(boton)
+  await waitFor(() => expect(guardarPdfCertificado).toHaveBeenCalledOnce())
+  fireEvent.click(boton)
+  await waitFor(() => expect(guardarPdfCertificado).toHaveBeenCalledTimes(2))
+  expect(obtenerPdfCertificado).toHaveBeenCalledExactlyOnceWith(
+    datos.capacitaciones[1].certificadoCodigo,
+    { signal: expect.any(AbortSignal) },
+  )
+  expect(descargarDesdeLista).not.toHaveBeenCalled()
+})
+
+test('conserva la ruta de descarga histórica cuando el DTO no tiene estado PDF', async () => {
+  vi.mocked(cargarMisCapacitaciones).mockResolvedValue({
+    ...datos,
+    capacitaciones: [{ ...datos.capacitaciones[1], certificadoEstadoPdf: undefined }],
+  })
   vi.mocked(descargarDesdeLista).mockResolvedValue(undefined)
   render(<MisCapacitacionesPage vista="progreso" />)
-  const boton = await screen.findByRole('button', { name: 'Descargar Certificado' })
-  fireEvent.click(boton)
+  fireEvent.click(await screen.findByRole('button', { name: 'Descargar certificado' }))
   await waitFor(() =>
     expect(descargarDesdeLista).toHaveBeenCalledExactlyOnceWith(
-      '3fe3b588-9ca6-4b09-a379-876fc103eab8',
+      datos.capacitaciones[1].certificadoCodigo,
+      expect.any(AbortSignal),
     ),
   )
 })
@@ -238,4 +270,43 @@ test('HU-77: una aprobada con vigencia dice cuándo vence', async () => {
   })
   render(<MisCapacitacionesPage vista="progreso" />)
   expect(await screen.findByText(/Vence el 14 dic\.? 2027/)).toBeTruthy()
+})
+
+test.each(['cursos', 'progreso'] as const)(
+  'estado pendiente en %s: comprueba el PDF antes de habilitar descarga',
+  async (vista) => {
+    vi.mocked(cargarMisCapacitaciones).mockResolvedValue({
+      ...datos,
+      capacitaciones: [{ ...datos.capacitaciones[1], certificadoEstadoPdf: 'PENDIENTE' }],
+    })
+    const archivo = new Blob(['%PDF-1.7'], { type: 'application/pdf' })
+    vi.mocked(obtenerPdfCertificado).mockResolvedValueOnce(archivo)
+    render(<MisCapacitacionesPage vista={vista} />)
+    if (vista === 'cursos')
+      fireEvent.click(
+        within(await screen.findByRole('region', { name: 'Aprobadas' })).getByRole('button', {
+          name: 'Ver',
+        }),
+      )
+    expect(await screen.findByText('Certificado en preparación')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Descargar certificado' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'Ver certificado' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Comprobar disponibilidad' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Descargar certificado' }))
+    await waitFor(() =>
+      expect(guardarPdfCertificado).toHaveBeenCalledWith(
+        datos.capacitaciones[1].certificadoCodigo,
+        archivo,
+      ),
+    )
+  },
+)
+
+test('un PDF que vuelve a estar pendiente muestra un aviso recuperable, no un error rojo', async () => {
+  vi.mocked(obtenerPdfCertificado).mockRejectedValueOnce(new CertificadoEnPreparacion('PENDIENTE'))
+  render(<MisCapacitacionesPage vista="progreso" />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Descargar certificado' }))
+  expect(await screen.findByText('Certificado en preparación')).toBeTruthy()
+  expect(screen.queryByRole('alert')).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Descargar certificado' })).toBeNull()
 })

@@ -19,7 +19,28 @@ export class CertificadoEnPreparacion extends Error {
   }
 }
 
-const esperar = (ms: number) => new Promise((listo) => setTimeout(listo, ms))
+function esperar(ms: number, signal?: AbortSignal) {
+  return new Promise<void>((listo, rechazar) => {
+    if (signal?.aborted) return rechazar(errorAbortado())
+    const cancelar = () => {
+      clearTimeout(timer)
+      rechazar(errorAbortado())
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', cancelar)
+      listo()
+    }, ms)
+    signal?.addEventListener('abort', cancelar, { once: true })
+  })
+}
+
+export class ErrorSolicitudCertificado extends Error {
+  readonly status: number
+  constructor(status: number) {
+    super('No se pudo consultar el certificado.')
+    this.status = status
+  }
+}
 
 function errorAbortado() {
   const error = new Error('Solicitud cancelada.')
@@ -57,11 +78,13 @@ export async function obtenerPdfCertificado(
       const estado = cuerpo.estado
       if (estado === 'ERROR' || intento >= intentos)
         throw new CertificadoEnPreparacion(estado === 'ERROR' ? 'ERROR' : 'PENDIENTE')
-      await esperar(esperaMs)
+      await esperar(esperaMs, signal)
       continue
     }
-    if (!respuesta.ok) throw new Error('No se pudo descargar el certificado.')
-    return respuesta.blob()
+    if (!respuesta.ok) throw new ErrorSolicitudCertificado(respuesta.status)
+    const archivo = await respuesta.blob()
+    if (signal?.aborted) throw errorAbortado()
+    return archivo
   }
 }
 
@@ -142,6 +165,7 @@ export async function descargarCertificadoLocal(
   documento: HTMLElement,
   codigo: string,
   formato: FormatoCertificado,
+  signal?: AbortSignal,
 ) {
   const imagen = await capturarCertificado(documento)
 
@@ -162,6 +186,7 @@ export async function descargarCertificadoLocal(
     archivo = new Blob([Uint8Array.from(await pdf.save())], { type: 'application/pdf' })
   }
 
+  if (signal?.aborted) throw errorAbortado()
   const url = URL.createObjectURL(archivo)
   const enlace = document.createElement('a')
   enlace.href = url
@@ -172,8 +197,7 @@ export async function descargarCertificadoLocal(
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export async function descargarCertificado(codigo: string, opciones: OpcionesPdf = {}) {
-  const archivo = await obtenerPdfCertificado(codigo, opciones)
+export function guardarPdfCertificado(codigo: string, archivo: Blob) {
   const enlace = document.createElement('a')
   const objeto = URL.createObjectURL(archivo)
   enlace.href = objeto
@@ -182,4 +206,10 @@ export async function descargarCertificado(codigo: string, opciones: OpcionesPdf
   enlace.click()
   enlace.remove()
   window.setTimeout(() => URL.revokeObjectURL(objeto), 1000)
+}
+
+export async function descargarCertificado(codigo: string, opciones: OpcionesPdf = {}) {
+  const archivo = await obtenerPdfCertificado(codigo, opciones)
+  if (opciones.signal?.aborted) throw errorAbortado()
+  guardarPdfCertificado(codigo, archivo)
 }
