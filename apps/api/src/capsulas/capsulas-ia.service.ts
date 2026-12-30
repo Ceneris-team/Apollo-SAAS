@@ -1,3 +1,5 @@
+import { generarCapsulas } from '../ai-gateway/generacion';
+export { corteTranscripcionValido } from '../ai-gateway/generacion';
 import {
   BadGatewayException,
   BadRequestException,
@@ -6,164 +8,20 @@ import {
   NotFoundException,
   ServiceUnavailableException,
 } from '@nestjs/common';
-import { CapsulaTeoriaSchema, generarValidado, z, type CapsulaTeoria } from '@apollo/schemas';
+import { z, type CapsulaTeoria } from '@apollo/schemas';
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
-import type { AiMessage } from '../ai-gateway/ai-gateway.types';
+
 import { CreditosIaService } from '../limites/creditos-ia.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { Prisma } from '../generated/prisma/client';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { ESTADOS_EDITABLES, filtroCapacitacion } from '../capacitaciones/acceso';
 import { MAX_CAPSULAS } from './politica';
-import { cantidadesCapsulasPosibles, duracionCapsulaIaValida } from './capsulas-ia.politica';
+import { cantidadesCapsulasPosibles } from './capsulas-ia.politica';
 import type { GenerarCapsulasIaDto } from './capsulas-ia.dto';
 import { MAX_CARACTERES_TRANSCRIPCION } from '../materiales/transcripcion.dto';
 import { MAX_PREGUNTAS, opcionesPregunta } from '../preguntas/politica';
 import { CapsulasService } from './capsulas.service';
-
-const TOLERANCIA_CORTE_SEG = 0.001;
-const LONGITUD_MAX_TITULO = 120;
-const LONGITUD_MAX_RESUMEN = 1000;
-
-export function corteTranscripcionValido(
-  corte: number,
-  segmentos: Array<{ inicioSeg: number; finSeg: number }>,
-  duracionVideo?: number,
-) {
-  const coincidente = segmentos.some(
-    (segmento) =>
-      Math.abs(corte - segmento.inicioSeg) <= TOLERANCIA_CORTE_SEG ||
-      Math.abs(corte - segmento.finSeg) <= TOLERANCIA_CORTE_SEG,
-  );
-  return (
-    coincidente ||
-    Math.abs(corte) <= TOLERANCIA_CORTE_SEG ||
-    (duracionVideo !== undefined && Math.abs(corte - duracionVideo) <= TOLERANCIA_CORTE_SEG)
-  );
-}
-
-function salidaCapsulasSchema(
-  duracionVideo: number,
-  minimo: number,
-  maximo: number,
-  segmentos: Array<{ inicioSeg: number; finSeg: number }>,
-) {
-  return z
-    .object({ capsulas: z.array(CapsulaTeoriaSchema).min(minimo).max(maximo) })
-    .strict()
-    .superRefine(({ capsulas }, ctx) => {
-      let anterior = 0;
-      for (const [indice, capsula] of capsulas.entries()) {
-        const inicio = capsula.sourceReference.videoTimestampStart;
-        const fin = capsula.sourceReference.videoTimestampEnd;
-        if (inicio === undefined || fin === undefined) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'sourceReference'],
-            message: 'Cada cápsula requiere inicio y fin del video.',
-          });
-          continue;
-        }
-        if (capsula.title.length > LONGITUD_MAX_TITULO)
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'title'],
-            message: `El título admite hasta ${LONGITUD_MAX_TITULO} caracteres.`,
-          });
-        if (capsula.summaryText.length > LONGITUD_MAX_RESUMEN)
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'summaryText'],
-            message: `El resumen admite hasta ${LONGITUD_MAX_RESUMEN} caracteres.`,
-          });
-        if (capsula.questions.length !== 1)
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'questions'],
-            message: 'Cada cápsula requiere exactamente una pregunta de control.',
-          });
-        if (capsula.questions[0]?.type !== 'OPCION_UNICA')
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'questions', 0, 'type'],
-            message: 'La pregunta de control debe ser de opción única.',
-          });
-        if (capsula.scenarios.length)
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'scenarios'],
-            message: 'La propuesta de HU-24 no genera escenarios.',
-          });
-        if (!duracionCapsulaIaValida(inicio, fin))
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'sourceReference'],
-            message: 'Cada cápsula debe durar entre 180 y 300 segundos.',
-          });
-        if (fin > duracionVideo)
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'sourceReference', 'videoTimestampEnd'],
-            message: 'El corte no puede superar la duración del video.',
-          });
-        if (Math.abs(inicio - anterior) > TOLERANCIA_CORTE_SEG)
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'sourceReference', 'videoTimestampStart'],
-            message: 'Las cápsulas deben cubrir el video en orden y sin huecos.',
-          });
-        if (!corteTranscripcionValido(inicio, segmentos, duracionVideo))
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'sourceReference', 'videoTimestampStart'],
-            message:
-              'El inicio de la cápsula debe coincidir con el inicio o fin de una frase de la transcripción.',
-          });
-        if (!corteTranscripcionValido(fin, segmentos, duracionVideo))
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'sourceReference', 'videoTimestampEnd'],
-            message:
-              'El fin de la cápsula debe coincidir con el inicio o fin de una frase de la transcripción.',
-          });
-        const pregunta = capsula.questions[0];
-        if (
-          pregunta?.videoSecond !== undefined &&
-          (pregunta.videoSecond < inicio || pregunta.videoSecond > fin - 1)
-        )
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'questions', 0, 'videoSecond'],
-            message: 'La pregunta debe aparecer dentro de su fragmento.',
-          });
-        const sr = pregunta?.sourceReference;
-        if (
-          sr?.videoTimestampStart === undefined ||
-          sr?.videoTimestampEnd === undefined ||
-          sr.videoTimestampStart < inicio ||
-          sr.videoTimestampEnd > fin ||
-          sr.videoTimestampEnd <= sr.videoTimestampStart
-        )
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ['capsulas', indice, 'questions', 0, 'sourceReference'],
-            message:
-              'Cada pregunta requiere sourceReference con videoTimestampStart y videoTimestampEnd dentro de su fragmento.',
-          });
-        anterior = fin;
-      }
-      if (
-        capsulas.length &&
-        Math.abs(capsulas[capsulas.length - 1].sourceReference.videoTimestampEnd! - duracionVideo) >
-          TOLERANCIA_CORTE_SEG
-      )
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ['capsulas'],
-          message: 'Las cápsulas deben cubrir hasta el final del video.',
-        });
-    });
-}
 
 const segmentosTranscripcionSchema = z
   .array(
@@ -274,52 +132,18 @@ export class CapsulasIaService {
     });
     let propuesta: { capsulas: CapsulaTeoria[] };
     try {
-      propuesta = await generarValidado(
-        salidaCapsulasSchema(duracionVideo, rangos.minimo, maximo, transcripcion.data),
-        async (correcciones) => {
-          const messages: AiMessage[] = [
-            {
-              role: 'system',
-              content: [
-                'Eres un editor pedagógico de videos de capacitación laboral en español.',
-                'Divide el video completo en cápsulas consecutivas de 3 a 5 minutos, sin solapamientos ni huecos.',
-                'Coloca los cortes en pausas o cambios de tema observables en los segmentos temporizados.',
-                'Devuelve JSON con { "capsulas": [...] }. Cada cápsula debe incluir title, sourceReference.videoTimestampStart, sourceReference.videoTimestampEnd, summaryText, exactamente una pregunta en questions y scenarios: [].',
-                'La pregunta debe ser OPCION_UNICA, con una respuesta correcta, distractores plausibles y explicación basada solo en la transcripción. Incluye videoSecond dentro del fragmento.',
-                'En cada pregunta incluye sourceReference con videoTimestampStart y videoTimestampEnd indicando el tramo exacto de la transcripción dentro del fragmento que la origina.',
-                'No inventes información que no aparezca en la transcripción. No agregues texto fuera del JSON.',
-              ].join(' '),
-            },
-            {
-              role: 'user',
-              content: JSON.stringify({
-                duracionVideoSeg: duracionVideo,
-                cantidadMinima: rangos.minimo,
-                cantidadMaxima: maximo,
-                segmentos: transcripcion.data,
-              }),
-            },
-            ...(correcciones
-              ? [
-                  {
-                    role: 'user' as const,
-                    content: `La propuesta anterior no cumplió estos requisitos:\n${correcciones}\nCorrige la respuesta y devuelve únicamente el JSON requerido.`,
-                  },
-                ]
-              : []),
-          ];
-
-          return this.ai.completar({
+      propuesta = await generarCapsulas(
+        (req) =>
+          this.ai!.completar({
+            ...req,
             empresaId: curso.empresaId,
             capacitacionId: cursoId,
             usuarioId: s.id,
-            operacion: 'GENERAR_CAPSULAS',
-            messages,
-            maxTokens: 24_000,
-            timeoutMs: 90_000,
-            cacheAfterMessageIndex: 0,
-          });
-        },
+          }),
+        duracionVideo,
+        rangos.minimo,
+        maximo,
+        transcripcion.data,
       );
     } catch (error) {
       if (consumo) await this.creditos.devolver(consumo.id);

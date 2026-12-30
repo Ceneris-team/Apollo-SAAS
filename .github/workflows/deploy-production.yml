@@ -29,7 +29,6 @@ jobs:
       CAPACITACION_IA_MODELO: ${{ vars.CAPACITACION_IA_MODELO }}
       CAPACITACION_IA_API_KEY_SECRET_ARN: ${{ vars.CAPACITACION_IA_API_KEY_SECRET_ARN }}
       AI_GATEWAY_PROVIDER: ${{ vars.AI_GATEWAY_PROVIDER }}
-      HT16_PROMPT_VERSION: ${{ vars.HT16_PROMPT_VERSION || 'prompt-del-repositorio-v1' }}
       AI_GATEWAY_MODEL_ID: ${{ vars.AI_GATEWAY_MODEL_ID }}
       AI_GATEWAY_SCENARIO_MODEL_ID: ${{ vars.AI_GATEWAY_SCENARIO_MODEL_ID }}
       AI_GATEWAY_SCENARIO_INPUT_USD_PER_MILLION: ${{ vars.AI_GATEWAY_SCENARIO_INPUT_USD_PER_MILLION }}
@@ -111,8 +110,28 @@ jobs:
       - name: Set CDK account
         run: echo "CDK_DEFAULT_ACCOUNT=$(aws sts get-caller-identity --query Account --output text)" >> "$GITHUB_ENV"
 
+      - name: Load reviewed HT-16 calibration
+        env:
+          HT16_DATA_URI: ${{ vars.HT16_DATA_URI }}
+        run: |
+          test -n "$HT16_DATA_URI"
+          aws s3 cp "$HT16_DATA_URI/calibracion.json" "$RUNNER_TEMP/calibracion.json" --only-show-errors
+
       - name: HT-16 evaluate AI quality before deployment
+        id: ht16
+        timeout-minutes: 45
+        env:
+          HT16_CALIBRACION: ${{ runner.temp }}/calibracion.json
+          HT16_JUEZ_MODEL_ID: ${{ vars.HT16_JUEZ_MODEL_ID }}
         run: pnpm --filter api evaluacion:ia -- --real --block --report ht16-informe.json
+
+      - name: Archive HT-16 reports
+        if: always() && steps.ht16.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ht16-production-${{ github.sha }}
+          path: apps/api/ht16-informe.*
+          if-no-files-found: error
 
       - name: Deploy production stacks
         run: >-

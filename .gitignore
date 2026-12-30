@@ -78,3 +78,8 @@ storybook-static/
 # AWS CDK output and context
 cdk.out/
 cdk.context.json
+
+# HT-16: insumos privados e informes locales
+/apps/api/referencias.json
+/apps/api/calibracion.json
+/apps/api/ht16-informe.*

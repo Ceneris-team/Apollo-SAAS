@@ -1,3 +1,4 @@
+import { generarPaquete, jsonObjeto } from '../ai-gateway/generacion';
 import {
   ConflictException,
   Injectable,
@@ -5,13 +6,7 @@ import {
   OnModuleInit,
   ServiceUnavailableException,
 } from '@nestjs/common';
-import {
-  ErrorGeneracionInvalida,
-  PaqueteCapacitacionIaSchema,
-  generarValidado,
-  z,
-  type PaqueteCapacitacionIa,
-} from '@apollo/schemas';
+import { ErrorGeneracionInvalida, z, type PaqueteCapacitacionIa } from '@apollo/schemas';
 import { randomUUID } from 'node:crypto';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -20,15 +15,13 @@ import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
-import type { AiMessage } from '../ai-gateway/ai-gateway.types';
-import { INSTRUCCION_ESPACIOS_IMAGEN } from '../ai-gateway/espacios-imagen';
+
 import { ESTADOS_EDITABLES, filtroCapacitacion } from './acceso';
 import { JobsService } from '../jobs/jobs.service';
 import { JobProcessorRegistry } from '../jobs/job-processor.registry';
 import { AlmacenMaterial } from '../materiales/almacen';
 import { CreditosIaService } from '../limites/creditos-ia.service';
 import { opcionesPregunta, MAX_PREGUNTAS } from '../preguntas/politica';
-import { duracionCapsulaIaValida } from '../capsulas/capsulas-ia.politica';
 
 const TIPO_TRABAJO = 'GENERAR_PAQUETE_CAPACITACION';
 const MAX_TEXTO_FUENTE = 150_000;
@@ -64,12 +57,6 @@ type MaterialFuente = {
   transcripcion: Prisma.JsonValue | null;
   metadatos: Prisma.JsonValue | null;
 };
-
-function jsonObjeto(valor: Prisma.JsonValue | null): Record<string, unknown> | null {
-  return valor && typeof valor === 'object' && !Array.isArray(valor)
-    ? (valor as Record<string, unknown>)
-    : null;
-}
 
 @Injectable()
 export class PaqueteIaService implements OnModuleInit {
@@ -412,182 +399,13 @@ export class PaqueteIaService implements OnModuleInit {
     modo: ModoPaqueteIa = 'COMPLETO',
     existentes?: { capsulas: string[]; preguntas: string[] },
   ): Promise<PaqueteCapacitacionIa> {
-    const esquema = PaqueteCapacitacionIaSchema.superRefine((paquete, contexto) =>
-      this.validarReferencias(paquete, fuentes, contexto),
+    return generarPaquete(
+      (req) => this.ai.completar({ ...req, empresaId, capacitacionId, generacionId, usuarioId }),
+      fuentes,
+      modo,
+      existentes,
     );
-    return generarValidado(esquema, async (correcciones) => {
-      const messages: AiMessage[] = [
-        {
-          role: 'system',
-          content: [
-            'Eres un diseñador pedagógico de capacitaciones laborales en español.',
-            'Usa exclusivamente el texto incluido en los materiales fuente; no uses conocimiento externo ni inventes datos.',
-            'Devuelve JSON con resumen, cápsulas, escenarios y juegos.',
-            'Cada cápsula debe referir a un materialId de entrada, tener título, resumen y preguntas de opción única con una sola respuesta correcta.',
-            'En videos conserva las marcas de tiempo de las frases fuente. Incluye video.inicioSeg y video.finSeg dentro de la duración indicada y apóyate en esos timecodes; cada pregunta debe quedar dentro de su fragmento.',
-            'Para PDF/PPT/PPTX incluye diapositivas.desde y diapositivas.hasta dentro del total de páginas.',
-            'Cada pregunta debe incluir sourceReference: si la cápsula es de video, { videoTimestampStart, videoTimestampEnd } dentro del fragmento de la cápsula; si la cápsula es de diapositivas, { slideNumber } dentro de [desde, hasta].',
-            'Los escenarios contienen una situación y opciones con consecuencias, sin afirmar una opción correcta si el material no lo indica.',
-            'Los juegos sugeridos deben ser actividades de ordenar de 3 a 10 pasos, y solo pueden ordenar acciones que el material describa explícitamente.',
-            `Agrega espaciosImagen dentro de cada objeto de juegos. ${INSTRUCCION_ESPACIOS_IMAGEN}`,
-            'No agregues texto fuera del JSON.',
-          ].join(' '),
-        },
-        {
-          role: 'user',
-          content: JSON.stringify(
-            fuentes.map((fuente) => ({
-              materialId: fuente.materialId,
-              formato: fuente.extension,
-              duracionSegundos:
-                Number(jsonObjeto(fuente.metadatos as Prisma.JsonValue | null)?.duracionSegundos) ||
-                undefined,
-              totalDiapositivas:
-                Number(
-                  jsonObjeto(fuente.metadatos as Prisma.JsonValue | null)?.paginas ??
-                    jsonObjeto(fuente.metadatos as Prisma.JsonValue | null)?.diapositivas,
-                ) || undefined,
-              texto: fuente.texto,
-            })),
-          ),
-        },
-        ...(existentes
-          ? [
-              {
-                role: 'user' as const,
-                content: `Amplía el contenido existente sin repetirlo. Modo: ${modo}. Propón preguntas nuevas basadas en las fuentes y, si se solicitan cápsulas, temas o enfoques nuevos. Conserva el contrato JSON completo. Contenido que no debes repetir: ${JSON.stringify(existentes)}`,
-              },
-            ]
-          : []),
-        ...(correcciones
-          ? [
-              {
-                role: 'user' as const,
-                content: `La salida anterior no cumplió estos requisitos:\n${correcciones}\nCorrige y devuelve únicamente JSON válido.`,
-              },
-            ]
-          : []),
-      ];
-      return this.ai.completar({
-        empresaId,
-        capacitacionId,
-        generacionId,
-        usuarioId,
-        operacion: 'GENERAR_PAQUETE_CAPACITACION',
-        messages,
-        maxTokens: 24_000,
-        timeoutMs: 90_000,
-        cacheAfterMessageIndex: 0,
-      });
-    });
   }
-
-  private validarReferencias(
-    paquete: PaqueteCapacitacionIa,
-    fuentes: { materialId: string; extension: string; metadatos: unknown }[],
-    contexto: z.RefinementCtx,
-  ) {
-    const porMaterial = new Map(fuentes.map((fuente) => [fuente.materialId, fuente]));
-    for (const [indiceCapsula, capsula] of paquete.capsulas.entries()) {
-      const fuente = porMaterial.get(capsula.materialId);
-      if (!fuente) {
-        contexto.addIssue({
-          code: 'custom',
-          path: ['capsulas', indiceCapsula, 'materialId'],
-          message: 'La cápsula citó un material que no fue enviado.',
-        });
-        continue;
-      }
-      if (capsula.video) {
-        const duracion = Number(
-          jsonObjeto(fuente.metadatos as Prisma.JsonValue | null)?.duracionSegundos,
-        );
-        if (
-          !['mp4', 'mov'].includes(fuente.extension) ||
-          !Number.isFinite(duracion) ||
-          capsula.video.finSeg > duracion
-        ) {
-          contexto.addIssue({
-            code: 'custom',
-            path: ['capsulas', indiceCapsula, 'video'],
-            message: 'El fragmento propuesto no corresponde a la duración del video fuente.',
-          });
-        }
-        if (
-          Number.isFinite(duracion) &&
-          !duracionCapsulaIaValida(capsula.video.inicioSeg, capsula.video.finSeg)
-        ) {
-          contexto.addIssue({
-            code: 'custom',
-            path: ['capsulas', indiceCapsula, 'video'],
-            message: 'Una cápsula generada debe durar entre 3 y 5 minutos.',
-          });
-        }
-      }
-      if (capsula.diapositivas) {
-        const total = Number(
-          jsonObjeto(fuente.metadatos as Prisma.JsonValue | null)?.paginas ??
-            jsonObjeto(fuente.metadatos as Prisma.JsonValue | null)?.diapositivas,
-        );
-        if (
-          !['pdf', 'ppt', 'pptx'].includes(fuente.extension) ||
-          !Number.isInteger(total) ||
-          capsula.diapositivas.hasta > total
-        ) {
-          contexto.addIssue({
-            code: 'custom',
-            path: ['capsulas', indiceCapsula, 'diapositivas'],
-            message: 'Las diapositivas propuestas no existen en el material fuente.',
-          });
-        }
-      }
-      for (const [indicePregunta, pregunta] of capsula.preguntas.entries()) {
-        if (
-          capsula.video &&
-          pregunta.videoSecond !== undefined &&
-          (pregunta.videoSecond < capsula.video.inicioSeg ||
-            pregunta.videoSecond >= capsula.video.finSeg)
-        ) {
-          contexto.addIssue({
-            code: 'custom',
-            path: ['capsulas', indiceCapsula, 'preguntas', indicePregunta, 'videoSecond'],
-            message: 'La pregunta quedó fuera de su fragmento de video.',
-          });
-        }
-        const sr = pregunta.sourceReference;
-        if (capsula.video) {
-          if (
-            sr?.videoTimestampStart === undefined ||
-            sr?.videoTimestampEnd === undefined ||
-            sr.videoTimestampStart < capsula.video.inicioSeg ||
-            sr.videoTimestampEnd > capsula.video.finSeg ||
-            sr.videoTimestampEnd <= sr.videoTimestampStart
-          ) {
-            contexto.addIssue({
-              code: 'custom',
-              path: ['capsulas', indiceCapsula, 'preguntas', indicePregunta, 'sourceReference'],
-              message:
-                'Cada pregunta de video requiere sourceReference con videoTimestampStart y videoTimestampEnd dentro del fragmento.',
-            });
-          }
-        } else if (capsula.diapositivas) {
-          if (
-            sr?.slideNumber === undefined ||
-            sr.slideNumber < capsula.diapositivas.desde ||
-            sr.slideNumber > capsula.diapositivas.hasta
-          ) {
-            contexto.addIssue({
-              code: 'custom',
-              path: ['capsulas', indiceCapsula, 'preguntas', indicePregunta, 'sourceReference'],
-              message:
-                'Cada pregunta de diapositivas requiere sourceReference.slideNumber dentro del rango de la cápsula.',
-            });
-          }
-        }
-      }
-    }
-  }
-
   private async guardarPaquete(
     entrada: z.infer<typeof payloadTrabajoSchema>,
     paquete: PaqueteCapacitacionIa,
@@ -842,6 +660,7 @@ export class PaqueteIaService implements OnModuleInit {
                   id: randomUUID(),
                   texto: paso.texto,
                   explanation: paso.explicacion,
+                  ...(paso.icono ? { icono: paso.icono } : {}),
                 })),
               },
             },
