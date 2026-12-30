@@ -1,0 +1,1748 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "laptop",
+      "--project",
+      "pixel7"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4-pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4-pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4-pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4-pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4",
+        "testIgnore": [],
+        "testMatch": "*_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5332",
+          "screenshot": "only-on-failure",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "laptop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "pixel7",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4",
+        "testIgnore": [],
+        "testMatch": "*_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5332",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "pixel7"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU32/R4-724611c/playwright-edge",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU32/R4-724611c/playwright-edge.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "hu32_ui.spec.cjs",
+      "file": "hu32_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1019 y CP-1024 admin: abre el banco, ve 6 sugeridas, elige y queda al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18784,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "admin [\n  \u001b[32m'Extintor de polvo químico seco colgado en la pared'\u001b[39m,\n  \u001b[32m'Gabinete contra incendio con extintor y manguera'\u001b[39m,\n  \u001b[32m'Manómetro del extintor en zona verde'\u001b[39m,\n  \u001b[32m'Extintor de CO2 junto al tablero eléctrico'\u001b[39m,\n  \u001b[32m'Revisión mensual de la tarjeta del extintor'\u001b[39m,\n  \u001b[32m'Señal de ubicación del extintor'\u001b[39m\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:09:45.137Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-6f0f26921dfe207a41e2",
+          "file": "hu32_ui.spec.cjs",
+          "line": 13,
+          "column": 32
+        },
+        {
+          "title": "CP-1019 y CP-1024 sup: abre el banco, ve 6 sugeridas, elige y queda al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 17851,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "sup [\n  \u001b[32m'Extintor de polvo químico seco colgado en la pared'\u001b[39m,\n  \u001b[32m'Gabinete contra incendio con extintor y manguera'\u001b[39m,\n  \u001b[32m'Manómetro del extintor en zona verde'\u001b[39m,\n  \u001b[32m'Extintor de CO2 junto al tablero eléctrico'\u001b[39m,\n  \u001b[32m'Revisión mensual de la tarjeta del extintor'\u001b[39m,\n  \u001b[32m'Señal de ubicación del extintor'\u001b[39m\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:09:45.146Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-cf20ad4302597fdcbbeb",
+          "file": "hu32_ui.spec.cjs",
+          "line": 13,
+          "column": 32
+        },
+        {
+          "title": "CP-1023 buscar con resultados y volver a las sugeridas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 15795,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:09:45.125Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-eede22695e899e4f0c7a",
+          "file": "hu32_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-1020 DEF-222 descripción como la de la IA: el tablero debe estar entre las sugeridas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 12397,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[\n  \u001b[32m'Tablero principal de la subestación'\u001b[39m,\n  \u001b[32m'Foto de una manguera enrollada; se usa en el paso de cierre.'\u001b[39m,\n  \u001b[32m'Foto de un montacargas; se usa en el paso de traslado.'\u001b[39m,\n  \u001b[32m'Foto de lentes claros; se usa en el paso de limpieza.'\u001b[39m,\n  \u001b[32m'Foto de botas con punta de acero; se usa en el paso de ingreso.'\u001b[39m,\n  \u001b[32m'Foto de un arnés colgado; se usa en el paso de altura.'\u001b[39m\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:09:45.156Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-457404c8a95c9d8d9d0c",
+          "file": "hu32_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-1023 DEF-223 buscar algo que no hay en el banco: debe avisar que no hay parecidas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 15686,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "fotos mostradas [\n  \u001b[32m'Lentes de protección claros'\u001b[39m,\n  \u001b[32m'Gabinete contra incendio con extintor y manguera'\u001b[39m,\n  \u001b[32m'Montacargas en almacén'\u001b[39m,\n  \u001b[32m'Manómetro del extintor en zona verde'\u001b[39m,\n  \u001b[32m'Arnés de cuerpo completo en andamio'\u001b[39m,\n  \u001b[32m'Extintor de CO2 junto al tablero eléctrico'\u001b[39m\n] | texto: Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “volcán”. Otras fotos del banco Lentes de protección claros lentes protección claros Usar esta imagen Gabinete\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:09:59.425Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-2ea2e7e897cf5d5935c2",
+          "file": "hu32_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-1022 banco vacío: lo explica y dice qué hacer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 3152,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:02.825Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-847bf2b9a98ec47e585a",
+          "file": "hu32_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-1025 la foto elegida se ve en el juego: drag_drop_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12007,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:04.903Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-2cdf542eaa50c195e333",
+          "file": "hu32_ui.spec.cjs",
+          "line": 18,
+          "column": 40
+        },
+        {
+          "title": "CP-1025 la foto elegida se ve en el juego: classify_blocks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11627,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:05.821Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-80027d85ba87d223b29a",
+          "file": "hu32_ui.spec.cjs",
+          "line": 18,
+          "column": 40
+        },
+        {
+          "title": "CP-1025 la foto elegida se ve en el juego: match_pairs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 11871,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:05.988Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-43a820269bcbe68ae06a",
+          "file": "hu32_ui.spec.cjs",
+          "line": 18,
+          "column": 40
+        },
+        {
+          "title": "CP-1025 la foto elegida se ve en el juego: true_false",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 11424,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:15.137Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-f14d4ff63f77ea75fc9f",
+          "file": "hu32_ui.spec.cjs",
+          "line": 18,
+          "column": 40
+        },
+        {
+          "title": "CP-1025 la foto elegida se ve en el juego: decision_scenario",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10814,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:16.923Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-3bc898038cb27730fce0",
+          "file": "hu32_ui.spec.cjs",
+          "line": 18,
+          "column": 40
+        },
+        {
+          "title": "CP-1026 doble clic, espera, error al asignar y error al cargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9543,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "mientras asigna, «Subir imagen» activo: \u001b[33mfalse\u001b[39m · «Solo texto» activo: \u001b[33mfalse\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:17.463Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-9f662cda84d2a7b3e486",
+          "file": "hu32_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-1026 DEF-225 mientras se asigna una foto, «Solo texto» no debe dejar la pantalla distinta a lo guardado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 9693,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "{\"activo\":false,\"pantallaConFoto\":true,\"guardadoConFoto\":true}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:17.871Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-970d4e7cf950e2397265",
+          "file": "hu32_ui.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "CP-1026 desde «Solo texto» se puede elegir del banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 8837,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:26.575Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-c491d9ee14d319da6088",
+          "file": "hu32_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-1027 supervisor con curso publicado o en revisión: mensaje claro",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10191,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "PUBLISHED Juego de seguridad\n\nExtintor colgado en la pared del taller\n\nPendiente\nSin imagen\n\nNo puedes modificar las imágenes de una capacitación publicada. Pide al administrador que la devuelva a revisión.\n\nSubir imagen\nElegir del banco\nSolo texto\n"
+                    },
+                    {
+                      "text": "IN_REVIEW Juego de seguridad\n\nExtintor colgado en la pared del taller\n\nPendiente\nSin imagen\n\nDevuelve la capacitación a borrador para modificar las imágenes de los juegos.\n\nSubir imagen\nElegir del banco\nSolo texto\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:27.020Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-1fa29e48a79f46ba8abd",
+          "file": "hu32_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-1030 DEF-226 las etiquetas visibles son palabras bien escritas, sin códigos del archivo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 13027,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[\n  [ \u001b[32m'IMG20261223_101530.jpg'\u001b[39m, \u001b[32m'tablero'\u001b[39m ],\n  [ \u001b[32m'DSC_0012.jpg'\u001b[39m, \u001b[32m'tablero'\u001b[39m ],\n  [ \u001b[32m'Screenshot_20261223-101530.png'\u001b[39m, \u001b[32m'tablero'\u001b[39m ],\n  [ \u001b[32m'WhatsApp Image 2026-12-23 at 10.15.30 AM.jpeg'\u001b[39m, \u001b[32m'tablero'\u001b[39m ],\n  [ \u001b[32m'PXL_20261223_151530123.MP.jpg'\u001b[39m, \u001b[32m'tablero'\u001b[39m ]\n]\n"
+                    },
+                    {
+                      "text": "[ \u001b[32m'tablero'\u001b[39m, \u001b[32m'tablero'\u001b[39m, \u001b[32m'tablero'\u001b[39m, \u001b[32m'tablero'\u001b[39m, \u001b[32m'tablero'\u001b[39m ]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:27.577Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-20f9c1c048f2caca4681",
+          "file": "hu32_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-1031 teclado, foco y contraste",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11988,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "{\"abrir\":24,\"buscar\":3,\"usar\":2,\"foco\":[\"solid\",\"2px\",\"none\"],\"escCierra\":false,\"contraste\":[[\"Elegir del banco de tu\",\"14px\",17.48],[\"Se sugieren hasta 6 im\",\"12px\",5.89],[\"Cerrar\",\"12px\",5.89],[\"Buscar\",\"14px\",17.48],[\"Extintor de polvo quím\",\"12px\",17.48],[\"extintor\",\"10px\",5.89],[\"polvo\",\"10px\",5.89],[\"químico\",\"10px\",5.89]]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:27.765Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-ab058454c550ddc0f914",
+          "file": "hu32_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-1031 celular: 6 sugeridas, buscar y elegir sin que se corte @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 15155,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "pixel7 desborde \u001b[33m0\u001b[39m alto del botón \u001b[33m44\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:11:21.535Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-2a15c292f175f4299a7d",
+          "file": "hu32_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "r2_ui.spec.cjs",
+      "file": "r2_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1101 buscar «nivel» cuando hay una foto «Nivel de burbuja sobre una viga»",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 13527,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa Se sugieren hasta 6 imágenes más parecidas según sus etiquetas. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas Nivel de burbuja sobre una viga nivel burbuja viga Usar esta imagen Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:35.460Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-302545ea3876acc14deb",
+          "file": "r2_ui.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "CP-1103 las etiquetas se ven con tildes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6158,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[ \u001b[32m'extintor'\u001b[39m, \u001b[32m'polvo'\u001b[39m, \u001b[32m'químico'\u001b[39m, \u001b[32m'protección'\u001b[39m, \u001b[32m'señal'\u001b[39m, \u001b[32m'baño'\u001b[39m ]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:37.248Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-9db05ad540fb2847a2d2",
+          "file": "r2_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-1104 lista mixta, aviso sin parecidas al abrir y al buscar, y volver a las sugeridas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13447,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:39.787Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-1fe699b0e452248ad79f",
+          "file": "r2_ui.spec.cjs",
+          "line": 14,
+          "column": 31
+        },
+        {
+          "title": "CP-1105 mientras asigna, todos los botones del espacio esperan; si falla, vuelven y la foto anterior sigue",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 15296,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "mientras asigna: [ \u001b[33mfalse\u001b[39m, \u001b[33mfalse\u001b[39m, \u001b[33mfalse\u001b[39m, \u001b[33mfalse\u001b[39m ]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:40.641Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-e22f9e1d3c41d5ff3a90",
+          "file": "r2_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-1104 lista mixta, aviso sin parecidas al abrir y al buscar, y volver a las sugeridas @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20224,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:11:26.364Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-95b8df11a26382f0d207",
+          "file": "r2_ui.spec.cjs",
+          "line": 14,
+          "column": 31
+        }
+      ]
+    },
+    {
+      "title": "r3_ui.spec.cjs",
+      "file": "r3_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1101 DEF-251 «nivel», «módulo», «cápsula» y «pantalla» muestran su foto primera, sin aviso, y se asigna",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14364,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:43.432Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67ed7d310442d9885d21-91c47a65a304f8b945c8",
+          "file": "r3_ui.spec.cjs",
+          "line": 10,
+          "column": 31
+        },
+        {
+          "title": "CP-1150 buscar «paso» con la foto «Señal de paso» en el banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 11248,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa Se sugieren hasta 6 imágenes más parecidas según sus etiquetas. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas Señal de paso señal paso Usar esta imagen Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:49.004Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67ed7d310442d9885d21-13a4dfb23198d37cb66c",
+          "file": "r3_ui.spec.cjs",
+          "line": 12,
+          "column": 28
+        },
+        {
+          "title": "CP-1150 buscar «pasos» con la foto «Señal de paso» en el banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11405,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa Se sugieren hasta 6 imágenes más parecidas según sus etiquetas. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas Señal de paso señal paso Usar esta imagen Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:53.255Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67ed7d310442d9885d21-56bb84e9eac4b73d806e",
+          "file": "r3_ui.spec.cjs",
+          "line": 12,
+          "column": 28
+        },
+        {
+          "title": "CP-1150 buscar «el paso» con la foto «Señal de paso» en el banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 10959,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa Se sugieren hasta 6 imágenes más parecidas según sus etiquetas. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas Señal de paso señal paso Usar esta imagen Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:55.963Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67ed7d310442d9885d21-024d0919b8828d307b30",
+          "file": "r3_ui.spec.cjs",
+          "line": 12,
+          "column": 28
+        },
+        {
+          "title": "CP-1150 buscar «puestos» con la foto «Puesto de control» en el banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10334,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa Se sugieren hasta 6 imágenes más parecidas según sus etiquetas. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas Puesto de control puesto control Usar esta imagen Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:10:57.809Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67ed7d310442d9885d21-e10b408f5aec38a9fbb8",
+          "file": "r3_ui.spec.cjs",
+          "line": 12,
+          "column": 28
+        },
+        {
+          "title": "CP-1150 buscar «puesto de vigilancia» con la foto «Puesto de control» en el banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 10227,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa Se sugieren hasta 6 imágenes más parecidas según sus etiquetas. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas Puesto de control puesto control Usar esta imagen Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:11:00.260Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67ed7d310442d9885d21-7c6adc7ba77ca886fb8c",
+          "file": "r3_ui.spec.cjs",
+          "line": 12,
+          "column": 28
+        },
+        {
+          "title": "CP-1150 abrir un espacio que pide «Puesto de vigilancia» con la foto «Puesto de control» en el banco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9446,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa Se sugieren hasta 6 imágenes más parecidas según sus etiquetas. Cerrar Buscar por etiquetas en el banco Buscar Puesto de control puesto control Usar esta imagen Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:11:04.690Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67ed7d310442d9885d21-b3bf7297fdc830998666",
+          "file": "r3_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-1101 DEF-251 «nivel», «módulo», «cápsula» y «pantalla» muestran su foto primera, sin aviso, y se asigna @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 16141,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:11:27.672Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67ed7d310442d9885d21-796781cafd576b095980",
+          "file": "r3_ui.spec.cjs",
+          "line": 10,
+          "column": 31
+        }
+      ]
+    },
+    {
+      "title": "r4_ui.spec.cjs",
+      "file": "r4_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1150 buscar «foto de un puesto» con la foto «Puesto de control» en el banco",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 9851,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Puesto de control\"\u001b[39m\nReceived string:    \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “foto de un puesto”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Puesto de control\"\u001b[39m\nReceived string:    \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “foto de un puesto”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:12:421",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                      "column": 421,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m \u001b[36mconst\u001b[39m preparar\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m(page\u001b[33m,\u001b[39mfotos_\u001b[33m,\u001b[39mpide)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39mfotos_)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(pide))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mB\u001b[39m(f\u001b[33m,\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fotos(f))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m6\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m f}\n \u001b[90m 11 |\u001b[39m \u001b[36mconst\u001b[39m texto\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m f\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m sel(f)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [b\u001b[33m,\u001b[39md\u001b[33m,\u001b[39mr] \u001b[36mof\u001b[39m [[\u001b[32m'foto de un puesto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Puesto de control'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PUESTO'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'objeto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Caída de objetos'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'OBJETOS'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'foto de una pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Pantalla facial'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PANTALLA'\u001b[39m]])test(\u001b[32m`CP-1150 buscar «${b}» con la foto «${d}» en el banco`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[d\u001b[33m,\u001b[39mr]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mOTROS\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Casco'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m buscar(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1150-'\u001b[39m\u001b[33m+\u001b[39mb\u001b[33m.\u001b[39mreplaceAll(\u001b[32m' '\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'-'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m texto(f)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(d)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'No encontramos'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mACEITE\u001b[39m\u001b[33m=\u001b[39m[\u001b[32m'Motor con'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bidón de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Derrame de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Filtro de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Tambor de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Mancha de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bomba de'\u001b[39m]\u001b[33m.\u001b[39mmap(s\u001b[33m=>\u001b[39m[s\u001b[33m+\u001b[39m\u001b[32m' aceite'\u001b[39m\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39msplit(\u001b[32m' '\u001b[39m)[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mtoUpperCase()])\n \u001b[90m 14 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' @movil'\u001b[39m])test(\u001b[32m'CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'\u001b[39m\u001b[33m+\u001b[39mm\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[\u001b[32m'Nivel de aceite'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'NIVEL'\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mACEITE\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Nivel de aceite'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1240-al-abrir-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m fotos(f)\u001b[33m.\u001b[39mallInnerTexts())\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(\u001b[32m'Nivel de aceite'\u001b[39m)})\n \u001b[90m 15 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                        "column": 421,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Puesto de control\"\u001b[39m\nReceived string:    \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “foto de un puesto”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\"\u001b[39m\n\n  10 | const preparar=async(page,fotos_,pide)=>{const e=await empresa(['sup']);await llenar(e,fotos_);const x=await curso(e,E(pide));await entrar(page,e);await abrir(page,x);const f=fila(page);await B(f,'Elegir del banco').click();await expect(fotos(f)).toHaveCount(6);return f}\n  11 | const texto=async f=>(await sel(f).innerText()).replace(/\\s+/g,' ')\n> 12 | for(const [b,d,r] of [['foto de un puesto','Puesto de control','PUESTO'],['objeto','Caída de objetos','OBJETOS'],['foto de una pantalla','Pantalla facial','PANTALLA']])test(`CP-1150 buscar «${b}» con la foto «${d}» en el banco`,async({page})=>{const f=await preparar(page,[[d,r],...OTROS],'Casco');await buscar(page,f,b);await foto(page,f,'cp1150-'+b.replaceAll(' ','-'));const t=await texto(f);console.log(t);expect(t).toContain(d);expect(t).not.toContain('No encontramos')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                     ^\n  13 | const ACEITE=['Motor con','Bidón de','Derrame de','Filtro de','Tambor de','Mancha de','Bomba de'].map(s=>[s+' aceite',s.split(' ')[0].toUpperCase()])\n  14 | for(const m of ['',' @movil'])test('CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'+m,async({page},info)=>{const f=await preparar(page,[['Nivel de aceite','NIVEL'],...ACEITE],'Nivel de aceite');await foto(page,f,'cp1240-al-abrir-'+info.project.name);const t=(await fotos(f).allInnerTexts()).join(' | ');console.log(t);expect(t).toContain('Nivel de aceite')})\n  15 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:12:421"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “foto de un puesto”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:11:06.949Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge\\r4_ui-CP-1150-buscar-«foto-96396-sto-de-control»-en-el-banco-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge\\r4_ui-CP-1150-buscar-«foto-96396-sto-de-control»-en-el-banco-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                    "column": 421,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eeaf9de71388d55223e9-1ac6628583e2675d6edc",
+          "file": "r4_ui.spec.cjs",
+          "line": 12,
+          "column": 169
+        },
+        {
+          "title": "CP-1150 buscar «objeto» con la foto «Caída de objetos» en el banco",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10545,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Caída de objetos\"\u001b[39m\nReceived string:    \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “objeto”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Caída de objetos\"\u001b[39m\nReceived string:    \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “objeto”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:12:421",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                      "column": 421,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m \u001b[36mconst\u001b[39m preparar\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m(page\u001b[33m,\u001b[39mfotos_\u001b[33m,\u001b[39mpide)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39mfotos_)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(pide))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mB\u001b[39m(f\u001b[33m,\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fotos(f))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m6\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m f}\n \u001b[90m 11 |\u001b[39m \u001b[36mconst\u001b[39m texto\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m f\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m sel(f)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [b\u001b[33m,\u001b[39md\u001b[33m,\u001b[39mr] \u001b[36mof\u001b[39m [[\u001b[32m'foto de un puesto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Puesto de control'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PUESTO'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'objeto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Caída de objetos'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'OBJETOS'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'foto de una pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Pantalla facial'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PANTALLA'\u001b[39m]])test(\u001b[32m`CP-1150 buscar «${b}» con la foto «${d}» en el banco`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[d\u001b[33m,\u001b[39mr]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mOTROS\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Casco'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m buscar(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1150-'\u001b[39m\u001b[33m+\u001b[39mb\u001b[33m.\u001b[39mreplaceAll(\u001b[32m' '\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'-'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m texto(f)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(d)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'No encontramos'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mACEITE\u001b[39m\u001b[33m=\u001b[39m[\u001b[32m'Motor con'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bidón de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Derrame de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Filtro de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Tambor de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Mancha de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bomba de'\u001b[39m]\u001b[33m.\u001b[39mmap(s\u001b[33m=>\u001b[39m[s\u001b[33m+\u001b[39m\u001b[32m' aceite'\u001b[39m\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39msplit(\u001b[32m' '\u001b[39m)[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mtoUpperCase()])\n \u001b[90m 14 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' @movil'\u001b[39m])test(\u001b[32m'CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'\u001b[39m\u001b[33m+\u001b[39mm\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[\u001b[32m'Nivel de aceite'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'NIVEL'\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mACEITE\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Nivel de aceite'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1240-al-abrir-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m fotos(f)\u001b[33m.\u001b[39mallInnerTexts())\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(\u001b[32m'Nivel de aceite'\u001b[39m)})\n \u001b[90m 15 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                        "column": 421,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Caída de objetos\"\u001b[39m\nReceived string:    \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “objeto”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\"\u001b[39m\n\n  10 | const preparar=async(page,fotos_,pide)=>{const e=await empresa(['sup']);await llenar(e,fotos_);const x=await curso(e,E(pide));await entrar(page,e);await abrir(page,x);const f=fila(page);await B(f,'Elegir del banco').click();await expect(fotos(f)).toHaveCount(6);return f}\n  11 | const texto=async f=>(await sel(f).innerText()).replace(/\\s+/g,' ')\n> 12 | for(const [b,d,r] of [['foto de un puesto','Puesto de control','PUESTO'],['objeto','Caída de objetos','OBJETOS'],['foto de una pantalla','Pantalla facial','PANTALLA']])test(`CP-1150 buscar «${b}» con la foto «${d}» en el banco`,async({page})=>{const f=await preparar(page,[[d,r],...OTROS],'Casco');await buscar(page,f,b);await foto(page,f,'cp1150-'+b.replaceAll(' ','-'));const t=await texto(f);console.log(t);expect(t).toContain(d);expect(t).not.toContain('No encontramos')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                     ^\n  13 | const ACEITE=['Motor con','Bidón de','Derrame de','Filtro de','Tambor de','Mancha de','Bomba de'].map(s=>[s+' aceite',s.split(' ')[0].toUpperCase()])\n  14 | for(const m of ['',' @movil'])test('CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'+m,async({page},info)=>{const f=await preparar(page,[['Nivel de aceite','NIVEL'],...ACEITE],'Nivel de aceite');await foto(page,f,'cp1240-al-abrir-'+info.project.name);const t=(await fotos(f).allInnerTexts()).join(' | ');console.log(t);expect(t).toContain('Nivel de aceite')})\n  15 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:12:421"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “objeto”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:11:08.175Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge\\r4_ui-CP-1150-buscar-«obje-42316-ída-de-objetos»-en-el-banco-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge\\r4_ui-CP-1150-buscar-«obje-42316-ída-de-objetos»-en-el-banco-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                    "column": 421,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eeaf9de71388d55223e9-edf31e8bcdf1763f30fa",
+          "file": "r4_ui.spec.cjs",
+          "line": 12,
+          "column": 169
+        },
+        {
+          "title": "CP-1150 buscar «foto de una pantalla» con la foto «Pantalla facial» en el banco",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 10321,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Pantalla facial\"\u001b[39m\nReceived string:    \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “foto de una pantalla”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Pantalla facial\"\u001b[39m\nReceived string:    \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “foto de una pantalla”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:12:421",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                      "column": 421,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m \u001b[36mconst\u001b[39m preparar\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m(page\u001b[33m,\u001b[39mfotos_\u001b[33m,\u001b[39mpide)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m empresa([\u001b[32m'sup'\u001b[39m])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m llenar(e\u001b[33m,\u001b[39mfotos_)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m curso(e\u001b[33m,\u001b[39m\u001b[33mE\u001b[39m(pide))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39me)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39mx)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39mfila(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mB\u001b[39m(f\u001b[33m,\u001b[39m\u001b[32m'Elegir del banco'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(fotos(f))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m6\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m f}\n \u001b[90m 11 |\u001b[39m \u001b[36mconst\u001b[39m texto\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m f\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m sel(f)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' '\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [b\u001b[33m,\u001b[39md\u001b[33m,\u001b[39mr] \u001b[36mof\u001b[39m [[\u001b[32m'foto de un puesto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Puesto de control'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PUESTO'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'objeto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Caída de objetos'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'OBJETOS'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'foto de una pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Pantalla facial'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PANTALLA'\u001b[39m]])test(\u001b[32m`CP-1150 buscar «${b}» con la foto «${d}» en el banco`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[d\u001b[33m,\u001b[39mr]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mOTROS\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Casco'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m buscar(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1150-'\u001b[39m\u001b[33m+\u001b[39mb\u001b[33m.\u001b[39mreplaceAll(\u001b[32m' '\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'-'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m texto(f)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(d)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'No encontramos'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mACEITE\u001b[39m\u001b[33m=\u001b[39m[\u001b[32m'Motor con'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bidón de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Derrame de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Filtro de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Tambor de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Mancha de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bomba de'\u001b[39m]\u001b[33m.\u001b[39mmap(s\u001b[33m=>\u001b[39m[s\u001b[33m+\u001b[39m\u001b[32m' aceite'\u001b[39m\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39msplit(\u001b[32m' '\u001b[39m)[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mtoUpperCase()])\n \u001b[90m 14 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' @movil'\u001b[39m])test(\u001b[32m'CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'\u001b[39m\u001b[33m+\u001b[39mm\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[\u001b[32m'Nivel de aceite'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'NIVEL'\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mACEITE\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Nivel de aceite'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1240-al-abrir-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m fotos(f)\u001b[33m.\u001b[39mallInnerTexts())\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(\u001b[32m'Nivel de aceite'\u001b[39m)})\n \u001b[90m 15 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                        "column": 421,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Pantalla facial\"\u001b[39m\nReceived string:    \u001b[31m\"Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “foto de una pantalla”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\"\u001b[39m\n\n  10 | const preparar=async(page,fotos_,pide)=>{const e=await empresa(['sup']);await llenar(e,fotos_);const x=await curso(e,E(pide));await entrar(page,e);await abrir(page,x);const f=fila(page);await B(f,'Elegir del banco').click();await expect(fotos(f)).toHaveCount(6);return f}\n  11 | const texto=async f=>(await sel(f).innerText()).replace(/\\s+/g,' ')\n> 12 | for(const [b,d,r] of [['foto de un puesto','Puesto de control','PUESTO'],['objeto','Caída de objetos','OBJETOS'],['foto de una pantalla','Pantalla facial','PANTALLA']])test(`CP-1150 buscar «${b}» con la foto «${d}» en el banco`,async({page})=>{const f=await preparar(page,[[d,r],...OTROS],'Casco');await buscar(page,f,b);await foto(page,f,'cp1150-'+b.replaceAll(' ','-'));const t=await texto(f);console.log(t);expect(t).toContain(d);expect(t).not.toContain('No encontramos')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                     ^\n  13 | const ACEITE=['Motor con','Bidón de','Derrame de','Filtro de','Tambor de','Mancha de','Bomba de'].map(s=>[s+' aceite',s.split(' ')[0].toUpperCase()])\n  14 | for(const m of ['',' @movil'])test('CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'+m,async({page},info)=>{const f=await preparar(page,[['Nivel de aceite','NIVEL'],...ACEITE],'Nivel de aceite');await foto(page,f,'cp1240-al-abrir-'+info.project.name);const t=(await fotos(f).allInnerTexts()).join(' | ');console.log(t);expect(t).toContain('Nivel de aceite')})\n  15 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:12:421"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Elegir del banco de tu empresa No hubo coincidencias por etiquetas; puedes elegir otra foto del banco o probar otra búsqueda. Cerrar Buscar por etiquetas en el banco Buscar Ver sugeridas No encontramos fotos parecidas a “foto de una pantalla”. Otras fotos del banco Montacargas en almacén montacargas almacén Usar esta imagen Escalera de tijera escalera tijera Usar esta imagen Lentes claros lentes claros Usar esta imagen Guantes de cuero guantes cuero Usar esta imagen Botas de acero botas acero Usar esta imagen Casco amarillo casco amarillo Usar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:11:10.504Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge\\r4_ui-CP-1150-buscar-«foto-d2339-antalla-facial»-en-el-banco-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge\\r4_ui-CP-1150-buscar-«foto-d2339-antalla-facial»-en-el-banco-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                    "column": 421,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eeaf9de71388d55223e9-9ea3aa57cd249225c978",
+          "file": "r4_ui.spec.cjs",
+          "line": 12,
+          "column": 169
+        },
+        {
+          "title": "CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "laptop",
+              "projectName": "laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 9098,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:14:372",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                      "column": 372,
+                      "line": 14
+                    },
+                    "snippet": " \u001b[90m 12 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [b\u001b[33m,\u001b[39md\u001b[33m,\u001b[39mr] \u001b[36mof\u001b[39m [[\u001b[32m'foto de un puesto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Puesto de control'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PUESTO'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'objeto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Caída de objetos'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'OBJETOS'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'foto de una pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Pantalla facial'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PANTALLA'\u001b[39m]])test(\u001b[32m`CP-1150 buscar «${b}» con la foto «${d}» en el banco`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[d\u001b[33m,\u001b[39mr]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mOTROS\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Casco'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m buscar(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1150-'\u001b[39m\u001b[33m+\u001b[39mb\u001b[33m.\u001b[39mreplaceAll(\u001b[32m' '\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'-'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m texto(f)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(d)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'No encontramos'\u001b[39m)})\n \u001b[90m 13 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mACEITE\u001b[39m\u001b[33m=\u001b[39m[\u001b[32m'Motor con'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bidón de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Derrame de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Filtro de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Tambor de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Mancha de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bomba de'\u001b[39m]\u001b[33m.\u001b[39mmap(s\u001b[33m=>\u001b[39m[s\u001b[33m+\u001b[39m\u001b[32m' aceite'\u001b[39m\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39msplit(\u001b[32m' '\u001b[39m)[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mtoUpperCase()])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' @movil'\u001b[39m])test(\u001b[32m'CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'\u001b[39m\u001b[33m+\u001b[39mm\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[\u001b[32m'Nivel de aceite'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'NIVEL'\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mACEITE\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Nivel de aceite'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1240-al-abrir-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m fotos(f)\u001b[33m.\u001b[39mallInnerTexts())\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(\u001b[32m'Nivel de aceite'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 15 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                        "column": 372,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m\n\n  12 | for(const [b,d,r] of [['foto de un puesto','Puesto de control','PUESTO'],['objeto','Caída de objetos','OBJETOS'],['foto de una pantalla','Pantalla facial','PANTALLA']])test(`CP-1150 buscar «${b}» con la foto «${d}» en el banco`,async({page})=>{const f=await preparar(page,[[d,r],...OTROS],'Casco');await buscar(page,f,b);await foto(page,f,'cp1150-'+b.replaceAll(' ','-'));const t=await texto(f);console.log(t);expect(t).toContain(d);expect(t).not.toContain('No encontramos')})\n  13 | const ACEITE=['Motor con','Bidón de','Derrame de','Filtro de','Tambor de','Mancha de','Bomba de'].map(s=>[s+' aceite',s.split(' ')[0].toUpperCase()])\n> 14 | for(const m of ['',' @movil'])test('CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'+m,async({page},info)=>{const f=await preparar(page,[['Nivel de aceite','NIVEL'],...ACEITE],'Nivel de aceite');await foto(page,f,'cp1240-al-abrir-'+info.project.name);const t=(await fotos(f).allInnerTexts()).join(' | ');console.log(t);expect(t).toContain('Nivel de aceite')})\n     |                                                                                                                                                                                                                                                                                                                                                                                    ^\n  15 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:14:372"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Bomba de aceite\n\nbomba\naceite\nUsar esta imagen | Mancha de aceite\n\nmancha\naceite\nUsar esta imagen | Tambor de aceite\n\ntambor\naceite\nUsar esta imagen | Filtro de aceite\n\nfiltro\naceite\nUsar esta imagen | Derrame de aceite\n\nderrame\naceite\nUsar esta imagen | Bidón de aceite\n\nbidón\naceite\nUsar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:11:14.164Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge\\r4_ui-CP-1240-abrir-un-esp-254f2-to-y-7-más-nuevas-de-aceite-laptop\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge\\r4_ui-CP-1240-abrir-un-esp-254f2-to-y-7-más-nuevas-de-aceite-laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                    "column": 372,
+                    "line": 14
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eeaf9de71388d55223e9-7293804e4ac374358719",
+          "file": "r4_ui.spec.cjs",
+          "line": 14,
+          "column": 31
+        },
+        {
+          "title": "CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite @movil",
+          "ok": false,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "pixel7",
+              "projectName": "pixel7",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 14376,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:14:372",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                      "column": 372,
+                      "line": 14
+                    },
+                    "snippet": " \u001b[90m 12 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [b\u001b[33m,\u001b[39md\u001b[33m,\u001b[39mr] \u001b[36mof\u001b[39m [[\u001b[32m'foto de un puesto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Puesto de control'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PUESTO'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'objeto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Caída de objetos'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'OBJETOS'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'foto de una pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Pantalla facial'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PANTALLA'\u001b[39m]])test(\u001b[32m`CP-1150 buscar «${b}» con la foto «${d}» en el banco`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[d\u001b[33m,\u001b[39mr]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mOTROS\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Casco'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m buscar(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1150-'\u001b[39m\u001b[33m+\u001b[39mb\u001b[33m.\u001b[39mreplaceAll(\u001b[32m' '\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'-'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m texto(f)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(d)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'No encontramos'\u001b[39m)})\n \u001b[90m 13 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mACEITE\u001b[39m\u001b[33m=\u001b[39m[\u001b[32m'Motor con'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bidón de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Derrame de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Filtro de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Tambor de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Mancha de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bomba de'\u001b[39m]\u001b[33m.\u001b[39mmap(s\u001b[33m=>\u001b[39m[s\u001b[33m+\u001b[39m\u001b[32m' aceite'\u001b[39m\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39msplit(\u001b[32m' '\u001b[39m)[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mtoUpperCase()])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' @movil'\u001b[39m])test(\u001b[32m'CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'\u001b[39m\u001b[33m+\u001b[39mm\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[\u001b[32m'Nivel de aceite'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'NIVEL'\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mACEITE\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Nivel de aceite'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1240-al-abrir-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m fotos(f)\u001b[33m.\u001b[39mallInnerTexts())\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(\u001b[32m'Nivel de aceite'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 15 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                        "column": 372,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m\n\n  12 | for(const [b,d,r] of [['foto de un puesto','Puesto de control','PUESTO'],['objeto','Caída de objetos','OBJETOS'],['foto de una pantalla','Pantalla facial','PANTALLA']])test(`CP-1150 buscar «${b}» con la foto «${d}» en el banco`,async({page})=>{const f=await preparar(page,[[d,r],...OTROS],'Casco');await buscar(page,f,b);await foto(page,f,'cp1150-'+b.replaceAll(' ','-'));const t=await texto(f);console.log(t);expect(t).toContain(d);expect(t).not.toContain('No encontramos')})\n  13 | const ACEITE=['Motor con','Bidón de','Derrame de','Filtro de','Tambor de','Mancha de','Bomba de'].map(s=>[s+' aceite',s.split(' ')[0].toUpperCase()])\n> 14 | for(const m of ['',' @movil'])test('CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'+m,async({page},info)=>{const f=await preparar(page,[['Nivel de aceite','NIVEL'],...ACEITE],'Nivel de aceite');await foto(page,f,'cp1240-al-abrir-'+info.project.name);const t=(await fotos(f).allInnerTexts()).join(' | ');console.log(t);expect(t).toContain('Nivel de aceite')})\n     |                                                                                                                                                                                                                                                                                                                                                                                    ^\n  15 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:14:372"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Bomba de aceite\n\nbomba\naceite\nUsar esta imagen | Mancha de aceite\n\nmancha\naceite\nUsar esta imagen | Tambor de aceite\n\ntambor\naceite\nUsar esta imagen | Filtro de aceite\n\nfiltro\naceite\nUsar esta imagen | Derrame de aceite\n\nderrame\naceite\nUsar esta imagen | Bidón de aceite\n\nbidón\naceite\nUsar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:11:34.391Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge\\r4_ui-CP-1240-abrir-un-esp-2d623--más-nuevas-de-aceite-movil-pixel7\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-edge\\r4_ui-CP-1240-abrir-un-esp-2d623--más-nuevas-de-aceite-movil-pixel7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                    "column": 372,
+                    "line": 14
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eeaf9de71388d55223e9-af26e137db2659e7fdb6",
+          "file": "r4_ui.spec.cjs",
+          "line": 14,
+          "column": 31
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T22:09:42.880Z",
+    "duration": 132490.13,
+    "expected": 31,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

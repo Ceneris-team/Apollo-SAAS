@@ -1,0 +1,572 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "pw.config.cjs",
+      "--project",
+      "iphone15",
+      "--project",
+      "celular375",
+      "--workers",
+      "2"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4-pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "laptop",
+        "name": "laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4-pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "pixel7",
+        "name": "pixel7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4-pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "iphone15",
+        "name": "iphone15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4-pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "celular375",
+        "name": "celular375",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu32-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "*_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "iphone15",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4",
+        "testIgnore": [],
+        "testMatch": "*_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5332",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iphone15"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "celular375",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4",
+        "testIgnore": [],
+        "testMatch": "*_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5332",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 10_3_1 like Mac OS X) AppleWebKit/603.1.30 (KHTML, like Gecko) Version/27.2 Mobile/14E304 Safari/602.1",
+          "viewport": {
+            "width": 375,
+            "height": 667
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "celular375"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU32/R4-724611c/playwright-webkit",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU32/R4-724611c/playwright-webkit.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "hu32_ui.spec.cjs",
+      "file": "hu32_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1031 celular: 6 sugeridas, buscar y elegir sin que se corte @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16533,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "iphone15 desborde \u001b[33m0\u001b[39m alto del botón \u001b[33m44\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:12:05.884Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10186,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "celular375 desborde \u001b[33m0\u001b[39m alto del botón \u001b[33m44\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:12:36.006Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "181e2df032e43bbab2b3-b443902e14f1f0b8fb99",
+          "file": "hu32_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "r2_ui.spec.cjs",
+      "file": "r2_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1104 lista mixta, aviso sin parecidas al abrir y al buscar, y volver a las sugeridas @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 16327,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:12:05.894Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9853,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:12:37.996Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66ab6c532428970e42f3-33d7089336ed7412a4f1",
+          "file": "r2_ui.spec.cjs",
+          "line": 14,
+          "column": 31
+        }
+      ]
+    },
+    {
+      "title": "r3_ui.spec.cjs",
+      "file": "r3_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1101 DEF-251 «nivel», «módulo», «cápsula» y «pantalla» muestran su foto primera, sin aviso, y se asigna @movil",
+          "ok": true,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11165,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:12:25.679Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:12:46.342Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67ed7d310442d9885d21-bc83f976707afe9024bf",
+          "file": "r3_ui.spec.cjs",
+          "line": 10,
+          "column": 31
+        }
+      ]
+    },
+    {
+      "title": "r4_ui.spec.cjs",
+      "file": "r4_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite @movil",
+          "ok": false,
+          "tags": [
+            "movil"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iphone15",
+              "projectName": "iphone15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8962,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:14:372",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                      "column": 372,
+                      "line": 14
+                    },
+                    "snippet": " \u001b[90m 12 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [b\u001b[33m,\u001b[39md\u001b[33m,\u001b[39mr] \u001b[36mof\u001b[39m [[\u001b[32m'foto de un puesto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Puesto de control'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PUESTO'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'objeto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Caída de objetos'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'OBJETOS'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'foto de una pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Pantalla facial'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PANTALLA'\u001b[39m]])test(\u001b[32m`CP-1150 buscar «${b}» con la foto «${d}» en el banco`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[d\u001b[33m,\u001b[39mr]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mOTROS\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Casco'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m buscar(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1150-'\u001b[39m\u001b[33m+\u001b[39mb\u001b[33m.\u001b[39mreplaceAll(\u001b[32m' '\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'-'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m texto(f)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(d)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'No encontramos'\u001b[39m)})\n \u001b[90m 13 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mACEITE\u001b[39m\u001b[33m=\u001b[39m[\u001b[32m'Motor con'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bidón de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Derrame de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Filtro de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Tambor de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Mancha de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bomba de'\u001b[39m]\u001b[33m.\u001b[39mmap(s\u001b[33m=>\u001b[39m[s\u001b[33m+\u001b[39m\u001b[32m' aceite'\u001b[39m\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39msplit(\u001b[32m' '\u001b[39m)[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mtoUpperCase()])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' @movil'\u001b[39m])test(\u001b[32m'CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'\u001b[39m\u001b[33m+\u001b[39mm\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[\u001b[32m'Nivel de aceite'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'NIVEL'\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mACEITE\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Nivel de aceite'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1240-al-abrir-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m fotos(f)\u001b[33m.\u001b[39mallInnerTexts())\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(\u001b[32m'Nivel de aceite'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 15 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                        "column": 372,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m\n\n  12 | for(const [b,d,r] of [['foto de un puesto','Puesto de control','PUESTO'],['objeto','Caída de objetos','OBJETOS'],['foto de una pantalla','Pantalla facial','PANTALLA']])test(`CP-1150 buscar «${b}» con la foto «${d}» en el banco`,async({page})=>{const f=await preparar(page,[[d,r],...OTROS],'Casco');await buscar(page,f,b);await foto(page,f,'cp1150-'+b.replaceAll(' ','-'));const t=await texto(f);console.log(t);expect(t).toContain(d);expect(t).not.toContain('No encontramos')})\n  13 | const ACEITE=['Motor con','Bidón de','Derrame de','Filtro de','Tambor de','Mancha de','Bomba de'].map(s=>[s+' aceite',s.split(' ')[0].toUpperCase()])\n> 14 | for(const m of ['',' @movil'])test('CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'+m,async({page},info)=>{const f=await preparar(page,[['Nivel de aceite','NIVEL'],...ACEITE],'Nivel de aceite');await foto(page,f,'cp1240-al-abrir-'+info.project.name);const t=(await fotos(f).allInnerTexts()).join(' | ');console.log(t);expect(t).toContain('Nivel de aceite')})\n     |                                                                                                                                                                                                                                                                                                                                                                                    ^\n  15 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:14:372"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Bomba de aceite\n\nbomba\naceite\nUsar esta imagen | Mancha de aceite\n\nmancha\naceite\nUsar esta imagen | Tambor de aceite\n\ntambor\naceite\nUsar esta imagen | Filtro de aceite\n\nfiltro\naceite\nUsar esta imagen | Derrame de aceite\n\nderrame\naceite\nUsar esta imagen | Bidón de aceite\n\nbidón\naceite\nUsar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:12:25.878Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-webkit\\r4_ui-CP-1240-abrir-un-esp-2d623--más-nuevas-de-aceite-movil-iphone15\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-webkit\\r4_ui-CP-1240-abrir-un-esp-2d623--más-nuevas-de-aceite-movil-iphone15\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                    "column": 372,
+                    "line": 14
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "celular375",
+              "projectName": "celular375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 7282,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:14:372",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                      "column": 372,
+                      "line": 14
+                    },
+                    "snippet": " \u001b[90m 12 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [b\u001b[33m,\u001b[39md\u001b[33m,\u001b[39mr] \u001b[36mof\u001b[39m [[\u001b[32m'foto de un puesto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Puesto de control'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PUESTO'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'objeto'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Caída de objetos'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'OBJETOS'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'foto de una pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Pantalla facial'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PANTALLA'\u001b[39m]])test(\u001b[32m`CP-1150 buscar «${b}» con la foto «${d}» en el banco`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[d\u001b[33m,\u001b[39mr]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mOTROS\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Casco'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m buscar(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39mb)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1150-'\u001b[39m\u001b[33m+\u001b[39mb\u001b[33m.\u001b[39mreplaceAll(\u001b[32m' '\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'-'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m texto(f)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(d)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'No encontramos'\u001b[39m)})\n \u001b[90m 13 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mACEITE\u001b[39m\u001b[33m=\u001b[39m[\u001b[32m'Motor con'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bidón de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Derrame de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Filtro de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Tambor de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Mancha de'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Bomba de'\u001b[39m]\u001b[33m.\u001b[39mmap(s\u001b[33m=>\u001b[39m[s\u001b[33m+\u001b[39m\u001b[32m' aceite'\u001b[39m\u001b[33m,\u001b[39ms\u001b[33m.\u001b[39msplit(\u001b[32m' '\u001b[39m)[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mtoUpperCase()])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m [\u001b[32m''\u001b[39m\u001b[33m,\u001b[39m\u001b[32m' @movil'\u001b[39m])test(\u001b[32m'CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'\u001b[39m\u001b[33m+\u001b[39mm\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39minfo)\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m preparar(page\u001b[33m,\u001b[39m[[\u001b[32m'Nivel de aceite'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'NIVEL'\u001b[39m]\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m\u001b[33mACEITE\u001b[39m]\u001b[33m,\u001b[39m\u001b[32m'Nivel de aceite'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39m\u001b[32m'cp1240-al-abrir-'\u001b[39m\u001b[33m+\u001b[39minfo\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m fotos(f)\u001b[33m.\u001b[39mallInnerTexts())\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(t)\u001b[33m;\u001b[39mexpect(t)\u001b[33m.\u001b[39mtoContain(\u001b[32m'Nivel de aceite'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 15 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                        "column": 372,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Nivel de aceite\"\u001b[39m\nReceived string:    \u001b[31m\"Bomba de aceite·\u001b[39m\n\u001b[31mbomba\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Mancha de aceite·\u001b[39m\n\u001b[31mmancha\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Tambor de aceite·\u001b[39m\n\u001b[31mtambor\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Filtro de aceite·\u001b[39m\n\u001b[31mfiltro\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Derrame de aceite·\u001b[39m\n\u001b[31mderrame\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen | Bidón de aceite·\u001b[39m\n\u001b[31mbidón\u001b[39m\n\u001b[31maceite\u001b[39m\n\u001b[31mUsar esta imagen\"\u001b[39m\n\n  12 | for(const [b,d,r] of [['foto de un puesto','Puesto de control','PUESTO'],['objeto','Caída de objetos','OBJETOS'],['foto de una pantalla','Pantalla facial','PANTALLA']])test(`CP-1150 buscar «${b}» con la foto «${d}» en el banco`,async({page})=>{const f=await preparar(page,[[d,r],...OTROS],'Casco');await buscar(page,f,b);await foto(page,f,'cp1150-'+b.replaceAll(' ','-'));const t=await texto(f);console.log(t);expect(t).toContain(d);expect(t).not.toContain('No encontramos')})\n  13 | const ACEITE=['Motor con','Bidón de','Derrame de','Filtro de','Tambor de','Mancha de','Bomba de'].map(s=>[s+' aceite',s.split(' ')[0].toUpperCase()])\n> 14 | for(const m of ['',' @movil'])test('CP-1240 abrir un espacio que pide «Nivel de aceite» con esa foto y 7 más nuevas de aceite'+m,async({page},info)=>{const f=await preparar(page,[['Nivel de aceite','NIVEL'],...ACEITE],'Nivel de aceite');await foto(page,f,'cp1240-al-abrir-'+info.project.name);const t=(await fotos(f).allInnerTexts()).join(' | ');console.log(t);expect(t).toContain('Nivel de aceite')})\n     |                                                                                                                                                                                                                                                                                                                                                                                    ^\n  15 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs:14:372"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Bomba de aceite\n\nbomba\naceite\nUsar esta imagen | Mancha de aceite\n\nmancha\naceite\nUsar esta imagen | Tambor de aceite\n\ntambor\naceite\nUsar esta imagen | Filtro de aceite\n\nfiltro\naceite\nUsar esta imagen | Derrame de aceite\n\nderrame\naceite\nUsar esta imagen | Bidón de aceite\n\nbidón\naceite\nUsar esta imagen\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T22:12:48.016Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-webkit\\r4_ui-CP-1240-abrir-un-esp-2d623--más-nuevas-de-aceite-movil-celular375\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4-pw-webkit\\r4_ui-CP-1240-abrir-un-esp-2d623--más-nuevas-de-aceite-movil-celular375\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu32-r4\\r4_ui.spec.cjs",
+                    "column": 372,
+                    "line": 14
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eeaf9de71388d55223e9-00c780e9c00aace6b910",
+          "file": "r4_ui.spec.cjs",
+          "line": 14,
+          "column": 31
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T22:12:04.649Z",
+    "duration": 51102.629,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
