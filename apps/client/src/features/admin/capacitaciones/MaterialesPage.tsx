@@ -15,6 +15,7 @@ import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
+import { mensajeDeFallo } from '../../../shared/lib/respuestaApi'
 import { hashesArchivo, materialApi, reintentar, subirPartes } from './subidaMaterial'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
 import { cantidad, formatoTamano } from '../../../shared/lib/tamano'
@@ -43,6 +44,9 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
   const [data, setData] = useState<MaterialesDto | null>(null)
   const [paqueteIa, setPaqueteIa] = useState<EstadoPaqueteIa>({ estado: 'NO_INICIADA' })
   const [error, setError] = useState('')
+  const [falloConsulta, setFalloConsulta] = useState<{ mensaje: string; deRed: boolean } | null>(
+    null,
+  )
   const [aviso, setAviso] = useState('')
   const [ocupado, setOcupado] = useState(false)
   const [iniciandoPaquete, setIniciandoPaquete] = useState(false)
@@ -53,19 +57,32 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
   const entrada = useRef<HTMLInputElement>(null)
   const montado = useRef(true)
   const clienteId = useRef<string>(crypto.randomUUID())
+  const ultimaConsulta = useRef(0)
+  const ultimoResultado = useRef(0)
   const refrescar = useCallback(async () => {
+    const consulta = ++ultimaConsulta.current
+    function aplicarResultado() {
+      if (!montado.current || consulta <= ultimoResultado.current) return false
+      ultimoResultado.current = consulta
+      return true
+    }
+
     try {
       const [r, paquete] = await Promise.all([
         materialApi<MaterialesDto>(base),
         materialApi<EstadoPaqueteIa>(`/api/capacitaciones/${cursoId}/paquete-ia`),
       ])
-      if (montado.current) {
+      if (aplicarResultado()) {
         setData(r)
         setPaqueteIa(paquete)
+        setFalloConsulta((actual) => (actual?.deRed ? null : actual))
       }
     } catch (e) {
-      if (montado.current)
-        setError(e instanceof Error ? e.message : 'No se pudo consultar el material.')
+      if (aplicarResultado())
+        setFalloConsulta({
+          mensaje: mensajeDeFallo(e, 'No se pudo consultar el material.'),
+          deRed: e instanceof TypeError,
+        })
     }
   }, [base, cursoId])
   useEffect(() => {
@@ -77,6 +94,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
     }, 5000)
     return () => {
       montado.current = false
+      ultimoResultado.current = ultimaConsulta.current
       clearInterval(timer)
       control.current?.abort()
     }
@@ -264,6 +282,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
         descripcion="Carga el material que servirá de base para tu capacitación. Un archivo listo no implica que el curso esté aprobado."
       />
       {error && <Alerta>{error}</Alerta>}
+      {falloConsulta && <Alerta>{falloConsulta.mensaje}</Alerta>}
       {aviso && (
         <p
           role="status"
