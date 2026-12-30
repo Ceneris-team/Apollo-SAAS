@@ -68,6 +68,34 @@ describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
     expect(valores.size).toBeGreaterThan(120);
   });
 
+  it('DEF-5022 y DEF-255: baja alphaQuality antes de aplicar fondo blanco', async () => {
+    const ancho = 960;
+    const alto = 720;
+    const px = Buffer.alloc(ancho * alto * 4);
+    for (let y = 0; y < alto; y += 1) {
+      for (let x = 0; x < ancho; x += 1) {
+        const i = (y * ancho + x) * 4;
+        const humo = Math.sin(x / 19) * 24 + Math.cos(y / 13) * 22;
+        px[i] = 170 + ((humo * 2) % 45);
+        px[i + 1] = 170 + ((humo * 3) % 45);
+        px[i + 2] = 170 + ((humo * 4) % 45);
+        px[i + 3] = 35 + ((x * y) % 190);
+      }
+    }
+    const entrada = await sharp(px, { raw: { width: ancho, height: alto, channels: 4 } })
+      .png()
+      .toBuffer();
+    const resultado = await procesarImagenJuego({
+      buffer: entrada,
+      originalname: 'humo-malla.png',
+    });
+    expect(resultado.bytes).toBeLessThan(MAX_IMAGEN_JUEGO_VARIANTE_BYTES);
+    expect(resultado.bytesMovil).toBeLessThan(MAX_IMAGEN_JUEGO_VARIANTE_BYTES);
+    const meta = await sharp(Buffer.from(resultado.contenido)).metadata();
+    expect(meta.format).toBe('webp');
+    expect(meta.hasAlpha).toBe(true);
+  });
+
   it('DEF-259: guarda una foto vertical de 108 MP sin recodificar el original completo', async () => {
     const buffer = await sharp({
       create: { width: 12000, height: 9000, channels: 3, background: '#425e71' },
