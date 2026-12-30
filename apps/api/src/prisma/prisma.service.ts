@@ -75,6 +75,8 @@ export const DELEGATES = new Set([
   'imagenBanco',
   // HU-73: bitácora administrativa inmutable (RLS por empresa y ámbito).
   'eventoBitacora',
+  // HU-74: envíos del resumen semanal de pendientes a supervisores (RLS por empresa).
+  'envioResumenSemanal',
 ]);
 
 const QUERY_OPERATIONS = new Set([
