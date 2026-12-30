@@ -35,7 +35,9 @@ type CargaImagen = 'normal' | 'pesada' | 'exclusiva';
 const MAX_PROCESOS_IMAGEN = 2;
 const cargasActivas: CargaImagen[] = [];
 const colaImagenLocal: Array<{ carga: CargaImagen; comenzar: () => void }> = [];
-const TIEMPO_MAXIMO_PROCESAMIENTO_MS = 10_000;
+// DEF-279: rechazar la foto no detiene libvips, así que el tope solo corta casos anómalos. Con margen: una
+// foto válida de 48 MP o más roza los 10 s si el servidor está ocupado.
+const TIEMPO_MAXIMO_PROCESAMIENTO_MS = 30_000;
 // DEF-279: buscar copias anteriores a HT-21 es opcional. No puede agotar el tiempo de guardar la foto.
 const TIEMPO_MAXIMO_HUELLA_HISTORICA_MS = 5_000;
 const TIEMPO_OBJETIVO_TOTAL_MS = 8_000;
