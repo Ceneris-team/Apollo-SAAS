@@ -130,30 +130,56 @@ export class BitacoraService {
   /**
    * Registra un nuevo evento administrativo inmutable en `eventos_bitacora`,
    * garantizando que no se almacenen contraseñas, tokens ni datos sensibles.
+   * DEF-270: admite un TransactionClient para escribir acción y evento en la misma transacción.
    */
-  async registrar(entrada: RegistrarEventoBitacoraInput): Promise<void> {
-    let actorNombre = entrada.actor.nombreCompleto?.trim() ?? '';
-    if (!actorNombre) {
-      const encontrado = await this.prisma.usuario
-        .findFirst({
-          where: { id: entrada.actor.id },
-          select: { nombres: true, apellidos: true },
+  async registrar(
+    entrada: RegistrarEventoBitacoraInput,
+    tx?: Prisma.TransactionClient,
+  ): Promise<void> {
+    await this.registrarVarios([entrada], tx);
+  }
+
+  /**
+   * DEF-269 y DEF-270: registra uno o varios eventos administrativos de forma atómica
+   * dentro de la transacción activa (p. ej. carga masiva de usuarios desde Excel).
+   */
+  async registrarVarios(
+    entradas: readonly RegistrarEventoBitacoraInput[],
+    tx?: Prisma.TransactionClient,
+  ): Promise<void> {
+    if (entradas.length === 0) return;
+    const db = tx ?? this.prisma;
+
+    const nombresPorActor = new Map<string, string>();
+    const idsSinNombre = [
+      ...new Set(entradas.filter((e) => !e.actor.nombreCompleto?.trim()).map((e) => e.actor.id)),
+    ];
+    if (idsSinNombre.length > 0) {
+      const encontrados = await db.usuario
+        .findMany({
+          where: { id: { in: idsSinNombre } },
+          select: { id: true, nombres: true, apellidos: true },
         })
-        .catch(() => null);
-      actorNombre = formatearNombrePersona(
-        encontrado,
-        entrada.actor.rol === 'SUPERADMIN'
-          ? 'Superadministrador de plataforma'
-          : entrada.actor.usuario,
-      );
+        .catch(() => []);
+      for (const persona of encontrados) {
+        const nombre = formatearNombrePersona(persona, '');
+        if (nombre) nombresPorActor.set(persona.id, nombre);
+      }
     }
 
-    const etiquetaLimpia =
-      sanitizarTextoBitacora(entrada.recursoEtiqueta, 250) ?? entrada.recursoTipo;
-    const detalleLimpio = sanitizarTextoBitacora(entrada.detalle, 500);
+    const filas = entradas.map((entrada) => {
+      const actorNombre =
+        entrada.actor.nombreCompleto?.trim() ||
+        nombresPorActor.get(entrada.actor.id) ||
+        (entrada.actor.rol === 'SUPERADMIN'
+          ? 'Superadministrador de plataforma'
+          : entrada.actor.usuario);
 
-    await this.prisma.eventoBitacora.create({
-      data: {
+      const etiquetaLimpia =
+        sanitizarTextoBitacora(entrada.recursoEtiqueta, 250) ?? entrada.recursoTipo;
+      const detalleLimpio = sanitizarTextoBitacora(entrada.detalle, 500);
+
+      return {
         ambito: entrada.ambito,
         empresaId: entrada.empresaId,
         actorId: entrada.actor.id,
@@ -165,8 +191,16 @@ export class BitacoraService {
         recursoId: entrada.recursoId ? entrada.recursoId.slice(0, 100) : null,
         recursoEtiqueta: etiquetaLimpia,
         detalle: detalleLimpio,
-      },
+      };
     });
+
+    if (filas.length === 1) {
+      await db.eventoBitacora.create({ data: filas[0] });
+    } else {
+      for (let i = 0; i < filas.length; i += 1000) {
+        await db.eventoBitacora.createMany({ data: filas.slice(i, i + 1000) });
+      }
+    }
   }
 
   async etiquetaEmpresaPorId(empresaId: string): Promise<string> {
@@ -207,103 +241,135 @@ export class BitacoraService {
 
     const eventos: EventoInterno[] = [];
 
-    // 1. Suspensión y reactivación de empresa (HU-02: auditoria_empresas).
-    if (quiereAccion('EMPRESA_SUSPENDIDA', 'EMPRESA_REACTIVADA')) {
-      const filasEmpresa = await this.prisma.auditoriaEmpresa.findMany({
-        where: {
-          ...(empresaScope && { empresaId: empresaScope }),
-          ...(filtros.accion === 'EMPRESA_SUSPENDIDA' && { accion: 'SUSPENDER' }),
-          ...(filtros.accion === 'EMPRESA_REACTIVADA' && { accion: 'REACTIVAR' }),
-          ...(fechaFiltro && { realizadoEn: fechaFiltro }),
-        },
-        orderBy: { realizadoEn: 'desc' },
-        select: {
-          id: true,
-          accion: true,
-          motivo: true,
-          realizadoPorId: true,
-          realizadoEn: true,
-          empresa: { select: { razonSocial: true } },
-          realizadoPor: {
-            select: { id: true, nombres: true, apellidos: true, usuario: true, rol: true },
+    // 1 y 2. Suspensión/reactivación (HU-02) y cambios de plan/límites (HU-03).
+    const filasEmpresa = quiereAccion('EMPRESA_SUSPENDIDA', 'EMPRESA_REACTIVADA')
+      ? await this.prisma.auditoriaEmpresa.findMany({
+          where: {
+            ...(empresaScope && { empresaId: empresaScope }),
+            ...(filtros.accion === 'EMPRESA_SUSPENDIDA' && { accion: 'SUSPENDER' }),
+            ...(filtros.accion === 'EMPRESA_REACTIVADA' && { accion: 'REACTIVAR' }),
+            ...(fechaFiltro && { realizadoEn: fechaFiltro }),
           },
-        },
-      });
+          orderBy: { realizadoEn: 'desc' },
+          select: {
+            id: true,
+            accion: true,
+            motivo: true,
+            realizadoPorId: true,
+            realizadoEn: true,
+            empresa: { select: { razonSocial: true } },
+            realizadoPor: {
+              select: { id: true, nombres: true, apellidos: true, usuario: true, rol: true },
+            },
+          },
+        })
+      : [];
 
-      for (const fila of filasEmpresa) {
-        const codigo: TipoAccionBitacora =
-          fila.accion === 'SUSPENDER' ? 'EMPRESA_SUSPENDIDA' : 'EMPRESA_REACTIVADA';
-        const def = CATALOGO_ACCIONES_BITACORA[codigo];
-        const resumenEstado =
-          fila.accion === 'SUSPENDER'
-            ? 'Estado cambiado de Activa a Suspendida'
-            : 'Estado cambiado de Suspendida a Activa';
-        const detalle = sanitizarTextoBitacora(
-          fila.motivo ? `${resumenEstado} · Motivo: ${fila.motivo}` : resumenEstado,
-        );
-        eventos.push({
-          id: `aud-emp-${fila.id}`,
-          ocurridoEn: fila.realizadoEn.toISOString(),
-          ocurridoEnMs: fila.realizadoEn.getTime(),
-          ambito: def.ambito,
-          accion: codigo,
-          accionEtiqueta: def.etiqueta,
-          actor: actorDesdeRelacion(fila.realizadoPorId, fila.realizadoPor, true),
-          recurso: {
-            tipo: 'Empresa',
-            etiqueta: fila.empresa.razonSocial,
-            empresaNombre: fila.empresa.razonSocial,
+    const filasLimites = quiereAccion('PLAN_LIMITES_ACTUALIZADOS')
+      ? await this.prisma.cambioLimitesEmpresa.findMany({
+          where: {
+            ...(empresaScope && { empresaId: empresaScope }),
+            ...(fechaFiltro && { realizadoEn: fechaFiltro }),
           },
-          detalle,
-        });
+          orderBy: { realizadoEn: 'desc' },
+          select: {
+            id: true,
+            planAnteriorId: true,
+            planNuevoId: true,
+            realizadoPorId: true,
+            realizadoEn: true,
+            empresa: { select: { razonSocial: true } },
+            realizadoPor: {
+              select: { id: true, nombres: true, apellidos: true, usuario: true, rol: true },
+            },
+          },
+        })
+      : [];
+
+    // DEF-271: cuando consulta un administrador de empresa, RLS sobre `usuarios` oculta la fila
+    // del superadministrador (`realizadoPor === null`). Resolvemos su nombre/usuario real con la
+    // función SECURITY DEFINER dedicada para mostrar siempre el mismo actor en todas sus acciones.
+    const mapaActoresPlataforma = new Map<
+      string,
+      { id: string; nombres: string; apellidos: string; usuario: string; rol: Rol }
+    >();
+    const idsPlataformaFaltantes = [
+      ...new Set(
+        [...filasEmpresa, ...filasLimites]
+          .filter((f) => !f.realizadoPor)
+          .map((f) => f.realizadoPorId),
+      ),
+    ];
+    if (idsPlataformaFaltantes.length > 0 && typeof this.prisma.$queryRaw === 'function') {
+      const actoresPlataforma = await this.prisma.$queryRaw<
+        { id: string; nombres: string; apellidos: string; usuario: string; rol: Rol }[]
+      >`SELECT id, nombres, apellidos, usuario, rol FROM obtener_actores_plataforma_bitacora(${idsPlataformaFaltantes}::uuid[])`.catch(
+        () => [],
+      );
+      for (const actor of actoresPlataforma) {
+        mapaActoresPlataforma.set(actor.id, actor);
       }
     }
 
-    // 2. Cambios de plan y límites de empresa (HU-03: cambios_limites_empresa).
-    if (quiereAccion('PLAN_LIMITES_ACTUALIZADOS')) {
-      const filasLimites = await this.prisma.cambioLimitesEmpresa.findMany({
-        where: {
-          ...(empresaScope && { empresaId: empresaScope }),
-          ...(fechaFiltro && { realizadoEn: fechaFiltro }),
+    for (const fila of filasEmpresa) {
+      const codigo: TipoAccionBitacora =
+        fila.accion === 'SUSPENDER' ? 'EMPRESA_SUSPENDIDA' : 'EMPRESA_REACTIVADA';
+      const def = CATALOGO_ACCIONES_BITACORA[codigo];
+      const resumenEstado =
+        fila.accion === 'SUSPENDER'
+          ? 'Estado cambiado de Activa a Suspendida'
+          : 'Estado cambiado de Suspendida a Activa';
+      const detalle = sanitizarTextoBitacora(
+        fila.motivo ? `${resumenEstado} · Motivo: ${fila.motivo}` : resumenEstado,
+      );
+      eventos.push({
+        id: `aud-emp-${fila.id}`,
+        ocurridoEn: fila.realizadoEn.toISOString(),
+        ocurridoEnMs: fila.realizadoEn.getTime(),
+        ambito: def.ambito,
+        accion: codigo,
+        accionEtiqueta: def.etiqueta,
+        actor: actorDesdeRelacion(
+          fila.realizadoPorId,
+          fila.realizadoPor ?? mapaActoresPlataforma.get(fila.realizadoPorId),
+          true,
+        ),
+        recurso: {
+          tipo: 'Empresa',
+          etiqueta: fila.empresa.razonSocial,
+          empresaNombre: fila.empresa.razonSocial,
         },
-        orderBy: { realizadoEn: 'desc' },
-        select: {
-          id: true,
-          planAnteriorId: true,
-          planNuevoId: true,
-          realizadoPorId: true,
-          realizadoEn: true,
-          empresa: { select: { razonSocial: true } },
-          realizadoPor: {
-            select: { id: true, nombres: true, apellidos: true, usuario: true, rol: true },
-          },
-        },
+        detalle,
       });
+    }
 
-      for (const fila of filasLimites) {
-        const def = CATALOGO_ACCIONES_BITACORA.PLAN_LIMITES_ACTUALIZADOS;
-        const planAntes = NOMBRE_PLAN[fila.planAnteriorId] ?? fila.planAnteriorId;
-        const planDespues = NOMBRE_PLAN[fila.planNuevoId] ?? fila.planNuevoId;
-        const detalle =
-          fila.planAnteriorId === fila.planNuevoId
-            ? `Ajuste de límites personalizados en plan ${planDespues}`
-            : `Plan actualizado de ${planAntes} a ${planDespues}`;
-        eventos.push({
-          id: `lim-emp-${fila.id}`,
-          ocurridoEn: fila.realizadoEn.toISOString(),
-          ocurridoEnMs: fila.realizadoEn.getTime(),
-          ambito: def.ambito,
-          accion: 'PLAN_LIMITES_ACTUALIZADOS',
-          accionEtiqueta: def.etiqueta,
-          actor: actorDesdeRelacion(fila.realizadoPorId, fila.realizadoPor, true),
-          recurso: {
-            tipo: 'Plan y límites',
-            etiqueta: fila.empresa.razonSocial,
-            empresaNombre: fila.empresa.razonSocial,
-          },
-          detalle: sanitizarTextoBitacora(detalle),
-        });
-      }
+    for (const fila of filasLimites) {
+      const def = CATALOGO_ACCIONES_BITACORA.PLAN_LIMITES_ACTUALIZADOS;
+      const planAntes = NOMBRE_PLAN[fila.planAnteriorId] ?? fila.planAnteriorId;
+      const planDespues = NOMBRE_PLAN[fila.planNuevoId] ?? fila.planNuevoId;
+      const detalle =
+        fila.planAnteriorId === fila.planNuevoId
+          ? `Ajuste de límites personalizados en plan ${planDespues}`
+          : `Plan actualizado de ${planAntes} a ${planDespues}`;
+      eventos.push({
+        id: `lim-emp-${fila.id}`,
+        ocurridoEn: fila.realizadoEn.toISOString(),
+        ocurridoEnMs: fila.realizadoEn.getTime(),
+        ambito: def.ambito,
+        accion: 'PLAN_LIMITES_ACTUALIZADOS',
+        accionEtiqueta: def.etiqueta,
+        actor: actorDesdeRelacion(
+          fila.realizadoPorId,
+          fila.realizadoPor ?? mapaActoresPlataforma.get(fila.realizadoPorId),
+          true,
+        ),
+        recurso: {
+          tipo: 'Plan y límites',
+          etiqueta: fila.empresa.razonSocial,
+          empresaNombre: fila.empresa.razonSocial,
+        },
+        detalle: sanitizarTextoBitacora(detalle),
+      });
     }
 
     // 3. Fuentes exclusivas del ámbito interno de la empresa (solo ADMINISTRADOR_EMPRESA).
@@ -470,12 +536,17 @@ export class BitacoraService {
     }
 
     // 4. Eventos administrativos registrados en `eventos_bitacora` (HU-73).
+    // DEF-268: el superadministrador también ve las acciones de ámbito PLATAFORMA que realizó
+    // sobre usuarios desde el panel de la empresa (nunca las de ámbito EMPRESA).
     const accionesTablaBitacora: TipoAccionBitacora[] = esSuperadmin
       ? [
           'EMPRESA_CREADA',
           'ADMIN_EMPRESA_CREADO',
           'PASSWORD_ADMIN_RESTABLECIDO',
           'TEMA_EMPRESA_ACTUALIZADO',
+          'USUARIO_EDITADO',
+          'USUARIO_DESACTIVADO',
+          'USUARIO_REACTIVADO',
         ]
       : [
           'EMPRESA_CREADA',

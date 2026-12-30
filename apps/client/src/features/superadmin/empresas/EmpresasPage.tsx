@@ -162,6 +162,7 @@ function DialogoEstado({
             </label>
             <textarea
               id="motivo"
+              aria-describedby="motivo-ayuda"
               data-autofocus
               rows={3}
               maxLength={500}
@@ -169,6 +170,9 @@ function DialogoEstado({
               onChange={(e) => setMotivo(e.target.value)}
               className={cn(claseControl, 'h-auto resize-y py-2.5')}
             />
+            <p id="motivo-ayuda" className="mt-1.5 text-[12px] text-ds-text-secondary">
+              Este motivo queda en la bitácora. No escribas contraseñas ni credenciales.
+            </p>
           </div>
         </>
       )}

@@ -35,6 +35,39 @@ async function crearImagen(
 }
 
 describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
+  it('DEF-5022: conserva una sombra suave sin crear bandas o anillos visibles', async () => {
+    const ancho = 960;
+    const alto = 720;
+    const px = Buffer.alloc(ancho * alto * 4);
+    const cx = 480;
+    const cy = 360;
+    for (let y = 0; y < alto; y += 1) {
+      for (let x = 0; x < ancho; x += 1) {
+        const i = (y * ancho + x) * 4;
+        const distancia = Math.sqrt((x - cx) ** 2 + (y - cy) ** 2);
+        const alpha = Math.max(0, Math.min(255, Math.round(235 - distancia * 0.42)));
+        px[i] = 35;
+        px[i + 1] = 35;
+        px[i + 2] = 35;
+        px[i + 3] = alpha;
+      }
+    }
+    const entrada = await sharp(px, { raw: { width: ancho, height: alto, channels: 4 } })
+      .png()
+      .toBuffer();
+    const resultado = await procesarImagenJuego({
+      buffer: entrada,
+      originalname: 'sombra-suave.png',
+    });
+    const canal = await sharp(Buffer.from(resultado.contenido))
+      .ensureAlpha()
+      .extractChannel('alpha')
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const valores = new Set(canal.data);
+    expect(valores.size).toBeGreaterThan(120);
+  });
+
   it('DEF-259: guarda una foto vertical de 108 MP sin recodificar el original completo', async () => {
     const buffer = await sharp({
       create: { width: 12000, height: 9000, channels: 3, background: '#425e71' },
@@ -523,7 +556,7 @@ describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
         plazo.mockRestore();
       }
     },
-    30000,
+    60000,
   );
 
   it('traduce al español los errores 413 y 400 de Multer y conserva los BadRequest propios', () => {

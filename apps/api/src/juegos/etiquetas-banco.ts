@@ -18,6 +18,12 @@ const INSTRUCCIONES_IA = new Set([
 ]);
 
 const PALABRAS_VACIAS = new Set([
+  'la',
+  'el',
+  'lo',
+  'y',
+  'e',
+  'o',
   'con',
   'sin',
   'del',
@@ -245,6 +251,9 @@ export function normalizarTextoEtiquetas(texto: string): string[] {
     .toLowerCase()
     .split(/[^a-záéíóúüñ0-9]+/u)
     .filter(Boolean);
+  if (palabrasTexto.length > 1 && DETERMINANTES.has(claveEtiqueta(palabrasTexto[0]))) {
+    return tokenizarConDisplay(palabrasTexto.slice(1).join(' '), false).map(({ clave }) => clave);
+  }
   if (palabrasTexto.length !== 1) {
     return tokens.map(({ clave }) => clave).filter((clave) => !esPalabraObjetoBuscable(clave));
   }
@@ -318,7 +327,7 @@ function esPalabraObjetoBuscable(clave: string): boolean {
   );
 }
 
-const DETERMINANTES = new Set(['los', 'las', 'una', 'unos', 'unas', 'del']);
+const DETERMINANTES = new Set(['la', 'el', 'lo', 'los', 'las', 'una', 'unos', 'unas', 'del']);
 
 function tokensAlternativosDeObjeto(consulta: string, tokensPrincipales: readonly string[]) {
   const claves = tokenizarConDisplay(consulta, false, true).map(({ clave }) => clave);

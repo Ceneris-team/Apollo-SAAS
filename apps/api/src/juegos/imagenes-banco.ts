@@ -149,7 +149,7 @@ async function crearVarianteWebp(
   for (const calidad of [82, 74, 66, 58, 50, 42, 34]) {
     const { data, info } = await sharp(origen)
       .resize(ancho, alto, { fit: 'cover', position: 'centre' })
-      .webp({ quality: calidad, alphaQuality: 30, effort: 4, smartSubsample: true })
+      .webp({ quality: calidad, alphaQuality: 100, effort: 4, smartSubsample: true })
       .toBuffer({ resolveWithObject: true });
     if (data.length < MAX_IMAGEN_JUEGO_VARIANTE_BYTES) {
       return {
