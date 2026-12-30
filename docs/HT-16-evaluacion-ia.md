@@ -61,11 +61,17 @@ La primera orden verifica los materiales sin AWS. La segunda requiere las depend
 
 QA y producción usan las referencias del repositorio y descargan solo calibracion.json desde el prefijo privado `HT16_DATA_URI` (s3://bucket/prefijo sin barra final). Configurar esa variable, HT16_JUEZ_MODEL_ID y acceso de lectura para el rol del flujo antes de integrar. El paso de evaluación tiene un límite de 45 minutos. Las llamadas de generación usan los límites de la aplicación y el juez dispone de 30 segundos por pregunta. Se archivan los informes JSON y Markdown. Un fallo previo en la descarga impide iniciar la evaluación.
 
+## Validación de las referencias
+
+El archivo de referencias, incluido el indicado por `HT16_REFERENCIAS`, debe contener diez capacitaciones con `real: true`. Esta marca declara la procedencia. El conjunto incluido también se verifica contra los archivos de origen. Cada pregunta esperada puede incluir `respuestasAceptadas`, una lista de alternativas que recibe el juez para valorar equivalencias sin exigir coincidencia literal.
+
 ## Cómo leer el informe
 
 - [Generación compartida](../apps/api/src/ai-gateway/generacion.ts) contiene los prompts, contratos y reintentos usados por los cinco servicios. Se evalúan ficha, propuesta, paquete, regeneración de los tres tipos de pregunta y decisión en cada curso. Cápsulas solo aplica a videos compatibles de 3 a 5 minutos por fragmento.
 - La ficha solo mide validez estructural. Se separan las situaciones de decisión de las preguntas. Los bloques de regeneración múltiple y verdadero o falso realizan dos solicitudes independientes por curso. Para video se usa el mínimo que calcula la app.
 - El porcentaje principal cuenta las aceptadas de las primeras N posiciones sobre N solicitadas. Las faltantes no suman. También se evalúan todos los excedentes y se calcula válidas sobre generadas. Una salida que incumple el contrato aun tras el reintento pierde todas las posiciones del flujo.
-- Como salvaguarda adicional se exige 80 % en ambas tasas para el conjunto de preguntas, las decisiones, las fichas, cada flujo de regeneración y cada plantilla de juego. Con dos juegos de una plantilla, un rechazo basta para quedar por debajo del umbral. El cálculo usa recuentos sin redondear. Los resultados por flujo ayudan a detectar regresiones que el promedio oculta.
+- El informe separa faltantes, excedentes y salidas malformadas. Las preguntas requieren al menos ocho caracteres en el enunciado y en la explicación tras normalizar el texto. Los juegos usan sus propias reglas.
+- La tercera tasa divide las aceptadas entre las posiciones evaluadas. Para cada curso y flujo se toma la mayor cantidad entre solicitadas y generadas y se suman esos máximos. Así los excedentes de un curso no compensan las faltantes de otro.
+- Como salvaguarda adicional se exige 80 % en las tres tasas para el conjunto de preguntas, las decisiones, las fichas, cada flujo de regeneración y cada plantilla de juego. Con dos juegos de una plantilla, un rechazo basta para quedar por debajo del umbral. El cálculo usa recuentos sin redondear. Los resultados por flujo ayudan a detectar regresiones que el promedio oculta.
 - Un fallo técnico deja el informe incompleto y devuelve código 2. Un rechazo con --block devuelve 1. La verificación local satisfactoria devuelve 0 para CI y nunca autoriza publicación.
 - Para comparar versiones, mantener fijos conjunto, calibración y juez. Revisar commit, modelo, hash del mensaje de sistema, hashes de solicitudes, intentos y motivos por caso. Repetir las corridas cercanas al umbral para estimar variabilidad. No incluir materiales ni salidas crudas en artefactos públicos.

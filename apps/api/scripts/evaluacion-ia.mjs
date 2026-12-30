@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { aceptacionContenido, UMBRAL_ACEPTACION } from '@apollo/schemas'
+export { verificarConjuntoReal } from './evaluacion-ia/real.mjs'
 import { resumen, plantillas } from './evaluacion-ia/reglas.mjs'
 
 // Una propuesta representa un producto. Los resultados de otros flujos no le suman puntos.
@@ -152,6 +153,16 @@ async function escribir(informe, ruta) {
           ' (' +
           porcentaje(informe.preguntas) +
           ')',
+        'Preguntas evaluadas: ' +
+          informe.preguntas.evaluadas +
+          ' · Rechazadas: ' +
+          informe.preguntas.rechazadas,
+        'Preguntas malformadas: ' +
+          informe.preguntas.malformadas +
+          ' · Faltantes: ' +
+          informe.preguntas.faltantes +
+          ' · Extra: ' +
+          informe.preguntas.excedentes,
         'Minijuegos: ' +
           informe.juegos.aceptadas +
           '/' +
@@ -162,8 +173,8 @@ async function escribir(informe, ruta) {
         'Juez: ' + (informe.juez?.modelo ?? 'sin ejecutar'),
         'Incidencia: ' + (informe.fallo ?? 'ninguna'),
         '',
-        '| Flujo | Aceptadas / solicitadas | Generadas | % solicitadas | % generadas | Errores técnicos |',
-        '|---|---:|---:|---:|---:|---:|',
+        '| Flujo | Aceptadas / solicitadas | Generadas | % solicitadas | % generadas | % evaluadas | Errores técnicos |',
+        '|---|---:|---:|---:|---:|---:|---:|',
         ...Object.entries(informe.porServicio).map(([s, x]) =>
           [
             s,
@@ -171,6 +182,7 @@ async function escribir(informe, ruta) {
             x.generadas,
             porcentaje(x),
             porcentaje({ porcentaje: x.porcentajeGeneradas }),
+            porcentaje({ porcentaje: x.porcentajeEvaluadas }),
             x.errores,
           ].join(' | '),
         ),

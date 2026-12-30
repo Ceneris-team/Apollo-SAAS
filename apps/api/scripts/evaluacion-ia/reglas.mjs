@@ -148,6 +148,7 @@ export function situaciones(juego) {
 export async function calificar(preguntas, solicitadas, juzgar) {
   const vistos = new Set(),
     motivos = {}
+  let malformadas = 0
   let validas = 0,
     aceptadas = 0,
     errores = 0
@@ -155,9 +156,14 @@ export async function calificar(preguntas, solicitadas, juzgar) {
     motivos[motivo] = (motivos[motivo] ?? 0) + 1
   }
   for (const [i, p] of preguntas.entries()) {
-    const motivo = p?.error || rechazo(p, vistos)
+    let motivo = p?.error || rechazo(p, vistos)
+    if (!motivo && !p.templateId) {
+      if (normalizar(p.questionText).length < 8) motivo = 'enunciado_insuficiente'
+      else if (normalizar(p.explanation).length < 8) motivo = 'explicacion_insuficiente'
+    }
     if (i >= solicitadas) registrar('excedente')
     if (motivo) {
+      malformadas++
       registrar(motivo)
       continue
     }
@@ -174,7 +180,15 @@ export async function calificar(preguntas, solicitadas, juzgar) {
     }
   }
   if (preguntas.length < solicitadas) motivos.faltante = solicitadas - preguntas.length
-  return { solicitadas, generadas: preguntas.length, validas, aceptadas, errores, motivos }
+  return {
+    solicitadas,
+    generadas: preguntas.length,
+    malformadas,
+    validas,
+    aceptadas,
+    errores,
+    motivos,
+  }
 }
 
 export function resumen(filas) {
@@ -184,6 +198,10 @@ export function resumen(filas) {
     generadas = sumar('generadas'),
     errores = sumar('errores')
   const excedentes = filas.reduce((s, f) => s + Math.max(0, f.generadas - f.solicitadas), 0)
+  // Las omisiones de un curso no se compensan con los excedentes de otro.
+  const faltantes = filas.reduce((n, f) => n + Math.max(0, f.solicitadas - f.generadas), 0)
+  const evaluadas = solicitadas + excedentes
+  const malformadas = filas.reduce((n, f) => n + (f.malformadas ?? 0), 0)
   const validas = filas.reduce((s, f) => s + (f.validas ?? f.aceptadas), 0)
   return {
     solicitadas,
@@ -192,12 +210,17 @@ export function resumen(filas) {
     validas,
     porcentajeGeneradas: generadas ? (100 * validas) / generadas : null,
     excedentes,
+    faltantes,
+    malformadas,
+    evaluadas,
+    rechazadas: evaluadas - aceptadas,
+    porcentajeEvaluadas: evaluadas ? (100 * aceptadas) / evaluadas : null,
     errores,
     porcentaje: solicitadas ? (100 * aceptadas) / solicitadas : null,
     cumple:
       solicitadas > 0 &&
       !errores &&
       validas * 100 >= UMBRAL_ACEPTACION * generadas &&
-      aceptadas * 100 >= UMBRAL_ACEPTACION * solicitadas,
+      aceptadas * 100 >= UMBRAL_ACEPTACION * evaluadas,
   }
 }

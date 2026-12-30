@@ -1,11 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { calcularInforme, verificarReferencias } from './evaluacion-ia.mjs'
+import { calcularInforme, verificarReferencias, verificarConjuntoReal } from './evaluacion-ia.mjs'
 import { calificar, rechazo, resumen, situaciones } from './evaluacion-ia/reglas.mjs'
 import { calibrar, cargarReferencias, conjunto, crearJuez, flujos } from './evaluacion-ia/real.mjs'
 
 const p = {
   questionText: '¿Qué se revisa?',
+  explanation: 'El material menciona el casco.',
   options: [
     { id: 'a', text: 'Casco' },
     { id: 'b', text: 'Calzado' },
@@ -44,10 +45,10 @@ test('rechaza preguntas incompletas, repetidas y claves ajenas', () => {
   assert.equal(rechazo({ ...p, questionText: 'qué se revisa' }, vistos), 'duplicada')
 })
 test('1 válida y 9 inventadas no permiten publicar, incluso si solo se pidió una', async () => {
-  const items = Array.from({ length: 10 }, (_, i) => ({ ...p, questionText: String(i) }))
+  const items = Array.from({ length: 10 }, (_, i) => ({ ...p, questionText: 'Pregunta ' + i }))
   for (const cantidad of [1, 10]) {
     const fila = await calificar(items, cantidad, (q) =>
-      q.questionText === '0' ? null : 'fidelidad',
+      q.questionText === 'Pregunta 0' ? null : 'fidelidad',
     )
     assert.equal(fila.motivos.fidelidad, 9)
     assert.equal(resumen([fila]).porcentajeGeneradas, 10)
@@ -56,7 +57,7 @@ test('1 válida y 9 inventadas no permiten publicar, incluso si solo se pidió u
 })
 test('80% exacto pasa, cero y valores redondeados hacia arriba no', async () => {
   const fila = await calificar(
-    Array.from({ length: 8 }, (_, i) => ({ ...p, questionText: String(i) })),
+    Array.from({ length: 8 }, (_, i) => ({ ...p, questionText: 'Pregunta ' + i })),
     10,
     ok,
   )
@@ -67,10 +68,10 @@ test('80% exacto pasa, cero y valores redondeados hacia arriba no', async () => 
 })
 test('error técnico del juez bloquea aun con 90%', async () => {
   const fila = await calificar(
-    Array.from({ length: 10 }, (_, i) => ({ ...p, questionText: String(i) })),
+    Array.from({ length: 10 }, (_, i) => ({ ...p, questionText: 'Pregunta ' + i })),
     10,
     (q) => {
-      if (q.questionText === '9') throw new DOMException('', 'TimeoutError')
+      if (q.questionText === 'Pregunta 9') throw new DOMException('', 'TimeoutError')
       return null
     },
   )
@@ -435,4 +436,60 @@ test('la propuesta necesita 80 % propio y un juego, sin importar las demás gene
   assert.equal(calidadPropuestas([preguntas, { ...juego, aceptadas: 0 }])[0].cumple, false)
   assert.equal(calidadPropuestas([{ ...preguntas, aceptadas: 4 }, otra])[0].cumple, false)
   assert.equal(calidadPropuestas([preguntas, { ...juego, errores: 1 }])[0].porcentaje, null)
+})
+
+test('DEF-5027: el modo real rechaza las 10 referencias ficticias', () => {
+  const falsas = Array.from({ length: 10 }, (_, i) => ({ id: `ht16-${i + 1}`, real: false }))
+  assert.throws(() => verificarConjuntoReal(falsas), /reales|ficticias/)
+  assert.throws(() => verificarConjuntoReal([]), /exactamente 10/)
+  const reales = Array.from({ length: 10 }, (_, i) => ({ id: `real-${i + 1}`, real: true }))
+  assert.equal(verificarConjuntoReal(reales), true)
+})
+
+test('DEF-5026: cuenta faltantes, extras y malformadas por curso sin compensarlas', async () => {
+  const extra = await calificar(
+    [p, { ...p, questionText: '¿Cuándo se usa?', explanation: '' }],
+    1,
+    ok,
+  )
+  const falta = await calificar([], 2, ok)
+  const total = resumen([extra, falta])
+  assert.equal(total.evaluadas, 4)
+  assert.equal(total.rechazadas, 3)
+  assert.equal(total.malformadas, 1)
+  assert.equal(total.excedentes, 1)
+  assert.equal(total.faltantes, 2)
+  assert.equal(total.porcentajeEvaluadas, 25)
+  assert.equal(total.cumple, false)
+})
+test('DEF-5025: entrega las respuestas alternativas al juez de la aplicación', async () => {
+  const refs = await cargarReferencias()
+  const alternativas = ['Ajustar la plataforma a la altura de la tarea']
+  refs[3].preguntasEsperadas[0].respuestasAceptadas = alternativas
+  const curso = conjunto.parse(refs)[3]
+  const juez = crearJuez(
+    {
+      complete: async ({ messages }) => {
+        assert.deepEqual(
+          JSON.parse(messages[1].content).ejemplos[0].respuestasAceptadas,
+          alternativas,
+        )
+        return {
+          content: JSON.stringify({ fidelidad: true, correcta: true, unica: true, claridad: true }),
+        }
+      },
+    },
+    'prueba',
+  )
+  assert.equal(
+    await juez(curso, {
+      ...p,
+      questionText: '¿Cómo reducir el alcance por encima de la cabeza?',
+      options: [
+        { id: 'a', text: alternativas[0] },
+        { id: 'b', text: 'Tirar con más fuerza' },
+      ],
+    }),
+    null,
+  )
 })

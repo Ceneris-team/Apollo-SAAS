@@ -52,6 +52,8 @@ function redLenta() {
 const PASO_ZOOM = 1.5
 const CLAVE_AVISO_GIRO = 'apollo:aviso-girar-visto'
 
+const sobreBoton = (t: EventTarget) => t instanceof Element && !!t.closest('button')
+
 /**
  * HU-20 (APO-98): visor de diapositivas para celular y PC.
  * - Muestra al instante una vista previa borrosa y luego la imagen del tamaño justo.
@@ -301,6 +303,9 @@ export function VisorDiapositivas({
   }
   function alPresionar(e: EventoPuntero<HTMLDivElement>) {
     if (e.button !== 0 && e.pointerType === 'mouse') return
+    // Los botones sobre la diapositiva (flechas laterales) no inician un gesto: con la
+    // captura, el navegador entrega el clic del ratón al escenario y el botón no responde.
+    if (sobreBoton(e.target)) return
     ultimoTipo.current = e.pointerType
     // La captura mantiene el gesto aunque el dedo salga del escenario; si el navegador la niega, el gesto sigue igual.
     try {
@@ -617,7 +622,8 @@ export function VisorDiapositivas({
           onPointerUp={alSoltar}
           onPointerCancel={alSoltar}
           onDoubleClick={(e) => {
-            if (ultimoTipo.current !== 'mouse') return
+            // Dos clics rápidos en una flecha avanzan dos diapositivas, no amplían.
+            if (ultimoTipo.current !== 'mouse' || sobreBoton(e.target)) return
             const u = ultimo.current
             setVista(alternarZoom(u.vista, relativo(e.clientX, e.clientY), u.tam, u.base))
           }}
