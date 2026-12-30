@@ -6,6 +6,7 @@ import {
   cargarReferencias,
   evaluarReferencias,
   preguntaAceptada,
+  verificarConjuntoReal,
 } from './evaluacion-ia.mjs'
 
 test('HT-16: 8 de 10 preguntas aceptadas producen 80 %', () => {
@@ -86,6 +87,7 @@ test('HT-16: pregunta aceptada solo si sale del material y coincide la respuesta
     questionText: '¿Dónde se dirige el extintor?',
     clave: 'base del fuego',
     correcta: 'A la base del fuego',
+    fuente: 'base del fuego',
   }
   assert.equal(
     preguntaAceptada(
@@ -96,6 +98,7 @@ test('HT-16: pregunta aceptada solo si sale del material y coincide la respuesta
           { id: 'b', text: 'A la llama superior' },
         ],
         correctOptionIds: ['a'],
+        explanation: 'El material indica dirigir el extintor a la base.',
       },
       esperada,
       'Apunta a la base del fuego.',
@@ -144,4 +147,82 @@ test('HT-16: las 10 referencias existen y el modo simulado alcanza el umbral', a
   assert.equal(informe.aceptadas, 10)
   assert.equal(informe.porcentaje, 100)
   assert.equal(informe.permitePublicar, true)
+})
+
+test('DEF-5025: acepta una respuesta correcta expresada con otras palabras', () => {
+  const esperada = {
+    questionText: '¿Dónde se dirige el extintor?',
+    clave: 'base del fuego',
+    correcta: 'A la base del fuego',
+    respuestasAceptadas: ['A la parte baja de las llamas'],
+    fuente: 'base del fuego',
+  }
+  assert.equal(
+    preguntaAceptada(
+      {
+        questionText: '¿Hacia qué parte se dirige el extintor?',
+        options: [
+          { id: 'a', text: 'Hacia la parte baja de las llamas' },
+          { id: 'b', text: 'Hacia las llamas superiores' },
+        ],
+        correctOptionIds: ['a'],
+        explanation: 'El material indica dirigir el extintor a la base.',
+      },
+      esperada,
+      'En un incendio inicial, apunta a la base del fuego.',
+    ),
+    true,
+  )
+})
+
+test('DEF-5024 y DEF-5026: las instrucciones y las preguntas extra/malformadas cuentan', async () => {
+  const referencia = {
+    id: 'capsula-test',
+    titulo: 'Prueba',
+    material: 'Apunta a la base del fuego.',
+    preguntasEsperadas: [
+      {
+        questionText: '¿Dónde se dirige el extintor?',
+        clave: 'base del fuego',
+        correcta: 'A la base del fuego',
+        fuente: 'base del fuego',
+        explicacion: 'Se dirige a la base.',
+      },
+    ],
+  }
+  const informe = await evaluarReferencias([referencia], async () =>
+    JSON.stringify({
+      preguntas: [
+        {
+          questionText: '¿Dónde se dirige el extintor?',
+          options: [
+            { id: 'a', text: 'A la base del fuego' },
+            { id: 'b', text: 'A las llamas superiores' },
+          ],
+          correctOptionIds: ['a'],
+          explanation: 'El material lo indica.',
+        },
+        {
+          questionText: '',
+          options: [],
+          correctOptionIds: [],
+          explanation: '',
+        },
+      ],
+    }),
+  )
+  assert.equal(informe.evaluadas, 2)
+  assert.equal(informe.aceptadas, 1)
+  assert.equal(informe.rechazadas, 1)
+  assert.equal(informe.resultados[0].malformadas, 1)
+  assert.equal(informe.resultados[0].extra, 1)
+  assert.equal(informe.permitePublicar, false)
+})
+
+test('DEF-5027: el modo real rechaza las 10 referencias ficticias', () => {
+  const falsas = Array.from({ length: 10 }, (_, i) => ({ id: `ht16-${i + 1}`, real: false }))
+  assert.throws(() => verificarConjuntoReal(falsas), /reales|ficticias/)
+  assert.throws(() => verificarConjuntoReal([]), /exactamente 10/)
+  const reales = Array.from({ length: 10 }, (_, i) => ({ id: `real-${i + 1}`, real: true }))
+  assert.equal(verificarConjuntoReal(reales), true)
 })

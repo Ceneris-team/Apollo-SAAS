@@ -1,8 +1,12 @@
 # HT-16: conjunto de evaluación de calidad de IA
 
-El conjunto contiene 10 escenarios de capacitación anonimizados y sin datos personales. Cada
+El conjunto inicial contiene 10 escenarios ficticios anonimizados y sin datos personales. Cada
 archivo usa material ficticio de seguridad laboral y una pregunta esperada con su respuesta
 correcta y su fuente.
+
+Para una corrida real se deben reemplazar las 10 referencias por capacitaciones reales
+sin datos personales y marcar `"real": true` en cada archivo. El modo `--real` rechaza el
+conjunto ficticio actual para que no habilite un despliegue.
 
 ## Ejecutar
 
