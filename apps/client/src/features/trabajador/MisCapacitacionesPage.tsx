@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
-  Download,
   Eye,
   GraduationCap,
   Layers,
@@ -36,55 +35,7 @@ import {
   rutaCursoTrabajador,
 } from './misCapacitaciones'
 import { PlazoCurso } from './PlazoCurso'
-
-function AccionesCertificado({ codigo }: { codigo: string }) {
-  const [descargando, setDescargando] = useState(false)
-  const [error, setError] = useState('')
-
-  async function descargar() {
-    setDescargando(true)
-    setError('')
-    try {
-      const { descargarDesdeLista } = await import('../certificados/descargarDesdeLista')
-      await descargarDesdeLista(codigo)
-    } catch (e) {
-      setError(
-        e instanceof Error && e.message !== 'Failed to fetch'
-          ? e.message
-          : 'No se pudo descargar el certificado. Inténtalo de nuevo.',
-      )
-    } finally {
-      setDescargando(false)
-    }
-  }
-
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-2">
-        <Button variante="secondary" className="h-11" asChild>
-          <a href={`/certificados/${encodeURIComponent(codigo)}/documento`}>
-            <Eye aria-hidden /> Ver certificado
-          </a>
-        </Button>
-        <Button
-          variante="secondary"
-          className="h-11"
-          cargando={descargando}
-          disabled={descargando}
-          onClick={descargar}
-        >
-          <Download aria-hidden />{' '}
-          {descargando ? 'Preparando Certificado...' : 'Descargar Certificado'}
-        </Button>
-      </div>
-      {error && (
-        <p role="alert" className="text-[13px] text-ds-danger">
-          {error}
-        </p>
-      )}
-    </div>
-  )
-}
+import { AccionesCertificado } from '../certificados/AccionesCertificado'
 
 const GRUPOS: { estado: EstadoMiCapacitacion; titulo: string; vacio?: string }[] = [
   { estado: 'PENDIENTE', titulo: 'Pendientes' },
@@ -412,8 +363,8 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
         </h2>
         {constancias.length ? (
           <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
-            <table className="apollo-table w-full table-fixed border-collapse text-left text-[14px] sm:table-auto">
-              <thead>
+            <table className="apollo-table w-full border-collapse text-left text-[14px] max-sm:block sm:table-auto">
+              <thead className="max-sm:sr-only">
                 <tr>
                   <th scope="col" className="h-12 px-2 text-[13px] sm:px-4">
                     Capacitación
@@ -424,15 +375,15 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                   <th scope="col" className="hidden h-12 px-4 text-[13px] sm:table-cell">
                     Aprobada
                   </th>
-                  <th scope="col" className="h-12 w-[42%] px-2 text-[13px] sm:w-auto sm:px-4">
+                  <th scope="col" className="h-12 px-2 text-[13px] sm:px-4">
                     <span className="sr-only">Constancia</span>
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="max-sm:block">
                 {constancias.map((c) => (
-                  <tr key={c.id}>
-                    <th scope="row" className="px-2 py-3 font-normal sm:px-4">
+                  <tr key={c.id} className="max-sm:flex max-sm:flex-col">
+                    <th scope="row" className="px-2 py-3 font-normal max-sm:pb-2 sm:px-4">
                       <span className="flex items-center gap-3.5">
                         <span className="hidden sm:block">
                           <Mosaico>
@@ -469,9 +420,13 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                     <td className="hidden whitespace-nowrap px-4 py-3 text-ds-text-secondary sm:table-cell">
                       {c.fechaConstancia ? fechaCortaEnLima(c.fechaConstancia) : '—'}
                     </td>
-                    <td className="px-2 py-3 text-right sm:px-4">
+                    <td className="px-2 py-3 text-left max-sm:pt-0 sm:px-4 sm:text-right">
                       {c.certificadoCodigo ? (
-                        <AccionesCertificado codigo={c.certificadoCodigo} />
+                        <AccionesCertificado
+                          key={c.certificadoCodigo}
+                          codigo={c.certificadoCodigo}
+                          estadoPdf={c.certificadoEstadoPdf}
+                        />
                       ) : (
                         <a
                           href={`${RUTA_PERFIL}#seguridad`}
@@ -818,13 +773,19 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
         </p>
       )}
       {aprobada && !c.certificadoCodigo && (
-        <p className="rounded-ds-control bg-ds-secondary px-3 py-2 text-[12px] text-ds-text-secondary">
-          Certificado retenido hasta que se verifique tu identidad en{' '}
-          <a href={`${RUTA_PERFIL}#seguridad`} className="font-semibold text-ds-accent underline">
-            Mi perfil
-          </a>
-          .
-        </p>
+        <div className="flex items-start gap-2 rounded-ds-control border border-ds-warning/20 bg-ds-warning-bg p-3 text-[13px] text-ds-warning">
+          <Clock size={19} className="mt-0.5 shrink-0" aria-hidden />
+          <p>
+            Certificado retenido hasta que se verifique tu identidad en{' '}
+            <a
+              href={`${RUTA_PERFIL}#seguridad`}
+              className="font-semibold underline underline-offset-2"
+            >
+              Mi perfil
+            </a>
+            .
+          </p>
+        </div>
       )}
       {sinIntentos && fechaLimite && (
         <div className="text-[13px]">
@@ -833,7 +794,13 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
       )}
       {(c.certificadoCodigo || accion) && (
         <div className="flex flex-wrap gap-2">
-          {c.certificadoCodigo && <AccionesCertificado codigo={c.certificadoCodigo} />}
+          {c.certificadoCodigo && (
+            <AccionesCertificado
+              key={c.certificadoCodigo}
+              codigo={c.certificadoCodigo}
+              estadoPdf={c.certificadoEstadoPdf}
+            />
+          )}
           {accion && (
             <Button
               variante={c.estado === 'PENDIENTE' && !c.urgencia ? 'secondary' : 'primary'}

@@ -93,6 +93,7 @@ export class MisCapacitacionesService {
             aprobadoEn: true,
             nota: true,
             certificadoCodigo: true,
+            certificado: { select: { estadoPdf: true, pdfClave: true } },
             vencioEn: true,
             creadoEn: true,
           },
@@ -136,7 +137,9 @@ export class MisCapacitacionesService {
           certificadoCodigo: true,
           certificadoGanadoEn: true,
           certificadoGanadoNota: true,
-          certificado: { select: { aprobadoEn: true, nota: true } },
+          certificado: {
+            select: { aprobadoEn: true, nota: true, estadoPdf: true, pdfClave: true },
+          },
           completadoEn: true,
           examen: true,
           actualizadoEn: true,
@@ -174,6 +177,12 @@ export class MisCapacitacionesService {
           ? { aprobadoEn: avance.certificadoGanadoEn, nota: avance.certificadoGanadoNota }
           : (previa ?? null));
       const certificadoCodigo = avance?.certificadoCodigo ?? previa?.certificadoCodigo;
+      const certificadoPdf = avance?.certificadoCodigo ? avance.certificado : previa?.certificado;
+      // Una fila emitida no implica que exista el archivo. Usar la misma regla que /pdf.
+      const certificadoEstadoPdf =
+        certificadoPdf?.estadoPdf === 'GENERADO' && !certificadoPdf.pdfClave
+          ? 'PENDIENTE'
+          : certificadoPdf?.estadoPdf;
       return {
         id: c.id,
         titulo: c.titulo,
@@ -211,6 +220,7 @@ export class MisCapacitacionesService {
         // retenido esperando la identidad. `undefined` no se serializa, así que
         // el cuerpo de la respuesta no cambia, pero el tipo sí los declara.
         certificadoCodigo: certificadoCodigo ?? undefined,
+        ...(certificadoCodigo && certificadoEstadoPdf ? { certificadoEstadoPdf } : {}),
         certificadoRetenido:
           !certificadoCodigo && (estado === 'APROBADA' || avance?.certificadoGanadoEn || previa)
             ? (true as const)

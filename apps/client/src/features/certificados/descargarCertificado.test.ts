@@ -71,3 +71,14 @@ test('rechaza una respuesta 202 con un estado inválido', async () => {
   )
   await expect(descargarCertificado('abc')).rejects.toThrow('estado inválido')
 })
+
+test('cancela la espera del 202 sin otra petición ni descarga', async () => {
+  const controller = new AbortController()
+  vi.mocked(apiFetch).mockImplementation(async () => pendiente())
+  const resultado = descargarCertificado('abc', { signal: controller.signal, esperaMs: 60_000 })
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  controller.abort()
+  await expect(resultado).rejects.toMatchObject({ name: 'AbortError' })
+  expect(apiFetch).toHaveBeenCalledTimes(1)
+  expect(nombres).toEqual([])
+})
