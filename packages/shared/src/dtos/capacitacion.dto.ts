@@ -68,6 +68,37 @@ export interface GuardarPesosNotaDto {
   pesos: Record<string, number> | null
   redondeo: RedondeoNota
 }
+
+/** HU-29: registros AiGateway asociados a una capacitación. */
+export interface GeneracionConsumoIaDto {
+  id: string
+  generacionId: string | null
+  propuestaId: string | null
+  proveedor: string
+  modelo: string
+  operacion: string
+  tokensEntrada: number
+  tokensSalida: number
+  tokensCacheLectura: number
+  tokensCacheEscritura: number
+  tokensTotales: number
+  costoEstimadoUsd: number
+  creadoEn: string
+}
+
+export interface ConsumoIaCapacitacionDto {
+  capacitacion: { id: string; titulo: string }
+  generaciones: GeneracionConsumoIaDto[]
+  totales: {
+    llamadas: number
+    tokensEntrada: number
+    tokensSalida: number
+    tokensCacheLectura: number
+    tokensCacheEscritura: number
+    tokensTotales: number
+    costoEstimadoUsd: number
+  }
+}
 export interface MatrizPuestosDto {
   capacitaciones: { id: string; titulo: string }[]
   puestos: {

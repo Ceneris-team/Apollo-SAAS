@@ -59,6 +59,8 @@ export const DELEGATES = new Set([
   'asignacionTrabajador',
   'avanceCapacitacion',
   'certificadoAnterior',
+  // HU-77: aprobaciones vencidas (RLS por empresa).
+  'recertificacion',
   'avanceCapsula',
   'eventoAprendizaje',
   // APO-411: auditoría de intentos de manipulación del avance (RLS por empresa).
@@ -71,6 +73,8 @@ export const DELEGATES = new Set([
   'sesionJuegoTemporizado',
   // HU-31: banco de imágenes de la empresa para juegos (RLS por empresa).
   'imagenBanco',
+  // HU-73: bitácora administrativa inmutable (RLS por empresa y ámbito).
+  'eventoBitacora',
 ]);
 
 const QUERY_OPERATIONS = new Set([

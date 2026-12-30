@@ -32,6 +32,7 @@ describe('HU-61: registrar una verificación de identidad', () => {
       }),
     },
     avanceCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
+    recertificacion: { findMany: jest.fn().mockResolvedValue([]) },
     envioIdentidad: { updateMany: jest.fn(), findFirst: jest.fn() },
     verificacionIdentidad: { create: jest.fn() },
   };

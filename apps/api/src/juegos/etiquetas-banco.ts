@@ -70,12 +70,10 @@ const PALABRAS_VACIAS = new Set([
   'utiliza',
   'utilizando',
   'utilizar',
-  'paso',
-  'pasos',
+  // `paso`, `juego`, `puesto`, `nivel`, `pantalla`, `módulo` y `cápsula`
+  // son objetos/términos buscables por el creador, no palabras vacías.
   'parte',
   'partes',
-  'juego',
-  'juegos',
   'debe',
   'deben',
   'verse',
@@ -84,10 +82,6 @@ const PALABRAS_VACIAS = new Set([
   'mostrar',
   'mostrando',
   'sirve',
-  'puesto',
-  'puesta',
-  'puestos',
-  'puestas',
   'colocado',
   'colocada',
   'colocados',
@@ -132,6 +126,16 @@ const PALABRAS_VACIAS = new Set([
   'image',
   'captura',
   'archivo',
+]);
+
+const PALABRAS_OBJETO_BUSCABLES = new Set([
+  'nivel',
+  'pantalla',
+  'modulo',
+  'capsula',
+  'juego',
+  'puesto',
+  'paso',
 ]);
 
 /** DEF-226: prefijos y tokens técnicos frecuentes en nombres de archivo de cámaras y teléfonos. */
@@ -231,7 +235,18 @@ function tokenizarConDisplay(
  * y devuelve todos los tokens únicos utilizables para comparar búsquedas.
  */
 export function normalizarTextoEtiquetas(texto: string): string[] {
-  return tokenizarConDisplay(texto, false).map(({ clave }) => clave);
+  const tokens = tokenizarConDisplay(texto, false);
+  const palabrasTexto = texto
+    .normalize('NFC')
+    .toLowerCase()
+    .split(/[^a-záéíóúüñ0-9]+/u)
+    .filter(Boolean);
+  if (palabrasTexto.length !== 1) {
+    return tokens
+      .map(({ clave }) => clave)
+      .filter((clave) => !PALABRAS_OBJETO_BUSCABLES.has(clave));
+  }
+  return tokens.map(({ clave }) => clave);
 }
 
 /**

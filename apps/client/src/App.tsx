@@ -121,8 +121,16 @@ const PesosNotaPage = lazy(() =>
     default: m.PesosNotaPage,
   })),
 )
+const ConsumoIaPage = lazy(() =>
+  import('./features/admin/capacitaciones/ConsumoIaPage').then((m) => ({
+    default: m.ConsumoIaPage,
+  })),
+)
 const FirmasPage = lazy(() =>
   import('./features/firmas/FirmasPage').then((m) => ({ default: m.FirmasPage })),
+)
+const BitacoraPage = lazy(() =>
+  import('./features/bitacora/BitacoraPage').then((m) => ({ default: m.BitacoraPage })),
 )
 
 const JuegoAutorPage = lazy(() => import('./features/player/juegos/JuegoAutorPage'))
@@ -294,7 +302,7 @@ function Ruta({ ruta }: { ruta: string }) {
       />
     )
   const curso = ruta.match(
-    /^\/(admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|imagenes|recorrido|preguntas|nota|revision|resultados)$/i,
+    /^\/(admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|imagenes|recorrido|preguntas|nota|revision|resultados|consumo)$/i,
   )
   if (curso) {
     const [, espacio, id, seccion] = curso
@@ -310,6 +318,7 @@ function Ruta({ ruta }: { ruta: string }) {
       )
     if (seccion === 'preguntas') return <PreguntasPage key={id} cursoId={id} />
     if (seccion === 'nota') return <PesosNotaPage key={id} cursoId={id} />
+    if (seccion === 'consumo') return <ConsumoIaPage key={id} cursoId={id} />
     if (seccion === 'revision' || seccion === 'resultados') {
       const rol = espacio === 'admin' ? 'ADMINISTRADOR_EMPRESA' : 'SUPERVISOR'
       if (seccion === 'resultados' && rol !== 'ADMINISTRADOR_EMPRESA')
@@ -334,6 +343,8 @@ function Ruta({ ruta }: { ruta: string }) {
       return <EvaluacionPage />
     case '/admin/reportes':
       return <ReportesPage rol="ADMINISTRADOR_EMPRESA" />
+    case '/admin/bitacora':
+      return <BitacoraPage key="admin" rol="ADMINISTRADOR_EMPRESA" />
     case '/admin/usuarios':
       return <UsuariosPage />
     case '/admin/verificaciones-identidad':
@@ -366,6 +377,8 @@ function Ruta({ ruta }: { ruta: string }) {
       return <ConsumoPage />
     case '/superadmin/firmas':
       return <FirmasPage key="superadmin" rol="SUPERADMIN" />
+    case '/superadmin/bitacora':
+      return <BitacoraPage key="superadmin" rol="SUPERADMIN" />
     case '/trabajador':
       return <MisCapacitacionesPage vista="inicio" />
     case '/trabajador/capacitaciones':

@@ -22,16 +22,35 @@ const UMBRAL_FOTO_GRANDE_PIXELES = 20_000_000;
 // OBS-158: acota la caché de libvips para mantener estable el consumo de RAM del proceso API.
 sharp.cache({ memory: 32, files: 0, items: 10 });
 
-// OBS-158: serializa el procesamiento de imágenes pesadas para evitar picos de memoria concurrentes.
-let colaProcesamientoImagen: Promise<void> = Promise.resolve();
+// DEF-255: las imágenes no comparten una cola global. Permitimos poco paralelismo
+// para controlar RAM sin bloquear a otra empresa detrás de una foto lenta.
+const MAX_PROCESOS_IMAGEN_CONCURRENTES = 2;
+let procesosImagenActivos = 0;
+const colaImagenLocal: Array<() => void> = [];
+const TIEMPO_MAXIMO_PROCESAMIENTO_MS = 10_000;
 
-function encolarProcesamientoImagen<T>(tarea: () => Promise<T>): Promise<T> {
-  const ejecucion = colaProcesamientoImagen.then(tarea, tarea);
-  colaProcesamientoImagen = ejecucion.then(
-    () => undefined,
-    () => undefined,
-  );
-  return ejecucion;
+async function conLimiteImagen<T>(tarea: () => Promise<T>): Promise<T> {
+  if (procesosImagenActivos >= MAX_PROCESOS_IMAGEN_CONCURRENTES) {
+    await new Promise<void>((resolver) => colaImagenLocal.push(resolver));
+  }
+  procesosImagenActivos += 1;
+  try {
+    let temporizador: NodeJS.Timeout | undefined;
+    const limite = new Promise<never>((_, rechazar) => {
+      temporizador = setTimeout(
+        () => rechazar(new BadRequestException('El procesamiento de la imagen tardó demasiado.')),
+        TIEMPO_MAXIMO_PROCESAMIENTO_MS,
+      );
+    });
+    try {
+      return await Promise.race([tarea(), limite]);
+    } finally {
+      if (temporizador) clearTimeout(temporizador);
+    }
+  } finally {
+    if (procesosImagenActivos > 0) procesosImagenActivos -= 1;
+    colaImagenLocal.shift()?.();
+  }
 }
 
 function dimensionesTrasRotacion(
@@ -82,10 +101,32 @@ async function crearVarianteWebp(
   ancho: number,
   alto: number,
 ): Promise<{ contenido: Uint8Array<ArrayBuffer>; ancho: number; alto: number; bytes: number }> {
-  for (const calidad of [CALIDAD_WEBP, 74, 66, 58, 50, 42, 34, 26, 18]) {
+  for (const calidad of [82, 74, 66, 58, 50, 42, 34]) {
     const { data, info } = await sharp(origen)
       .resize(ancho, alto, { fit: 'cover', position: 'centre' })
-      .webp({ quality: calidad, effort: 6, smartSubsample: true })
+      .webp({ quality: calidad, alphaQuality: 30, effort: 4, smartSubsample: true })
+      .toBuffer({ resolveWithObject: true });
+    if (data.length < MAX_IMAGEN_JUEGO_VARIANTE_BYTES) {
+      return {
+        contenido: Uint8Array.from(data),
+        ancho: info.width,
+        alto: info.height,
+        bytes: data.length,
+      };
+    }
+  }
+
+  // DEF-255: las transparencias complejas conservan gran parte del canal alfa
+  // incluso a calidad baja. Si no alcanzan 200 KB, se aplana sobre blanco; así
+  // el archivo queda rápido y visible sin rechazar la foto.
+  const fondoBlanco = await sharp(origen)
+    .flatten({ background: { r: 255, g: 255, b: 255 } })
+    .png()
+    .toBuffer();
+  for (const calidad of [50, 42, 34, 26]) {
+    const { data, info } = await sharp(fondoBlanco)
+      .resize(ancho, alto, { fit: 'cover', position: 'centre' })
+      .webp({ quality: calidad, effort: 4, smartSubsample: true })
       .toBuffer({ resolveWithObject: true });
     if (data.length < MAX_IMAGEN_JUEGO_VARIANTE_BYTES) {
       return {
@@ -226,7 +267,7 @@ export async function procesarImagenJuego(
 
   const pixeles = (metadatos.width ?? 0) * (metadatos.height ?? 0);
 
-  return encolarProcesamientoImagen(async () => {
+  return conLimiteImagen(async () => {
     try {
       const pipeline = sharp(archivo.buffer, {
         limitInputPixels: MAX_PIXELES_ENTRADA,

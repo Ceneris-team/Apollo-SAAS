@@ -48,7 +48,7 @@ describe('HU-54: espera entre intentos', () => {
       { intentosUsados: 1, mejorNota: 8, completadoEn: new Date() },
     );
     await expect(servicio.reintentar(trabajador, 'curso')).rejects.toThrow(
-      'Podrás empezar otro intento desde el',
+      /Podrás empezar otro intento desde el .*[ap]\.\sm\.$/,
     );
     expect(tx.avanceCapacitacion.upsert).not.toHaveBeenCalled();
   });

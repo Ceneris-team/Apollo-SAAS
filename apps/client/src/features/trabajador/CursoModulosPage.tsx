@@ -21,7 +21,8 @@ import { Alerta } from '../../shared/components/ui/Field'
 import { CargaContenido, CargaPagina } from '../../shared/components/ui/Carga'
 import { cn } from '../../shared/lib/cn'
 import { apiFetch } from '../../shared/lib/sesion'
-import { cargarMisCapacitaciones, nota, rutaCursoTrabajador } from './misCapacitaciones'
+import { cargarMisCapacitaciones, rutaCursoTrabajador } from './misCapacitaciones'
+import { formatoNota } from './formatoNota'
 import { datosCurso } from './cursoDirecto'
 import { PlazoCurso } from './PlazoCurso'
 import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
@@ -398,7 +399,7 @@ export function CursoModulosPage({
                         </span>
                         <span className="block text-[12px] text-ds-text-secondary">
                           {aprobada
-                            ? `Aprobada · nota ${curso?.nota.mejor === null || !curso ? '—' : nota(curso.nota.mejor)}`
+                            ? `Aprobada · nota ${curso?.nota.mejor === null || !curso ? '—' : formatoNota(curso.nota.mejor)}`
                             : hechos < total
                               ? `Se desbloquea al completar los ${total} módulos`
                               : 'Disponible'}
@@ -646,9 +647,9 @@ function DetalleFinal({
   const aprobada = curso?.estado === 'APROBADA'
   const reglas = curso
     ? [
-        ['Nota mínima', `${nota(curso.nota.minima)} / 20`],
+        ['Nota mínima', `${formatoNota(curso.nota.minima)} / 20`],
         ['Intentos', `${curso.nota.intentosUsados} de ${curso.nota.intentosMaximos}`],
-        ['Mejor nota', curso.nota.mejor === null ? '—' : nota(curso.nota.mejor)],
+        ['Mejor nota', curso.nota.mejor === null ? '—' : formatoNota(curso.nota.mejor)],
       ]
     : []
   return (

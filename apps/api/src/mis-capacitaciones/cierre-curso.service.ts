@@ -18,6 +18,7 @@ import {
   bloquearCursoPublicado,
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
+import { datosEstadoCertificado, estadoCertificado } from '../capacitaciones/vigencia';
 import {
   bloquearEmisionCertificados,
   emitirCertificado,
@@ -29,6 +30,7 @@ import { origenVerificacionCertificados, urlVerificacion } from '../certificados
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { recalcularNotaDesdeEvento } from './nota-eventos';
+import { leerCalificacion, notaDelIntento } from './detalle-nota';
 import {
   eleccionValida,
   esCorrecta,
@@ -459,7 +461,7 @@ export class CierreCursoService {
         );
         if (desde)
           throw new ConflictException(
-            `Podrás empezar otro intento desde el ${fechaHoraPeru(desde)}.`,
+            `Podrás empezar otro intento desde el ${fechaHoraPeru(desde)}`,
           );
       }
       if (modo === 'ADICIONAL') {
@@ -1098,8 +1100,21 @@ export class CierreCursoService {
           notaRecalculada: null,
           coincide: null,
           evento: null,
+          estadoVerificacion: avance.mejorNota === null ? 'SIN_NOTA' : 'SIN_EVENTO_CALIFICACION',
         };
       const notaRecalculada = recalcularNotaDesdeEvento(evento.datos);
+      const eventos = await tx.eventoAprendizaje.findMany({
+        where: { empresaId: empresa, usuarioId, capacitacionId: cursoId, tipo: 'CURSO_CALIFICADO' },
+        select: { datos: true },
+      });
+      const notaConEvidencia = eventos.some(({ datos }) => {
+        const calificacion = leerCalificacion(datos);
+        return (
+          avance.mejorNota !== null &&
+          calificacion !== null &&
+          Math.abs(notaDelIntento(calificacion) - avance.mejorNota) < 1e-9
+        );
+      });
       const datos = evento.datos;
       const notaEnEvento =
         datos &&
@@ -1112,6 +1127,12 @@ export class CierreCursoService {
         notaRegistrada: avance.mejorNota,
         notaRecalculada,
         coincide: notaRecalculada === avance.mejorNota,
+        estadoVerificacion:
+          avance.mejorNota === null
+            ? 'SIN_NOTA'
+            : notaConEvidencia
+              ? 'EVENTO_DISPONIBLE'
+              : 'SIN_EVENTO_CALIFICACION',
         evento: {
           id: evento.id,
           ocurridoEn: evento.ocurridoEn.toISOString(),
@@ -1131,7 +1152,7 @@ export class CierreCursoService {
           nombreCompleto: true,
           capacitacionTitulo: true,
           aprobadoEn: true,
-          reemplazadoPor: { select: { codigo: true } },
+          ...datosEstadoCertificado,
         },
       });
       if (certificado) {
@@ -1139,7 +1160,7 @@ export class CierreCursoService {
           nombre: certificado.nombreCompleto,
           curso: certificado.capacitacionTitulo,
           fecha: certificado.aprobadoEn.toISOString(),
-          estado: certificado.reemplazadoPor ? 'Reemplazado' : 'Vigente',
+          estado: estadoCertificado(certificado),
         };
       }
       const anterior = await this.db.certificadoAnterior.findUnique({ where: { codigo } });
@@ -1174,7 +1195,7 @@ export class CierreCursoService {
         aprobadoEn: true,
         empresaRazonSocial: true,
         firmas: true,
-        reemplazadoPor: { select: { codigo: true } },
+        ...datosEstadoCertificado,
       },
     });
     if (!certificado) {
@@ -1198,6 +1219,7 @@ export class CierreCursoService {
       };
     }
     const firmas = firmasCertificado.safeParse(certificado.firmas);
+    const estado = estadoCertificado(certificado);
     return {
       nombre: certificado.nombreCompleto,
       tipoDocumento: certificado.tipoDocumento,
@@ -1208,7 +1230,7 @@ export class CierreCursoService {
       empresa: certificado.empresaRazonSocial,
       ...verificacion,
       firmas: firmas.success ? firmas.data : [],
-      ...(certificado.reemplazadoPor && { estado: 'Reemplazado' as const }),
+      ...(estado !== 'Vigente' && { estado }),
     };
   }
 }

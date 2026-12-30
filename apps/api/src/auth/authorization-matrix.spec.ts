@@ -44,6 +44,8 @@ import { CertificadosController } from '../mis-capacitaciones/cierre-curso.servi
 import { ConfiguracionCertificadoController } from '../certificados/configuracion.controller';
 import { PdfCertificadoController } from '../certificados/pdf.controller';
 import { ImagenesBancoController, ImagenesJuegosController } from '../juegos/juegos.module';
+import { BitacoraController } from '../bitacora/bitacora.controller';
+import { VigenciaController } from '../capacitaciones/vigencia.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -92,6 +94,7 @@ const verificador: EntradaMatriz = {
 };
 
 const matriz: Record<string, EntradaMatriz> = {
+  'BitacoraController.consultar': gestoresFirmas,
   'CertificadosConfiguracionController.listar': gestoresFirmas,
   'CertificadosConfiguracionController.crear': gestoresFirmas,
   'CertificadosConfiguracionController.editar': gestoresFirmas,
@@ -238,6 +241,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'ConfiguracionCertificadoController.subirFirma': administrador,
   'ConfiguracionCertificadoController.firma': administrador,
   'ConfiguracionCertificadoController.vistaPrevia': administrador,
+  'VigenciaController.consultar': administrador,
+  'VigenciaController.impacto': administrador,
+  'VigenciaController.guardar': administrador,
   'MisCapacitacionesController.avanceVideoActual': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.registrarAvanceVideo': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.preguntasDelVideo': { roles: ['TRABAJADOR'] },
@@ -297,6 +303,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'CapacitacionesController.generarPaquete': administradorOSupervisorEmpresa,
   'CapacitacionesController.ampliarPaquete': administradorOSupervisorEmpresa,
   'CapacitacionesController.estadoPaquete': administradorOSupervisorEmpresa,
+  'CapacitacionesController.consumoIa': administradorOSupervisorEmpresa,
   'CapacitacionesController.consultarPesosNota': administradorOSupervisorEmpresa,
   'CapacitacionesController.guardarPesosNota': administradorOSupervisorEmpresa,
   // HU-12: el servicio limita al supervisor a su sede y/o área (alcance()).
@@ -419,6 +426,8 @@ const controladores = [
   MatrizPuestosController,
   ImagenesJuegosController,
   ImagenesBancoController,
+  BitacoraController,
+  VigenciaController,
 ] satisfies Type<unknown>[];
 
 const rutas = controladores.flatMap((controlador) =>

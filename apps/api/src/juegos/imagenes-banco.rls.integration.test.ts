@@ -632,6 +632,7 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
     const imagenEmpresaB = randomUUID();
     const imagenTopA = randomUUID();
     const imagenMediaA = randomUUID();
+    const imagenNivelA = randomUUID();
 
     // Poblar 7 imágenes adicionales en Empresa A + 1 imagen exacta en Empresa B (no debe filtrarse).
     const registrosA = [
@@ -648,6 +649,13 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
         descripcion: 'Tablero industrial cerrado',
         etiquetas: ['tablero', 'industrial', 'cerrado'],
         color: [44, 55, 66] as const,
+      },
+      {
+        id: imagenNivelA,
+        nombreOriginal: 'nivel-burbuja.webp',
+        descripcion: 'Nivel de burbuja sobre una viga',
+        etiquetas: ['nivel'],
+        color: [70, 80, 90] as const,
       },
       ...Array.from({ length: 5 }, (_, i) => ({
         id: randomUUID(),
@@ -708,6 +716,13 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
     expect(sugerencias.body).toHaveLength(6);
     expect(sugerencias.body[0].id).toBe(imagenTopA);
     expect(sugerencias.body.some((img: { id: string }) => img.id === imagenEmpresaB)).toBe(false);
+
+    const sugerenciasNivel = await api
+      .get('/api/imagenes-banco?q=nivel')
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+    expect(sugerenciasNivel.body[0].id).toBe(imagenNivelA);
+    expect(sugerenciasNivel.body[0].coincidencia).toBe(true);
 
     // 2. Asignar imagen de Empresa A al espacio funciona sin duplicar en el banco.
     const rutaAsignarBanco = `/api/capacitaciones/${cursoId}/imagenes-juegos/${capsulaId}/${espacioId}/banco`;

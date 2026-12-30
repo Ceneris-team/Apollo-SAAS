@@ -30,8 +30,9 @@ describe('HU-17: creación de capacitación', () => {
     capacitacion: {
       create: jest.fn().mockImplementation(({ data }) => Promise.resolve({ id: 'nueva', ...data })),
       findMany: jest.fn().mockResolvedValue([]),
+      findFirst: jest.fn(),
     },
-    usoIaModelo: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
+    usoIaModelo: { updateMany: jest.fn().mockResolvedValue({ count: 1 }), findMany: jest.fn() },
   };
   const service = new CapacitacionesService(prisma as unknown as PrismaService);
   beforeEach(() => jest.clearAllMocks());
@@ -111,6 +112,48 @@ describe('HU-17: creación de capacitación', () => {
     await service.listar({ ...sesion, rol: 'ADMINISTRADOR_EMPRESA' });
     expect(prisma.capacitacion.findMany).toHaveBeenCalledWith(
       expect.objectContaining({ where: { empresaId: 'empresa-a' } }),
+    );
+  });
+  it('HU-29: devuelve cada llamada de IA y totales de la capacitación', async () => {
+    prisma.capacitacion.findFirst.mockResolvedValue({ id: 'curso-1', titulo: 'Inducción' });
+    prisma.usoIaModelo.findMany.mockResolvedValue([
+      {
+        id: 'uso-1',
+        generacionId: 'gen-1',
+        propuestaId: null,
+        proveedor: 'bedrock',
+        modelo: 'sonnet',
+        operacion: 'GENERAR_PAQUETE_CAPACITACION',
+        tokensEntrada: 100,
+        tokensSalida: 50,
+        tokensCacheLectura: 40000,
+        tokensCacheEscritura: 500,
+        costoUsd: 0.123456,
+        creadoEn: new Date('2026-12-29T20:00:00Z'),
+      },
+    ]);
+
+    const admin = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+    await expect(service.consumoIa(admin, 'curso-1')).resolves.toMatchObject({
+      capacitacion: { id: 'curso-1', titulo: 'Inducción' },
+      generaciones: [
+        expect.objectContaining({
+          id: 'uso-1',
+          generacionId: 'gen-1',
+          tokensTotales: 40650,
+          costoEstimadoUsd: 0.123456,
+        }),
+      ],
+      totales: expect.objectContaining({
+        llamadas: 1,
+        tokensTotales: 40650,
+        costoEstimadoUsd: 0.123456,
+      }),
+    });
+    expect(prisma.usoIaModelo.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { empresaId: 'empresa-a', capacitacionId: 'curso-1' },
+      }),
     );
   });
   it('el trabajador solo consulta capacitaciones publicadas asignadas a su puesto o directamente', async () => {

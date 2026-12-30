@@ -34,6 +34,51 @@ async function crearImagen(
 }
 
 describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
+  it('DEF-255: aplana humo complejo sobre blanco y conserva transparencia simple', async () => {
+    const ancho = 960;
+    const alto = 720;
+    const compleja = Buffer.alloc(ancho * alto * 4);
+    for (let y = 0; y < alto; y++) {
+      for (let x = 0; x < ancho; x++) {
+        const i = (y * ancho + x) * 4;
+        const humo = Math.sin(x / 23) * 38 + Math.cos(y / 17) * 31;
+        compleja[i] = 180 + ((humo * 2) % 45);
+        compleja[i + 1] = 180 + ((humo * 3) % 45);
+        compleja[i + 2] = 180 + ((humo * 4) % 45);
+        compleja[i + 3] = 40 + ((x * y) % 180);
+      }
+    }
+    const pngComplejo = await sharp(compleja, { raw: { width: ancho, height: alto, channels: 4 } })
+      .png()
+      .toBuffer();
+
+    const inicio = performance.now();
+    const complejaProcesada = await procesarImagenJuego({
+      buffer: pngComplejo,
+      originalname: 'humo.png',
+    });
+    expect(performance.now() - inicio).toBeLessThan(5_000);
+    expect(complejaProcesada.bytes).toBeLessThan(MAX_IMAGEN_JUEGO_VARIANTE_BYTES);
+    expect(complejaProcesada.bytesMovil).toBeLessThan(MAX_IMAGEN_JUEGO_VARIANTE_BYTES);
+
+    const simple = await sharp({
+      create: {
+        width: 960,
+        height: 720,
+        channels: 4,
+        background: { r: 30, g: 120, b: 220, alpha: 0.25 },
+      },
+    })
+      .png()
+      .toBuffer();
+    const simpleProcesada = await procesarImagenJuego({
+      buffer: simple,
+      originalname: 'transparente-simple.png',
+    });
+    const meta = await sharp(Buffer.from(simpleProcesada.contenido)).metadata();
+    expect(meta.hasAlpha).toBe(true);
+  });
+
   it.each(['jpeg', 'png', 'webp'] as const)(
     'optimiza imágenes %s a WebP uniforme 960×720',
     async (formato) => {

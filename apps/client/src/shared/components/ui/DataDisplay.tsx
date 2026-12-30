@@ -165,7 +165,7 @@ export function StatCard({
   tono = 'marca',
 }: {
   etiqueta: string
-  valor: number | null
+  valor: number | string | null
   icono: ReactNode
   nota?: string
   destacada?: boolean

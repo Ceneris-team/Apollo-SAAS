@@ -197,7 +197,8 @@ export function HistorialCapacitacionesModal({
                                 className="mb-2 rounded-md border border-ds-border p-2 last:mb-0"
                               >
                                 <p className="font-medium">
-                                  {c.titulo} · {c.vigente ? 'Vigente' : 'Anterior'}
+                                  {c.titulo} ·{' '}
+                                  {c.vigente ? 'Vigente' : c.vencido ? 'Vencido' : 'Anterior'}
                                 </p>
                                 <p className="mt-1 text-ds-text-secondary">
                                   Nota {c.nota === null ? '—' : `${c.nota}/20`} · Aprobado{' '}

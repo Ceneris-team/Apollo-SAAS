@@ -188,3 +188,54 @@ test('descarga el certificado emitido directamente desde el progreso', async () 
     ),
   )
 })
+
+test('DEF-5011: las notas con decimales usan coma en mis capacitaciones y en mi progreso', async () => {
+  const curso = {
+    ...datos.capacitaciones[1],
+    nota: { ...datos.capacitaciones[1].nota, mejor: 14.4 },
+  }
+  vi.mocked(cargarMisCapacitaciones).mockResolvedValue({ ...datos, capacitaciones: [curso] })
+  const { container, rerender } = render(<MisCapacitacionesPage vista="progreso" />)
+  await screen.findByText('Nota promedio')
+  await waitFor(() => expect(container.textContent).toContain('14,4'))
+  expect(container.textContent).not.toContain('14.4')
+  rerender(<MisCapacitacionesPage vista="cursos" />)
+  expect(container.textContent).not.toContain('14.4')
+})
+
+test('HU-77: la recertificación se puede empezar y conserva a la vista el certificado anterior', async () => {
+  const curso = {
+    ...datos.capacitaciones[1],
+    estado: 'PENDIENTE' as const,
+    aprobadoEn: null,
+    avance: { porcentaje: 0, completadas: 0, total: 1 },
+    nota: { mejor: null, minima: 11, intentosUsados: 0, intentosMaximos: 3, intentosRestantes: 3 },
+    constancia: { nota: 19, aprobadoEn: '2025-12-14T15:00:00.000Z' },
+    recertificacion: { vencioEn: '2026-12-14' },
+  }
+  vi.mocked(cargarMisCapacitaciones).mockResolvedValue({
+    ...datos,
+    resumen: { ...datos.resumen, total: 1, pendientes: 1, aprobadas: 0 },
+    capacitaciones: [curso],
+  })
+  const { rerender } = render(<MisCapacitacionesPage vista="cursos" />)
+  expect(
+    await screen.findByText(/Recertificación: tu aprobación anterior venció el 14 dic\.? 2026/),
+  ).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Empezar' })).toBeTruthy()
+
+  rerender(<MisCapacitacionesPage vista="progreso" />)
+  const fila = (await screen.findByRole('link', { name: 'Ver certificado' })).closest('tr')!
+  expect(within(fila).getAllByText(/19/).length).toBeGreaterThan(0)
+  expect(within(fila).getByText(/Venció el 14 dic\.? 2026/)).toBeTruthy()
+})
+
+test('HU-77: una aprobada con vigencia dice cuándo vence', async () => {
+  vi.mocked(cargarMisCapacitaciones).mockResolvedValue({
+    ...datos,
+    resumen: { ...datos.resumen, total: 1, aprobadas: 1 },
+    capacitaciones: [{ ...datos.capacitaciones[1], venceEn: '2027-12-14' }],
+  })
+  render(<MisCapacitacionesPage vista="progreso" />)
+  expect(await screen.findByText(/Vence el 14 dic\.? 2027/)).toBeTruthy()
+})
