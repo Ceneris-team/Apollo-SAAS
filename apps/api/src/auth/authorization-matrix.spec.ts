@@ -46,6 +46,7 @@ import { PdfCertificadoController } from '../certificados/pdf.controller';
 import { ImagenesBancoController, ImagenesJuegosController } from '../juegos/juegos.module';
 import { BitacoraController } from '../bitacora/bitacora.controller';
 import { VigenciaController } from '../capacitaciones/vigencia.controller';
+import { ResumenSemanalController } from '../resumen-semanal/resumen-semanal.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -95,6 +96,11 @@ const verificador: EntradaMatriz = {
 
 const matriz: Record<string, EntradaMatriz> = {
   'BitacoraController.consultar': gestoresFirmas,
+  'ResumenSemanalController.historial': administradorOSupervisorEmpresa,
+  'ResumenSemanalController.miVistaPrevia': {
+    roles: ['SUPERVISOR'],
+    alcances: { SUPERVISOR: 'EMPRESA' },
+  },
   'CertificadosConfiguracionController.listar': gestoresFirmas,
   'CertificadosConfiguracionController.crear': gestoresFirmas,
   'CertificadosConfiguracionController.editar': gestoresFirmas,
@@ -408,6 +414,7 @@ const controladores = [
   CapacitacionesController,
   PropuestaIaController,
   CertificadosConfiguracionController,
+  ResumenSemanalController,
   EspaciosController,
   AppController,
   AuthController,

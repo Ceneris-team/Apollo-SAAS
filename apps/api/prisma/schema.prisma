@@ -77,6 +77,7 @@ model Empresa {
   notificaciones        Notificacion[]
   cambiosLimites        CambioLimitesEmpresa[]
   historialPuestos      HistorialPuesto[]
+  enviosResumenSemanal  EnvioResumenSemanal[]
 
   @@index([planId])
   @@map("empresas")
@@ -323,6 +324,7 @@ model Usuario {
   cambiosLimites        CambioLimitesEmpresa[]
   historialPuestos      HistorialPuesto[]      @relation("HistorialDelUsuario")
   cambiosDePuesto       HistorialPuesto[]      @relation("CambioPuestoPor")
+  enviosResumenSemanal  EnvioResumenSemanal[]
 
   /// El mismo correo puede existir en empresas distintas, no dentro de la misma.
   @@unique([empresaId, email])
@@ -1487,4 +1489,45 @@ model EventoBitacora {
   @@index([ambito, ocurridoEn])
   @@index([accion, ocurridoEn])
   @@map("eventos_bitacora")
+}
+
+/// HU-74: estado del envío semanal de pendientes a un supervisor.
+enum EstadoEnvioResumenSemanal {
+  ACEPTADO_PROVEEDOR
+  SIN_CORREO_VALIDO
+  SIN_ALCANCE
+  FALLIDO
+}
+
+/// HU-74: registro por periodo semanal (ISO en America/Lima) y supervisor para
+/// prevenir duplicados, acotar reintentos y auditar fallos o falta de correo.
+model EnvioResumenSemanal {
+  id                 String                    @id @default(uuid()) @db.Uuid
+  empresaId          String                    @map("empresa_id") @db.Uuid
+  supervisorId       String                    @map("supervisor_id") @db.Uuid
+  /// Semana ISO en hora de Perú, p. ej. "2026-W53".
+  periodo            String                    @db.VarChar(12)
+  periodoInicio      DateTime                  @map("periodo_inicio") @db.Date
+  periodoFin         DateTime                  @map("periodo_fin") @db.Date
+  correoDestino      String?                   @map("correo_destino") @db.VarChar(254)
+  sedeNombre         String?                   @map("sede_nombre") @db.VarChar(120)
+  areaNombre         String?                   @map("area_nombre") @db.VarChar(120)
+  estado             EstadoEnvioResumenSemanal
+  totalPendientes    Int                       @default(0) @map("total_pendientes")
+  totalVencidas      Int                       @default(0) @map("total_vencidas")
+  intentos           Int                       @default(1)
+  proveedorIntentoId String?                   @map("proveedor_intento_id") @db.VarChar(100)
+  proveedorMensajeId String?                   @map("proveedor_mensaje_id") @db.VarChar(200)
+  codigoError        String?                   @map("codigo_error") @db.VarChar(60)
+  motivoError        String?                   @map("motivo_error") @db.VarChar(300)
+  creadoEn           DateTime                  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn      DateTime                  @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+
+  empresa    Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  supervisor Usuario @relation(fields: [supervisorId], references: [id], onDelete: Cascade)
+
+  @@unique([empresaId, supervisorId, periodo])
+  @@index([empresaId, actualizadoEn])
+  @@index([supervisorId, periodo])
+  @@map("envios_resumen_semanal")
 }

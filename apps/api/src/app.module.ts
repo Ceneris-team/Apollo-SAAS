@@ -20,6 +20,7 @@ import { UploadsModule } from './uploads/uploads.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
 import { VerificacionIdentidadModule } from './verificacion-identidad/verificacion-identidad.module';
 import { BitacoraModule } from './bitacora/bitacora.module';
+import { ResumenSemanalModule } from './resumen-semanal/resumen-semanal.module';
 import { JobsModule } from './jobs/jobs.module';
 import { JuegosModule } from './juegos/juegos.module';
 import { TenantRlsInterceptor } from './prisma/tenant-rls.interceptor';
@@ -44,6 +45,7 @@ import { opcionesLogger } from './observabilidad/logger';
     UsuariosModule,
     VerificacionIdentidadModule,
     BitacoraModule,
+    ResumenSemanalModule,
     SedesModule,
     OrganizacionModule,
     UploadsModule,
