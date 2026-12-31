@@ -71,7 +71,7 @@ jobs:
       - name: Run automated tests
         run: pnpm test
 
-      - name: Evaluate simulated IA quality
+      - name: Validate HT-16 training materials
         run: pnpm --filter api evaluacion:ia -- --block --report ht16-informe.json
 
       - name: Run API end-to-end tests

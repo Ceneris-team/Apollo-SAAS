@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { TextoSchema } from './comun.js'
+import { IconoJuegoSchema } from './juegos/iconos.js'
 import { PreguntaSchema } from './contenido.js'
 import { espaciosImagenJuegoSchema } from './juegos/gameContract.schema.js'
 
@@ -61,6 +62,7 @@ export const JuegoSugeridoIaSchema = z
           .object({
             texto: TextoSchema.max(200),
             explicacion: TextoSchema.max(1000),
+            icono: IconoJuegoSchema.optional(),
           })
           .strict(),
       )

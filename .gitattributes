@@ -4,3 +4,7 @@
 # LF (el contenedor de migración) registran checksums distintos para la misma
 # migración. Ver docs/migraciones-checksum.md
 *.sql text eol=lf
+
+# HT-16 verifica los bytes originales de los materiales con SHA-256.
+docs/ht16/*.pdf binary
+docs/ht16/*.mp4 binary

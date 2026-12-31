@@ -1,237 +1,258 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { aceptacionContenido, UMBRAL_ACEPTACION } from '@apollo/schemas'
+export { verificarConjuntoReal } from './evaluacion-ia/real.mjs'
+import { resumen, plantillas } from './evaluacion-ia/reglas.mjs'
 
-export const UMBRAL_PUBLICACION = 80
-
-const aqui = dirname(fileURLToPath(import.meta.url))
-const fixturesDir = join(aqui, 'evaluacion-ia')
-
-export function normalizarPregunta(texto) {
-  return String(texto ?? '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9ñ]+/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
-
-export function preguntaAceptada(generada, esperada, material) {
-  if (!generada || typeof generada !== 'object') return false
-  const textoGenerado = normalizarPregunta(generada.questionText)
-  const textoEsperado = normalizarPregunta(esperada.questionText)
-  if (!textoEsperado) return false
-
-  const correctas = Array.isArray(generada.correctOptionIds) ? generada.correctOptionIds : []
-  const opciones = Array.isArray(generada.options) ? generada.options : []
-  const correcta =
-    correctas.length === 1 ? opciones.find((opcion) => opcion.id === correctas[0]) : null
-  if (!correcta) return false
-  if (normalizarPregunta(correcta.text) !== normalizarPregunta(esperada.correcta)) return false
-  if (!normalizarPregunta(material).includes(normalizarPregunta(esperada.fuente))) return false
-  return textoGenerado === textoEsperado || textoGenerado.includes(textoEsperado)
-}
-
-export function calcularInforme(resultados, meta = {}) {
-  const evaluadas = resultados.reduce((total, resultado) => total + resultado.evaluadas, 0)
-  const aceptadas = resultados.reduce((total, resultado) => total + resultado.aceptadas, 0)
-  const porcentaje = evaluadas === 0 ? 0 : Number(((aceptadas / evaluadas) * 100).toFixed(1))
-  return {
-    fecha: meta.fecha ?? new Date().toISOString(),
-    prompt: meta.prompt ?? '',
-    modelo: meta.modelo ?? '',
-    proveedor: meta.proveedor ?? '',
-    capacitaciones: resultados.length,
-    evaluadas,
-    aceptadas,
-    rechazadas: evaluadas - aceptadas,
-    porcentaje,
-    umbral: UMBRAL_PUBLICACION,
-    permitePublicar: evaluadas > 0 && porcentaje >= UMBRAL_PUBLICACION,
-    resultados,
-  }
-}
-
-export function extraerPreguntas(salida) {
-  const limpia = String(salida)
-    .replace(/^```(?:json)?\s*/i, '')
-    .replace(/\s*```$/i, '')
-  const dato = JSON.parse(limpia)
-  if (Array.isArray(dato)) return dato
-  if (Array.isArray(dato.preguntas)) return dato.preguntas
-  if (Array.isArray(dato.capsulas)) {
-    return dato.capsulas.flatMap((capsula) =>
-      Array.isArray(capsula.preguntas) ? capsula.preguntas : [],
-    )
-  }
-  throw new Error('La respuesta no contiene una lista de preguntas.')
-}
-
-export async function cargarReferencia(id) {
-  const dato = JSON.parse(await readFile(join(fixturesDir, `${id}.json`), 'utf8'))
-  if (!dato.id || !dato.material || !Array.isArray(dato.preguntasEsperadas)) {
-    throw new Error(`Referencia HT-16 inválida: ${id}`)
-  }
-  return dato
-}
-
-export async function cargarReferencias() {
-  const ids = Array.from({ length: 10 }, (_, indice) => `ht16-${indice + 1}`)
-  return Promise.all(ids.map(cargarReferencia))
-}
-
-export async function evaluarReferencias(referencias, generar, meta = {}) {
-  const resultados = []
-  for (const referencia of referencias) {
-    try {
-      const salida = await generar(referencia)
-      const generadas = extraerPreguntas(salida)
-      let aceptadas = 0
-      for (const esperada of referencia.preguntasEsperadas) {
-        const candidata = generadas.find((generada) =>
-          preguntaAceptada(generada, esperada, referencia.material),
-        )
-        if (candidata) aceptadas += 1
+// Una propuesta representa un producto. Los resultados de otros flujos no le suman puntos.
+export function calidadPropuestas(resultados) {
+  return resultados
+    .filter((f) => f.servicio === 'propuesta')
+    .map((f) => {
+      const juegos = resultados.filter(
+        (j) => j.id === f.id && j.origen === 'propuesta' && j.servicio.startsWith('juego_'),
+      )
+      const filas = [f, ...juegos]
+      const total = filas.reduce((n, a) => n + Math.max(a.solicitadas, a.generadas), 0)
+      const aceptadas = filas.reduce((n, a) => n + (a.validas ?? a.aceptadas), 0)
+      const error = filas.some((a) => a.errores)
+      const materialCompleto =
+        f.generadas > 0 &&
+        juegos.some((j) => j.generadas > 0) &&
+        !juegos.some((j) => j.motivos?.faltante)
+      const calidad = aceptacionContenido(total, error ? 0 : total, aceptadas)
+      const cumple = calidad.cumple && materialCompleto
+      return {
+        id: f.id,
+        ...calidad,
+        cumple,
+        estado: error
+          ? 'error técnico'
+          : !materialCompleto
+            ? 'faltan actividades'
+            : cumple
+              ? 'aprobada'
+              : 'requiere correcciones',
       }
-      resultados.push({
-        id: referencia.id,
-        titulo: referencia.titulo,
-        evaluadas: referencia.preguntasEsperadas.length,
-        aceptadas,
-        rechazadas: referencia.preguntasEsperadas.length - aceptadas,
-        error: null,
-      })
-    } catch (error) {
-      resultados.push({
-        id: referencia.id,
-        titulo: referencia.titulo,
-        evaluadas: referencia.preguntasEsperadas.length,
-        aceptadas: 0,
-        rechazadas: referencia.preguntasEsperadas.length,
-        error: error instanceof Error ? error.message : String(error),
-      })
+    })
+}
+
+export function calcularInforme(informe) {
+  if (!informe.real && informe.referencias) {
+    return {
+      ...informe,
+      permitePublicar: false,
+      estado: 'referencias_verificadas',
+      ejemplos: informe.referencias.reduce((n, r) => n + r.ejemplos, 0),
     }
   }
-  return calcularInforme(resultados, meta)
+  const { resultados } = informe
+  const porPropuesta = calidadPropuestas(resultados)
+  const servicios = [...new Set(resultados.map((f) => f.servicio))]
+  const porServicio = Object.fromEntries(
+    servicios.map((s) => [s, resumen(resultados.filter((f) => f.servicio === s))]),
+  )
+  const preguntas = resumen(
+    resultados.filter(
+      (f) => !['ficha', 'decision'].includes(f.servicio) && !f.servicio?.startsWith('juego_'),
+    ),
+  )
+  const juegos = resumen(resultados.filter((f) => f.servicio?.startsWith('juego_')))
+  const formatos = [
+    'multiple',
+    'verdadero_falso',
+    'pregunta',
+    ...plantillas.map((t) => 'juego_' + t),
+  ]
+  const completo = ['ficha', 'propuesta', 'paquete', 'decision', 'capsulas', ...formatos].every(
+    (s) => porServicio[s],
+  )
+  const tecnico =
+    (informe.real && !completo && !informe.fallo) ||
+    !!informe.fallo ||
+    resultados.some((f) => f.errores)
+  const cumple =
+    !tecnico &&
+    preguntas.cumple &&
+    (!informe.real ||
+      (completo &&
+        porPropuesta.every((p) => p.cumple) &&
+        juegos.cumple &&
+        formatos.every((s) => porServicio[s].cumple) &&
+        porServicio.decision.cumple &&
+        porServicio.ficha.cumple &&
+        informe.calibracion?.aprobada))
+  return {
+    ...informe,
+    umbral: UMBRAL_ACEPTACION,
+    porPropuesta,
+    preguntas,
+    porServicio,
+    juegos,
+    permitePublicar: Boolean(informe.real && cumple),
+    estado: tecnico
+      ? 'incompleto'
+      : cumple
+        ? informe.real
+          ? 'aprobado'
+          : 'simulado'
+        : 'rechazado',
+  }
 }
 
-export function bloquearSinInforme(informe, promptEsperado, modeloEsperado) {
-  if (!informe) return 'No existe un informe de evaluación de calidad.'
-  if (!informe.permitePublicar) {
-    return `La aceptación fue ${informe.porcentaje}% y debe ser al menos ${UMBRAL_PUBLICACION}%.`
-  }
-  if (promptEsperado && informe.prompt !== promptEsperado) {
-    return 'El informe pertenece a otro prompt.'
-  }
-  if (modeloEsperado && informe.modelo !== modeloEsperado) {
-    return 'El informe pertenece a otro modelo.'
-  }
-  return null
+export async function verificarReferencias(ruta) {
+  const { cargarReferencias, casosRevision, flujos } = await import('./evaluacion-ia/real.mjs')
+  const refs = await cargarReferencias(ruta)
+  if (!ruta) await casosRevision(refs)
+  return refs.map((r) => ({
+    id: r.id,
+    ejemplos: r.preguntasEsperadas.length,
+    flujos: flujos(r).map(([nombre]) => nombre),
+    metas: Object.fromEntries(flujos(r).map(([nombre, cantidad]) => [nombre, cantidad])),
+    juego: r.juegoEsperado,
+  }))
 }
 
-function promptSistema() {
-  return [
-    'Genera preguntas de capacitación laboral solo con el material entregado.',
-    'Devuelve exclusivamente JSON con una propiedad "preguntas" y preguntas con:',
-    'questionText, options [{ id, text }], correctOptionIds y explanation.',
-    'Una sola opción debe ser correcta.',
-  ].join(' ')
+async function escribir(informe, ruta) {
+  const porcentaje = (x) => (x.porcentaje === null ? 'N/D' : x.porcentaje.toFixed(2) + '%')
+  const md = informe.referencias
+    ? [
+        '# HT-16 · Verificación de materiales',
+        '',
+        informe.referencias.length +
+          ' capacitaciones verificadas · ' +
+          informe.ejemplos +
+          ' ejemplos',
+        'Commit: ' + informe.commit,
+        '',
+        'Sin llamadas al modelo. Calidad pendiente de evaluación.',
+        '',
+        ...informe.referencias.map(
+          (r) =>
+            '- ' +
+            r.id +
+            ' · ' +
+            r.ejemplos +
+            ' ejemplos · ' +
+            r.flujos.join(', ') +
+            ' · ' +
+            (r.juego ?? 'sin plantilla solicitada'),
+        ),
+      ].join('\n')
+    : [
+        '# Evaluación HT-16',
+        '',
+        'Estado: ' + informe.estado + ' · Publicable: ' + (informe.permitePublicar ? 'sí' : 'no'),
+        'Commit: ' + informe.commit,
+        'Preguntas: ' +
+          informe.preguntas.aceptadas +
+          '/' +
+          informe.preguntas.solicitadas +
+          ' (' +
+          porcentaje(informe.preguntas) +
+          ')',
+        'Preguntas evaluadas: ' +
+          informe.preguntas.evaluadas +
+          ' · Rechazadas: ' +
+          informe.preguntas.rechazadas,
+        'Preguntas malformadas: ' +
+          informe.preguntas.malformadas +
+          ' · Faltantes: ' +
+          informe.preguntas.faltantes +
+          ' · Extra: ' +
+          informe.preguntas.excedentes,
+        'Minijuegos: ' +
+          informe.juegos.aceptadas +
+          '/' +
+          informe.juegos.solicitadas +
+          ' (' +
+          porcentaje(informe.juegos) +
+          ')',
+        'Juez: ' + (informe.juez?.modelo ?? 'sin ejecutar'),
+        'Incidencia: ' + (informe.fallo ?? 'ninguna'),
+        '',
+        '| Flujo | Aceptadas / solicitadas | Generadas | % solicitadas | % generadas | % evaluadas | Errores técnicos |',
+        '|---|---:|---:|---:|---:|---:|---:|',
+        ...Object.entries(informe.porServicio).map(([s, x]) =>
+          [
+            s,
+            x.aceptadas + '/' + x.solicitadas,
+            x.generadas,
+            porcentaje(x),
+            porcentaje({ porcentaje: x.porcentajeGeneradas }),
+            porcentaje({ porcentaje: x.porcentajeEvaluadas }),
+            x.errores,
+          ].join(' | '),
+        ),
+        '',
+        '## Aceptación por propuesta',
+        '',
+        '| Curso | Actividades aceptadas | Aceptación | Estado |',
+        '|---|---:|---:|---|',
+        ...informe.porPropuesta.map(
+          (p) =>
+            '| ' + [p.id, p.aceptadas + '/' + p.total, porcentaje(p), p.estado].join(' | ') + ' |',
+        ),
+        '',
+        '## Detalle',
+        '',
+        ...informe.resultados.map(
+          (f) =>
+            '- ' +
+            [
+              f.id,
+              f.servicio,
+              f.origen ?? '',
+              f.aceptadas + '/' + f.solicitadas,
+              f.modelo,
+              f.prompt,
+              JSON.stringify(f.motivos),
+            ].join(' · '),
+        ),
+      ].join('\n')
+  await mkdir(dirname(ruta), { recursive: true })
+  await writeFile(ruta, JSON.stringify(informe, null, 2) + '\n')
+  await writeFile(ruta.replace(/\.json$/i, '') + '.md', md + '\n')
 }
 
-async function runnerSimulado(referencia) {
-  return JSON.stringify({
-    preguntas: referencia.preguntasEsperadas.map((esperada, indice) => ({
-      id: `p-${indice + 1}`,
-      type: 'OPCION_UNICA',
-      questionText: esperada.questionText,
-      options: [
-        { id: 'a', text: esperada.correcta },
-        { id: 'b', text: esperada.distractor },
-      ],
-      correctOptionIds: ['a'],
-      explanation: esperada.explicacion,
-    })),
-  })
-}
-
-async function runnerBedrock(referencia) {
-  const { BedrockRuntimeClient, ConverseCommand } = await import('@aws-sdk/client-bedrock-runtime')
-  const region = process.env.AWS_REGION?.trim()
-  const modelId = process.env.AI_GATEWAY_MODEL_ID?.trim()
-  if (!region || !modelId) {
-    throw new Error('Faltan AWS_REGION y AI_GATEWAY_MODEL_ID para la evaluación real.')
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  const args = process.argv.slice(2)
+  const real = args.includes('--real')
+  const ruta = args.includes('--report') ? args[args.indexOf('--report') + 1] : 'ht16-informe.json'
+  const datos = { real, fecha: new Date().toISOString(), resultados: [] }
+  try {
+    datos.commit =
+      process.env.GITHUB_SHA ||
+      execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+    if (real) await (await import('./evaluacion-ia/real.mjs')).ejecutarReal(datos)
+    else datos.referencias = await verificarReferencias(process.env.HT16_REFERENCIAS)
+  } catch (e) {
+    datos.fallo =
+      e.message === 'calibracion_desactualizada'
+        ? 'calibracion_desactualizada'
+        : e.code === 'ENOENT'
+          ? 'faltan_archivos'
+          : e.name === 'ZodError'
+            ? 'datos_o_configuracion_invalidos'
+            : e.name === 'TimeoutError'
+              ? 'timeout'
+              : 'error_tecnico'
   }
-  const cliente = new BedrockRuntimeClient({ region })
-  const respuesta = await cliente.send(
-    new ConverseCommand({
-      modelId,
-      system: [{ text: promptSistema() }],
-      messages: [{ role: 'user', content: [{ text: referencia.material }] }],
-      inferenceConfig: { maxTokens: 4_000 },
+  const informe = calcularInforme(datos)
+  await escribir(informe, ruta)
+  console.log(
+    JSON.stringify({
+      estado: informe.estado,
+      referencias: informe.referencias?.length,
+      ejemplos: informe.ejemplos,
+      etapa: informe.etapa,
+      fallo: informe.fallo,
+      preguntas: informe.preguntas,
+      ruta,
     }),
   )
-  return (respuesta.output?.message?.content ?? [])
-    .flatMap((bloque) => (typeof bloque.text === 'string' ? [bloque.text] : []))
-    .join('')
-}
-
-async function escribirInforme(informe, ruta) {
-  await mkdir(dirname(ruta), { recursive: true })
-  await writeFile(ruta, `${JSON.stringify(informe, null, 2)}\n`, 'utf8')
-  const md = [
-    '# Informe HT-16 de evaluación de calidad de IA',
-    '',
-    `- Fecha: ${informe.fecha}`,
-    `- Proveedor: ${informe.proveedor || 'no indicado'}`,
-    `- Modelo: ${informe.modelo || 'no indicado'}`,
-    `- Prompt: ${informe.prompt || 'no indicado'}`,
-    `- Capacitaciones: ${informe.capacitaciones}`,
-    `- Preguntas evaluadas: ${informe.evaluadas}`,
-    `- Preguntas aceptadas: ${informe.aceptadas}`,
-    `- Preguntas rechazadas: ${informe.rechazadas}`,
-    `- Porcentaje: ${informe.porcentaje}%`,
-    `- Umbral: ${informe.umbral}%`,
-    `- Permite publicar: ${informe.permitePublicar ? 'Sí' : 'No'}`,
-    '',
-    '## Detalle',
-    '',
-    ...informe.resultados.map(
-      (resultado) =>
-        `- ${resultado.id}: ${resultado.aceptadas}/${resultado.evaluadas}${resultado.error ? ` (error: ${resultado.error})` : ''}`,
-    ),
-    '',
-  ].join('\n')
-  await writeFile(ruta.replace(/\.json$/i, '.md'), md, 'utf8')
-}
-
-const ejecutadoDirectamente = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]
-if (ejecutadoDirectamente) {
-  const argumentos = new Set(process.argv.slice(2))
-  const real = argumentos.has('--real')
-  const bloquear = argumentos.has('--block')
-  const indiceReport = process.argv.indexOf('--report')
-  const rutaJson =
-    indiceReport >= 0 && process.argv[indiceReport + 1]
-      ? process.argv[indiceReport + 1]
-      : join(process.cwd(), 'ht16-informe.json')
-  const referencias = await cargarReferencias()
-  const modelo = real
-    ? (process.env.AI_GATEWAY_MODEL_ID?.trim() ?? '')
-    : (process.env.HT16_SIMULATED_MODEL?.trim() ?? 'modelo-simulado')
-  const prompt = real
-    ? (process.env.HT16_PROMPT_VERSION?.trim() ?? 'prompt-del-repositorio-v1')
-    : 'prompt-simulado-v1'
-  const informe = await evaluarReferencias(referencias, real ? runnerBedrock : runnerSimulado, {
-    prompt,
-    modelo,
-    proveedor: real ? 'bedrock' : 'simulado',
-  })
-  await escribirInforme(informe, rutaJson)
-  const bloqueo = bloquear ? bloquearSinInforme(informe, prompt, modelo) : null
-  console.log(JSON.stringify(informe, null, 2))
-  if (bloqueo) {
-    console.error(`HT-16 bloquea la publicación: ${bloqueo}`)
-    process.exitCode = 1
-  }
+  if (informe.estado === 'incompleto') process.exitCode = 2
+  else if (args.includes('--block') && informe.estado === 'rechazado') process.exitCode = 1
 }
