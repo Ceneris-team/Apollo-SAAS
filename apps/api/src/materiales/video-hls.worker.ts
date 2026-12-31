@@ -17,6 +17,10 @@ const LEASE_MS = 60_000;
 const MAX_INTENTOS = 3;
 const REINTENTO_MS = 30_000;
 const MAX_PROCESAMIENTO_MS = 30 * 60_000;
+/**
+ * No se pudo saber cómo va un trabajo ya enviado (MediaConvert o S3 no respondieron).
+ * No dice nada de la conversión: se vuelve a preguntar por el mismo trabajo.
+ */
 class FalloConsultaJob extends Error {}
 
 export function conversionExcedioLimite(
@@ -198,38 +202,23 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
           },
           mio,
         );
-        if (conversionExcedioLimite(estadoJob, m.videoProcesandoDesde)) {
-          await this.plataforma(() =>
-            this.db.materialCapacitacion.updateMany({
-              where: mio,
-              data: {
-                videoEstado: 'ERROR',
-                videoMotivo:
-                  'La conversión excedió el tiempo máximo. Vuelve a intentar el procesamiento.',
-                videoJobId: null,
-                videoManifestKey: null,
-                videoThumbnailKey: null,
-                videoProcesandoDesde: null,
-                videoLeaseHasta: null,
-                videoLeaseToken: null,
-              },
-            }),
-          );
-        }
+        if (estadoJob === 'IN_PROGRESS') await this.esperarTrabajo(m, mio, null);
       } catch (error) {
-        if (esFalloInesperado(error)) {
-          reportarError(error, {
+        const causa = error instanceof FalloConsultaJob ? error.cause : error;
+        if (esFalloInesperado(causa)) {
+          reportarError(causa, {
             etapa: 'video_hls',
             material_id: m.id,
             empresa_id: m.empresaId,
           });
         }
-        const consultarMasTarde = error instanceof FalloConsultaJob;
-        const intentos =
-          m.videoIntentos +
-          (m.videoEstado === 'PENDIENTE' || (m.videoEstado === 'PROCESANDO' && !consultarMasTarde)
-            ? 1
-            : 0);
+        if (error instanceof FalloConsultaJob) {
+          await this.esperarTrabajo(m, mio, new Date(Date.now() + REINTENTO_MS));
+          return;
+        }
+        // Un trabajo ya enviado se contó al enviarlo: aquí no se suma otra vez.
+        const intentos = m.videoIntentos + (m.videoEstado === 'PENDIENTE' ? 1 : 0);
+        const agotados = intentos >= MAX_INTENTOS;
         const motivo = motivoSeguro(
           error,
           'No se pudo procesar el video. Reintenta; si persiste, contacta al administrador.',
@@ -239,21 +228,14 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
           this.db.materialCapacitacion.updateMany({
             where: mio,
             data: {
-              videoEstado: consultarMasTarde
-                ? 'PROCESANDO'
-                : intentos >= MAX_INTENTOS
-                  ? 'ERROR'
-                  : 'PENDIENTE',
-              videoMotivo: consultarMasTarde || intentos < MAX_INTENTOS ? null : motivo,
-              videoJobId: consultarMasTarde ? m.videoJobId : null,
-              ...(!consultarMasTarde ? { videoProcesandoDesde: null } : {}),
-              videoLeaseHasta:
-                consultarMasTarde || intentos < MAX_INTENTOS
-                  ? new Date(Date.now() + REINTENTO_MS)
-                  : null,
+              videoEstado: agotados ? 'ERROR' : 'PENDIENTE',
+              videoMotivo: agotados ? motivo : null,
+              videoJobId: null,
+              videoProcesandoDesde: null,
+              videoLeaseHasta: agotados ? null : new Date(Date.now() + REINTENTO_MS),
               videoLeaseToken: null,
               videoIntentos: intentos,
-              ...(m.extension === 'mov' && intentos >= MAX_INTENTOS
+              ...(m.extension === 'mov' && agotados
                 ? {
                     transcripcionEstado: 'ERROR' as const,
                     transcripcionMotivo:
@@ -267,6 +249,37 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
     } finally {
       this.ocupado = false;
     }
+  }
+
+  /**
+   * Suelta la reserva de un trabajo que todavía no se pudo dar por terminado. Pasado el
+   * límite lo marca como ERROR en la misma escritura: si la reserva se soltara antes, la
+   * fila ya no se encontraría por su token y el video seguiría en «Preparando» (DEF-102).
+   */
+  private async esperarTrabajo(
+    material: { videoProcesandoDesde: Date | null },
+    mio: { id: string; videoLeaseToken: string },
+    proximaConsulta: Date | null,
+  ) {
+    const vencido = conversionExcedioLimite('IN_PROGRESS', material.videoProcesandoDesde);
+    await this.plataforma(() =>
+      this.db.materialCapacitacion.updateMany({
+        where: mio,
+        data: vencido
+          ? {
+              videoEstado: 'ERROR',
+              videoMotivo:
+                'La conversión excedió el tiempo máximo. Vuelve a intentar el procesamiento.',
+              videoJobId: null,
+              videoManifestKey: null,
+              videoThumbnailKey: null,
+              videoProcesandoDesde: null,
+              videoLeaseHasta: null,
+              videoLeaseToken: null,
+            }
+          : { videoLeaseHasta: proximaConsulta, videoLeaseToken: null },
+      }),
+    );
   }
 
   private async enviarTrabajo(
@@ -453,10 +466,19 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
       const prefijo = claveSalida(material.empresaId, material.id, material.videoIntentos);
       const manifestKey = `${prefijo}index.m3u8`;
       const thumbnailKey = `${prefijo}thumbnail_cover.0000000.jpg`;
-      const [manifest, thumbnail] = await Promise.all([
-        this.almacen.existe(manifestKey, process.env.S3_VIDEO_OUTPUT_BUCKET),
-        this.almacen.existe(thumbnailKey, process.env.S3_VIDEO_OUTPUT_BUCKET),
-      ]);
+      let manifest: number | null;
+      let thumbnail: number | null;
+      try {
+        [manifest, thumbnail] = await Promise.all([
+          this.almacen.existe(manifestKey, process.env.S3_VIDEO_OUTPUT_BUCKET),
+          this.almacen.existe(thumbnailKey, process.env.S3_VIDEO_OUTPUT_BUCKET),
+        ]);
+      } catch (error) {
+        // DEF-103: el video ya está convertido; un 403 o 5xx de S3 no obliga a repetirlo.
+        throw new FalloConsultaJob('No se pudieron comprobar los archivos del video.', {
+          cause: error,
+        });
+      }
       if (manifest === null || thumbnail === null)
         throw new Error('MediaConvert terminó sin publicar la playlist o la miniatura esperada.');
       await this.plataforma(() =>
@@ -511,13 +533,6 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
       if (agotados) this.logger.error(`MediaConvert agotó intentos para material ${material.id}.`);
       return 'FINISHED';
     }
-    await this.plataforma(() =>
-      this.db.materialCapacitacion.updateMany({
-        where: mio,
-        data: { videoLeaseHasta: null, videoLeaseToken: null },
-      }),
-    );
-    if (estado === 'SUBMITTING' || estado === 'PROGRESSING') return 'IN_PROGRESS';
     return 'IN_PROGRESS';
   }
 }

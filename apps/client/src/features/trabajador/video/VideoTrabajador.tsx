@@ -99,16 +99,11 @@ export function VideoTrabajador({
     return () => clearTimeout(t)
   }, [aviso, cerrarAviso])
 
-  const fallo = error || errorAvance || reproduccion.error
+  const fallo = error || errorAvance
   if (fallo)
     return (
-      <div role="alert" className="curso-panel flex flex-wrap items-center gap-3">
+      <div role="alert" className="curso-panel">
         <p>{fallo}</p>
-        {reproduccion.error && (
-          <Button variante="outline" onClick={reproduccion.reintentar}>
-            Reintentar video
-          </Button>
-        )}
       </div>
     )
   if (preguntasVideo.error)
@@ -205,6 +200,17 @@ export function VideoTrabajador({
           </div>
         )}
       </div>
+
+      {/* DEF-210: el aviso va debajo y el video sigue en pantalla: es el mismo
+          elemento que se vuelve a cargar al volver la señal o al reintentar. */}
+      {reproduccion.error && (
+        <div role="alert" className="flex shrink-0 flex-wrap items-center gap-3 text-sm">
+          <p>{reproduccion.error}</p>
+          <Button variante="outline" onClick={reproduccion.reintentar}>
+            Reintentar video
+          </Button>
+        </div>
+      )}
 
       {fragmento && avance && (
         <div className="flex flex-col gap-1.5">

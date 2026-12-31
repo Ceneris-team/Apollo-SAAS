@@ -61,20 +61,12 @@ export function VideoConsultaPage({ cursoId, capsulaId }: { cursoId: string; cap
     </Button>
   )
 
-  const fallo = error || reproduccion.error
   return (
     <TrabajadorLayout>
       <div className="flex flex-col gap-5">
         {volver}
-        {fallo ? (
-          <div className="grid gap-3">
-            <Alerta>{fallo}</Alerta>
-            {reproduccion.error && (
-              <Button variante="outline" className="w-fit" onClick={reproduccion.reintentar}>
-                Reintentar video
-              </Button>
-            )}
-          </div>
+        {error ? (
+          <Alerta>{error}</Alerta>
         ) : !video ? (
           <CargaContenido mensaje="Cargando video…" />
         ) : (
@@ -110,6 +102,15 @@ export function VideoConsultaPage({ cursoId, capsulaId }: { cursoId: string; cap
                 </div>
               )}
             </div>
+            {/* DEF-210: el video sigue en pantalla; es el elemento que se vuelve a cargar. */}
+            {reproduccion.error && (
+              <div className="grid gap-3">
+                <Alerta>{reproduccion.error}</Alerta>
+                <Button variante="outline" className="w-fit" onClick={reproduccion.reintentar}>
+                  Reintentar video
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </div>
