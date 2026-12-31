@@ -420,6 +420,27 @@ test('runs API and worker tasks privately behind CloudFront and a public load ba
         ),
         'API task role must be able to invoke configured Bedrock foundation models',
       )
+      // HT-14 · CA1: cambiar AI_GATEWAY_MODEL_ID a un modelo actual (us.anthropic.*) no
+      // debe exigir tocar la infraestructura. Esos modelos se invocan por perfil de
+      // inferencia entre regiones, así que el permiso cubre el perfil y los modelos base
+      // de las tres regiones del grupo `us`.
+      const permisoBedrock = rolePolicies
+        .flatMap((policy) => policy.Properties.PolicyDocument.Statement)
+        .find((statement: { Action: string | string[] }) => {
+          const actions = Array.isArray(statement.Action) ? statement.Action : [statement.Action]
+          return actions.includes('bedrock:InvokeModel')
+        })
+      const recursosBedrock = JSON.stringify(permisoBedrock.Resource)
+      for (const regionDestino of ['us-east-1', 'us-east-2', 'us-west-2']) {
+        assert.ok(
+          recursosBedrock.includes(`bedrock:${regionDestino}::foundation-model/*`),
+          `API task role must allow Bedrock foundation models in ${regionDestino} for cross-region inference profiles`,
+        )
+      }
+      assert.ok(
+        recursosBedrock.includes('inference-profile/*'),
+        'API task role must be able to invoke Bedrock cross-region inference profiles',
+      )
     } else {
       assert.ok(
         rolePolicies.some((policy) =>

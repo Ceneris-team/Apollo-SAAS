@@ -31,9 +31,16 @@ Sonnet model and its four token prices in each environment. Local development us
 IAM profile or other standard AWS credentials with `bedrock:InvokeModel` permission.
 
 The API rejects generation when the model or any price is missing or invalid. A
-model change therefore requires updating its price variables at the same time. The
-CDK grants the API task permission to invoke foundation models in its deployment
-region; inference profiles and cross-region model invocation are not enabled.
+model change therefore requires updating its price variables at the same time.
+
+The CDK grants the API task `bedrock:InvokeModel` (and the streaming variant) on the
+cross-region inference profiles of the deployment account and on the foundation models
+of every region those profiles route to — for `us-east-1` that is `us-east-1`,
+`us-east-2` and `us-west-2`. Current Claude models on Bedrock are only reachable through
+an inference profile (`us.anthropic.*`), so this is what lets `AI_GATEWAY_MODEL_ID`
+change without touching infrastructure. The region groups live in
+`REGIONES_PERFIL_INFERENCIA` in `infra/cdk/src/stacks.ts`; add a region there if AWS
+extends a profile's routing, otherwise the call fails with `AccessDeniedException`.
 
 ## Usage and cost records
 
