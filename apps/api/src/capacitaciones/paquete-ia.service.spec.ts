@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import { writeFile } from 'node:fs/promises';
 import type { JobProcessor, JobProcessorRegistry } from '../jobs/job-processor.registry';
 import type { PrismaService } from '../prisma/prisma.service';
@@ -224,6 +225,7 @@ describe('PaqueteIaService', () => {
   });
 
   it('intenta una vez más ante salida inválida y deja la generación para revisión manual', async () => {
+    const registro = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
     const { servicio, db, processors, ai, creditos } = crearServicio();
     let procesador: JobProcessor | undefined;
     (processors.register as jest.Mock).mockImplementation(
@@ -252,6 +254,12 @@ describe('PaqueteIaService', () => {
         data: { estado: 'REVISION_MANUAL', motivo: expect.any(String) },
       }),
     );
+    const avisos = registro.mock.calls.map(([aviso]) => String(aviso));
+    registro.mockRestore();
+    expect(avisos).toHaveLength(2);
+    expect(avisos[0]).toContain(GENERACION_ID);
+    expect(avisos[0]).toContain('contenido: La salida debe ser JSON válido');
+    expect(avisos.join()).not.toContain('esto no es json');
   });
 
   it.each(['COMPLETO', 'PREGUNTAS', 'CAPSULAS'] as const)(

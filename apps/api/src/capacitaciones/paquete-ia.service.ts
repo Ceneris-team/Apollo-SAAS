@@ -2,6 +2,7 @@ import { generarPaquete, jsonObjeto } from '../ai-gateway/generacion';
 import {
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
   OnModuleInit,
   ServiceUnavailableException,
@@ -27,6 +28,7 @@ const TIPO_TRABAJO = 'GENERAR_PAQUETE_CAPACITACION';
 const MAX_TEXTO_FUENTE = 150_000;
 const MAX_BYTES_TEXTO_DIAPOSITIVAS = 4_000_000;
 const MAX_CAPSULAS = 50;
+const MAX_ERRORES_REGISTRADOS = 20;
 export type ModoPaqueteIa = 'COMPLETO' | 'PREGUNTAS' | 'CAPSULAS';
 const claveContenido = (texto: string) =>
   texto
@@ -60,6 +62,8 @@ type MaterialFuente = {
 
 @Injectable()
 export class PaqueteIaService implements OnModuleInit {
+  private readonly logger = new Logger(PaqueteIaService.name);
+
   constructor(
     private readonly db: PrismaService,
     private readonly jobs: JobsService,
@@ -404,6 +408,13 @@ export class PaqueteIaService implements OnModuleInit {
       fuentes,
       modo,
       existentes,
+      (intento, errores) =>
+        this.logger.warn(
+          `Generación ${generacionId}: la respuesta ${intento} de la IA no cumplió el formato (${errores.length} errores). ${errores
+            .slice(0, MAX_ERRORES_REGISTRADOS)
+            .map(({ ruta, mensaje }) => `${ruta}: ${mensaje}`)
+            .join(' | ')}`,
+        ),
     );
   }
   private async guardarPaquete(

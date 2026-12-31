@@ -11,6 +11,7 @@ import {
 } from '@apollo/schemas';
 import type { AiGatewayRequest, AiMessage } from './ai-gateway.types';
 import { INSTRUCCION_ESPACIOS_IMAGEN } from './espacios-imagen';
+import { ejemploPaqueteIa, REGLAS_FORMATO_PAQUETE_IA } from './paquete-ia.formato';
 import { salidaEjemplo } from '../capacitaciones/propuesta-ia.ejemplos';
 import { duracionCapsulaIaValida } from '../capsulas/capsulas-ia.politica';
 import type { ModoPaqueteIa } from '../capacitaciones/paquete-ia.service';
@@ -31,19 +32,21 @@ export function generarPaquete(
   fuentes: { materialId: string; extension: string; texto: string; metadatos: unknown }[],
   modo: ModoPaqueteIa = 'COMPLETO',
   existentes?: { capsulas: string[]; preguntas: string[] },
+  observarFallo?: (intento: number, errores: { ruta: string; mensaje: string }[]) => void,
 ): Promise<PaqueteCapacitacionIa> {
   const esquema = PaqueteCapacitacionIaSchema.superRefine((paquete, contexto) =>
     validarReferencias(paquete, fuentes, contexto),
   );
-  return generarValidado(esquema, async (correcciones) => {
+  let anterior = '';
+  const generar = async (correcciones?: string) => {
     const messages: AiMessage[] = [
       {
         role: 'system',
         content: [
           'Eres un diseñador pedagógico de capacitaciones laborales en español.',
           'Usa exclusivamente el texto incluido en los materiales fuente; no uses conocimiento externo ni inventes datos.',
-          'Devuelve JSON con resumen, cápsulas, escenarios y juegos.',
-          'Cada cápsula debe referir a un materialId de entrada, tener título, resumen y preguntas de opción única con una sola respuesta correcta.',
+          `Devuelve un único objeto JSON con exactamente las mismas claves y tipos de este ejemplo, sin agregar otras. Reemplaza todos sus valores por contenido de los materiales: ${JSON.stringify(ejemploPaqueteIa(fuentes))}`,
+          REGLAS_FORMATO_PAQUETE_IA,
           'En videos conserva las marcas de tiempo de las frases fuente. Incluye video.inicioSeg y video.finSeg dentro de la duración indicada y apóyate en esos timecodes; cada pregunta debe quedar dentro de su fragmento.',
           'Para PDF/PPT/PPTX incluye diapositivas.desde y diapositivas.hasta dentro del total de páginas.',
           'Cada pregunta debe incluir sourceReference: si la cápsula es de video, { videoTimestampStart, videoTimestampEnd } dentro del fragmento de la cápsula; si la cápsula es de diapositivas, { slideNumber } dentro de [desde, hasta].',
@@ -78,21 +81,24 @@ export function generarPaquete(
         : []),
       ...(correcciones
         ? [
+            ...(anterior.trim() ? [{ role: 'assistant' as const, content: anterior }] : []),
             {
               role: 'user' as const,
-              content: `La salida anterior no cumplió estos requisitos:\n${correcciones}\nCorrige y devuelve únicamente JSON válido.`,
+              content: `La salida anterior no cumplió estos requisitos:\n${correcciones}\nCorrige esos errores y devuelve el JSON completo, sin texto adicional.`,
             },
           ]
         : []),
     ];
-    return completar({
+    anterior = await completar({
       operacion: 'GENERAR_PAQUETE_CAPACITACION',
       messages,
       maxTokens: 24_000,
       timeoutMs: 90_000,
       cacheAfterMessageIndex: 0,
     });
-  });
+    return anterior;
+  };
+  return generarValidado(esquema, generar, observarFallo);
 }
 
 function validarReferencias(
