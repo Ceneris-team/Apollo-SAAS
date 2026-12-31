@@ -57,13 +57,13 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
   const entrada = useRef<HTMLInputElement>(null)
   const montado = useRef(true)
   const clienteId = useRef<string>(crypto.randomUUID())
-  const ultimaConsulta = useRef(0)
-  const ultimoResultado = useRef(0)
+  const consultas = useRef({ iniciada: 0, aplicada: 0 })
   const refrescar = useCallback(async () => {
-    const consulta = ++ultimaConsulta.current
+    const estado = consultas.current
+    const consulta = ++estado.iniciada
     function aplicarResultado() {
-      if (!montado.current || consulta <= ultimoResultado.current) return false
-      ultimoResultado.current = consulta
+      if (!montado.current || consulta <= estado.aplicada) return false
+      estado.aplicada = consulta
       return true
     }
 
@@ -88,13 +88,14 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
   useEffect(() => {
     montado.current = true
     if (!permitido) return
+    const estado = consultas.current
     void refrescar()
     const timer = setInterval(() => {
       void refrescar()
     }, 5000)
     return () => {
       montado.current = false
-      ultimoResultado.current = ultimaConsulta.current
+      estado.aplicada = estado.iniciada
       clearInterval(timer)
       control.current?.abort()
     }

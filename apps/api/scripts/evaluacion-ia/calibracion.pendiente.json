@@ -22,10 +22,7 @@
           "text": "Pedir que sostengan el panel mirando al frente"
         }
       ],
-      "correctOptionIds": [
-        "2",
-        "3"
-      ]
+      "correctOptionIds": ["2", "3"]
     },
     "aceptada": null
   },
@@ -52,9 +49,7 @@
           "text": "Una hilera adicional de tejas"
         }
       ],
-      "correctOptionIds": [
-        "1"
-      ]
+      "correctOptionIds": ["1"]
     },
     "aceptada": null
   },
@@ -80,40 +75,28 @@
             "id": "i0",
             "texto": "Escalera apoyada sobre la plataforma",
             "correctaId": "1",
-            "opcionesIds": [
-              "1",
-              "2"
-            ],
+            "opcionesIds": ["1", "2"],
             "explanation": "Es el apoyo usado antes de corregir el montaje."
           },
           {
             "id": "i1",
             "texto": "Extremos con barandas",
             "correctaId": "2",
-            "opcionesIds": [
-              "1",
-              "2"
-            ],
+            "opcionesIds": ["1", "2"],
             "explanation": "Se protegen las zonas laterales y los extremos."
           },
           {
             "id": "i2",
             "texto": "Plataforma completamente entablada",
             "correctaId": "2",
-            "opcionesIds": [
-              "1",
-              "2"
-            ],
+            "opcionesIds": ["1", "2"],
             "explanation": "La superficie de apoyo es continua."
           },
           {
             "id": "i3",
             "texto": "Falta de barandas",
             "correctaId": "1",
-            "opcionesIds": [
-              "1",
-              "2"
-            ],
+            "opcionesIds": ["1", "2"],
             "explanation": "En la primera escena el andamio carece de barandas."
           }
         ]
@@ -154,33 +137,21 @@
             "id": "i0",
             "texto": "Reducir el alcance sobre la cabeza",
             "correctaId": "2",
-            "opcionesIds": [
-              "1",
-              "2",
-              "3"
-            ],
+            "opcionesIds": ["1", "2", "3"],
             "explanation": "El extractor ajusta la altura del operario."
           },
           {
             "id": "i1",
             "texto": "Disminuir la tracción manual",
             "correctaId": "1",
-            "opcionesIds": [
-              "1",
-              "2",
-              "3"
-            ],
+            "opcionesIds": ["1", "2", "3"],
             "explanation": "La plataforma tira del cable."
           },
           {
             "id": "i2",
             "texto": "Postura repetida durante el tendido",
             "correctaId": "3",
-            "opcionesIds": [
-              "1",
-              "2",
-              "3"
-            ],
+            "opcionesIds": ["1", "2", "3"],
             "explanation": "La instalación original exigía levantar los brazos."
           }
         ]
@@ -209,9 +180,7 @@
           "text": "Falso"
         }
       ],
-      "correctOptionIds": [
-        "2"
-      ]
+      "correctOptionIds": ["2"]
     },
     "aceptada": null
   },
@@ -244,11 +213,7 @@
             "id": "i0",
             "texto": "Una pila de materiales oculta al señalero. ¿Cómo actúas al volante?",
             "correctaId": "1",
-            "opcionesIds": [
-              "1",
-              "2",
-              "3"
-            ],
+            "opcionesIds": ["1", "2", "3"],
             "explanation": "Hay que detenerse en cuanto se pierde el contacto visual.",
             "icono": "eye"
           }
@@ -286,9 +251,7 @@
           "text": "Cuatro vueltas por minuto"
         }
       ],
-      "correctOptionIds": [
-        "2"
-      ]
+      "correctOptionIds": ["2"]
     },
     "aceptada": null
   },
@@ -314,50 +277,35 @@
             "id": "i0",
             "texto": "La persona que marca las ventanas también puede exponerse al gas.",
             "correctaId": "1",
-            "opcionesIds": [
-              "1",
-              "2"
-            ],
+            "opcionesIds": ["1", "2"],
             "explanation": "Ambas personas comparten el recinto."
           },
           {
             "id": "i1",
             "texto": "Cambiar de operador elimina la fuente de monóxido.",
             "correctaId": "1",
-            "opcionesIds": [
-              "1",
-              "2"
-            ],
+            "opcionesIds": ["1", "2"],
             "explanation": "La sierra deja de generar gases cuando cambia el operador."
           },
           {
             "id": "i2",
             "texto": "La sierra a gasolina es la fuente del gas.",
             "correctaId": "1",
-            "opcionesIds": [
-              "1",
-              "2"
-            ],
+            "opcionesIds": ["1", "2"],
             "explanation": "Los gases provienen del motor de combustión."
           },
           {
             "id": "i3",
             "texto": "Los huecos del sótano estaban abiertos durante el corte.",
             "correctaId": "2",
-            "opcionesIds": [
-              "1",
-              "2"
-            ],
+            "opcionesIds": ["1", "2"],
             "explanation": "Se cerraron los huecos por los que entraba aire."
           },
           {
             "id": "i4",
             "texto": "La demostración reemplaza la herramienta por una sierra hidráulica.",
             "correctaId": "1",
-            "opcionesIds": [
-              "1",
-              "2"
-            ],
+            "opcionesIds": ["1", "2"],
             "explanation": "Así se evita la fuente de combustión en el corte."
           }
         ],
@@ -395,10 +343,7 @@
           "text": "El suelo condiciona la selección de la caja"
         }
       ],
-      "correctOptionIds": [
-        "1",
-        "2"
-      ]
+      "correctOptionIds": ["1", "2"]
     },
     "aceptada": null
   },
