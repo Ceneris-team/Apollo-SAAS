@@ -1,0 +1,104 @@
+[
+  {
+    "pantalla": "laptop-x2",
+    "pagina": 1,
+    "antes": {
+      "px": 960,
+      "caja": 455,
+      "dpr": 2,
+      "relacion": 1.05
+    },
+    "ampliada": {
+      "px": 5120,
+      "caja": 2276,
+      "dpr": 2,
+      "relacion": 1.13
+    },
+    "ok": true
+  },
+  {
+    "pantalla": "laptop-x2",
+    "pagina": 320,
+    "antes": {
+      "px": 960,
+      "caja": 455,
+      "dpr": 2,
+      "relacion": 1.05
+    },
+    "ampliada": {
+      "px": 5120,
+      "caja": 2276,
+      "dpr": 2,
+      "relacion": 1.13
+    },
+    "ok": true
+  },
+  {
+    "pantalla": "monitor-x1.5",
+    "pagina": 1,
+    "antes": {
+      "px": 960,
+      "caja": 608,
+      "dpr": 1.5,
+      "relacion": 1.05
+    },
+    "ampliada": {
+      "px": 5120,
+      "caja": 3040,
+      "dpr": 1.5,
+      "relacion": 1.12
+    },
+    "ok": true
+  },
+  {
+    "pantalla": "monitor-x1.5",
+    "pagina": 320,
+    "antes": {
+      "px": 960,
+      "caja": 608,
+      "dpr": 1.5,
+      "relacion": 1.05
+    },
+    "ampliada": {
+      "px": 5120,
+      "caja": 3040,
+      "dpr": 1.5,
+      "relacion": 1.12
+    },
+    "ok": true
+  },
+  {
+    "pantalla": "celular-x3",
+    "pagina": 1,
+    "antes": {
+      "px": 960,
+      "caja": 314,
+      "dpr": 3,
+      "relacion": 1.02
+    },
+    "ampliada": {
+      "px": 5120,
+      "caja": 1570,
+      "dpr": 3,
+      "relacion": 1.09
+    },
+    "ok": true
+  },
+  {
+    "pantalla": "celular-x3",
+    "pagina": 320,
+    "antes": {
+      "px": 960,
+      "caja": 314,
+      "dpr": 3,
+      "relacion": 1.02
+    },
+    "ampliada": {
+      "px": 5120,
+      "caja": 1570,
+      "dpr": 3,
+      "relacion": 1.09
+    },
+    "ok": true
+  }
+]

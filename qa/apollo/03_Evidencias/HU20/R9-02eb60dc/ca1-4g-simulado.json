@@ -1,0 +1,89 @@
+{
+  "fecha": "2026-12-31T14:05:54.642Z",
+  "web": "02eb60dc",
+  "nota": "4G simulado en Edge; no es 4G real",
+  "4G lento (1,6 Mbps, 150 ms)": {
+    "intentos": [
+      {
+        "ms": 1281,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 996,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 944,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 994,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 950,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 955,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 1225,
+        "px": 960,
+        "deRed": true
+      }
+    ],
+    "mediana": 994,
+    "maximo": 1281,
+    "bajo3s": 7
+  },
+  "4G típico (9 Mbps, 60 ms)": {
+    "intentos": [
+      {
+        "ms": 842,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 784,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 1007,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 828,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 772,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 836,
+        "px": 960,
+        "deRed": true
+      },
+      {
+        "ms": 870,
+        "px": 960,
+        "deRed": true
+      }
+    ],
+    "mediana": 836,
+    "maximo": 1007,
+    "bajo3s": 7
+  }
+}
