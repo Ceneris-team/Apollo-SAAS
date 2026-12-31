@@ -1,3 +1,4 @@
+import { VistaPropuestaIa } from './VistaPropuestaIa'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import type { TrabajoPropuestaIaDto } from '@apollo/shared/src/dtos/propuesta-ia.dto'
@@ -462,17 +463,15 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
             <h2 className="text-lg font-semibold">
               {propuesta.ejemplo
                 ? 'Vista previa del examen de prueba'
-                : 'Vista previa del JSON generado'}
+                : 'Vista previa de la capacitación'}
             </h2>
             <p className="text-sm text-ds-text-secondary">
               {propuesta.ejemplo
                 ? 'Este ejemplo se valida sin llamar a un proveedor de IA.'
-                : 'Revisa la salida de la IA antes de enviarla al worker.'}
+                : 'Prueba el contenido antes de validar y guardar el borrador.'}
             </p>
           </div>
-          <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-ds-control bg-ds-secondary p-4 text-sm">
-            {propuesta.json}
-          </pre>
+          <VistaPropuestaIa key={propuesta.id} json={propuesta.json} />
           <div className="flex flex-wrap justify-end gap-3">
             <Button
               variante="secondary"

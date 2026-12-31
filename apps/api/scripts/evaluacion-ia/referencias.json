@@ -1,0 +1,407 @@
+[
+  {
+    "id": "sst-01",
+    "real": true,
+    "origen": "https://www.osha.gov/vtools/construction/falls-floor-fnl-spa-web-transcript",
+    "titulo": "Aberturas en el piso",
+    "tema": "Reconocer el riesgo de caída al trasladar elementos de gran tamaño junto a un hueco de escalera.\n\nUna cuadrilla arma en el piso una sección de pared. Al levantarla y desplazarla, una persona retrocede hacia el hueco por donde se instalará la escalera. El propio panel limita lo que puede ver. La atención del grupo está puesta en sostener la pieza y hacerla coincidir con sus apoyos.\n\nAntes de levantar el panel, el equipo debe identificar las aberturas que quedan en la trayectoria. En la primera solución del caso, una baranda impide que quien retrocede alcance el borde. En la segunda, una cubierta adecuada y asegurada protege el hueco. Son dos formas de intervenir sobre el lugar donde se produce la caída.\n\nRecorre mentalmente la maniobra desde el puesto de quien camina hacia atrás. Si al llegar al borde solo encuentras una marca de pintura, explica qué protección física falta antes de desplazar la pieza.",
+    "descripcion": "Reconocer el riesgo de caída al trasladar elementos de gran tamaño junto a un hueco de escalera.",
+    "material": "Reconocer el riesgo de caída al trasladar elementos de gran tamaño junto a un hueco de escalera.\n\nUna cuadrilla arma en el piso una sección de pared. Al levantarla y desplazarla, una persona retrocede hacia el hueco por donde se instalará la escalera. El propio panel limita lo que puede ver. La atención del grupo está puesta en sostener la pieza y hacerla coincidir con sus apoyos.\n\nAntes de levantar el panel, el equipo debe identificar las aberturas que quedan en la trayectoria. En la primera solución del caso, una baranda impide que quien retrocede alcance el borde. En la segunda, una cubierta adecuada y asegurada protege el hueco. Son dos formas de intervenir sobre el lugar donde se produce la caída.\n\nRecorre mentalmente la maniobra desde el puesto de quien camina hacia atrás. Si al llegar al borde solo encuentras una marca de pintura, explica qué protección física falta antes de desplazar la pieza.",
+    "cantidad": 2,
+    "puntosClave": [
+      "El propio panel limita lo que puede ver.",
+      "una baranda impide que quien retrocede alcance el borde."
+    ],
+    "preguntasEsperadas": [
+      {
+        "questionText": "¿Qué dificulta ver el hueco durante el traslado?",
+        "correcta": "La sección de pared que se está moviendo",
+        "distractor": "La altura del techo",
+        "fuente": "El propio panel limita lo que puede ver."
+      },
+      {
+        "questionText": "¿Qué función cumple la baranda del caso?",
+        "correcta": "Interceptar el desplazamiento hacia la abertura",
+        "distractor": "Marcar dónde apoyar la pared",
+        "fuente": "una baranda impide que quien retrocede alcance el borde."
+      }
+    ],
+    "revisadaSinDatosPersonales": true,
+    "archivo": "docs/ht16/sst-01.pdf",
+    "paginas": 1,
+    "sha256": "4b56c509d05d3a45adfc3d6c6998066732247b431a982860d00db3f57200affd",
+    "temaPropuesta": "Una pregunta de opción única con cuatro alternativas y un juego de clasificación. Una cuadrilla arma en el piso una sección de pared. Al levantarla y desplazarla, una persona retrocede hacia el hueco por donde se instalará la escalera. El propio panel limita lo que puede ver. La atención del grupo está puesta en sostener la pieza y hacerla coincidir con sus apoyos. Antes de levantar el panel, el equipo debe identificar las aberturas que quedan en la trayectoria. En la primera solución del caso, una baranda impide que quien retrocede alcance el borde. En la segunda, una cubierta adecuada y asegurada protege el hueco. Son dos formas de intervenir sobre el lugar donde se produce la caída.",
+    "temaDecision": "Dos situaciones de decisión, con tres opciones por situación. Una cuadrilla arma en el piso una sección de pared. Al levantarla y desplazarla, una persona retrocede hacia el hueco por donde se instalará la escalera. El propio panel limita lo que puede ver. La atención del grupo está puesta en sostener la pieza y hacerla coincidir con sus apoyos. Antes de levantar el panel, el equipo debe identificar las aberturas que quedan en la trayectoria. En la primera solución del caso, una baranda impide que quien retrocede alcance el borde. En la segunda, una cubierta adecuada y asegurada protege el hueco. Son dos formas de intervenir sobre el lugar donde se produce la caída.",
+    "juegoEsperado": "classify_blocks"
+  },
+  {
+    "id": "sst-02",
+    "real": true,
+    "origen": "https://www.osha.gov/vtools/construction/skylight-fnl-spa-web-transcript",
+    "titulo": "Claraboyas en cubiertas",
+    "tema": "Distinguir entre una superficie que deja pasar luz y una protección efectiva frente a una caída.\n\nDurante la renovación de un techo, un trabajador fija tejas cerca de una claraboya. A medida que completa una hilera cambia de posición sin apartar la vista de la herramienta. Al dar un paso hacia atrás, carga su peso sobre la cúpula de plástico y cae a través de la abertura.\n\nLa cúpula transparente del caso permitía el paso de la luz, pero no soportó el peso del trabajador. En la reconstrucción preventiva se instala una cubierta protectora adecuada. Cuando el trabajador vuelve a desplazarse hacia atrás, la protección interrumpe su paso y le permite recuperar el equilibrio.\n\nEn un plano del techo, ubica las claraboyas que queden junto al recorrido de colocación de tejas. Explica qué debe comprobar la cuadrilla antes de trabajar cerca de cada una y por qué la apariencia de una superficie cerrada puede engañar.",
+    "descripcion": "Distinguir entre una superficie que deja pasar luz y una protección efectiva frente a una caída.",
+    "material": "Distinguir entre una superficie que deja pasar luz y una protección efectiva frente a una caída.\n\nDurante la renovación de un techo, un trabajador fija tejas cerca de una claraboya. A medida que completa una hilera cambia de posición sin apartar la vista de la herramienta. Al dar un paso hacia atrás, carga su peso sobre la cúpula de plástico y cae a través de la abertura.\n\nLa cúpula transparente del caso permitía el paso de la luz, pero no soportó el peso del trabajador. En la reconstrucción preventiva se instala una cubierta protectora adecuada. Cuando el trabajador vuelve a desplazarse hacia atrás, la protección interrumpe su paso y le permite recuperar el equilibrio.\n\nEn un plano del techo, ubica las claraboyas que queden junto al recorrido de colocación de tejas. Explica qué debe comprobar la cuadrilla antes de trabajar cerca de cada una y por qué la apariencia de una superficie cerrada puede engañar.",
+    "cantidad": 2,
+    "puntosClave": [
+      "no soportó el peso del trabajador.",
+      "se instala una cubierta protectora adecuada."
+    ],
+    "preguntasEsperadas": [
+      {
+        "questionText": "¿Por qué falló la cúpula como protección?",
+        "correcta": "No resistió el peso aplicado",
+        "distractor": "Estaba hecha de tejas",
+        "fuente": "no soportó el peso del trabajador."
+      },
+      {
+        "questionText": "¿Qué cambio protege la abertura en la segunda escena?",
+        "correcta": "Una cubierta protectora adecuada",
+        "distractor": "Una hilera adicional de tejas",
+        "fuente": "se instala una cubierta protectora adecuada."
+      }
+    ],
+    "revisadaSinDatosPersonales": true,
+    "archivo": "docs/ht16/sst-02.pdf",
+    "paginas": 1,
+    "sha256": "517e427147ec0712e63736064030565cba76138a8a393743555c57e436d03f54",
+    "temaPropuesta": "Una pregunta de opción única con cuatro alternativas y un juego de verdadero o falso. Durante la renovación de un techo, un trabajador fija tejas cerca de una claraboya. A medida que completa una hilera cambia de posición sin apartar la vista de la herramienta. Al dar un paso hacia atrás, carga su peso sobre la cúpula de plástico y cae a través de la abertura. La cúpula transparente del caso permitía el paso de la luz, pero no soportó el peso del trabajador. En la reconstrucción preventiva se instala una cubierta protectora adecuada. Cuando el trabajador vuelve a desplazarse hacia atrás, la protección interrumpe su paso y le permite recuperar el equilibrio.",
+    "temaDecision": "Dos situaciones de decisión, con tres opciones por situación. Durante la renovación de un techo, un trabajador fija tejas cerca de una claraboya. A medida que completa una hilera cambia de posición sin apartar la vista de la herramienta. Al dar un paso hacia atrás, carga su peso sobre la cúpula de plástico y cae a través de la abertura. La cúpula transparente del caso permitía el paso de la luz, pero no soportó el peso del trabajador. En la reconstrucción preventiva se instala una cubierta protectora adecuada. Cuando el trabajador vuelve a desplazarse hacia atrás, la protección interrumpe su paso y le permite recuperar el equilibrio.",
+    "juegoEsperado": "true_false"
+  },
+  {
+    "id": "sst-03",
+    "real": true,
+    "origen": "https://www.osha.gov/vtools/construction/scaffolding-fnl-spa-web-transcript",
+    "titulo": "Plataformas de andamio",
+    "tema": "Detectar deficiencias de apoyo y protección lateral durante la instalación de revestimientos.\n\nDos integrantes de una cuadrilla colocan revestimiento en una vivienda. Uno corta piezas en el andamio y el otro intenta alcanzar la parte alta desde una escalera apoyada sobre la plataforma. No hay barandas. Cuando cambia la posición del cuerpo para ajustar una pieza, el instalador pierde el equilibrio.\n\nEn el montaje corregido, el operario trabaja sobre una plataforma completamente entablada. Las barandas cuentan con elementos superiores e intermedios y también protegen los extremos. El cambio resuelve dos problemas distintos, la continuidad del apoyo bajo los pies y la exposición a una caída por los bordes.\n\nCompara ambos montajes. Identifica dónde se apoyan los pies en cada uno y comprueba si el extremo de la plataforma está protegido. Explica qué peligro seguiría presente si solo se completara el piso del andamio.",
+    "descripcion": "Detectar deficiencias de apoyo y protección lateral durante la instalación de revestimientos.",
+    "material": "Detectar deficiencias de apoyo y protección lateral durante la instalación de revestimientos.\n\nDos integrantes de una cuadrilla colocan revestimiento en una vivienda. Uno corta piezas en el andamio y el otro intenta alcanzar la parte alta desde una escalera apoyada sobre la plataforma. No hay barandas. Cuando cambia la posición del cuerpo para ajustar una pieza, el instalador pierde el equilibrio.\n\nEn el montaje corregido, el operario trabaja sobre una plataforma completamente entablada. Las barandas cuentan con elementos superiores e intermedios y también protegen los extremos. El cambio resuelve dos problemas distintos, la continuidad del apoyo bajo los pies y la exposición a una caída por los bordes.\n\nCompara ambos montajes. Identifica dónde se apoyan los pies en cada uno y comprueba si el extremo de la plataforma está protegido. Explica qué peligro seguiría presente si solo se completara el piso del andamio.",
+    "cantidad": 2,
+    "puntosClave": [
+      "el operario trabaja sobre una plataforma completamente entablada.",
+      "también protegen los extremos."
+    ],
+    "preguntasEsperadas": [
+      {
+        "questionText": "¿Sobre qué trabaja el instalador después de la corrección?",
+        "correcta": "Una plataforma completamente entablada",
+        "distractor": "Una escalera sobre la plataforma",
+        "fuente": "el operario trabaja sobre una plataforma completamente entablada."
+      },
+      {
+        "questionText": "¿Qué parte del perímetro se protege además de los lados?",
+        "correcta": "Los extremos de la plataforma",
+        "distractor": "Solo el centro del piso",
+        "fuente": "también protegen los extremos."
+      }
+    ],
+    "revisadaSinDatosPersonales": true,
+    "archivo": "docs/ht16/sst-03.pdf",
+    "paginas": 1,
+    "sha256": "a0a8cb7280417f6798210e9627347d6cc542119368c4133969f8ad9357b16736",
+    "temaPropuesta": "Una pregunta de opción única con cuatro alternativas y un juego de emparejamiento. Dos integrantes de una cuadrilla colocan revestimiento en una vivienda. Uno corta piezas en el andamio y el otro intenta alcanzar la parte alta desde una escalera apoyada sobre la plataforma. No hay barandas. Cuando cambia la posición del cuerpo para ajustar una pieza, el instalador pierde el equilibrio. En el montaje corregido, el operario trabaja sobre una plataforma completamente entablada. Las barandas cuentan con elementos superiores e intermedios y también protegen los extremos. El cambio resuelve dos problemas distintos, la continuidad del apoyo bajo los pies y la exposición a una caída por los bordes.",
+    "temaDecision": "Dos situaciones de decisión, con tres opciones por situación. Dos integrantes de una cuadrilla colocan revestimiento en una vivienda. Uno corta piezas en el andamio y el otro intenta alcanzar la parte alta desde una escalera apoyada sobre la plataforma. No hay barandas. Cuando cambia la posición del cuerpo para ajustar una pieza, el instalador pierde el equilibrio. En el montaje corregido, el operario trabaja sobre una plataforma completamente entablada. Las barandas cuentan con elementos superiores e intermedios y también protegen los extremos. El cambio resuelve dos problemas distintos, la continuidad del apoyo bajo los pies y la exposición a una caída por los bordes.",
+    "juegoEsperado": "match_pairs"
+  },
+  {
+    "id": "sst-04",
+    "real": true,
+    "origen": "https://www.osha.gov/vtools/construction/pullingcables-fnl-spa-web-transcript",
+    "titulo": "Tendido de cables sin sobreesfuerzo",
+    "tema": "Separar los problemas de postura de los esfuerzos de tracción en una instalación de cableado.\n\nDurante una jornada de instalación, el operario alcanza repetidamente un tendido elevado. Para avanzar debe levantar los brazos por encima de la cabeza y tirar del cable a mano. Al repetirse el ciclo, la postura exigida y la fuerza necesaria se acumulan en la misma tarea.\n\nLa primera mejora cambia la altura de trabajo. Una plataforma a la altura adecuada reduce el alcance por encima de la cabeza. La segunda cambia la forma de alimentar la línea. Un extractor mecánico asume la tracción del cable y disminuye el esfuerzo manual. Cada mejora actúa sobre una parte diferente del ciclo.\n\nObserva una instalación donde ya se utiliza el extractor, pero la persona sigue trabajando con los brazos elevados. Identifica qué aspecto queda por resolver y qué cambio de la demostración corresponde aplicar a ese problema.",
+    "descripcion": "Separar los problemas de postura de los esfuerzos de tracción en una instalación de cableado.",
+    "material": "Separar los problemas de postura de los esfuerzos de tracción en una instalación de cableado.\n\nDurante una jornada de instalación, el operario alcanza repetidamente un tendido elevado. Para avanzar debe levantar los brazos por encima de la cabeza y tirar del cable a mano. Al repetirse el ciclo, la postura exigida y la fuerza necesaria se acumulan en la misma tarea.\n\nLa primera mejora cambia la altura de trabajo. Una plataforma a la altura adecuada reduce el alcance por encima de la cabeza. La segunda cambia la forma de alimentar la línea. Un extractor mecánico asume la tracción del cable y disminuye el esfuerzo manual. Cada mejora actúa sobre una parte diferente del ciclo.\n\nObserva una instalación donde ya se utiliza el extractor, pero la persona sigue trabajando con los brazos elevados. Identifica qué aspecto queda por resolver y qué cambio de la demostración corresponde aplicar a ese problema.",
+    "cantidad": 2,
+    "puntosClave": [
+      "Una plataforma a la altura adecuada reduce el alcance por encima de la cabeza.",
+      "Un extractor mecánico asume la tracción del cable"
+    ],
+    "preguntasEsperadas": [
+      {
+        "questionText": "¿Qué reduce la necesidad de elevar los brazos?",
+        "correcta": "Ajustar la altura de la plataforma",
+        "distractor": "Tirar del cable con más frecuencia",
+        "fuente": "Una plataforma a la altura adecuada reduce el alcance por encima de la cabeza."
+      },
+      {
+        "questionText": "¿Qué tarea realiza el extractor mecánico?",
+        "correcta": "Traccionar el cable",
+        "distractor": "Elevar la plataforma de trabajo",
+        "fuente": "Un extractor mecánico asume la tracción del cable"
+      }
+    ],
+    "revisadaSinDatosPersonales": true,
+    "archivo": "docs/ht16/sst-04.pdf",
+    "paginas": 1,
+    "sha256": "a1b6681f8daa498c927294f4bffb44b1881c39f048fb015835340680e416b706",
+    "temaPropuesta": "Una pregunta de opción única con cuatro alternativas y un juego de emparejamiento. Durante una jornada de instalación, el operario alcanza repetidamente un tendido elevado. Para avanzar debe levantar los brazos por encima de la cabeza y tirar del cable a mano. Al repetirse el ciclo, la postura exigida y la fuerza necesaria se acumulan en la misma tarea. La primera mejora cambia la altura de trabajo. Una plataforma a la altura adecuada reduce el alcance por encima de la cabeza. La segunda cambia la forma de alimentar la línea. Un extractor mecánico asume la tracción del cable y disminuye el esfuerzo manual. Cada mejora actúa sobre una parte diferente del ciclo.",
+    "temaDecision": "Dos situaciones de decisión, con tres opciones por situación. Durante una jornada de instalación, el operario alcanza repetidamente un tendido elevado. Para avanzar debe levantar los brazos por encima de la cabeza y tirar del cable a mano. Al repetirse el ciclo, la postura exigida y la fuerza necesaria se acumulan en la misma tarea. La primera mejora cambia la altura de trabajo. Una plataforma a la altura adecuada reduce el alcance por encima de la cabeza. La segunda cambia la forma de alimentar la línea. Un extractor mecánico asume la tracción del cable y disminuye el esfuerzo manual. Cada mejora actúa sobre una parte diferente del ciclo.",
+    "juegoEsperado": "match_pairs"
+  },
+  {
+    "id": "sst-05",
+    "real": true,
+    "origen": "https://www.osha.gov/vtools/construction/stone-laying-fnl-eng-web-transcript",
+    "titulo": "Colocación manual de piedra",
+    "tema": "Relacionar el diseño del puesto con el esfuerzo acumulado en la zona lumbar y las rodillas.\n\nLa preparación de un pavimento incluye mezclar mortero, transportarlo y colocar piezas pesadas. En el caso estudiado, dos personas levantan las piedras desde el suelo y se inclinan para asentarlas. Tras varios días de repetir el movimiento mientras trabajan de rodillas, ambas experimentan dolor.\n\nLa reorganización comienza antes de colocar la primera pieza. Una mezcladora prepara el mortero y una carretilla facilita su traslado. Las piedras se almacenan elevadas para reducir la necesidad de agacharse al recogerlas. Durante la colocación, los dos trabajadores usan rodilleras para proteger la zona de apoyo.\n\nDivide el trabajo en preparación, transporte y colocación. Asigna una mejora a cada etapa. Si la cuadrilla ya dispone de rodilleras pero sigue recogiendo las piezas desde el piso, indica qué exposición permanece y cómo la reduce el ejemplo.",
+    "descripcion": "Relacionar el diseño del puesto con el esfuerzo acumulado en la zona lumbar y las rodillas.",
+    "material": "Relacionar el diseño del puesto con el esfuerzo acumulado en la zona lumbar y las rodillas.\n\nLa preparación de un pavimento incluye mezclar mortero, transportarlo y colocar piezas pesadas. En el caso estudiado, dos personas levantan las piedras desde el suelo y se inclinan para asentarlas. Tras varios días de repetir el movimiento mientras trabajan de rodillas, ambas experimentan dolor.\n\nLa reorganización comienza antes de colocar la primera pieza. Una mezcladora prepara el mortero y una carretilla facilita su traslado. Las piedras se almacenan elevadas para reducir la necesidad de agacharse al recogerlas. Durante la colocación, los dos trabajadores usan rodilleras para proteger la zona de apoyo.\n\nDivide el trabajo en preparación, transporte y colocación. Asigna una mejora a cada etapa. Si la cuadrilla ya dispone de rodilleras pero sigue recogiendo las piezas desde el piso, indica qué exposición permanece y cómo la reduce el ejemplo.",
+    "cantidad": 2,
+    "puntosClave": [
+      "Las piedras se almacenan elevadas para reducir la necesidad de agacharse al recogerlas.",
+      "una carretilla facilita su traslado."
+    ],
+    "preguntasEsperadas": [
+      {
+        "questionText": "¿Cómo se modifica el punto de recogida de las piedras?",
+        "correcta": "Se eleva el lugar de almacenamiento",
+        "distractor": "Se dispersan las piezas por el suelo",
+        "fuente": "Las piedras se almacenan elevadas para reducir la necesidad de agacharse al recogerlas."
+      },
+      {
+        "questionText": "¿Qué se usa para transportar el mortero?",
+        "correcta": "Una carretilla",
+        "distractor": "La mezcladora como vehículo",
+        "fuente": "una carretilla facilita su traslado."
+      }
+    ],
+    "revisadaSinDatosPersonales": true,
+    "archivo": "docs/ht16/sst-05.pdf",
+    "paginas": 1,
+    "sha256": "def0386c5bde0be9952e9ca799ef13d8547d10a296f538bacfd6ace9fd8569a8",
+    "temaPropuesta": "Una pregunta de opción única con cuatro alternativas y un juego de orden. La preparación de un pavimento incluye mezclar mortero, transportarlo y colocar piezas pesadas. En el caso estudiado, dos personas levantan las piedras desde el suelo y se inclinan para asentarlas. Tras varios días de repetir el movimiento mientras trabajan de rodillas, ambas experimentan dolor. La reorganización comienza antes de colocar la primera pieza. Una mezcladora prepara el mortero y una carretilla facilita su traslado. Las piedras se almacenan elevadas para reducir la necesidad de agacharse al recogerlas. Durante la colocación, los dos trabajadores usan rodilleras para proteger la zona de apoyo.",
+    "temaDecision": "Dos situaciones de decisión, con tres opciones por situación. La preparación de un pavimento incluye mezclar mortero, transportarlo y colocar piezas pesadas. En el caso estudiado, dos personas levantan las piedras desde el suelo y se inclinan para asentarlas. Tras varios días de repetir el movimiento mientras trabajan de rodillas, ambas experimentan dolor. La reorganización comienza antes de colocar la primera pieza. Una mezcladora prepara el mortero y una carretilla facilita su traslado. Las piedras se almacenan elevadas para reducir la necesidad de agacharse al recogerlas. Durante la colocación, los dos trabajadores usan rodilleras para proteger la zona de apoyo.",
+    "juegoEsperado": "drag_drop_blocks"
+  },
+  {
+    "id": "sst-06",
+    "real": true,
+    "origen": "https://www.osha.gov/vtools/construction/struck-by-backover-fnl-spa-web-transcript",
+    "titulo": "Retroceso de maquinaria en obra",
+    "tema": "Retroceso de maquinaria en obra Antes de retroceder, conductor y señalero acuerdan las señales manuales. Ambos deben saber reconocer la orden de parar. Una buena comprobación consiste en pedir a cada uno que muestre la señal y explique su significado. Si las interpretaciones difieren, resuelvan la duda con la máquina detenida. La alarma está activa y el motor está encendido. Todavía falta la confirmación del señalero. ¿Se puede empezar a retroceder? En esta maniobra, el conductor espera una señal clara de que el área está despejada. El sonido de la alarma no informa al conductor si hay alguien en el recorrido. Imagina que una pila de materiales se interpone entre el señalero y la cabina. La última señal recibida permitía avanzar en reversa. Ahora el conductor ha perdido de vista al señalero. Debe detener el retroceso de inmediato, aunque solo falte recorrer una distancia corta y la alarma continúe funcionando.",
+    "descripcion": "Al finalizar esta capacitación podrás decidir cuándo iniciar, detener y reanudar una maniobra de retroceso. El caso ocurre en una obra donde una máquina de movimiento de tierras comparte espacio con personal a pie. Quien conduce tiene una zona detrás del equipo que no alcanza a ver desde la cabina.",
+    "material": "Al finalizar esta capacitación podrás decidir cuándo iniciar, detener y reanudar una maniobra de retroceso. El caso ocurre en una obra donde una máquina de movimiento de tierras comparte espacio con personal a pie. Quien conduce tiene una zona detrás del equipo que no alcanza a ver desde la cabina.\n\nEn el incidente estudiado, una persona se encuentra en la trayectoria de la máquina. El conductor no advierte su presencia. Piensa ahora en la misma obra con una alarma de retroceso funcionando. El ruido de los otros equipos puede cubrir el aviso. ¿Cómo comprobarías que nadie está detrás antes de iniciar el movimiento?\n\nEl plan interno de tránsito organiza los desplazamientos de vehículos y personas dentro de la obra. Antes de la maniobra, identifica el recorrido previsto y los lugares donde podría cruzarlo alguien a pie. Cuando sea posible, organiza la circulación para evitar retrocesos y separar a los peatones de la maquinaria.\n\nEn la maniobra del ejemplo, el conductor controla la máquina y un señalero observa el área y le comunica si está libre. El señalero debe mantenerse fuera de la trayectoria y en una posición visible para quien conduce. La ropa de alta visibilidad ayuda a distinguirlo, especialmente cuando hay poca luz.\n\nAntes de retroceder, conductor y señalero acuerdan las señales manuales. Ambos deben saber reconocer la orden de parar. Una buena comprobación consiste en pedir a cada uno que muestre la señal y explique su significado. Si las interpretaciones difieren, resuelvan la duda con la máquina detenida.\n\nMientras guía el movimiento, el señalero necesita mantener contacto visual con el conductor. No debe atender llamadas, usar auriculares personales ni asumir otra tarea al mismo tiempo. Si alguien le pide que registre una entrega, esa tarea debe esperar o quedar a cargo de otra persona.\n\nLa alarma está activa y el motor está encendido. Todavía falta la confirmación del señalero. ¿Se puede empezar a retroceder? En esta maniobra, el conductor espera una señal clara de que el área está despejada. El sonido de la alarma no informa al conductor si hay alguien en el recorrido.\n\nImagina que una pila de materiales se interpone entre el señalero y la cabina. La última señal recibida permitía avanzar en reversa. Ahora el conductor ha perdido de vista al señalero. Debe detener el retroceso de inmediato, aunque solo falte recorrer una distancia corta y la alarma continúe funcionando.\n\nCon la máquina detenida, hay que restablecer el contacto visual y confirmar de nuevo que el recorrido esté libre. Durante la interrupción pudo cambiar la situación. Una persona pudo entrar en la zona de maniobra. La confirmación anterior ya no describe lo que ocurre detrás del equipo.\n\nPara cerrar, señala en un plano dónde circularán las personas, qué zona queda oculta desde la cabina y desde dónde puede observar el señalero sin exponerse. Explica a tu compañero qué harías si lo pierdes de vista. La respuesta debe incluir la detención inmediata, la recuperación del contacto y una nueva confirmación antes de continuar.",
+    "cantidad": 2,
+    "puntosClave": [
+      "Debe detener el retroceso de inmediato",
+      "Antes de retroceder, conductor y señalero acuerdan las señales manuales."
+    ],
+    "preguntasEsperadas": [
+      {
+        "questionText": "¿Qué hace el conductor si pierde de vista al señalero?",
+        "correcta": "Detiene el retroceso de inmediato",
+        "distractor": "Completa el recorrido con la última señal",
+        "fuente": "Debe detener el retroceso de inmediato"
+      },
+      {
+        "questionText": "¿Qué deben acordar antes de retroceder?",
+        "correcta": "Las señales manuales",
+        "distractor": "El volumen de los auriculares personales",
+        "fuente": "Antes de retroceder, conductor y señalero acuerdan las señales manuales."
+      }
+    ],
+    "revisadaSinDatosPersonales": true,
+    "archivo": "docs/ht16/sst-06.mp4",
+    "fuenteComplementaria": "https://www.osha.gov/preventing-backovers/solutions",
+    "video": {
+      "duracionSegundos": 220.891,
+      "segmentos": [
+        {
+          "inicioSeg": 0,
+          "finSeg": 21.002,
+          "texto": "Al finalizar esta capacitación podrás decidir cuándo iniciar, detener y reanudar una maniobra de retroceso. El caso ocurre en una obra donde una máquina de movimiento de tierras comparte espacio con personal a pie. Quien conduce tiene una zona detrás del equipo que no alcanza a ver desde la cabina."
+        },
+        {
+          "inicioSeg": 21.002,
+          "finSeg": 44.525,
+          "texto": "En el incidente estudiado, una persona se encuentra en la trayectoria de la máquina. El conductor no advierte su presencia. Piensa ahora en la misma obra con una alarma de retroceso funcionando. El ruido de los otros equipos puede cubrir el aviso. ¿Cómo comprobarías que nadie está detrás antes de iniciar el movimiento?"
+        },
+        {
+          "inicioSeg": 44.525,
+          "finSeg": 66.683,
+          "texto": "El plan interno de tránsito organiza los desplazamientos de vehículos y personas dentro de la obra. Antes de la maniobra, identifica el recorrido previsto y los lugares donde podría cruzarlo alguien a pie. Cuando sea posible, organiza la circulación para evitar retrocesos y separar a los peatones de la maquinaria."
+        },
+        {
+          "inicioSeg": 66.683,
+          "finSeg": 88.395,
+          "texto": "En la maniobra del ejemplo, el conductor controla la máquina y un señalero observa el área y le comunica si está libre. El señalero debe mantenerse fuera de la trayectoria y en una posición visible para quien conduce. La ropa de alta visibilidad ayuda a distinguirlo, especialmente cuando hay poca luz."
+        },
+        {
+          "inicioSeg": 88.395,
+          "finSeg": 110.574,
+          "texto": "Antes de retroceder, conductor y señalero acuerdan las señales manuales. Ambos deben saber reconocer la orden de parar. Una buena comprobación consiste en pedir a cada uno que muestre la señal y explique su significado. Si las interpretaciones difieren, resuelvan la duda con la máquina detenida."
+        },
+        {
+          "inicioSeg": 110.574,
+          "finSeg": 131.838,
+          "texto": "Mientras guía el movimiento, el señalero necesita mantener contacto visual con el conductor. No debe atender llamadas, usar auriculares personales ni asumir otra tarea al mismo tiempo. Si alguien le pide que registre una entrega, esa tarea debe esperar o quedar a cargo de otra persona."
+        },
+        {
+          "inicioSeg": 131.838,
+          "finSeg": 153.92,
+          "texto": "La alarma está activa y el motor está encendido. Todavía falta la confirmación del señalero. ¿Se puede empezar a retroceder? En esta maniobra, el conductor espera una señal clara de que el área está despejada. El sonido de la alarma no informa al conductor si hay alguien en el recorrido."
+        },
+        {
+          "inicioSeg": 153.92,
+          "finSeg": 176.294,
+          "texto": "Imagina que una pila de materiales se interpone entre el señalero y la cabina. La última señal recibida permitía avanzar en reversa. Ahora el conductor ha perdido de vista al señalero. Debe detener el retroceso de inmediato, aunque solo falte recorrer una distancia corta y la alarma continúe funcionando."
+        },
+        {
+          "inicioSeg": 176.294,
+          "finSeg": 196.863,
+          "texto": "Con la máquina detenida, hay que restablecer el contacto visual y confirmar de nuevo que el recorrido esté libre. Durante la interrupción pudo cambiar la situación. Una persona pudo entrar en la zona de maniobra. La confirmación anterior ya no describe lo que ocurre detrás del equipo."
+        },
+        {
+          "inicioSeg": 196.863,
+          "finSeg": 220.891,
+          "texto": "Para cerrar, señala en un plano dónde circularán las personas, qué zona queda oculta desde la cabina y desde dónde puede observar el señalero sin exponerse. Explica a tu compañero qué harías si lo pierdes de vista. La respuesta debe incluir la detención inmediata, la recuperación del contacto y una nueva confirmación antes de continuar."
+        }
+      ]
+    },
+    "sha256": "dde9e9d7865092dd13d9cca41a6264c2cba28f9e0b3cbd421a2e1bab40e3fb90",
+    "temaPropuesta": "Una pregunta de opción única con cuatro alternativas y un juego de decisión. Retroceso de maquinaria en obra Antes de retroceder, conductor y señalero acuerdan las señales manuales. Ambos deben saber reconocer la orden de parar. Una buena comprobación consiste en pedir a cada uno que muestre la señal y explique su significado. Si las interpretaciones difieren, resuelvan la duda con la máquina detenida. La alarma está activa y el motor está encendido. Todavía falta la confirmación del señalero. ¿Se puede empezar a retroceder? En esta maniobra, el conductor espera una señal clara de que el área está despejada. El sonido de la alarma no informa al conductor si hay alguien en el recorrido. Imagina que una pila de materiales se interpone entre el señalero y la cabina. La última señal recibida permitía avanzar en reversa. Ahora el conductor ha perdido de vista al señalero. Debe detener el retroceso de inmediato, aunque solo falte recorrer una distancia corta y la alarma continúe funcionando.",
+    "temaDecision": "Dos situaciones de decisión, con tres opciones por situación. Retroceso de maquinaria en obra Antes de retroceder, conductor y señalero acuerdan las señales manuales. Ambos deben saber reconocer la orden de parar. Una buena comprobación consiste en pedir a cada uno que muestre la señal y explique su significado. Si las interpretaciones difieren, resuelvan la duda con la máquina detenida. La alarma está activa y el motor está encendido. Todavía falta la confirmación del señalero. ¿Se puede empezar a retroceder? En esta maniobra, el conductor espera una señal clara de que el área está despejada. El sonido de la alarma no informa al conductor si hay alguien en el recorrido. Imagina que una pila de materiales se interpone entre el señalero y la cabina. La última señal recibida permitía avanzar en reversa. Ahora el conductor ha perdido de vista al señalero. Debe detener el retroceso de inmediato, aunque solo falte recorrer una distancia corta y la alarma continúe funcionando.",
+    "juegoEsperado": "decision_scenario"
+  },
+  {
+    "id": "sst-07",
+    "real": true,
+    "origen": "https://www.osha.gov/vtools/construction/struck-by-crane-fnl-spa-web-transcript",
+    "titulo": "Radio de giro de grúas",
+    "tema": "Reconocer la zona barrida por la parte giratoria de una grúa durante una descarga.\n\nUn camión llega a una obra con vigas de acero. Tras estacionar en el punto indicado, su conductor baja y se acerca a observar la descarga. Hay personas controlando el acceso general a la obra, pero el conductor todavía puede situarse dentro del espacio que ocupa la grúa al girar.\n\nEl riesgo aparece cuando la parte superior de la máquina cambia de orientación. La zona peligrosa incluye el espacio barrido por la superestructura, incluso lejos de la carga suspendida. En la corrección se delimita el radio de giro con una barrera temporal. El operador espera una señal de zona despejada antes de iniciar el movimiento.\n\nDibuja la ubicación del camión y la grúa vista desde arriba. Marca dónde se situó el conductor y determina si una persona dentro del recinto de la obra puede entrar al radio de giro sin encontrar una barrera.",
+    "descripcion": "Reconocer la zona barrida por la parte giratoria de una grúa durante una descarga.",
+    "material": "Reconocer la zona barrida por la parte giratoria de una grúa durante una descarga.\n\nUn camión llega a una obra con vigas de acero. Tras estacionar en el punto indicado, su conductor baja y se acerca a observar la descarga. Hay personas controlando el acceso general a la obra, pero el conductor todavía puede situarse dentro del espacio que ocupa la grúa al girar.\n\nEl riesgo aparece cuando la parte superior de la máquina cambia de orientación. La zona peligrosa incluye el espacio barrido por la superestructura, incluso lejos de la carga suspendida. En la corrección se delimita el radio de giro con una barrera temporal. El operador espera una señal de zona despejada antes de iniciar el movimiento.\n\nDibuja la ubicación del camión y la grúa vista desde arriba. Marca dónde se situó el conductor y determina si una persona dentro del recinto de la obra puede entrar al radio de giro sin encontrar una barrera.",
+    "cantidad": 2,
+    "puntosClave": [
+      "se delimita el radio de giro con una barrera temporal.",
+      "El operador espera una señal de zona despejada antes de iniciar el movimiento."
+    ],
+    "preguntasEsperadas": [
+      {
+        "questionText": "¿Qué espacio delimita la barrera temporal?",
+        "correcta": "El radio de giro de la grúa",
+        "distractor": "Únicamente la entrada de camiones",
+        "fuente": "se delimita el radio de giro con una barrera temporal."
+      },
+      {
+        "questionText": "¿Qué espera el operador antes de girar?",
+        "correcta": "La confirmación de que la zona está libre",
+        "distractor": "Que el conductor se acerque a observar",
+        "fuente": "El operador espera una señal de zona despejada antes de iniciar el movimiento."
+      }
+    ],
+    "revisadaSinDatosPersonales": true,
+    "archivo": "docs/ht16/sst-07.pdf",
+    "paginas": 1,
+    "sha256": "c7b1a989778f1b8e1fcf317b969f94387ba3a41120df76828e734e19704b78aa",
+    "temaPropuesta": "Una pregunta de opción única con cuatro alternativas y un juego de decisión. Un camión llega a una obra con vigas de acero. Tras estacionar en el punto indicado, su conductor baja y se acerca a observar la descarga. Hay personas controlando el acceso general a la obra, pero el conductor todavía puede situarse dentro del espacio que ocupa la grúa al girar. El riesgo aparece cuando la parte superior de la máquina cambia de orientación. La zona peligrosa incluye el espacio barrido por la superestructura, incluso lejos de la carga suspendida. En la corrección se delimita el radio de giro con una barrera temporal. El operador espera una señal de zona despejada antes de iniciar el movimiento.",
+    "temaDecision": "Dos situaciones de decisión, con tres opciones por situación. Un camión llega a una obra con vigas de acero. Tras estacionar en el punto indicado, su conductor baja y se acerca a observar la descarga. Hay personas controlando el acceso general a la obra, pero el conductor todavía puede situarse dentro del espacio que ocupa la grúa al girar. El riesgo aparece cuando la parte superior de la máquina cambia de orientación. La zona peligrosa incluye el espacio barrido por la superestructura, incluso lejos de la carga suspendida. En la corrección se delimita el radio de giro con una barrera temporal. El operador espera una señal de zona despejada antes de iniciar el movimiento.",
+    "juegoEsperado": "decision_scenario"
+  },
+  {
+    "id": "sst-08",
+    "real": true,
+    "origen": "https://www.osha.gov/vtools/construction/carbon-monoxide-fnl-spa-web-transcript",
+    "titulo": "Monóxido de carbono en interiores",
+    "tema": "Identificar la fuente de exposición durante el corte de concreto en un sótano.\n\nDos trabajadores preparan aberturas para ventanas en un sótano. Mientras una persona marca la siguiente abertura, la otra corta concreto con una sierra a gasolina. Se han cerrado huecos que antes permitían la entrada de aire. Con el uso del motor, los gases de escape se acumulan dentro del recinto.\n\nLa combustión de gasolina produce monóxido de carbono. La exposición alcanza también a quien marca las ventanas, aunque no maneje la sierra. En la demostración preventiva se sustituye la herramienta por una sierra hidráulica. El material también identifica la sierra neumática como alternativa que evita generar ese gas en el punto de corte.\n\nAl preparar la tarea, compara las fuentes de energía de las herramientas disponibles. Explica por qué cambiar de operador dejaría intacta la fuente de exposición y qué modificación del equipo la elimina en el caso descrito.",
+    "descripcion": "Identificar la fuente de exposición durante el corte de concreto en un sótano.",
+    "material": "Identificar la fuente de exposición durante el corte de concreto en un sótano.\n\nDos trabajadores preparan aberturas para ventanas en un sótano. Mientras una persona marca la siguiente abertura, la otra corta concreto con una sierra a gasolina. Se han cerrado huecos que antes permitían la entrada de aire. Con el uso del motor, los gases de escape se acumulan dentro del recinto.\n\nLa combustión de gasolina produce monóxido de carbono. La exposición alcanza también a quien marca las ventanas, aunque no maneje la sierra. En la demostración preventiva se sustituye la herramienta por una sierra hidráulica. El material también identifica la sierra neumática como alternativa que evita generar ese gas en el punto de corte.\n\nAl preparar la tarea, compara las fuentes de energía de las herramientas disponibles. Explica por qué cambiar de operador dejaría intacta la fuente de exposición y qué modificación del equipo la elimina en el caso descrito.",
+    "cantidad": 2,
+    "puntosClave": [
+      "La combustión de gasolina produce monóxido de carbono.",
+      "se sustituye la herramienta por una sierra hidráulica."
+    ],
+    "preguntasEsperadas": [
+      {
+        "questionText": "¿Qué genera el monóxido de carbono del caso?",
+        "correcta": "El motor de gasolina de la sierra",
+        "distractor": "El marcado de las ventanas",
+        "fuente": "La combustión de gasolina produce monóxido de carbono."
+      },
+      {
+        "questionText": "¿Qué herramienta se emplea en la demostración corregida?",
+        "correcta": "Una sierra hidráulica",
+        "distractor": "Otra sierra a gasolina",
+        "fuente": "se sustituye la herramienta por una sierra hidráulica."
+      }
+    ],
+    "revisadaSinDatosPersonales": true,
+    "archivo": "docs/ht16/sst-08.pdf",
+    "paginas": 1,
+    "sha256": "27959d27581c4744d96e72818f64fad752da6954f2e5a5dea965d2730af91dca",
+    "temaPropuesta": "Una pregunta de opción única con cuatro alternativas y un juego de verdadero o falso. Dos trabajadores preparan aberturas para ventanas en un sótano. Mientras una persona marca la siguiente abertura, la otra corta concreto con una sierra a gasolina. Se han cerrado huecos que antes permitían la entrada de aire. Con el uso del motor, los gases de escape se acumulan dentro del recinto. La combustión de gasolina produce monóxido de carbono. La exposición alcanza también a quien marca las ventanas, aunque no maneje la sierra. En la demostración preventiva se sustituye la herramienta por una sierra hidráulica. El material también identifica la sierra neumática como alternativa que evita generar ese gas en el punto de corte.",
+    "temaDecision": "Dos situaciones de decisión, con tres opciones por situación. Dos trabajadores preparan aberturas para ventanas en un sótano. Mientras una persona marca la siguiente abertura, la otra corta concreto con una sierra a gasolina. Se han cerrado huecos que antes permitían la entrada de aire. Con el uso del motor, los gases de escape se acumulan dentro del recinto. La combustión de gasolina produce monóxido de carbono. La exposición alcanza también a quien marca las ventanas, aunque no maneje la sierra. En la demostración preventiva se sustituye la herramienta por una sierra hidráulica. El material también identifica la sierra neumática como alternativa que evita generar ese gas en el punto de corte.",
+    "juegoEsperado": "true_false"
+  },
+  {
+    "id": "sst-09",
+    "real": true,
+    "origen": "https://www.osha.gov/vtools/construction/trench-fnl-spa-web-transcript",
+    "titulo": "Protección frente a derrumbes en zanjas",
+    "tema": "Diferenciar un sistema que sostiene las paredes de otro que protege el espacio ocupado por las personas.\n\nEn una excavación para instalar tuberías, el movimiento del terreno puede alcanzar al personal que trabaja bajo el nivel del suelo. El caso compara dos sistemas. Para entenderlos, conviene identificar primero qué parte del entorno protege cada uno y qué sucedería si se desplazara el terreno.\n\nEl apuntalamiento utiliza soportes para limitar el movimiento de las paredes de la excavación. En cambio, una caja de zanja protege a quienes están dentro de ella si ocurre un derrumbe. La selección de la caja corresponde a una persona competente que evalúa el suelo y las condiciones del lugar.\n\nEn una reunión previa al ingreso, alguien afirma que la presencia de una caja demuestra que las paredes no se moverán. Explica el error usando la función de cada sistema. Identifica qué información del terreno necesita quien selecciona la protección antes de decidir cómo proceder.",
+    "descripcion": "Diferenciar un sistema que sostiene las paredes de otro que protege el espacio ocupado por las personas.",
+    "material": "Diferenciar un sistema que sostiene las paredes de otro que protege el espacio ocupado por las personas.\n\nEn una excavación para instalar tuberías, el movimiento del terreno puede alcanzar al personal que trabaja bajo el nivel del suelo. El caso compara dos sistemas. Para entenderlos, conviene identificar primero qué parte del entorno protege cada uno y qué sucedería si se desplazara el terreno.\n\nEl apuntalamiento utiliza soportes para limitar el movimiento de las paredes de la excavación. En cambio, una caja de zanja protege a quienes están dentro de ella si ocurre un derrumbe. La selección de la caja corresponde a una persona competente que evalúa el suelo y las condiciones del lugar.\n\nEn una reunión previa al ingreso, alguien afirma que la presencia de una caja demuestra que las paredes no se moverán. Explica el error usando la función de cada sistema. Identifica qué información del terreno necesita quien selecciona la protección antes de decidir cómo proceder.",
+    "cantidad": 2,
+    "puntosClave": [
+      "El apuntalamiento utiliza soportes para limitar el movimiento de las paredes de la excavación.",
+      "una caja de zanja protege a quienes están dentro de ella si ocurre un derrumbe."
+    ],
+    "preguntasEsperadas": [
+      {
+        "questionText": "¿Qué sistema busca limitar el movimiento de las paredes?",
+        "correcta": "El apuntalamiento",
+        "distractor": "La caja por el mero hecho de estar presente",
+        "fuente": "El apuntalamiento utiliza soportes para limitar el movimiento de las paredes de la excavación."
+      },
+      {
+        "questionText": "¿Qué función cumple la caja si se desprende el terreno?",
+        "correcta": "Proteger a quienes están en su interior",
+        "distractor": "Evitar que el terreno se desprenda en toda la excavación",
+        "fuente": "una caja de zanja protege a quienes están dentro de ella si ocurre un derrumbe."
+      }
+    ],
+    "revisadaSinDatosPersonales": true,
+    "archivo": "docs/ht16/sst-09.pdf",
+    "paginas": 1,
+    "sha256": "e83e45666e9c79bb86dc112b13e3f98e5580da87eb056eb8b8f58a68e9c6c4fd",
+    "temaPropuesta": "Una pregunta de opción única con cuatro alternativas y un juego de clasificación. En una excavación para instalar tuberías, el movimiento del terreno puede alcanzar al personal que trabaja bajo el nivel del suelo. El caso compara dos sistemas. Para entenderlos, conviene identificar primero qué parte del entorno protege cada uno y qué sucedería si se desplazara el terreno. El apuntalamiento utiliza soportes para limitar el movimiento de las paredes de la excavación. En cambio, una caja de zanja protege a quienes están dentro de ella si ocurre un derrumbe. La selección de la caja corresponde a una persona competente que evalúa el suelo y las condiciones del lugar.",
+    "temaDecision": "Dos situaciones de decisión, con tres opciones por situación. En una excavación para instalar tuberías, el movimiento del terreno puede alcanzar al personal que trabaja bajo el nivel del suelo. El caso compara dos sistemas. Para entenderlos, conviene identificar primero qué parte del entorno protege cada uno y qué sucedería si se desplazara el terreno. El apuntalamiento utiliza soportes para limitar el movimiento de las paredes de la excavación. En cambio, una caja de zanja protege a quienes están dentro de ella si ocurre un derrumbe. La selección de la caja corresponde a una persona competente que evalúa el suelo y las condiciones del lugar.",
+    "juegoEsperado": "classify_blocks"
+  },
+  {
+    "id": "sst-10",
+    "real": true,
+    "origen": "https://www.osha.gov/vtools/construction/ladder-powerline-fnl-spa-web-transcript",
+    "titulo": "Escaleras y líneas eléctricas aéreas",
+    "tema": "Identificar el alcance de una escalera durante su traslado entre dos puestos de trabajo.\n\nPara pasar de una ventana a otra, una persona desplaza una escalera de aluminio sin bajar la extensión. Al perder el control, el extremo superior entra en contacto con una línea eléctrica. La posición de los pies del trabajador no reflejaba la distancia entre la punta de la escalera y los conductores.\n\nLa revisión previa del área permite localizar las líneas aéreas y planificar el traslado. En el recorrido corregido, dos personas bajan la extensión antes de transportar la escalera en posición horizontal. Mantienen la separación necesaria respecto de las líneas. Los rieles no conductores por sí solos no garantizan protección frente a una línea energizada.\n\nAntes de mover la escalera, señala la posición que ocuparán sus extremos durante el giro. Explica por qué hay que tener en cuenta toda su longitud y qué cambios en el traslado facilitaron el control en la demostración.",
+    "descripcion": "Identificar el alcance de una escalera durante su traslado entre dos puestos de trabajo.",
+    "material": "Identificar el alcance de una escalera durante su traslado entre dos puestos de trabajo.\n\nPara pasar de una ventana a otra, una persona desplaza una escalera de aluminio sin bajar la extensión. Al perder el control, el extremo superior entra en contacto con una línea eléctrica. La posición de los pies del trabajador no reflejaba la distancia entre la punta de la escalera y los conductores.\n\nLa revisión previa del área permite localizar las líneas aéreas y planificar el traslado. En el recorrido corregido, dos personas bajan la extensión antes de transportar la escalera en posición horizontal. Mantienen la separación necesaria respecto de las líneas. Los rieles no conductores por sí solos no garantizan protección frente a una línea energizada.\n\nAntes de mover la escalera, señala la posición que ocuparán sus extremos durante el giro. Explica por qué hay que tener en cuenta toda su longitud y qué cambios en el traslado facilitaron el control en la demostración.",
+    "cantidad": 2,
+    "puntosClave": [
+      "dos personas bajan la extensión antes de transportar la escalera en posición horizontal.",
+      "Los rieles no conductores por sí solos no garantizan protección frente a una línea energizada."
+    ],
+    "preguntasEsperadas": [
+      {
+        "questionText": "¿Qué hacen antes de llevar la escalera horizontalmente?",
+        "correcta": "Bajan la extensión entre dos personas",
+        "distractor": "La mantienen extendida y vertical",
+        "fuente": "dos personas bajan la extensión antes de transportar la escalera en posición horizontal."
+      },
+      {
+        "questionText": "¿Qué límite tiene el uso de rieles no conductores?",
+        "correcta": "Por sí solos no garantizan protección",
+        "distractor": "Permiten ignorar la distancia a los cables",
+        "fuente": "Los rieles no conductores por sí solos no garantizan protección frente a una línea energizada."
+      }
+    ],
+    "revisadaSinDatosPersonales": true,
+    "archivo": "docs/ht16/sst-10.pdf",
+    "paginas": 1,
+    "sha256": "c3bcf57d270451832c33e21fb14edae513ce4a4ba2a1ab3072cd8b9cb2e6811a",
+    "temaPropuesta": "Una pregunta de opción única con cuatro alternativas y un juego de orden. Para pasar de una ventana a otra, una persona desplaza una escalera de aluminio sin bajar la extensión. Al perder el control, el extremo superior entra en contacto con una línea eléctrica. La posición de los pies del trabajador no reflejaba la distancia entre la punta de la escalera y los conductores. La revisión previa del área permite localizar las líneas aéreas y planificar el traslado. En el recorrido corregido, dos personas bajan la extensión antes de transportar la escalera en posición horizontal. Mantienen la separación necesaria respecto de las líneas. Los rieles no conductores por sí solos no garantizan protección frente a una línea energizada.",
+    "temaDecision": "Dos situaciones de decisión, con tres opciones por situación. Para pasar de una ventana a otra, una persona desplaza una escalera de aluminio sin bajar la extensión. Al perder el control, el extremo superior entra en contacto con una línea eléctrica. La posición de los pies del trabajador no reflejaba la distancia entre la punta de la escalera y los conductores. La revisión previa del área permite localizar las líneas aéreas y planificar el traslado. En el recorrido corregido, dos personas bajan la extensión antes de transportar la escalera en posición horizontal. Mantienen la separación necesaria respecto de las líneas. Los rieles no conductores por sí solos no garantizan protección frente a una línea energizada.",
+    "juegoEsperado": "drag_drop_blocks"
+  }
+]

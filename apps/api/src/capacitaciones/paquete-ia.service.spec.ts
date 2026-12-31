@@ -317,7 +317,7 @@ describe('PaqueteIaService', () => {
                 },
               ],
               pasos: [
-                { texto: 'Observar', explicacion: 'Identifica condiciones.' },
+                { texto: 'Observar', icono: 'eye', explicacion: 'Identifica condiciones.' },
                 { texto: 'Señalizar', explicacion: 'Avisa sobre el peligro.' },
                 { texto: 'Reportar', explicacion: 'Solicita corrección.' },
               ],
@@ -394,6 +394,9 @@ describe('PaqueteIaService', () => {
             }),
           }),
         });
+        expect(tx.juegoRevision.create.mock.calls[0]?.[0].data.contenido.data.steps[0].icono).toBe(
+          'eye',
+        );
         expect(tx.juegoRevision.create.mock.calls[0]?.[0].data.contenido.assets).toBeUndefined();
         expect(tx.capsula.create).toHaveBeenLastCalledWith(
           expect.objectContaining({

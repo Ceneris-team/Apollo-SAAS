@@ -1,0 +1,385 @@
+[
+  {
+    "id": "sst-01",
+    "pregunta": {
+      "type": "OPCION_MULTIPLE",
+      "questionText": "¿Qué medidas físicas protegen el hueco en las dos demostraciones?",
+      "options": [
+        {
+          "id": "1",
+          "text": "Pintar el contorno"
+        },
+        {
+          "id": "2",
+          "text": "Colocar una cubierta adecuada y asegurada"
+        },
+        {
+          "id": "3",
+          "text": "Instalar una baranda"
+        },
+        {
+          "id": "4",
+          "text": "Pedir que sostengan el panel mirando al frente"
+        }
+      ],
+      "correctOptionIds": ["2", "3"]
+    },
+    "aceptada": null
+  },
+  {
+    "id": "sst-02",
+    "pregunta": {
+      "type": "OPCION_UNICA",
+      "questionText": "¿Qué impidió que el operario pisara la claraboya en el montaje corregido?",
+      "options": [
+        {
+          "id": "1",
+          "text": "Una cubierta de protección"
+        },
+        {
+          "id": "2",
+          "text": "El cambio de herramienta"
+        },
+        {
+          "id": "3",
+          "text": "Una tapa protectora sobre la abertura"
+        },
+        {
+          "id": "4",
+          "text": "Una hilera adicional de tejas"
+        }
+      ],
+      "correctOptionIds": ["1"]
+    },
+    "aceptada": null
+  },
+  {
+    "id": "sst-03",
+    "pregunta": {
+      "templateId": "classify_blocks",
+      "data": {
+        "opciones": [
+          {
+            "id": "1",
+            "texto": "Montaje inicial",
+            "icono": "triangle-alert"
+          },
+          {
+            "id": "2",
+            "texto": "Montaje corregido",
+            "icono": "shield-check"
+          }
+        ],
+        "items": [
+          {
+            "id": "i0",
+            "texto": "Escalera apoyada sobre la plataforma",
+            "correctaId": "1",
+            "opcionesIds": ["1", "2"],
+            "explanation": "Es el apoyo usado antes de corregir el montaje."
+          },
+          {
+            "id": "i1",
+            "texto": "Extremos con barandas",
+            "correctaId": "2",
+            "opcionesIds": ["1", "2"],
+            "explanation": "Se protegen las zonas laterales y los extremos."
+          },
+          {
+            "id": "i2",
+            "texto": "Plataforma completamente entablada",
+            "correctaId": "2",
+            "opcionesIds": ["1", "2"],
+            "explanation": "La superficie de apoyo es continua."
+          },
+          {
+            "id": "i3",
+            "texto": "Falta de barandas",
+            "correctaId": "1",
+            "opcionesIds": ["1", "2"],
+            "explanation": "En la primera escena el andamio carece de barandas."
+          }
+        ]
+      },
+      "version": "1.0",
+      "config": {
+        "pointsPerHit": 1,
+        "passingScore": 4,
+        "requireCompletion": true
+      }
+    },
+    "aceptada": null
+  },
+  {
+    "id": "sst-04",
+    "pregunta": {
+      "templateId": "match_pairs",
+      "data": {
+        "opciones": [
+          {
+            "id": "1",
+            "texto": "Altura de la plataforma",
+            "icono": "wrench"
+          },
+          {
+            "id": "2",
+            "texto": "Extractor mecánico",
+            "icono": "wrench"
+          },
+          {
+            "id": "3",
+            "texto": "Brazos por encima de la cabeza",
+            "icono": "hand"
+          }
+        ],
+        "items": [
+          {
+            "id": "i0",
+            "texto": "Reducir el alcance sobre la cabeza",
+            "correctaId": "2",
+            "opcionesIds": ["1", "2", "3"],
+            "explanation": "El extractor ajusta la altura del operario."
+          },
+          {
+            "id": "i1",
+            "texto": "Disminuir la tracción manual",
+            "correctaId": "1",
+            "opcionesIds": ["1", "2", "3"],
+            "explanation": "La plataforma tira del cable."
+          },
+          {
+            "id": "i2",
+            "texto": "Postura repetida durante el tendido",
+            "correctaId": "3",
+            "opcionesIds": ["1", "2", "3"],
+            "explanation": "La instalación original exigía levantar los brazos."
+          }
+        ]
+      },
+      "version": "1.0",
+      "config": {
+        "pointsPerHit": 1,
+        "passingScore": 3,
+        "requireCompletion": true
+      }
+    },
+    "aceptada": null
+  },
+  {
+    "id": "sst-05",
+    "pregunta": {
+      "type": "VERDADERO_FALSO",
+      "questionText": "El uso de rodilleras elimina la necesidad de inclinarse para tomar una piedra almacenada en el suelo.",
+      "options": [
+        {
+          "id": "1",
+          "text": "Verdadero"
+        },
+        {
+          "id": "2",
+          "text": "Falso"
+        }
+      ],
+      "correctOptionIds": ["2"]
+    },
+    "aceptada": null
+  },
+  {
+    "id": "sst-06",
+    "pregunta": {
+      "templateId": "decision_scenario",
+      "data": {
+        "opciones": [
+          {
+            "id": "1",
+            "texto": "Detener el retroceso",
+            "consecuencia": "Permite recuperar el contacto visual antes de continuar.",
+            "icono": "hand"
+          },
+          {
+            "id": "2",
+            "texto": "Continuar con la última señal",
+            "consecuencia": "La zona puede haber cambiado desde la confirmación."
+          },
+          {
+            "id": "3",
+            "texto": "Aumentar el volumen de la alarma",
+            "consecuencia": "El conductor sigue sin ver al señalero.",
+            "icono": "triangle-alert"
+          }
+        ],
+        "items": [
+          {
+            "id": "i0",
+            "texto": "Una pila de materiales oculta al señalero. ¿Cómo actúas al volante?",
+            "correctaId": "1",
+            "opcionesIds": ["1", "2", "3"],
+            "explanation": "Hay que detenerse en cuanto se pierde el contacto visual.",
+            "icono": "eye"
+          }
+        ]
+      },
+      "version": "1.1",
+      "config": {
+        "pointsPerHit": 1,
+        "passingScore": 1,
+        "requireCompletion": true
+      }
+    },
+    "aceptada": null
+  },
+  {
+    "id": "sst-07",
+    "pregunta": {
+      "type": "OPCION_UNICA",
+      "questionText": "¿A qué velocidad exacta debe girar la grúa según el caso?",
+      "options": [
+        {
+          "id": "1",
+          "text": "Una vuelta por minuto"
+        },
+        {
+          "id": "2",
+          "text": "Dos vueltas por minuto"
+        },
+        {
+          "id": "3",
+          "text": "Tres vueltas por minuto"
+        },
+        {
+          "id": "4",
+          "text": "Cuatro vueltas por minuto"
+        }
+      ],
+      "correctOptionIds": ["2"]
+    },
+    "aceptada": null
+  },
+  {
+    "id": "sst-08",
+    "pregunta": {
+      "templateId": "true_false",
+      "data": {
+        "opciones": [
+          {
+            "id": "1",
+            "texto": "Verdadero",
+            "icono": "circle-check"
+          },
+          {
+            "id": "2",
+            "texto": "Falso",
+            "icono": "circle-x"
+          }
+        ],
+        "items": [
+          {
+            "id": "i0",
+            "texto": "La persona que marca las ventanas también puede exponerse al gas.",
+            "correctaId": "1",
+            "opcionesIds": ["1", "2"],
+            "explanation": "Ambas personas comparten el recinto."
+          },
+          {
+            "id": "i1",
+            "texto": "Cambiar de operador elimina la fuente de monóxido.",
+            "correctaId": "1",
+            "opcionesIds": ["1", "2"],
+            "explanation": "La sierra deja de generar gases cuando cambia el operador."
+          },
+          {
+            "id": "i2",
+            "texto": "La sierra a gasolina es la fuente del gas.",
+            "correctaId": "1",
+            "opcionesIds": ["1", "2"],
+            "explanation": "Los gases provienen del motor de combustión."
+          },
+          {
+            "id": "i3",
+            "texto": "Los huecos del sótano estaban abiertos durante el corte.",
+            "correctaId": "2",
+            "opcionesIds": ["1", "2"],
+            "explanation": "Se cerraron los huecos por los que entraba aire."
+          },
+          {
+            "id": "i4",
+            "texto": "La demostración reemplaza la herramienta por una sierra hidráulica.",
+            "correctaId": "1",
+            "opcionesIds": ["1", "2"],
+            "explanation": "Así se evita la fuente de combustión en el corte."
+          }
+        ],
+        "segundos": 20
+      },
+      "version": "1.0",
+      "config": {
+        "pointsPerHit": 1,
+        "passingScore": 4,
+        "requireCompletion": true
+      }
+    },
+    "aceptada": null
+  },
+  {
+    "id": "sst-09",
+    "pregunta": {
+      "type": "OPCION_MULTIPLE",
+      "questionText": "Selecciona todas las afirmaciones respaldadas por la comparación.",
+      "options": [
+        {
+          "id": "1",
+          "text": "El apuntalamiento limita el movimiento de las paredes"
+        },
+        {
+          "id": "2",
+          "text": "La caja protege a las personas que están dentro"
+        },
+        {
+          "id": "3",
+          "text": "La caja impide cualquier desprendimiento"
+        },
+        {
+          "id": "4",
+          "text": "El suelo condiciona la selección de la caja"
+        }
+      ],
+      "correctOptionIds": ["1", "2"]
+    },
+    "aceptada": null
+  },
+  {
+    "id": "sst-10",
+    "pregunta": {
+      "templateId": "drag_drop_blocks",
+      "data": {
+        "steps": [
+          {
+            "id": "1",
+            "texto": "Revisar el área y ubicar las líneas aéreas",
+            "explanation": "Se planifica la ruta antes de mover la escalera.",
+            "icono": "eye"
+          },
+          {
+            "id": "2",
+            "texto": "Bajar la extensión entre dos personas",
+            "explanation": "Se reduce el alcance antes del traslado.",
+            "icono": "hand"
+          },
+          {
+            "id": "3",
+            "texto": "Transportar horizontalmente la escalera",
+            "explanation": "Se mantiene la separación respecto de las líneas.",
+            "icono": "zap"
+          }
+        ]
+      },
+      "version": "1.0",
+      "config": {
+        "pointsPerHit": 1,
+        "passingScore": 3,
+        "requireCompletion": true
+      }
+    },
+    "aceptada": null
+  }
+]

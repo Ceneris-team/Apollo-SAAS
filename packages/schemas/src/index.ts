@@ -185,3 +185,5 @@ export * from './paquete-capacitacion-ia.js'
 export * from './juegos/index.js'
 export * from './errores-zod.js'
 export { ErrorGeneracionInvalida, generarValidado } from './validar.js'
+
+export * from './aceptacion-contenido.js'

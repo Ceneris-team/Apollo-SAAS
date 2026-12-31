@@ -1,3 +1,4 @@
+import { generarEscenario } from '../ai-gateway/generacion';
 import {
   BadGatewayException,
   BadRequestException,
@@ -18,8 +19,6 @@ import {
   validarJuegoAutor,
   orderGame,
   publicEvaluationContent,
-  generarValidado,
-  escenarioIaSchema,
   seleccionPublicaSchema,
   z,
 } from '@apollo/schemas';
@@ -41,7 +40,7 @@ import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { bloquearIntentoCurso } from '../mis-capacitaciones/cierre-curso.service';
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
-import { INSTRUCCION_ESPACIOS_IMAGEN } from '../ai-gateway/espacios-imagen';
+
 import { avanzarTemporizador, type RespuestaTemporizada } from './temporizador-juego';
 import { exigirCapsulaDesbloqueada } from '../mis-capacitaciones/orden-capsulas';
 import { parsearRecorteOpcional, procesarImagenJuego } from './imagenes-banco';
@@ -913,49 +912,17 @@ export class JuegosService {
 
     let contenido;
     try {
-      contenido = await generarValidado(escenarioIaSchema, async (correcciones) => {
-        const messages = [
-          {
-            role: 'system' as const,
-            content: [
-              'Eres un diseñador de capacitaciones laborales en español. Crea un juego de decisión para un trabajador. Devuelve únicamente JSON válido con templateId decision_scenario, version 1.1, config y data. data.opciones debe tener entre 2 y 4 opciones globales, cada opción con id, texto y consecuencia. data.items debe tener situaciones con id, texto, opcionesIds y correctaId, y cada situación puede usar entre 2 y 4 opciones; cada item debe incluir explanation. Toda consecuencia debe explicar qué ocurre al elegir esa opción. No inventes datos fuera del tema ni declares una única opción correcta si el material no la determina.',
-              'En config incluye pointsPerHit (puntos por acierto), passingScore (puntaje mínimo) y requireCompletion (booleano). Usa 1 punto por acierto y un mínimo entre 1 y el número de situaciones. Para una situación usa {"pointsPerHit":1,"passingScore":1,"requireCompletion":true}.',
-              `Agrega espaciosImagen al mismo nivel que data. ${INSTRUCCION_ESPACIOS_IMAGEN}`,
-            ].join(' '),
-          },
-          {
-            role: 'user' as const,
-            content: JSON.stringify({
-              tema,
-              curso: {
-                titulo: curso.titulo,
-                descripcion: curso.descripcion,
-                categoria: curso.categoria,
-              },
-              formato:
-                'decision_scenario con 2-4 opciones globales y al menos una situación editable.',
-            }),
-          },
-          ...(correcciones
-            ? [
-                {
-                  role: 'user' as const,
-                  content: `Corrige la salida anterior:\n${correcciones}\nDevuelve únicamente el JSON válido de decision_scenario.`,
-                },
-              ]
-            : []),
-        ];
-        return this.ai!.completar({
-          empresaId: curso.empresaId,
-          capacitacionId: cursoId,
-          usuarioId: s.id,
-          operacion: 'GENERAR_ESCENARIO',
-          messages,
-          maxTokens: 6000,
-          timeoutMs: 60000,
-          cacheAfterMessageIndex: 0,
-        });
-      });
+      contenido = await generarEscenario(
+        (req) =>
+          this.ai!.completar({
+            ...req,
+            empresaId: curso.empresaId,
+            capacitacionId: cursoId,
+            usuarioId: s.id,
+          }),
+        tema,
+        curso,
+      );
     } catch (error) {
       if (error instanceof ErrorGeneracionInvalida)
         throw new BadGatewayException(

@@ -1,3 +1,4 @@
+import { regenerarPregunta } from '../ai-gateway/generacion';
 import {
   BadGatewayException,
   BadRequestException,
@@ -10,14 +11,14 @@ import {
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { generarValidado, PreguntaSchema } from '@apollo/schemas';
+import { PreguntaSchema } from '@apollo/schemas';
 import type {
   FuentePreguntaDetalleDto,
   FuentePreguntaResumenDto,
 } from '@apollo/shared/src/dtos/pregunta.dto';
 import { AiGatewayConfigService } from '../ai-gateway/ai-gateway.config';
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
-import type { AiMessage } from '../ai-gateway/ai-gateway.types';
+
 import { CreditosIaService } from '../limites/creditos-ia.service';
 import { AlmacenMaterial } from '../materiales/almacen';
 import { claveImagen, ventanaFirma, type ManifiestoRender } from '../materiales/render';
@@ -847,59 +848,23 @@ export class PreguntasService {
     });
 
     const tipoObjetivo = p.tipo ?? 'OPCION_UNICA';
-    const esquema = PreguntaSchema.refine((preg) => preg.type === tipoObjetivo, {
-      path: ['type'],
-      message: `La pregunta regenerada debe ser de tipo ${tipoObjetivo}.`,
-    });
-    const formatoTipo =
-      tipoObjetivo === 'VERDADERO_FALSO'
-        ? 'Devuelve únicamente un objeto JSON válido con: id, type ("VERDADERO_FALSO"), questionText, options (exactamente 2 objetos: {id: "v", text: "Verdadero"} y {id: "f", text: "Falso"}), correctOptionIds (exactamente 1 id: ["v"] o ["f"]) y explanation.'
-        : tipoObjetivo === 'OPCION_MULTIPLE'
-          ? 'Devuelve únicamente un objeto JSON válido con: id, type ("OPCION_MULTIPLE"), questionText, options (3 a 6 objetos {id, text}), correctOptionIds (al menos 2 ids, dejando al menos 1 opción incorrecta) y explanation.'
-          : 'Devuelve únicamente un objeto JSON válido con: id, type ("OPCION_UNICA"), questionText, options (2 a 6 objetos {id, text}), correctOptionIds (exactamente 1 id) y explanation.';
-
     let nueva;
     let opciones;
     try {
-      nueva = await generarValidado(esquema, async (correcciones) => {
-        const messages: AiMessage[] = [
-          {
-            role: 'system',
-            content: [
-              `Eres un evaluador pedagógico en español. Regenera una única pregunta de evaluación de tipo ${tipoObjetivo} basada exclusivamente en el fragmento fuente.`,
-              'No repitas la pregunta anterior ni los enunciados de las preguntas hermanas.',
-              formatoTipo,
-              'No agregues texto fuera del JSON.',
-            ].join(' '),
-          },
-          {
-            role: 'user',
-            content: JSON.stringify({
-              fuente: textoFuente,
-              preguntaAnterior: p.enunciado,
-              preguntasHermanas: hermanas.map((h) => h.enunciado),
-              ...(dto.instruccion ? { instruccionUsuario: dto.instruccion } : {}),
-            }),
-          },
-          ...(correcciones
-            ? [
-                {
-                  role: 'user' as const,
-                  content: `La respuesta anterior no cumplió el formato:\n${correcciones}\nCorrige y devuelve únicamente el JSON requerido.`,
-                },
-              ]
-            : []),
-        ];
-        return this.ai!.completar({
-          empresaId: curso.empresaId,
-          capacitacionId: cursoId,
-          usuarioId: s.id,
-          operacion: 'REGENERAR_PREGUNTA',
-          messages,
-          maxTokens: 2000,
-          timeoutMs: 45_000,
-        });
-      });
+      nueva = await regenerarPregunta(
+        (req) =>
+          this.ai!.completar({
+            ...req,
+            empresaId: curso.empresaId,
+            capacitacionId: cursoId,
+            usuarioId: s.id,
+          }),
+        tipoObjetivo,
+        textoFuente,
+        p.enunciado,
+        hermanas,
+        dto.instruccion,
+      );
 
       if (tipoObjetivo === 'VERDADERO_FALSO') {
         const correcta = nueva.options.find((o) => nueva.correctOptionIds.includes(o.id));
