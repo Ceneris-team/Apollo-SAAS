@@ -5,7 +5,15 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { fijar, HlsDePrueba, simularMedios } from './hlsDePrueba'
 import { useHlsPlayback } from './useHlsPlayback'
 
-vi.mock('hls.js', async () => ({ default: (await import('./hlsDePrueba')).HlsDePrueba }))
+vi.mock('hls.js', async () => {
+  const doble = (await import('./hlsDePrueba')).HlsDePrueba
+  return {
+    get default() {
+      if (!doble.descargable) throw new Error('sin señal')
+      return doble
+    },
+  }
+})
 
 const URL_VIDEO = 'http://localhost/media/index.m3u8'
 
@@ -189,6 +197,52 @@ describe('DEF-210: video abierto sin señal (hls.js)', () => {
 
     expect(hls.loadSource).toHaveBeenCalledTimes(3)
     expect(hls.startLoad).not.toHaveBeenCalled()
+  })
+
+  test('avisa aunque se pulse reproducir antes de que cargue el reproductor', async () => {
+    HlsDePrueba.reiniciar(true)
+    render(<Reproductor />)
+    const video = screen.getByTestId<HTMLVideoElement>('video')
+    fijar(video, { paused: false, readyState: 0 })
+    emitir(video, 'play')
+    emitir(video, 'waiting')
+    await act(async () => {
+      await vi.dynamicImportSettled()
+    })
+
+    await pasar(18_000)
+    expect(screen.getByRole('alert').textContent).toContain('La reproducción se detuvo')
+  })
+
+  test('si no pudo descargar el reproductor, lo pide otra vez al volver la señal', async () => {
+    HlsDePrueba.reiniciar(true)
+    HlsDePrueba.descargable = false
+    render(<Reproductor />)
+    fijar(screen.getByTestId<HTMLVideoElement>('video'), { paused: false, readyState: 0 })
+    await act(async () => {
+      await vi.dynamicImportSettled()
+    })
+    expect(screen.getByRole('alert').textContent).toContain('No se pudo cargar el reproductor')
+
+    HlsDePrueba.descargable = true
+    await act(async () => {
+      window.dispatchEvent(new Event('online'))
+      await vi.dynamicImportSettled()
+    })
+    expect(HlsDePrueba.instancias[0].loadSource).toHaveBeenCalledWith(URL_VIDEO)
+    expect(medios.play).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  test('sin pulsar reproducir no avisa', async () => {
+    HlsDePrueba.reiniciar(true)
+    render(<Reproductor />)
+    fijar(screen.getByTestId<HTMLVideoElement>('video'), { paused: true, readyState: 0 })
+    await act(async () => {
+      await vi.dynamicImportSettled()
+    })
+    await pasar(60_000)
+    expect(screen.queryByRole('alert')).toBeNull()
   })
 
   test('con la lista ya cargada reanuda los segmentos sin empezar de nuevo', async () => {
