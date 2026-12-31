@@ -5,6 +5,8 @@ type Manejador = (evento: string, datos?: unknown) => void
 /** hls.js mínimo para pruebas: guarda lo que se le pide y deja emitir sus eventos. */
 export class HlsDePrueba {
   static compatible = true
+  /** Simula que el navegador no pudo descargar hls.js. */
+  static descargable = true
   static instancias: HlsDePrueba[] = []
   static isSupported = () => HlsDePrueba.compatible
   static Events = { ERROR: 'error', MANIFEST_PARSED: 'manifiesto' }
@@ -30,6 +32,7 @@ export class HlsDePrueba {
   }
   static reiniciar(compatible: boolean) {
     HlsDePrueba.compatible = compatible
+    HlsDePrueba.descargable = true
     HlsDePrueba.instancias = []
   }
 }

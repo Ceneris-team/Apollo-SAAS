@@ -135,9 +135,13 @@ export function useHlsPlayback(
       if (estabaDetenido) vigilar(esperaSiguiente())
     }
 
+    /** Sin reproductor no hay nada que recargar: se vuelve a descargar entero. */
+    const alVolverSinReproductor = () => {
+      reproducirRef.current = !video.paused
+      setIntento((valor) => valor + 1)
+    }
+
     const vigilarVideo = () => {
-      // Pudo pulsar reproducir mientras se descargaba hls.js.
-      seguir = !video.paused
       video.addEventListener('waiting', alEsperar)
       video.addEventListener('stalled', alEsperar)
       video.addEventListener('error', alFallar)
@@ -147,6 +151,10 @@ export function useHlsPlayback(
       video.addEventListener('canplay', alSeguir)
       video.addEventListener('loadedmetadata', alCargarMetadatos)
       window.addEventListener('online', alVolverLaSenal)
+      // Pudo pulsar reproducir mientras se descargaba hls.js: su «waiting» ya pasó y, sin
+      // señal, no llega otro que avise (DEF-210).
+      seguir = !video.paused
+      if (seguir && video.readyState < 3) alEsperar()
     }
 
     void import('hls.js')
@@ -218,7 +226,9 @@ export function useHlsPlayback(
         if (reproducirAlCargar) reproducir()
       })
       .catch(() => {
-        if (activo) setError('No se pudo cargar el reproductor HLS.')
+        if (!activo) return
+        setError('No se pudo cargar el reproductor HLS.')
+        window.addEventListener('online', alVolverSinReproductor)
       })
     return () => {
       activo = false
@@ -233,6 +243,7 @@ export function useHlsPlayback(
       video.removeEventListener('canplay', alSeguir)
       video.removeEventListener('loadedmetadata', alCargarMetadatos)
       window.removeEventListener('online', alVolverLaSenal)
+      window.removeEventListener('online', alVolverSinReproductor)
       hls?.destroy()
     }
   }, [ref, url, tipo, intento])
