@@ -57,6 +57,25 @@ describe('HU-52: configurar los pesos de la nota', () => {
     );
   });
 
+  test('DEF-5010: la evaluación cuenta las preguntas por intento, no todo el banco', async () => {
+    const { servicio, tx } = preparar();
+    const curso = await tx.capacitacion.findFirst();
+    tx.capacitacion.findFirst.mockResolvedValue({
+      ...curso,
+      preguntasEvaluacion: 5,
+      preguntas: [
+        { capsulaId: 'v1' },
+        { capsulaId: 'v1' },
+        ...Array.from({ length: 10 }, () => ({ capsulaId: null })),
+      ],
+    });
+    const respuesta = await servicio.consultar(admin, 'curso');
+    expect(respuesta.actividades.map(({ id, elementos }) => [id, elementos])).toEqual([
+      ['v1', 2],
+      ['EVALUACION', 5],
+    ]);
+  });
+
   test('CA1: no guarda si la suma no es 100 % e indica la diferencia', async () => {
     const { servicio, update } = preparar();
     await expect(

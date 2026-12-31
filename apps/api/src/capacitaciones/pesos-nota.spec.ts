@@ -43,6 +43,17 @@ describe('HU-52: actividades calificables', () => {
     ]);
   });
 
+  test.each([
+    ['se sortean menos que el banco', 5, 5],
+    ['sin cantidad configurada entran todas', null, 10],
+    ['se piden más de las que hay', 50, 10],
+  ])('DEF-5010: evaluación final, %s', (_caso, preguntasEvaluacion, esperado) => {
+    const banco = Array.from({ length: 10 }, () => ({ capsulaId: null }));
+    expect(actividadesCalificables([], banco, preguntasEvaluacion)).toEqual([
+      expect.objectContaining({ id: ACTIVIDAD_EVALUACION, elementos: esperado }),
+    ]);
+  });
+
   test('un visor de documento no califica', () => {
     expect(
       actividadesCalificables(
