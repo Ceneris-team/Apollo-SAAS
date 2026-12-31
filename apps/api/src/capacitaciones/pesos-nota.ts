@@ -38,11 +38,13 @@ export function elementosJuego(contenido: unknown) {
 /**
  * Actividades que suman a la nota, en el orden del recorrido y con la evaluación al final:
  * las preguntas de cada video y de cada pantalla propia, cada minijuego con puntaje y
- * las preguntas sueltas del banco.
+ * las preguntas sueltas del banco. DEF-5010: la evaluación final cuenta las que se sortean por
+ * intento (`preguntasEvaluacion`, todas si es null), que son las que califican.
  */
 export function actividadesCalificables(
   capsulas: readonly CapsulaActividad[],
   preguntas: readonly { capsulaId: string | null }[],
+  preguntasEvaluacion: number | null = null,
 ): ActividadCalificable[] {
   const porCapsula = new Map<string | null, number>();
   for (const { capsulaId } of preguntas)
@@ -63,7 +65,7 @@ export function actividadesCalificables(
       id: ACTIVIDAD_EVALUACION,
       tipo: 'EVALUACION',
       titulo: 'Evaluación final',
-      elementos: sueltas,
+      elementos: Math.min(preguntasEvaluacion ?? sueltas, sueltas),
     });
   return actividades;
 }

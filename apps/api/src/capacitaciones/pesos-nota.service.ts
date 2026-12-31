@@ -69,7 +69,11 @@ export class PesosNotaService {
     curso: Prisma.CapacitacionGetPayload<{ select: typeof datosPesos }>,
     rol: string,
   ) {
-    const actividades = actividadesCalificables(curso.capsulas, curso.preguntas);
+    const actividades = actividadesCalificables(
+      curso.capsulas,
+      curso.preguntas,
+      curso.preguntasEvaluacion,
+    );
     const pesos = leerPesos(curso.pesosNota);
     return {
       capacitacion: {
