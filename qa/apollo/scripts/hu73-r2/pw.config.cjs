@@ -1,0 +1,4 @@
+// QA HU-73: laptop y Pixel 7 emulado (Chromium) a la vez; iPhone 15 emulado (WebKit) aparte. QA_SUF nombra el reporte.
+const {defineConfig,devices}=require('../../../../apps/api/node_modules/playwright/test'),L=require('./lib.cjs'),c={baseURL:'http://localhost:5373',locale:'es-PE',timezoneId:'America/Lima'},s=process.env.QA_SUF||'x'
+module.exports=defineConfig({testDir:__dirname,testMatch:process.env.QA_SPEC||'ui.spec.cjs',workers:+(process.env.QA_W||2),fullyParallel:false,retries:0,timeout:25000,expect:{timeout:7000},outputDir:`${L.T}/pw-${s}`,reporter:[['list'],['html',{outputFolder:`${L.EV}/playwright-${s}`,open:'never'}]],
+ projects:[{name:'laptop',use:{...c,viewport:{width:1366,height:768}}},{name:'android',use:{...devices['Pixel 7'],...c}},{name:'iphone',use:{...devices['iPhone 15'],...c,launchOptions:{executablePath:process.env.QA_WEBKIT}}}]})

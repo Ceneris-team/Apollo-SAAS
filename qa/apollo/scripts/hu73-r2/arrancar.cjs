@@ -1,0 +1,6 @@
+// QA HU-73: levanta una API compilada por bloque (3373 a 3376) y la web compilada (5373) contra la de pantalla.
+const{spawn}=require('child_process'),fs=require('fs'),L=require('./lib.cjs'),{R,T}=L,pids={},jwt=require('crypto').randomBytes(32).toString('hex')
+const go=(n,a,cwd,env)=>{const f=fs.openSync(`${T}/${n}.log`,'w'),p=spawn(process.execPath,a,{cwd,env:{...process.env,...env},detached:true,windowsHide:true,stdio:['ignore',f,f]});p.unref();pids[n]=p.pid}
+for(const k of (process.argv[2]||'api,ui,fallo,var').split(',')){const s=JSON.parse(fs.readFileSync(`${R}/qa/apollo/_local/base/hu73r2_${k}.json`));go('api-'+k,['dist/main.js'],R+'/apps/api',{DATABASE_URL:s.run,JWT_ACCESS_SECRET:jwt,PORT:String(L.PUERTOS[k]),LOG_LEVEL:'info',PUBLIC_APP_URL:'http://localhost:5373',CERTIFICADOS_WORKER:'false',RECERTIFICACION_WORKER:'false',AWS_REGION:'us-east-1',S3_IDENTIDAD_BUCKET:'',SQS_WORKER_ENABLED:'false',MATERIALES_WORKER:'false',RENDER_WORKER:'false',VIDEO_HLS_WORKER:'false',TRANSCRIBE_WORKER:'false',SENTRY_DSN:'',CAPACITACION_IA_URL:''})}
+if(!process.argv[2])go('web',['node_modules/vite/bin/vite.js','preview','--port','5373','--strictPort'],R+'/apps/client',{APOLLO_API_URL:`http://127.0.0.1:${L.PUERTOS.ui}`})
+const f=T+'/pids.json',prev=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):{};fs.writeFileSync(f,JSON.stringify({...prev,...pids}));console.log(pids)

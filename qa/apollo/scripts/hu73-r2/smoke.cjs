@@ -1,0 +1,1 @@
+const L=require('./lib.cjs');(async()=>{for(const u of['admin.demo','super.qa','admin.b']){const r=await L.bit(u);console.log('Smoke',L.K,u,'→ sesión OK · /bitacora',r.status,'· total',r.cuerpo.total)}await L.cerrar()})().catch(e=>{console.error(e.message);process.exit(1)})

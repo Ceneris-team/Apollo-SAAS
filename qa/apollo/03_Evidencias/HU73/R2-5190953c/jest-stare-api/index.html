@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">1 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">73 passed, 73 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU73\\R2-5190953c\\jest-stare-api&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-639 · HU-73 · R2 · api&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-639 · HU-73 · R2 · api&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 1,
+  &quot;numPassedTests&quot;: 73,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 73,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798671058156,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 510,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso USUARIO_CREADO por admin.demo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;USUARIO_CREADO por admin.demo&quot;,
+          &quot;startAt&quot;: 1798671058834
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 165,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso USUARIO_EDITADO por admin.demo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;USUARIO_EDITADO por admin.demo&quot;,
+          &quot;startAt&quot;: 1798671059346
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 243,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso USUARIO_DESACTIVADO por jose.munoz&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;USUARIO_DESACTIVADO por jose.munoz&quot;,
+          &quot;startAt&quot;: 1798671059512
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 123,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso USUARIO_REACTIVADO por jose.munoz&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;USUARIO_REACTIVADO por jose.munoz&quot;,
+          &quot;startAt&quot;: 1798671059756
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 168,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso PASSWORD_USUARIO_RESTABLECIDO por admin.demo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PASSWORD_USUARIO_RESTABLECIDO por admin.demo&quot;,
+          &quot;startAt&quot;: 1798671059879
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 168,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso PUESTO_USUARIO_CAMBIADO por admin.demo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PUESTO_USUARIO_CAMBIADO por admin.demo&quot;,
+          &quot;startAt&quot;: 1798671060047
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso&quot;
+          ],
+          &quot;duration&quot;: 92,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1182 · CA-1 · El administrador ve cada acción de su empresa con fecha, actor, acción y recurso Orden: del más reciente al más antiguo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Orden: del más reciente al más antiguo&quot;,
+          &quot;startAt&quot;: 1798671060216
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma&quot;
+          ],
+          &quot;duration&quot;: 305,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma EMPRESA_CREADA&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;EMPRESA_CREADA&quot;,
+          &quot;startAt&quot;: 1798671060308
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma&quot;
+          ],
+          &quot;duration&quot;: 188,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma ADMIN_EMPRESA_CREADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ADMIN_EMPRESA_CREADO&quot;,
+          &quot;startAt&quot;: 1798671060613
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma&quot;
+          ],
+          &quot;duration&quot;: 154,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma PASSWORD_ADMIN_RESTABLECIDO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PASSWORD_ADMIN_RESTABLECIDO&quot;,
+          &quot;startAt&quot;: 1798671060802
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma&quot;
+          ],
+          &quot;duration&quot;: 87,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma TEMA_EMPRESA_ACTUALIZADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;TEMA_EMPRESA_ACTUALIZADO&quot;,
+          &quot;startAt&quot;: 1798671060957
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma&quot;
+          ],
+          &quot;duration&quot;: 311,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1183 · CA-1 · El superadministrador ve las acciones de plataforma PLAN_LIMITES_ACTUALIZADOS&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PLAN_LIMITES_ACTUALIZADOS&quot;,
+          &quot;startAt&quot;: 1798671061045
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora&quot;
+          ],
+          &quot;duration&quot;: 355,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora datos → USUARIO_EDITADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;datos → USUARIO_EDITADO&quot;,
+          &quot;startAt&quot;: 1798671061356
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora&quot;
+          ],
+          &quot;duration&quot;: 237,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora desactivar → USUARIO_DESACTIVADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;desactivar → USUARIO_DESACTIVADO&quot;,
+          &quot;startAt&quot;: 1798671061711
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora&quot;
+          ],
+          &quot;duration&quot;: 221,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1184 · CA-1 · Las mismas acciones hechas por el superadministrador desde el panel de la empresa también quedan en la bitácora reactivar → USUARIO_REACTIVADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reactivar → USUARIO_REACTIVADO&quot;,
+          &quot;startAt&quot;: 1798671061948
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1185 · CA-1 · La carga de usuarios por Excel deja rastro en la bitácora&quot;
+          ],
+          &quot;duration&quot;: 2955,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1185 · CA-1 · La carga de usuarios por Excel deja rastro en la bitácora 2 altas por Excel&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2 altas por Excel&quot;,
+          &quot;startAt&quot;: 1798671062170
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1196 · CA-5 · Suspender y reactivar una empresa se muestra a los dos roles y coincide con la auditoría&quot;
+          ],
+          &quot;duration&quot;: 397,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1196 · CA-5 · Suspender y reactivar una empresa se muestra a los dos roles y coincide con la auditoría Suspensión y reactivación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Suspensión y reactivación&quot;,
+          &quot;startAt&quot;: 1798671065125
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor&quot;
+          ],
+          &quot;duration&quot;: 239,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor admin.demo · anverso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admin.demo · anverso&quot;,
+          &quot;startAt&quot;: 1798671065523
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor&quot;
+          ],
+          &quot;duration&quot;: 226,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor admin.demo · reverso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admin.demo · reverso&quot;,
+          &quot;startAt&quot;: 1798671065763
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor&quot;
+          ],
+          &quot;duration&quot;: 241,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor admin.demo · selfie&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admin.demo · selfie&quot;,
+          &quot;startAt&quot;: 1798671065989
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor&quot;
+          ],
+          &quot;duration&quot;: 328,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor supervisor.demo · anverso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;supervisor.demo · anverso&quot;,
+          &quot;startAt&quot;: 1798671066230
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor&quot;
+          ],
+          &quot;duration&quot;: 277,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1197 · CA-5 · Ver una foto de identidad deja un evento por foto, como administrador y como supervisor Aprobar y rechazar una identidad&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Aprobar y rechazar una identidad&quot;,
+          &quot;startAt&quot;: 1798671066558
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 88,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos 2025-12-31 a 2025-12-31 → 2 por fuente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2025-12-31 a 2025-12-31 → 2 por fuente&quot;,
+          &quot;startAt&quot;: 1798671066885
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 74,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos 2025-12-30 a 2025-12-30 → 1 por fuente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2025-12-30 a 2025-12-30 → 1 por fuente&quot;,
+          &quot;startAt&quot;: 1798671066973
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 69,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos 2026-01-01 a 2026-01-01 → 1 por fuente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2026-01-01 a 2026-01-01 → 1 por fuente&quot;,
+          &quot;startAt&quot;: 1798671067047
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 65,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos 2025-12-30 a 2026-01-01 → 4 por fuente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2025-12-30 a 2026-01-01 → 4 por fuente&quot;,
+          &quot;startAt&quot;: 1798671067116
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 60,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Solo «desde» y solo «hasta»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Solo «desde» y solo «hasta»&quot;,
+          &quot;startAt&quot;: 1798671067181
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 33,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza desde&#x3D;2026-02-30 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza desde&#x3D;2026-02-30 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067241
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 29,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza desde&#x3D;2026-13-01 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza desde&#x3D;2026-13-01 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067274
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza desde&#x3D;31&#x2F;12&#x2F;2026 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza desde&#x3D;31&#x2F;12&#x2F;2026 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067303
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza desde&#x3D;2026-06-10&amp;hasta&#x3D;2026-06-09 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza desde&#x3D;2026-06-10&amp;hasta&#x3D;2026-06-09 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067327
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza hasta&#x3D;ayer con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza hasta&#x3D;ayer con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067352
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza desde&#x3D;2026-01-01&amp;desde&#x3D;2026-01-02 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza desde&#x3D;2026-01-01&amp;desde&#x3D;2026-01-02 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067375
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza pagina&#x3D;0 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza pagina&#x3D;0 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067398
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza pagina&#x3D;-1 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza pagina&#x3D;-1 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067423
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza pagina&#x3D;1.5 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza pagina&#x3D;1.5 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067448
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza tamano&#x3D;101 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza tamano&#x3D;101 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067470
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza accion&#x3D;BORRAR_TODO con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza accion&#x3D;BORRAR_TODO con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067492
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 21,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza otro&#x3D;1 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza otro&#x3D;1 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067517
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza actor&#x3D;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza actor&#x3D;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067538
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1187 · CA-2 · Periodo en hora de Perú, con los bordes del día incluidos Rechaza empresaId&#x3D;1 con 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Rechaza empresaId&#x3D;1 con 400 en español&quot;,
+          &quot;startAt&quot;: 1798671067563
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 98,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «jose» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«jose» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798671067586
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 109,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «JOSÉ» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«JOSÉ» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798671067684
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 115,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «munoz» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«munoz» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798671067793
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 100,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «Muñoz José» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«Muñoz José» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798671067908
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 91,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «jose.munoz» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«jose.munoz» encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798671068008
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 97,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor «  ángel   ñahui » encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«  ángel   ñahui » encuentra a José Ángel Muñoz Ñahui&quot;,
+          &quot;startAt&quot;: 1798671068099
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 287,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor Sin coincidencias y comodines: 0 eventos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Sin coincidencias y comodines: 0 eventos&quot;,
+          &quot;startAt&quot;: 1798671068196
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 90,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor El administrador ve a la misma persona con un solo nombre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;El administrador ve a la misma persona con un solo nombre&quot;,
+          &quot;startAt&quot;: 1798671068483
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1188 · CA-2 · Filtro por actor&quot;
+          ],
+          &quot;duration&quot;: 270,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1188 · CA-2 · Filtro por actor Filtrar por el nombre del superadministrador trae todas sus acciones&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Filtrar por el nombre del superadministrador trae todas sus acciones&quot;,
+          &quot;startAt&quot;: 1798671068573
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado&quot;
+          ],
+          &quot;duration&quot;: 989,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado Cada tipo devuelve solo ese tipo y la suma coincide con el total&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 30,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Cada tipo devuelve solo ese tipo y la suma coincide con el total&quot;,
+          &quot;startAt&quot;: 1798671068843
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado&quot;
+          ],
+          &quot;duration&quot;: 49,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado Combinado: periodo + actor + tipo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Combinado: periodo + actor + tipo&quot;,
+          &quot;startAt&quot;: 1798671069832
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado&quot;
+          ],
+          &quot;duration&quot;: 575,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1189 · CA-2 · Tipo de acción, solo y combinado Paginación sin repetir ni perder eventos; página inexistente vacía con su total&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Paginación sin repetir ni perder eventos; página inexistente vacía con su total&quot;,
+          &quot;startAt&quot;: 1798671069881
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1191 · CA-3 · Solo entra quien está autorizado&quot;
+          ],
+          &quot;duration&quot;: 110,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1191 · CA-3 · Solo entra quien está autorizado Sin sesión 401; token inventado 401; supervisor y trabajador 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Sin sesión 401; token inventado 401; supervisor y trabajador 403&quot;,
+          &quot;startAt&quot;: 1798671070456
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1191 · CA-3 · Solo entra quien está autorizado&quot;
+          ],
+          &quot;duration&quot;: 13,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1191 · CA-3 · Solo entra quien está autorizado Nadie puede escribir, cambiar ni borrar por la API&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Nadie puede escribir, cambiar ni borrar por la API&quot;,
+          &quot;startAt&quot;: 1798671070566
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B&quot;
+          ],
+          &quot;duration&quot;: 171,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B Cada administrador ve solo lo suyo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 13,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Cada administrador ve solo lo suyo&quot;,
+          &quot;startAt&quot;: 1798671070863
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B&quot;
+          ],
+          &quot;duration&quot;: 38,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B Pedir la otra empresa por empresaId: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Pedir la otra empresa por empresaId: 403&quot;,
+          &quot;startAt&quot;: 1798671071034
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B&quot;
+          ],
+          &quot;duration&quot;: 75,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B Buscar por el actor de la otra empresa: 0&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Buscar por el actor de la otra empresa: 0&quot;,
+          &quot;startAt&quot;: 1798671071072
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B&quot;
+          ],
+          &quot;duration&quot;: 130,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1192 · CA-3 · La empresa A no ve nada de la empresa B En la base, con el rol de la API y el contexto de A: 0 filas de B y no puede insertar en B&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;En la base, con el rol de la API y el contexto de A: 0 filas de B y no puede insertar en B&quot;,
+          &quot;startAt&quot;: 1798671071147
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1193 · CA-3 · El superadministrador no recibe eventos internos de las empresas&quot;
+          ],
+          &quot;duration&quot;: 120,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1193 · CA-3 · El superadministrador no recibe eventos internos de las empresas Ni en la lista ni pidiéndolos por tipo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Ni en la lista ni pidiéndolos por tipo&quot;,
+          &quot;startAt&quot;: 1798671071277
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1193 · CA-3 · El superadministrador no recibe eventos internos de las empresas&quot;
+          ],
+          &quot;duration&quot;: 109,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1193 · CA-3 · El superadministrador no recibe eventos internos de las empresas El filtro por empresa trae solo esa empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;El filtro por empresa trae solo esa empresa&quot;,
+          &quot;startAt&quot;: 1798671071397
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 141,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Las claves temporales emitidas no están en la respuesta ni en la base&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 11,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Las claves temporales emitidas no están en la respuesta ni en la base&quot;,
+          &quot;startAt&quot;: 1798671071506
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 127,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Los números de documento de las personas no aparecen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Los números de documento de las personas no aparecen&quot;,
+          &quot;startAt&quot;: 1798671071647
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 90,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «password: Abc12345!»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «password: Abc12345!»&quot;,
+          &quot;startAt&quot;: 1798671071774
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 93,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «contraseña&#x3D;Secreta99»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «contraseña&#x3D;Secreta99»&quot;,
+          &quot;startAt&quot;: 1798671071864
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 89,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «La contraseña es Secreta99»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «La contraseña es Secreta99»&quot;,
+          &quot;startAt&quot;: 1798671071957
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 111,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «clave: Secreta99»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «clave: Secreta99»&quot;,
+          &quot;startAt&quot;: 1798671072046
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 92,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «token abcdef1234567890»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «token abcdef1234567890»&quot;,
+          &quot;startAt&quot;: 1798671072157
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios&quot;
+          ],
+          &quot;duration&quot;: 94,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1194 · CA-4 · Sin contraseñas, credenciales ni datos sensibles innecesarios Motivo de suspensión con «Bearer abcdef1234567890»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Motivo de suspensión con «Bearer abcdef1234567890»&quot;,
+          &quot;startAt&quot;: 1798671072250
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1195 a · CA-4 · Sin resultados responde 200 con lista vacía&quot;
+          ],
+          &quot;duration&quot;: 69,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1195 a · CA-4 · Sin resultados responde 200 con lista vacía Periodo sin eventos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Periodo sin eventos&quot;,
+          &quot;startAt&quot;: 1798671072344
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar update como dueño de la base&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;update como dueño de la base&quot;,
+          &quot;startAt&quot;: 1798671072413
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar delete como dueño de la base&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;delete como dueño de la base&quot;,
+          &quot;startAt&quot;: 1798671072417
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar&quot;
+          ],
+          &quot;duration&quot;: 44,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-1198 a · Los eventos no se pueden modificar ni borrar Con el rol de la API: ninguna fila cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Con el rol de la API: ninguna fila cambia&quot;,
+          &quot;startAt&quot;: 1798671072419
+        }
+      ],
+      &quot;numPassingTests&quot;: 73,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798671058362,
+        &quot;end&quot;: 1798671072471
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

@@ -1,0 +1,187 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 7,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 7,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798671061558,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\fallo2.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar"
+          ],
+          "duration": 267,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar Editar usuario (administrador)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Editar usuario (administrador)",
+          "startAt": 1798671062397
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar"
+          ],
+          "duration": 166,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar Editar usuario (superadministrador)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Editar usuario (superadministrador)",
+          "startAt": 1798671062665
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar"
+          ],
+          "duration": 249,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar Desactivar (superadministrador)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Desactivar (superadministrador)",
+          "startAt": 1798671062831
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar"
+          ],
+          "duration": 401,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar Reactivar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Reactivar",
+          "startAt": 1798671063080
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar"
+          ],
+          "duration": 254,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar Cambiar colores",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Cambiar colores",
+          "startAt": 1798671063481
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar"
+          ],
+          "duration": 3213,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar Carga por Excel",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Carga por Excel",
+          "startAt": 1798671063735
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar"
+          ],
+          "duration": 815,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · DEF-270 · Si falla el evento, no queda nada hecho y se puede reintentar Crear empresa, su administrador y restablecer su contraseña",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 9,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Crear empresa, su administrador y restablecer su contraseña",
+          "startAt": 1798671066949
+        }
+      ],
+      "numPassingTests": 7,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798671061731,
+        "end": 1798671067776
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

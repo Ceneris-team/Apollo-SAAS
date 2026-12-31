@@ -1,0 +1,337 @@
+{
+  "numFailedTestSuites": 1,
+  "numFailedTests": 2,
+  "numPassedTestSuites": 0,
+  "numPassedTests": 12,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 14,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798671221336,
+  "success": false,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\var.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios"
+          ],
+          "duration": 903,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios datos: un evento, con los 4 datos, para ambos roles y no para la empresa B",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 12,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "datos: un evento, con los 4 datos, para ambos roles y no para la empresa B",
+          "startAt": 1798671222129
+        },
+        {
+          "ancestorTitles": [
+            "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios"
+          ],
+          "duration": 287,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios desactivar: un evento, con los 4 datos, para ambos roles y no para la empresa B",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 12,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "desactivar: un evento, con los 4 datos, para ambos roles y no para la empresa B",
+          "startAt": 1798671223033
+        },
+        {
+          "ancestorTitles": [
+            "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios"
+          ],
+          "duration": 230,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios reactivar: un evento, con los 4 datos, para ambos roles y no para la empresa B",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 12,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "reactivar: un evento, con los 4 datos, para ambos roles y no para la empresa B",
+          "startAt": 1798671223320
+        },
+        {
+          "ancestorTitles": [
+            "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios"
+          ],
+          "duration": 141,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios Acciones rechazadas (404, 409, 400) no dejan evento",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Acciones rechazadas (404, 409, 400) no dejan evento",
+          "startAt": 1798671223550
+        },
+        {
+          "ancestorTitles": [
+            "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios"
+          ],
+          "duration": 115,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios Dos desactivaciones a la vez: una gana y queda un solo evento",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Dos desactivaciones a la vez: una gana y queda un solo evento",
+          "startAt": 1798671223691
+        },
+        {
+          "ancestorTitles": [
+            "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios"
+          ],
+          "duration": 171,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1184 · DEF-268 · Acciones del superadministrador sobre usuarios CP-1193 · Lo que el administrador hace sobre un usuario no llega al superadministrador",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CP-1193 · Lo que el administrador hace sobre un usuario no llega al superadministrador",
+          "startAt": 1798671223806
+        },
+        {
+          "ancestorTitles": [
+            "CP-1185 · DEF-269 · Carga por Excel"
+          ],
+          "duration": 2135,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1185 · DEF-269 · Carga por Excel Excel mixto: solo cuentan los creados; actor correcto; sin contraseñas ni documentos; la empresa B y el superadministrador no lo ven",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 12,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Excel mixto: solo cuentan los creados; actor correcto; sin contraseñas ni documentos; la empresa B y el superadministrador no lo ven",
+          "startAt": 1798671223977
+        },
+        {
+          "ancestorTitles": [
+            "CP-1185 · DEF-269 · Carga por Excel"
+          ],
+          "duration": 72,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1185 · DEF-269 · Carga por Excel Excel rechazado o sin filas válidas: 0 eventos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Excel rechazado o sin filas válidas: 0 eventos",
+          "startAt": 1798671226113
+        },
+        {
+          "ancestorTitles": [
+            "CP-1185 · DEF-269 · Carga por Excel"
+          ],
+          "duration": 1352,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1185 · DEF-269 · Carga por Excel El mismo Excel dos veces a la vez: tantos eventos como usuarios creados",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "El mismo Excel dos veces a la vez: tantos eventos como usuarios creados",
+          "startAt": 1798671226185
+        },
+        {
+          "ancestorTitles": [
+            "CP-1185 · DEF-269 · Carga por Excel"
+          ],
+          "duration": 21725,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1185 · DEF-269 · Carga por Excel 1 200 usuarios (más de una tanda): 1 200 eventos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "1 200 usuarios (más de una tanda): 1 200 eventos",
+          "startAt": 1798671227537
+        },
+        {
+          "ancestorTitles": [
+            "CP-1188 · DEF-271 · Un solo nombre y filtro completo"
+          ],
+          "duration": 826,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1188 · DEF-271 · Un solo nombre y filtro completo Suspender, reactivar, plan, colores y panel: el filtro trae todo, por usuario y por nombre, para ambos roles",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 9,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Suspender, reactivar, plan, colores y panel: el filtro trae todo, por usuario y por nombre, para ambos roles",
+          "startAt": 1798671249263
+        },
+        {
+          "ancestorTitles": [
+            "CP-1188 · DEF-271 · Un solo nombre y filtro completo"
+          ],
+          "duration": 336,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": 2,
+                "expected": 1,
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 2",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 2\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\var.test.cjs:23:599)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1188 · DEF-271 · Un solo nombre y filtro completo CP-1242 · Si el superadministrador cambia su nombre en su perfil, el administrador lo sigue viendo como una persona y el filtro por nombre trae todo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "CP-1242 · Si el superadministrador cambia su nombre en su perfil, el administrador lo sigue viendo como una persona y el filtro por nombre trae todo",
+          "startAt": 1798671250089
+        },
+        {
+          "ancestorTitles": [
+            "CP-1242 · CA-2 · Quien cambia su nombre en su perfil sigue siendo una sola persona en la bitácora"
+          ],
+          "duration": 574,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": 3,
+                "expected": 4,
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 4\nReceived: 3",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 4\nReceived: 3\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\var.test.cjs:26:753)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1242 · CA-2 · Quien cambia su nombre en su perfil sigue siendo una sola persona en la bitácora Administrador de empresa: revisa una identidad y edita un usuario, antes y después de cambiar su nombre",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Administrador de empresa: revisa una identidad y edita un usuario, antes y después de cambiar su nombre",
+          "startAt": 1798671250426
+        },
+        {
+          "ancestorTitles": [
+            "CP-1192 · La función nueva solo revela superadministradores"
+          ],
+          "duration": 36,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1192 · La función nueva solo revela superadministradores Con el rol de la API y el contexto de A",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Con el rol de la API y el contexto de A",
+          "startAt": 1798671251000
+        }
+      ],
+      "numPassingTests": 12,
+      "numFailingTests": 2,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "  ● CP-1188 · DEF-271 · Un solo nombre y filtro completo › CP-1242 · Si el superadministrador cambia su nombre en su perfil, el administrador lo sigue viendo como una persona y el filtro por nombre trae todo\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 1\n    Received: 2\n\n    \u001b[0m \u001b[90m 21 |\u001b[39m describe(\u001b[32m'CP-1188 · DEF-271 · Un solo nombre y filtro completo'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m 22 |\u001b[39m  test(\u001b[32m'Suspender, reactivar, plan, colores y panel: el filtro trae todo, por usuario y por nombre, para ambos roles'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${A}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo\u001b[33m:\u001b[39m\u001b[32m'Prueba QA'\u001b[39m}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${A}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{})\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${A}/limites`\u001b[39m\u001b[33m,\u001b[39m{planId\u001b[33m:\u001b[39m\u001b[32m'PREMIUM'\u001b[39m\u001b[33m,\u001b[39mlimiteUsuarios\u001b[33m:\u001b[39m\u001b[35m5000\u001b[39m\u001b[33m,\u001b[39mlimiteAlmacenamientoBytes\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m,\u001b[39mlimiteCreditosIa\u001b[33m:\u001b[39m\u001b[35m10000000\u001b[39m}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${A}/tema`\u001b[39m\u001b[33m,\u001b[39m{colorPrimario\u001b[33m:\u001b[39m\u001b[32m'#0f766e'\u001b[39m}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m q \u001b[36mof\u001b[39m[\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m\u001b[33mS\u001b[39m]){\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m{desde\u001b[33m:\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mDate\u001b[39m(\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m-\u001b[39m\u001b[35m18e6\u001b[39m)\u001b[33m.\u001b[39mtoISOString()\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m10\u001b[39m)\u001b[33m,\u001b[39m\u001b[33m...\u001b[39m(q\u001b[33m===\u001b[39m\u001b[33mS\u001b[39m\u001b[33m&&\u001b[39m{empresaId\u001b[33m:\u001b[39m\u001b[33mA\u001b[39m})}\u001b[33m,\u001b[39mt\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(q\u001b[33m,\u001b[39m{\u001b[33m...\u001b[39mf\u001b[33m,\u001b[39mactor\u001b[33m:\u001b[39m\u001b[33mS\u001b[39m}))\u001b[33m,\u001b[39mtipos\u001b[33m=\u001b[39m[\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(t\u001b[33m.\u001b[39mmap(e\u001b[33m=>\u001b[39me\u001b[33m.\u001b[39maccion))]\u001b[33m.\u001b[39msort()\u001b[33m,\u001b[39mnom\u001b[33m=\u001b[39m[\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(t\u001b[33m.\u001b[39mmap(e\u001b[33m=>\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mnombre))]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(q\u001b[33m,\u001b[39m\u001b[32m'·'\u001b[39m\u001b[33m,\u001b[39mt\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m'acciones ·'\u001b[39m\u001b[33m,\u001b[39mnom\u001b[33m.\u001b[39mjoin(\u001b[32m' / '\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'·'\u001b[39m\u001b[33m,\u001b[39mtipos\u001b[33m.\u001b[39mjoin(\u001b[32m', '\u001b[39m))\u001b[33m;\u001b[39mexpect(tipos)\u001b[33m.\u001b[39mtoEqual([\u001b[32m'EMPRESA_REACTIVADA'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PLAN_LIMITES_ACTUALIZADOS'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'TEMA_EMPRESA_ACTUALIZADO'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'USUARIO_DESACTIVADO'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'USUARIO_EDITADO'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'USUARIO_REACTIVADO'\u001b[39m])\u001b[33m;\u001b[39mexpect(nom\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m ev(q\u001b[33m,\u001b[39m{\u001b[33m...\u001b[39mf\u001b[33m,\u001b[39mactor\u001b[33m:\u001b[39mnom[\u001b[35m0\u001b[39m]}))\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(t\u001b[33m.\u001b[39mlength)}})\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m  test(\u001b[32m'CP-1242 · Si el superadministrador cambia su nombre en su perfil, el administrador lo sigue viendo como una persona y el filtro por nombre trae todo'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m t\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor\u001b[33m:\u001b[39m\u001b[33mS\u001b[39m}))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39mr\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/perfil'\u001b[39m\u001b[33m,\u001b[39m{nombres\u001b[33m:\u001b[39m\u001b[32m'Marina'\u001b[39m\u001b[33m,\u001b[39mapellidos\u001b[33m:\u001b[39m\u001b[32m'Soto Vidal'\u001b[39m})\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor\u001b[33m:\u001b[39m\u001b[33mS\u001b[39m})\u001b[33m,\u001b[39mnom\u001b[33m=\u001b[39m[\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(v\u001b[33m.\u001b[39mmap(e\u001b[33m=>\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mnombre))]\u001b[33m,\u001b[39mnuevo\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor\u001b[33m:\u001b[39m\u001b[32m'Marina Soto'\u001b[39m}))\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'Tras cambiar el nombre · acciones'\u001b[39m\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m'· nombres:'\u001b[39m\u001b[33m,\u001b[39mnom\u001b[33m.\u001b[39mjoin(\u001b[32m' / '\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'· filtro «Marina Soto»:'\u001b[39m\u001b[33m,\u001b[39mnuevo)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(t)\u001b[33m;\u001b[39mexpect(nom\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39mexpect(nuevo)\u001b[33m.\u001b[39mtoBe(t)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 24 |\u001b[39m })\n     \u001b[90m 25 |\u001b[39m describe(\u001b[32m'CP-1242 · CA-2 · Quien cambia su nombre en su perfil sigue siendo una sola persona en la bitácora'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m 26 |\u001b[39m  test(\u001b[32m'Administrador de empresa: revisa una identidad y edita un usuario, antes y después de cambiar su nombre'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m \u001b[33mJ\u001b[39m\u001b[33m=\u001b[39m\u001b[32m'jose.munoz'\u001b[39m\u001b[33m,\u001b[39mhacer\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m n\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mabrirFoto(\u001b[33mJ\u001b[39m\u001b[33m,\u001b[39mid(\u001b[35m11\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'selfie'\u001b[39m))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mJ\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/usuarios/${u.id}/datos`\u001b[39m\u001b[33m,\u001b[39m{nombres\u001b[33m:\u001b[39m\u001b[32m'Vuelta '\u001b[39m\u001b[33m+\u001b[39mn}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)}\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m hacer(\u001b[32m'uno'\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mJ\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/perfil'\u001b[39m\u001b[33m,\u001b[39m{nombres\u001b[33m:\u001b[39m\u001b[32m'Joaquín'\u001b[39m\u001b[33m,\u001b[39mapellidos\u001b[33m:\u001b[39m\u001b[32m'Salinas'\u001b[39m}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m hacer(\u001b[32m'dos'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor\u001b[33m:\u001b[39m\u001b[33mJ\u001b[39m})\u001b[33m,\u001b[39mnom\u001b[33m=\u001b[39m[\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(v\u001b[33m.\u001b[39mmap(e\u001b[33m=>\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mnombre))]\u001b[33m,\u001b[39mnuevo\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor\u001b[33m:\u001b[39m\u001b[32m'Joaquín Salinas'\u001b[39m}))\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'Administrador renombrado · acciones'\u001b[39m\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m'· nombres:'\u001b[39m\u001b[33m,\u001b[39mnom\u001b[33m.\u001b[39mjoin(\u001b[32m' / '\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'· filtro «Joaquín Salinas»:'\u001b[39m\u001b[33m,\u001b[39mnuevo)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39mexpect(nuevo)\u001b[33m.\u001b[39mtoBe(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39mexpect(nom\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)})\u001b[0m\n\n      at Object.<anonymous> (var.test.cjs:23:599)\n\n  ● CP-1242 · CA-2 · Quien cambia su nombre en su perfil sigue siendo una sola persona en la bitácora › Administrador de empresa: revisa una identidad y edita un usuario, antes y después de cambiar su nombre\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 4\n    Received: 3\n\n    \u001b[0m \u001b[90m 24 |\u001b[39m })\n     \u001b[90m 25 |\u001b[39m describe(\u001b[32m'CP-1242 · CA-2 · Quien cambia su nombre en su perfil sigue siendo una sola persona en la bitácora'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m  test(\u001b[32m'Administrador de empresa: revisa una identidad y edita un usuario, antes y después de cambiar su nombre'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m \u001b[33mJ\u001b[39m\u001b[33m=\u001b[39m\u001b[32m'jose.munoz'\u001b[39m\u001b[33m,\u001b[39mhacer\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m n\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mabrirFoto(\u001b[33mJ\u001b[39m\u001b[33m,\u001b[39mid(\u001b[35m11\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'selfie'\u001b[39m))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mJ\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/usuarios/${u.id}/datos`\u001b[39m\u001b[33m,\u001b[39m{nombres\u001b[33m:\u001b[39m\u001b[32m'Vuelta '\u001b[39m\u001b[33m+\u001b[39mn}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)}\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m hacer(\u001b[32m'uno'\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mJ\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/perfil'\u001b[39m\u001b[33m,\u001b[39m{nombres\u001b[33m:\u001b[39m\u001b[32m'Joaquín'\u001b[39m\u001b[33m,\u001b[39mapellidos\u001b[33m:\u001b[39m\u001b[32m'Salinas'\u001b[39m}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m hacer(\u001b[32m'dos'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor\u001b[33m:\u001b[39m\u001b[33mJ\u001b[39m})\u001b[33m,\u001b[39mnom\u001b[33m=\u001b[39m[\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(v\u001b[33m.\u001b[39mmap(e\u001b[33m=>\u001b[39me\u001b[33m.\u001b[39mactor\u001b[33m.\u001b[39mnombre))]\u001b[33m,\u001b[39mnuevo\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mAD\u001b[39m\u001b[33m,\u001b[39m{actor\u001b[33m:\u001b[39m\u001b[32m'Joaquín Salinas'\u001b[39m}))\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'Administrador renombrado · acciones'\u001b[39m\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m'· nombres:'\u001b[39m\u001b[33m,\u001b[39mnom\u001b[33m.\u001b[39mjoin(\u001b[32m' / '\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'· filtro «Joaquín Salinas»:'\u001b[39m\u001b[33m,\u001b[39mnuevo)\u001b[33m;\u001b[39mexpect(v\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39mexpect(nuevo)\u001b[33m.\u001b[39mtoBe(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39mexpect(nom\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 27 |\u001b[39m })\n     \u001b[90m 28 |\u001b[39m describe(\u001b[32m'CP-1192 · La función nueva solo revela superadministradores'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m 29 |\u001b[39m  test(\u001b[32m'Con el rol de la API y el contexto de A'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m[b]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m\"select id from usuarios where usuario='admin.b'\"\u001b[39m)\u001b[33m,\u001b[39mq\u001b[33m=\u001b[39m\u001b[32m'select * from obtener_actores_plataforma_bitacora($1::uuid[])'\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m comoApi(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m\u001b[33m,\u001b[39mq\u001b[33m,\u001b[39m[[b\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39mub\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39msup\u001b[33m.\u001b[39mid]])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'Columnas:'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mkeys(r\u001b[33m.\u001b[39mrows[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mjoin(\u001b[32m', '\u001b[39m))\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mrows\u001b[33m.\u001b[39mmap(e\u001b[33m=>\u001b[39me\u001b[33m.\u001b[39musuario))\u001b[33m.\u001b[39mtoEqual([\u001b[33mS\u001b[39m])\u001b[33m;\u001b[39mexpect(\u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mkeys(r\u001b[33m.\u001b[39mrows[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39msort())\u001b[33m.\u001b[39mtoEqual([\u001b[32m'apellidos'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'id'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'nombres'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'rol'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'usuario'\u001b[39m])})\u001b[0m\n\n      at Object.<anonymous> (var.test.cjs:26:753)\n",
+      "perfStats": {
+        "start": 1798671221604,
+        "end": 1798671251069
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

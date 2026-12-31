@@ -1,0 +1,133 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 4,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 4,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798671058156,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\fallo.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro"
+          ],
+          "duration": 448,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro Control: suspender empresa se deshace completo si falla su auditoría",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Control: suspender empresa se deshace completo si falla su auditoría",
+          "startAt": 1798671058822
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro"
+          ],
+          "duration": 655,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro Crear usuario",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Crear usuario",
+          "startAt": 1798671059272
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro"
+          ],
+          "duration": 158,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro Restablecer contraseña",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Restablecer contraseña",
+          "startAt": 1798671059928
+        },
+        {
+          "ancestorTitles": [
+            "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro"
+          ],
+          "duration": 83,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1186 · CA-1 · Si falla el registro del evento, la acción no queda hecha sin rastro Desactivar usuario",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Desactivar usuario",
+          "startAt": 1798671060086
+        }
+      ],
+      "numPassingTests": 4,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1798671058362,
+        "end": 1798671060182
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

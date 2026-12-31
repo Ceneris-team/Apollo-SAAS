@@ -1,0 +1,529 @@
+{
+  "numFailedTestSuites": 1,
+  "numFailedTests": 10,
+  "numPassedTestSuites": 0,
+  "numPassedTests": 11,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 21,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798671221336,
+  "success": false,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 765,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: La contraseña es Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Se oculta: La contraseña es Secreta99",
+          "startAt": 1798671222120
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 166,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: clave: Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Se oculta: clave: Secreta99",
+          "startAt": 1798671222886
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 141,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: clave Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Se oculta: clave Secreta99",
+          "startAt": 1798671223052
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 148,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: token Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Se oculta: token Secreta99",
+          "startAt": 1798671223193
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 125,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: CLAVE=Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Se oculta: CLAVE=Secreta99",
+          "startAt": 1798671223341
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 117,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: contraseña \"Secreta99\"",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Se oculta: contraseña \"Secreta99\"",
+          "startAt": 1798671223466
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 112,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: contraseña temporal: Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "Se oculta: contraseña temporal: Secreta99",
+          "startAt": 1798671223583
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 104,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: contraseña temporal Secreta99\"",
+                "pass": true
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: contraseña temporal Secreta99\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs:9:460\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: contraseña temporal Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Se oculta: contraseña temporal Secreta99",
+          "startAt": 1798671223695
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 100,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: clave de acceso Secreta99\"",
+                "pass": true
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: clave de acceso Secreta99\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs:9:460\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: clave de acceso Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Se oculta: clave de acceso Secreta99",
+          "startAt": 1798671223799
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 97,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: La contraseña del usuario es Secreta99\"",
+                "pass": true
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: La contraseña del usuario es Secreta99\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs:9:460\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: La contraseña del usuario es Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Se oculta: La contraseña del usuario es Secreta99",
+          "startAt": 1798671223899
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 96,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: La clave del administrador es Secreta99\"",
+                "pass": true
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: La clave del administrador es Secreta99\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs:9:460\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: La clave del administrador es Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Se oculta: La clave del administrador es Secreta99",
+          "startAt": 1798671223996
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 96,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: contraseñas: Secreta99\"",
+                "pass": true
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: contraseñas: Secreta99\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs:9:460\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: contraseñas: Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Se oculta: contraseñas: Secreta99",
+          "startAt": 1798671224092
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 99,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: contraseña (Secreta99)\"",
+                "pass": true
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: contraseña (Secreta99)\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs:9:460\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: contraseña (Secreta99)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Se oculta: contraseña (Secreta99)",
+          "startAt": 1798671224188
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 106,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: [DATO REDACTADO] Secreta99\"",
+                "pass": true
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: [DATO REDACTADO] Secreta99\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs:9:460\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: contraseña - Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Se oculta: contraseña - Secreta99",
+          "startAt": 1798671224287
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 95,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: pwd: Secreta99\"",
+                "pass": true
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"Secreta99\"\nReceived string:        \"Estado cambiado de Activa a Suspendida · Motivo: pwd: Secreta99\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs:9:460\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo Se oculta: pwd: Secreta99",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "Se oculta: pwd: Secreta99",
+          "startAt": 1798671224393
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 134,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo No se borra de más: Clave de sol S.A.C.",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "No se borra de más: Clave de sol S.A.C.",
+          "startAt": 1798671224489
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 98,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo No se borra de más: Cambio de contraseña pendiente",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "No se borra de más: Cambio de contraseña pendiente",
+          "startAt": 1798671224624
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 91,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo No se borra de más: Olvidó la contraseña y no responde",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "No se borra de más: Olvidó la contraseña y no responde",
+          "startAt": 1798671224722
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 103,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo No se borra de más: Cliente clave para el negocio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "No se borra de más: Cliente clave para el negocio",
+          "startAt": 1798671224814
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 97,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).toContain(expected) // indexOf\n\nExpected substring: \"No recuerda la clave porque cambió de equipo\"\nReceived string:    \"Estado cambiado de Activa a Suspendida · Motivo: No recuerda la [DATO REDACTADO] cambió de equipo\"",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"No recuerda la clave porque cambió de equipo\"\nReceived string:    \"Estado cambiado de Activa a Suspendida · Motivo: No recuerda la [DATO REDACTADO] cambió de equipo\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs:10:257\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo No se borra de más: No recuerda la clave porque cambió de equipo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "No se borra de más: No recuerda la clave porque cambió de equipo",
+          "startAt": 1798671224917
+        },
+        {
+          "ancestorTitles": [
+            "CP-1194 · DEF-272 · Contraseñas escritas en el motivo"
+          ],
+          "duration": 101,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).toContain(expected) // indexOf\n\nExpected substring: \"Token vencido\"\nReceived string:    \"Estado cambiado de Activa a Suspendida · Motivo: [DATO REDACTADO]\"",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"Token vencido\"\nReceived string:    \"Estado cambiado de Activa a Suspendida · Motivo: [DATO REDACTADO]\"\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu73-r2\\frases.test.cjs:10:257\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-1194 · DEF-272 · Contraseñas escritas en el motivo No se borra de más: Token vencido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "No se borra de más: Token vencido",
+          "startAt": 1798671225014
+        }
+      ],
+      "numPassingTests": 11,
+      "numFailingTests": 10,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "  ● CP-1194 · DEF-272 · Contraseñas escritas en el motivo › Se oculta: contraseña temporal Secreta99\n\n    expect(received).not.toContain(expected) // indexOf\n\n    Expected substring: not \"Secreta99\"\n    Received string:        \"Estado cambiado de Activa a Suspendida · Motivo: contraseña temporal Secreta99\"\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m describe(\u001b[32m'CP-1194 · DEF-272 · Contraseñas escritas en el motivo'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m  8 |\u001b[39m  \u001b[36mconst\u001b[39m ver\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m motivo\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mBB\u001b[39m\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'«'\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m'» → «'\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m.\u001b[39msplit(\u001b[32m'Motivo: '\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m+\u001b[39m\u001b[32m'»'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mdetalle}\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'La contraseña es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'token Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CLAVE=Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña \"Secreta99\"'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave de acceso Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La contraseña del usuario es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La clave del administrador es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseñas: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña (Secreta99)'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña - Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'pwd: Secreta99'\u001b[39m])(\u001b[32m'Se oculta: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Secreta99'\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'Clave de sol S.A.C.'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cambio de contraseña pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Olvidó la contraseña y no responde'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cliente clave para el negocio'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'No recuerda la clave porque cambió de equipo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Token vencido'\u001b[39m])(\u001b[32m'No se borra de más: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mtoContain(m))\n     \u001b[90m 11 |\u001b[39m })\n     \u001b[90m 12 |\u001b[39m\u001b[0m\n\n      at frases.test.cjs:9:460\n\n  ● CP-1194 · DEF-272 · Contraseñas escritas en el motivo › Se oculta: clave de acceso Secreta99\n\n    expect(received).not.toContain(expected) // indexOf\n\n    Expected substring: not \"Secreta99\"\n    Received string:        \"Estado cambiado de Activa a Suspendida · Motivo: clave de acceso Secreta99\"\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m describe(\u001b[32m'CP-1194 · DEF-272 · Contraseñas escritas en el motivo'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m  8 |\u001b[39m  \u001b[36mconst\u001b[39m ver\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m motivo\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mBB\u001b[39m\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'«'\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m'» → «'\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m.\u001b[39msplit(\u001b[32m'Motivo: '\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m+\u001b[39m\u001b[32m'»'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mdetalle}\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'La contraseña es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'token Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CLAVE=Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña \"Secreta99\"'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave de acceso Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La contraseña del usuario es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La clave del administrador es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseñas: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña (Secreta99)'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña - Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'pwd: Secreta99'\u001b[39m])(\u001b[32m'Se oculta: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Secreta99'\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'Clave de sol S.A.C.'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cambio de contraseña pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Olvidó la contraseña y no responde'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cliente clave para el negocio'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'No recuerda la clave porque cambió de equipo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Token vencido'\u001b[39m])(\u001b[32m'No se borra de más: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mtoContain(m))\n     \u001b[90m 11 |\u001b[39m })\n     \u001b[90m 12 |\u001b[39m\u001b[0m\n\n      at frases.test.cjs:9:460\n\n  ● CP-1194 · DEF-272 · Contraseñas escritas en el motivo › Se oculta: La contraseña del usuario es Secreta99\n\n    expect(received).not.toContain(expected) // indexOf\n\n    Expected substring: not \"Secreta99\"\n    Received string:        \"Estado cambiado de Activa a Suspendida · Motivo: La contraseña del usuario es Secreta99\"\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m describe(\u001b[32m'CP-1194 · DEF-272 · Contraseñas escritas en el motivo'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m  8 |\u001b[39m  \u001b[36mconst\u001b[39m ver\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m motivo\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mBB\u001b[39m\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'«'\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m'» → «'\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m.\u001b[39msplit(\u001b[32m'Motivo: '\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m+\u001b[39m\u001b[32m'»'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mdetalle}\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'La contraseña es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'token Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CLAVE=Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña \"Secreta99\"'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave de acceso Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La contraseña del usuario es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La clave del administrador es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseñas: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña (Secreta99)'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña - Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'pwd: Secreta99'\u001b[39m])(\u001b[32m'Se oculta: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Secreta99'\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'Clave de sol S.A.C.'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cambio de contraseña pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Olvidó la contraseña y no responde'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cliente clave para el negocio'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'No recuerda la clave porque cambió de equipo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Token vencido'\u001b[39m])(\u001b[32m'No se borra de más: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mtoContain(m))\n     \u001b[90m 11 |\u001b[39m })\n     \u001b[90m 12 |\u001b[39m\u001b[0m\n\n      at frases.test.cjs:9:460\n\n  ● CP-1194 · DEF-272 · Contraseñas escritas en el motivo › Se oculta: La clave del administrador es Secreta99\n\n    expect(received).not.toContain(expected) // indexOf\n\n    Expected substring: not \"Secreta99\"\n    Received string:        \"Estado cambiado de Activa a Suspendida · Motivo: La clave del administrador es Secreta99\"\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m describe(\u001b[32m'CP-1194 · DEF-272 · Contraseñas escritas en el motivo'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m  8 |\u001b[39m  \u001b[36mconst\u001b[39m ver\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m motivo\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mBB\u001b[39m\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'«'\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m'» → «'\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m.\u001b[39msplit(\u001b[32m'Motivo: '\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m+\u001b[39m\u001b[32m'»'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mdetalle}\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'La contraseña es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'token Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CLAVE=Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña \"Secreta99\"'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave de acceso Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La contraseña del usuario es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La clave del administrador es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseñas: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña (Secreta99)'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña - Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'pwd: Secreta99'\u001b[39m])(\u001b[32m'Se oculta: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Secreta99'\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'Clave de sol S.A.C.'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cambio de contraseña pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Olvidó la contraseña y no responde'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cliente clave para el negocio'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'No recuerda la clave porque cambió de equipo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Token vencido'\u001b[39m])(\u001b[32m'No se borra de más: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mtoContain(m))\n     \u001b[90m 11 |\u001b[39m })\n     \u001b[90m 12 |\u001b[39m\u001b[0m\n\n      at frases.test.cjs:9:460\n\n  ● CP-1194 · DEF-272 · Contraseñas escritas en el motivo › Se oculta: contraseñas: Secreta99\n\n    expect(received).not.toContain(expected) // indexOf\n\n    Expected substring: not \"Secreta99\"\n    Received string:        \"Estado cambiado de Activa a Suspendida · Motivo: contraseñas: Secreta99\"\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m describe(\u001b[32m'CP-1194 · DEF-272 · Contraseñas escritas en el motivo'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m  8 |\u001b[39m  \u001b[36mconst\u001b[39m ver\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m motivo\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mBB\u001b[39m\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'«'\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m'» → «'\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m.\u001b[39msplit(\u001b[32m'Motivo: '\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m+\u001b[39m\u001b[32m'»'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mdetalle}\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'La contraseña es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'token Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CLAVE=Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña \"Secreta99\"'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave de acceso Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La contraseña del usuario es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La clave del administrador es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseñas: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña (Secreta99)'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña - Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'pwd: Secreta99'\u001b[39m])(\u001b[32m'Se oculta: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Secreta99'\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'Clave de sol S.A.C.'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cambio de contraseña pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Olvidó la contraseña y no responde'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cliente clave para el negocio'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'No recuerda la clave porque cambió de equipo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Token vencido'\u001b[39m])(\u001b[32m'No se borra de más: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mtoContain(m))\n     \u001b[90m 11 |\u001b[39m })\n     \u001b[90m 12 |\u001b[39m\u001b[0m\n\n      at frases.test.cjs:9:460\n\n  ● CP-1194 · DEF-272 · Contraseñas escritas en el motivo › Se oculta: contraseña (Secreta99)\n\n    expect(received).not.toContain(expected) // indexOf\n\n    Expected substring: not \"Secreta99\"\n    Received string:        \"Estado cambiado de Activa a Suspendida · Motivo: contraseña (Secreta99)\"\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m describe(\u001b[32m'CP-1194 · DEF-272 · Contraseñas escritas en el motivo'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m  8 |\u001b[39m  \u001b[36mconst\u001b[39m ver\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m motivo\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mBB\u001b[39m\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'«'\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m'» → «'\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m.\u001b[39msplit(\u001b[32m'Motivo: '\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m+\u001b[39m\u001b[32m'»'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mdetalle}\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'La contraseña es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'token Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CLAVE=Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña \"Secreta99\"'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave de acceso Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La contraseña del usuario es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La clave del administrador es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseñas: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña (Secreta99)'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña - Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'pwd: Secreta99'\u001b[39m])(\u001b[32m'Se oculta: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Secreta99'\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'Clave de sol S.A.C.'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cambio de contraseña pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Olvidó la contraseña y no responde'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cliente clave para el negocio'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'No recuerda la clave porque cambió de equipo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Token vencido'\u001b[39m])(\u001b[32m'No se borra de más: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mtoContain(m))\n     \u001b[90m 11 |\u001b[39m })\n     \u001b[90m 12 |\u001b[39m\u001b[0m\n\n      at frases.test.cjs:9:460\n\n  ● CP-1194 · DEF-272 · Contraseñas escritas en el motivo › Se oculta: contraseña - Secreta99\n\n    expect(received).not.toContain(expected) // indexOf\n\n    Expected substring: not \"Secreta99\"\n    Received string:        \"Estado cambiado de Activa a Suspendida · Motivo: [DATO REDACTADO] Secreta99\"\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m describe(\u001b[32m'CP-1194 · DEF-272 · Contraseñas escritas en el motivo'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m  8 |\u001b[39m  \u001b[36mconst\u001b[39m ver\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m motivo\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mBB\u001b[39m\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'«'\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m'» → «'\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m.\u001b[39msplit(\u001b[32m'Motivo: '\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m+\u001b[39m\u001b[32m'»'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mdetalle}\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'La contraseña es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'token Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CLAVE=Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña \"Secreta99\"'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave de acceso Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La contraseña del usuario es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La clave del administrador es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseñas: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña (Secreta99)'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña - Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'pwd: Secreta99'\u001b[39m])(\u001b[32m'Se oculta: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Secreta99'\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'Clave de sol S.A.C.'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cambio de contraseña pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Olvidó la contraseña y no responde'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cliente clave para el negocio'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'No recuerda la clave porque cambió de equipo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Token vencido'\u001b[39m])(\u001b[32m'No se borra de más: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mtoContain(m))\n     \u001b[90m 11 |\u001b[39m })\n     \u001b[90m 12 |\u001b[39m\u001b[0m\n\n      at frases.test.cjs:9:460\n\n  ● CP-1194 · DEF-272 · Contraseñas escritas en el motivo › Se oculta: pwd: Secreta99\n\n    expect(received).not.toContain(expected) // indexOf\n\n    Expected substring: not \"Secreta99\"\n    Received string:        \"Estado cambiado de Activa a Suspendida · Motivo: pwd: Secreta99\"\n\n    \u001b[0m \u001b[90m  7 |\u001b[39m describe(\u001b[32m'CP-1194 · DEF-272 · Contraseñas escritas en el motivo'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m{\n     \u001b[90m  8 |\u001b[39m  \u001b[36mconst\u001b[39m ver\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m motivo\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mBB\u001b[39m\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'«'\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m'» → «'\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m.\u001b[39msplit(\u001b[32m'Motivo: '\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m+\u001b[39m\u001b[32m'»'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mdetalle}\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'La contraseña es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'token Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CLAVE=Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña \"Secreta99\"'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave de acceso Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La contraseña del usuario es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La clave del administrador es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseñas: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña (Secreta99)'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña - Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'pwd: Secreta99'\u001b[39m])(\u001b[32m'Se oculta: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Secreta99'\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'Clave de sol S.A.C.'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cambio de contraseña pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Olvidó la contraseña y no responde'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cliente clave para el negocio'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'No recuerda la clave porque cambió de equipo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Token vencido'\u001b[39m])(\u001b[32m'No se borra de más: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mtoContain(m))\n     \u001b[90m 11 |\u001b[39m })\n     \u001b[90m 12 |\u001b[39m\u001b[0m\n\n      at frases.test.cjs:9:460\n\n  ● CP-1194 · DEF-272 · Contraseñas escritas en el motivo › No se borra de más: No recuerda la clave porque cambió de equipo\n\n    expect(received).toContain(expected) // indexOf\n\n    Expected substring: \"No recuerda la clave porque cambió de equipo\"\n    Received string:    \"Estado cambiado de Activa a Suspendida · Motivo: No recuerda la [DATO REDACTADO] cambió de equipo\"\n\n    \u001b[0m \u001b[90m  8 |\u001b[39m  \u001b[36mconst\u001b[39m ver\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m motivo\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mBB\u001b[39m\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'«'\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m'» → «'\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m.\u001b[39msplit(\u001b[32m'Motivo: '\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m+\u001b[39m\u001b[32m'»'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mdetalle}\n     \u001b[90m  9 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'La contraseña es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'token Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CLAVE=Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña \"Secreta99\"'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave de acceso Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La contraseña del usuario es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La clave del administrador es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseñas: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña (Secreta99)'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña - Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'pwd: Secreta99'\u001b[39m])(\u001b[32m'Se oculta: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Secreta99'\u001b[39m))\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 10 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'Clave de sol S.A.C.'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cambio de contraseña pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Olvidó la contraseña y no responde'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cliente clave para el negocio'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'No recuerda la clave porque cambió de equipo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Token vencido'\u001b[39m])(\u001b[32m'No se borra de más: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mtoContain(m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 11 |\u001b[39m })\n     \u001b[90m 12 |\u001b[39m\u001b[0m\n\n      at frases.test.cjs:10:257\n\n  ● CP-1194 · DEF-272 · Contraseñas escritas en el motivo › No se borra de más: Token vencido\n\n    expect(received).toContain(expected) // indexOf\n\n    Expected substring: \"Token vencido\"\n    Received string:    \"Estado cambiado de Activa a Suspendida · Motivo: [DATO REDACTADO]\"\n\n    \u001b[0m \u001b[90m  8 |\u001b[39m  \u001b[36mconst\u001b[39m ver\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m motivo\u001b[33m=>\u001b[39m{expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/suspender`\u001b[39m\u001b[33m,\u001b[39m{motivo}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pedir(\u001b[33mS\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`/empresas/${B}/reactivar`\u001b[39m\u001b[33m,\u001b[39m{}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m ev(\u001b[33mBB\u001b[39m\u001b[33m,\u001b[39m{accion\u001b[33m:\u001b[39m\u001b[32m'EMPRESA_SUSPENDIDA'\u001b[39m}))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m'«'\u001b[39m\u001b[33m+\u001b[39mmotivo\u001b[33m+\u001b[39m\u001b[32m'» → «'\u001b[39m\u001b[33m+\u001b[39me\u001b[33m.\u001b[39mdetalle\u001b[33m.\u001b[39msplit(\u001b[32m'Motivo: '\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m+\u001b[39m\u001b[32m'»'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m e\u001b[33m.\u001b[39mdetalle}\n     \u001b[90m  9 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'La contraseña es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'token Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'CLAVE=Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña \"Secreta99\"'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña temporal Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'clave de acceso Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La contraseña del usuario es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'La clave del administrador es Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseñas: Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña (Secreta99)'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'contraseña - Secreta99'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'pwd: Secreta99'\u001b[39m])(\u001b[32m'Se oculta: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Secreta99'\u001b[39m))\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 10 |\u001b[39m  test\u001b[33m.\u001b[39meach([\u001b[32m'Clave de sol S.A.C.'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cambio de contraseña pendiente'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Olvidó la contraseña y no responde'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Cliente clave para el negocio'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'No recuerda la clave porque cambió de equipo'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Token vencido'\u001b[39m])(\u001b[32m'No se borra de más: %s'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m m\u001b[33m=>\u001b[39mexpect(\u001b[36mawait\u001b[39m ver(m))\u001b[33m.\u001b[39mtoContain(m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 11 |\u001b[39m })\n     \u001b[90m 12 |\u001b[39m\u001b[0m\n\n      at frases.test.cjs:10:257\n",
+      "perfStats": {
+        "start": 1798671221604,
+        "end": 1798671225145
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}
