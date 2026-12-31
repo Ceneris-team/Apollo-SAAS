@@ -5,6 +5,7 @@ import {
   RemovalPolicy,
   Stack,
   Tags,
+  Token,
   type StackProps,
 } from 'aws-cdk-lib'
 import * as cloudfront from 'aws-cdk-lib/aws-cloudfront'
@@ -306,6 +307,34 @@ export interface ObservabilityProps {
   alertEmails?: string[]
 }
 
+/**
+ * HT-14: regiones a las que enruta cada perfil de inferencia entre regiones de Bedrock.
+ * Invocar `us.anthropic.*` desde `us-east-1` puede atender la petición en cualquiera de
+ * las regiones de su grupo, así que el permiso debe cubrirlas todas.
+ */
+export const REGIONES_PERFIL_INFERENCIA: Record<string, string[]> = {
+  us: ['us-east-1', 'us-east-2', 'us-west-2'],
+  eu: ['eu-central-1', 'eu-north-1', 'eu-west-1', 'eu-west-3'],
+  ap: [
+    'ap-northeast-1',
+    'ap-northeast-2',
+    'ap-northeast-3',
+    'ap-south-1',
+    'ap-southeast-1',
+    'ap-southeast-2',
+  ],
+}
+
+/**
+ * Regiones de modelos base que debe cubrir el permiso de Bedrock para la región dada.
+ * Si la región aún no está resuelta (síntesis sin cuenta ni región), se usa el comodín:
+ * es la única forma de no romper el enrutado del perfil de inferencia.
+ */
+export function regionesDelPerfilDeInferencia(region: string): string[] {
+  if (Token.isUnresolved(region)) return ['*']
+  return REGIONES_PERFIL_INFERENCIA[region.slice(0, 2)] ?? [region]
+}
+
 /** HT-25: la alerta salta si más del 2 % de las respuestas de la API son 5xx en 5 minutos. */
 export const API_ERROR_RATE_THRESHOLD_PERCENT = 2
 /** Errores del worker en 5 minutos que indican un problema persistente (no un reintento aislado). */
@@ -581,10 +610,20 @@ export class ComputeStack extends Stack {
       }),
     )
     props.data.jobsQueue.grantSendMessages(apiTask.taskRole)
+    // HT-14: los modelos actuales de Bedrock (us.anthropic.*) se invocan a través de un
+    // perfil de inferencia entre regiones. Hace falta el permiso sobre el propio perfil y
+    // sobre los modelos base de TODAS las regiones a las que ese perfil enruta; si no,
+    // cambiar AI_GATEWAY_MODEL_ID a un modelo actual falla con AccessDeniedException y
+    // obliga a tocar la infraestructura, que es justo lo que el CA1 no permite.
+    const { partition, region, account } = Stack.of(this)
+    const regionesPerfilInferencia = regionesDelPerfilDeInferencia(region)
     const invocarModeloIa = new iam.PolicyStatement({
-      actions: ['bedrock:InvokeModel'],
+      actions: ['bedrock:InvokeModel', 'bedrock:InvokeModelWithResponseStream'],
       resources: [
-        `arn:${Stack.of(this).partition}:bedrock:${Stack.of(this).region}::foundation-model/*`,
+        ...regionesPerfilInferencia.map(
+          (destino) => `arn:${partition}:bedrock:${destino}::foundation-model/*`,
+        ),
+        `arn:${partition}:bedrock:${region}:${account}:inference-profile/*`,
       ],
     })
     apiTask.taskRole.addToPrincipalPolicy(invocarModeloIa)
